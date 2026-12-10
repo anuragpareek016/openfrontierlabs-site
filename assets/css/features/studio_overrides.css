@@ -1,0 +1,147 @@
+/* Studio-specific refinements layered cleanly over my-portfolio's core CSS */
+
+.studio-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.studio-brand-orb {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero {
+    padding-top: 155px !important;
+}
+
+.studio-identity {
+    padding: 16px 8px !important;
+    margin-top: 6px !important;
+}
+
+.studio-identity .identity-name-container,
+.studio-identity .id-char,
+.studio-identity .id-cursor,
+.studio-identity .id-bracket {
+    font-size: clamp(1.85rem, 4.1vw, 3.1rem) !important;
+}
+
+#benchmarks .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.studio-preset-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.studio-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25) !important;
+    color: var(--text-color) !important;
+    font-family: var(--font-primary) !important;
+    font-size: 0.9rem;
+    border: none !important;
+}
+
+.copy-email-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    margin: 14px 0 18px;
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.preset-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.preset-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--secondary-color) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 4px 10px !important;
+    font-size: 0.7rem !important;
+    cursor: pointer;
+    text-transform: uppercase !important;
+}
+
+.preset-btn.active {
+    background: rgba(0, 255, 102, 0.16) !important;
+    color: #00ff66 !important;
+}
+
+.founder-spotlight-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.founder-thumb {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 255, 102, 0.45);
+    flex-shrink: 0;
+}
+
+.tier-card-flex {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+.tier-card-flex .btn {
+    margin-top: 16px;
+    align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 105px !important;
+    }
+
+    .hamburger {
+        margin-right: 52px !important;
+    }
+
+    #benchmarks .about-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .studio-identity .identity-name-container,
+    .studio-identity .id-char,
+    .studio-identity .id-cursor,
+    .studio-identity .id-bracket {
+        font-size: clamp(1.05rem, 4.6vw, 1.7rem) !important;
+        gap: 4px !important;
+    }
+
+    .studio-identity .id-cursor {
+        margin-left: 3px !important;
+        margin-right: 4px !important;
+    }
+
+    .copy-email-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

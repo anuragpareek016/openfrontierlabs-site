@@ -5,28 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#030712">
-    <title>OpenFrontier Labs | AI Agents, Data Pipelines &amp; Full-Stack Engineering Studio</title>
-    <meta name="description" content="OpenFrontier Labs builds deterministic Python/FastAPI AI automations, high-speed financial PDF extraction pipelines, PostgreSQL RLS backends, Power BI DAX suites, and offline Edge Computer Vision systems.">
-    <link rel="canonical" href="https://openfrontierlabs.tech/">
+    <title>OpenFrontier Labs | AI Agents, Data Pipelines &amp; Engineering Studio</title>
+
+    <meta name="description" content="OpenFrontier Labs builds deterministic Python/FastAPI AI automations, 400x-throughput financial PDF extraction pipelines, PostgreSQL RLS backends, Power BI DAX suites, and offline Edge Computer Vision systems.">
+    <link rel="canonical" href="https://openfrontierlabs.tech/" />
     <link rel="icon" type="image/png" href="assets/images/openfrontier-mark.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap">
+    <style>
+        body { background-color: #000000 !important; color: #f5f5f5 !important; }
+    </style>
+
+    <link rel="stylesheet" href="assets/css/core/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/features/intense_pack.css?v=2">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://openfrontierlabs.tech/">
     <meta property="og:title" content="OpenFrontier Labs — AI Systems, Data Pipelines &amp; Engineering Studio">
     <meta property="og:description" content="400x PDF extraction throughput, &lt;300ms RAG APIs, 50K+ record Power BI forecasting, and offline Edge CV systems. Engineered by Anurag Pareek.">
     <meta property="og:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
-
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://openfrontierlabs.tech/">
     <meta name="twitter:title" content="OpenFrontier Labs — AI Systems, Data Pipelines &amp; Engineering Studio">
-    <meta name="twitter:description" content="Production Python/FastAPI automations, PostgreSQL RLS data pipelines, Power BI DAX suites, and Edge Computer Vision.">
+    <meta name="twitter:description" content="Production Python/FastAPI automations, PostgreSQL RLS pipelines, Power BI DAX suites, and Edge Computer Vision.">
     <meta name="twitter:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/studio.css?v=1">
 
     <script type="application/ld+json">
     {
@@ -49,495 +55,326 @@
       ]
     }
     </script>
+
+    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=2">
+    <link rel="stylesheet" href="assets/css/features/identity.css?v=2">
+    <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=4">
 </head>
 
 <body>
-    <div class="cyber-grid-bg" aria-hidden="true"></div>
+    <div class="background-glow"></div>
 
-    <nav class="navbar" aria-label="Primary Navigation">
-        <div class="container nav-inner">
-            <a href="#top" class="brand-lockup" aria-label="OpenFrontier Labs Home">
-                <img src="assets/images/openfrontier-mark.png" alt="OpenFrontier Labs mark" class="brand-mark">
-                <span>OPENFRONTIER <span class="brand-accent">LABS</span></span>
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <a class="logo studio-brand-pill" href="#home" aria-label="OpenFrontier Labs Home">
+                <img src="assets/images/openfrontier-mark.png" alt="OpenFrontier Labs" class="studio-brand-orb">
+                <span>OFL<span class="logo-dot">.</span></span>
             </a>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#pillars">Capabilities</a></li>
-                <li><a href="#systems">Systems</a></li>
-                <li><a href="#engagements">Engagements</a></li>
-                <li><a href="https://anurag.openfrontierlabs.tech" class="nav-founder-link">Founder Profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-                <li><a href="#contact" class="nav-cta">Book Audit</a></li>
-            </ul>
-
-            <button type="button" class="hamburger" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-                <span class="line"></span>
-                <span class="line"></span>
-                <span class="line"></span>
-            </button>
+            <div id="welcome-card" class="glass">
+                <span class="welcome-text"></span>
+            </div>
         </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#pillars">Capabilities</a></li>
+            <li><a href="#projects">Systems</a></li>
+            <li><a href="#engagements">Sprints</a></li>
+            <li><a href="#contact">Book Audit</a></li>
+            <li><a href="https://anurag.openfrontierlabs.tech" style="color:#00ff66 !important;">Founder ↗</a></li>
+        </ul>
+        <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </button>
     </nav>
 
-    <main id="top">
-        <header class="hero">
-            <div class="container hero-grid">
-                <div>
-                    <div class="cyber-badge">
-                        <span class="pulse-dot" aria-hidden="true"></span>
-                        <span>STUDIO ONLINE · US EST / UK / EU OVERLAP</span>
-                    </div>
-                    <h1>Production <span class="neon-text">AI Agents</span>, Data Pipelines &amp; Full-Stack Systems.</h1>
-                    <p class="hero-sub">
-                        When manual PDFs, brittle AI wrappers, SQL bottlenecks, or slow spreadsheets cost your team
-                        10+ hours every week, OpenFrontier Labs builds deterministic, tested software with Docker,
-                        FastAPI, PostgreSQL RLS, and Power BI.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-terminal"></i> Book Free Technical Audit</a>
-                        <a href="#systems" class="btn btn-secondary"><i class="fa-solid fa-code-branch"></i> Inspect Shipped Systems</a>
-                        <a href="https://anurag.openfrontierlabs.tech" class="btn btn-ghost"><i class="fa-solid fa-user-astronaut"></i> Founder Portfolio</a>
-                    </div>
-                    <div class="overlap-note">
-                        <span><i class="fa-solid fa-clock"></i> 4+ hrs daily live US EST &amp; UK/EU overlap</span>
-                        <span><i class="fa-solid fa-shield-halved"></i> Zero hardcoded secrets · Pytest verified</span>
-                    </div>
-                </div>
-
-                <section class="arch-console" aria-label="Live System Architecture Benchmarks">
-                    <div class="console-topbar">
-                        <div class="window-dots" aria-hidden="true">
-                            <span class="dot-red"></span>
-                            <span class="dot-yellow"></span>
-                            <span class="dot-green"></span>
-                        </div>
-                        <span class="console-title">openfrontier-studio://telemetry</span>
-                    </div>
-                    <div class="console-tabs" role="tablist" aria-label="System Architecture Benchmarks">
-                        <button type="button" class="console-tab active" data-arch="fintura">Fintura PDF</button>
-                        <button type="button" class="console-tab" data-arch="rag">RAG API</button>
-                        <button type="button" class="console-tab" data-arch="bi">Logistics BI</button>
-                        <button type="button" class="console-tab" data-arch="cv">Edge YOLO</button>
-                    </div>
-                    <div class="console-body">
-                        <div class="console-meta">
-                            <span id="console-arch-title">FINTURA :: Financial PDF Pipeline</span>
-                            <span class="console-metric-pill" id="console-arch-metric">400x Speedup · 45ms API</span>
-                        </div>
-                        <pre class="console-code" id="console-arch-code">$ curl -X POST https://api.openfrontierlabs.tech/v1/extract \
-  -F "statement=@multi_bank_q4.pdf"
-
-{
-  "engine": "pandas-vectorized-stream",
-  "tenant_isolation": "postgres_rls_enforced",
-  "formats_ready": ["QBO", "CSV", "JSON"],
-  "latency_ms": 45,
-  "status": "VERIFIED_ZERO_LEAK"
-}</pre>
-                        <div class="console-tags" id="console-arch-tags">
-                            <span class="mono-tag">Python</span>
-                            <span class="mono-tag">FastAPI</span>
-                            <span class="mono-tag">Pandas</span>
-                            <span class="mono-tag">PostgreSQL RLS</span>
-                            <span class="mono-tag">Docker</span>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </header>
-
-        <section class="metrics-strip" aria-label="Verified Engineering Benchmarks">
-            <div class="container metrics-grid">
-                <div class="metric-card">
-                    <div class="metric-value">400x</div>
-                    <div class="metric-label">Vectorized PDF extraction throughput &amp; 45ms API latency (Fintura)</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-value">&lt;300ms</div>
-                    <div class="metric-label">Semantic RAG query latency at 99.9% Cloud Run uptime</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-value">+25%</div>
-                    <div class="metric-label">Fleet allocation accuracy &amp; -15% fuel cost on 50K+ records</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-value">-40%</div>
-                    <div class="metric-label">Manual warehouse counting errors via offline Edge YOLO</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="pillars" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-kicker">// Core Engineering Pillars</div>
-                    <h2 class="section-title">What OpenFrontier Labs Builds for Global Teams</h2>
-                    <p class="section-desc">
-                        Four focused production capabilities shipped with specification-first architecture, automated test suites, and clean container deployment.
-                    </p>
-                </div>
-
-                <div class="pillars-grid">
-                    <article class="glass-card">
-                        <div class="card-index">01 // AI AUTOMATION, FASTAPI &amp; PRODUCTION RAG</div>
-                        <h3>Deterministic AI Backends &amp; Conversational Agents</h3>
-                        <ul class="pillar-list">
-                            <li>Semantic vector &amp; Cosine/KNN RAG microservices deployed on Docker and GCP Cloud Run (&lt;300ms response, 99.9% uptime).</li>
-                            <li>Async Telegram (<code class="inline-code">aiogram</code> + Gemini) and WhatsApp (Flask + Twilio) automation bots with structured tool calls.</li>
-                            <li>Strict rate limiting, CORS isolation, OpenAPI docs, and automated Pytest verification.</li>
-                        </ul>
-                        <div class="console-tags">
-                            <span class="mono-tag">FastAPI</span>
-                            <span class="mono-tag">RAG / Vector DB</span>
-                            <span class="mono-tag">Docker</span>
-                            <span class="mono-tag">Pytest</span>
-                        </div>
-                    </article>
-
-                    <article class="glass-card">
-                        <div class="card-index">02 // FINANCIAL PDF INTELLIGENCE &amp; POSTGRES RLS</div>
-                        <h3>Multi-Institution Document Parsing &amp; Secure Multi-Tenancy</h3>
-                        <ul class="pillar-list">
-                            <li>Vectorized Pandas extraction transforming complex multi-page bank statements into validated QBO, CSV, and JSON schemas.</li>
-                            <li>Engineered for 400x speedup and 45ms API latency without fragile row-by-row scripts.</li>
-                            <li>Engine-enforced PostgreSQL Row-Level Security (RLS) isolating tenant financial data zero-trust.</li>
-                        </ul>
-                        <div class="console-tags">
-                            <span class="mono-tag">Pandas</span>
-                            <span class="mono-tag">PostgreSQL RLS</span>
-                            <span class="mono-tag">QBO / CSV / JSON</span>
-                            <span class="mono-tag">OCR Fallback</span>
-                        </div>
-                    </article>
-
-                    <article class="glass-card">
-                        <div class="card-index">03 // DATA ANALYTICS, FORECASTING &amp; EXECUTIVE BI</div>
-                        <h3>PostgreSQL Optimization, Forecasting &amp; Decision Dashboards</h3>
-                        <ul class="pillar-list">
-                            <li>Power BI (custom DAX, Power Query M-Code) and Tableau (LOD expressions) scorecards surfacing KPI trends and revenue leaks.</li>
-                            <li>PostgreSQL/MySQL tuning via Chained CTEs, Window Functions, and <code class="inline-code">EXPLAIN ANALYZE</code>.</li>
-                            <li>Time-series forecasting (Statsmodels ARIMA/SARIMA) and imbalanced fraud/churn pipelines (SMOTE).</li>
-                        </ul>
-                        <div class="console-tags">
-                            <span class="mono-tag">Power BI DAX</span>
-                            <span class="mono-tag">SQL Tuning</span>
-                            <span class="mono-tag">Tableau</span>
-                            <span class="mono-tag">Scikit-learn</span>
-                        </div>
-                    </article>
-
-                    <article class="glass-card">
-                        <div class="card-index">04 // EDGE COMPUTER VISION &amp; DESKTOP/ERP SYSTEMS</div>
-                        <h3>Offline-First Vision Apps &amp; Workflow Automation Tooling</h3>
-                        <ul class="pillar-list">
-                            <li>Local-first Flutter (Riverpod DDD) + quantized YOLOv8/v11 ONNX inspection apps for warehouse carton auditing.</li>
-                            <li>Cross-platform macOS/Windows desktop utilities and automated Word, Excel, PDF &amp; ERP/GST ledger reconciliation pipelines.</li>
-                            <li>Kernel-level macOS endpoint security telemetry (<code class="inline-code">EndpointSecurity</code> &amp; <code class="inline-code">pf</code> firewall quarantine).</li>
-                        </ul>
-                        <div class="console-tags">
-                            <span class="mono-tag">Flutter</span>
-                            <span class="mono-tag">YOLOv8 / ONNX</span>
-                            <span class="mono-tag">React + Vite</span>
-                            <span class="mono-tag">macOS / Python</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="systems" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-kicker">// Public Proof of Work</div>
-                    <h2 class="section-title">Verified Open-Source Repositories &amp; Live Systems</h2>
-                    <p class="section-desc">
-                        Every claim maps directly to verifiable source code and live production deployments.
-                    </p>
-                </div>
-
-                <div class="systems-grid">
-                    <article class="glass-card system-card">
-                        <div class="system-top">
-                            <span class="system-badge">Fintech · FastAPI · Postgres RLS</span>
-                            <h3>Fintura</h3>
-                            <p>Multi-bank financial PDF extraction engine outputting validated QBO, CSV, and JSON datasets with 400x throughput and 45ms API latency.</p>
-                            <div class="console-tags">
-                                <span class="mono-tag">Python</span>
-                                <span class="mono-tag">Pandas</span>
-                                <span class="mono-tag">PostgreSQL RLS</span>
-                            </div>
-                        </div>
-                        <div class="system-links">
-                            <a href="https://fintura-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="link-chip live"><i class="fa-solid fa-bolt"></i> Live App</a>
-                            <a href="https://github.com/anuragpareek016/fintura" target="_blank" rel="noopener noreferrer" class="link-chip"><i class="fa-brands fa-github"></i> GitHub</a>
-                        </div>
-                    </article>
-
-                    <article class="glass-card system-card">
-                        <div class="system-top">
-                            <span class="system-badge">NLP · RAG · Google Cloud Run</span>
-                            <h3>Gita AI API</h3>
-                            <p>Containerized semantic vector search and Retrieval-Augmented Generation microservice using Cosine Similarity &amp; KNN (&lt;300ms latency, 99.9% uptime).</p>
-                            <div class="console-tags">
-                                <span class="mono-tag">Python</span>
-                                <span class="mono-tag">Flask / Embeddings</span>
-                                <span class="mono-tag">Docker</span>
-                            </div>
-                        </div>
-                        <div class="system-links">
-                            <a href="https://github.com/anuragpareek016/gita-ai-api" target="_blank" rel="noopener noreferrer" class="link-chip"><i class="fa-brands fa-github"></i> GitHub</a>
-                        </div>
-                    </article>
-
-                    <article class="glass-card system-card">
-                        <div class="system-top">
-                            <span class="system-badge">Edge CV · Flutter · YOLO/ONNX</span>
-                            <h3>Logistics Vision AI</h3>
-                            <p>Offline-first warehouse carton counting platform with calibrated IoU (0.70) and confidence thresholding, cutting manual audit errors by 40%.</p>
-                            <div class="console-tags">
-                                <span class="mono-tag">Flutter DDD</span>
-                                <span class="mono-tag">YOLOv8</span>
-                                <span class="mono-tag">ONNX</span>
-                            </div>
-                        </div>
-                        <div class="system-links">
-                            <a href="https://logistics-vision-ai.vercel.app" target="_blank" rel="noopener noreferrer" class="link-chip live"><i class="fa-solid fa-bolt"></i> Live Showcase</a>
-                            <a href="https://github.com/anuragpareek016/Logistics-Vision-AI" target="_blank" rel="noopener noreferrer" class="link-chip"><i class="fa-brands fa-github"></i> GitHub</a>
-                        </div>
-                    </article>
-
-                    <article class="glass-card system-card">
-                        <div class="system-top">
-                            <span class="system-badge">Desktop · macOS / Windows</span>
-                            <h3>FlipBook Reader</h3>
-                            <p>Tactile 3D native desktop PDF reader featuring spring-damped GPU page-curl physics, dynamic fold shadows, and zero-latency local rendering.</p>
-                            <div class="console-tags">
-                                <span class="mono-tag">macOS</span>
-                                <span class="mono-tag">Windows</span>
-                                <span class="mono-tag">PDF Engine</span>
-                            </div>
-                        </div>
-                        <div class="system-links">
-                            <a href="https://github.com/anuragpareek016/flipbook-reader" target="_blank" rel="noopener noreferrer" class="link-chip"><i class="fa-brands fa-apple"></i> macOS Repo</a>
-                            <a href="https://github.com/anuragpareek016/flipbook-reader-windows" target="_blank" rel="noopener noreferrer" class="link-chip"><i class="fa-brands fa-windows"></i> Windows Repo</a>
-                        </div>
-                    </article>
-
-                    <article class="glass-card system-card">
-                        <div class="system-top">
-                            <span class="system-badge">Security · Telemetry · macOS</span>
-                            <h3>Mac-SOC</h3>
-                            <p>Local macOS endpoint security monitoring and incident response utility built for sub-50ms process telemetry and persistence verification.</p>
-                            <div class="console-tags">
-                                <span class="mono-tag">Security</span>
-                                <span class="mono-tag">Python</span>
-                                <span class="mono-tag">Packet Filter</span>
-                            </div>
-                        </div>
-                        <div class="system-links">
-                            <a href="https://github.com/anuragpareek016/Mac-SOC" target="_blank" rel="noopener noreferrer" class="link-chip"><i class="fa-brands fa-github"></i> GitHub</a>
-                        </div>
-                    </article>
-
-                    <article class="glass-card system-card">
-                        <div class="system-top">
-                            <span class="system-badge">Async Agents · aiogram · Gemini</span>
-                            <h3>Telegram AI Bot</h3>
-                            <p>High-concurrency asynchronous Telegram AI assistant engineered with structured prompting, persistent session handling, and clean deployment configs.</p>
-                            <div class="console-tags">
-                                <span class="mono-tag">aiogram</span>
-                                <span class="mono-tag">Gemini API</span>
-                                <span class="mono-tag">Async Python</span>
-                            </div>
-                        </div>
-                        <div class="system-links">
-                            <a href="https://github.com/anuragpareek016/telegram-ai-bot" target="_blank" rel="noopener noreferrer" class="link-chip"><i class="fa-brands fa-github"></i> GitHub</a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="engagements" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-kicker">// How We Work Together</div>
-                    <h2 class="section-title">Zero Agency Bloat. Clean Sprints &amp; Audited Code.</h2>
-                    <p class="section-desc">
-                        Flexible B2B engineering engagements anchored from $30/hr or fixed-scope sprints, delivered directly by the principal engineer.
-                    </p>
-                </div>
-
-                <div class="tiers-grid">
-                    <article class="glass-card tier-card">
-                        <div class="card-index">TIER 01 // 48-HR SYSTEM AUDIT</div>
-                        <h3>Discovery &amp; Architecture Blueprint</h3>
-                        <div class="tier-price">From $30/hr · Scoped Audit</div>
-                        <ul class="pillar-list">
-                            <li>Live teardown of your current PDF/data workflow, slow SQL queries, or AI latency bottleneck.</li>
-                            <li>Custom 60-second architecture Loom walkthrough + quick-win prototype plan.</li>
-                            <li>Zero long-term lock-in before you approve execution.</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-secondary">Request 48-Hr Audit</a>
-                    </article>
-
-                    <article class="glass-card tier-card featured">
-                        <div class="card-index">TIER 02 // AI / AUTOMATION SPRINT</div>
-                        <h3>Production MVP or Analytics Suite</h3>
-                        <div class="tier-price">3–7 Day Sprint · Custom Quote</div>
-                        <ul class="pillar-list">
-                            <li>Custom FastAPI microservice, automated PDF/CSV/QBO parser, or RAG endpoint.</li>
-                            <li>Executive Power BI DAX / Tableau KPI suite or PostgreSQL query optimization.</li>
-                            <li>Delivered with clean source code, README, and automated Pytest checks.</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-primary">Scope an MVP Sprint</a>
-                    </article>
-
-                    <article class="glass-card tier-card">
-                        <div class="card-index">TIER 03 // FULL PRODUCTION BUILD</div>
-                        <h3>End-to-End Studio Delivery</h3>
-                        <div class="tier-price">Custom Sprint · Milestone Escrow</div>
-                        <ul class="pillar-list">
-                            <li>Multi-tenant PostgreSQL RLS backend + React/Vite or Flutter frontend integration.</li>
-                            <li>Dockerized GCP Cloud Run / Vercel / VPS deployment with CI verification.</li>
-                            <li>Weekly sprints with 4+ hrs daily US EST &amp; UK/EU live overlap.</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-secondary">Discuss Full Build</a>
-                    </article>
-                </div>
-
-                <div class="guarantees-bar">
-                    <span><i class="fa-solid fa-check"></i> Spec &amp; Loom Before Heavy Code</span>
-                    <span><i class="fa-solid fa-check"></i> Dockerfiles + Pytest Included</span>
-                    <span><i class="fa-solid fa-check"></i> Zero Third-Party Data Retention</span>
-                    <span><i class="fa-solid fa-check"></i> Direct Engineer Communication</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="founder" class="section">
-            <div class="container">
-                <div class="glass-card founder-card">
-                    <img src="assets/images/anurag-profile.webp" alt="Anurag Pareek, Founder of OpenFrontier Labs" class="founder-avatar">
-                    <div>
-                        <div class="section-kicker">// Founder &amp; Principal Systems Engineer</div>
-                        <h2 class="section-title" style="margin-bottom: 8px;">Anurag Pareek</h2>
-                        <p class="section-desc">
-                            B.Tech CSE (2022–2026) · Ex-Data Science &amp; Analytics Intern across Vinayak Logistics (50K+ records forecasting), Coding Blocks (AI/ML), Codsoft (SQL &amp; Tableau), and Upskill Campus. Harvard CS50 Python, Postman API Student Expert, and NPTEL Certified.
-                        </p>
-                        <div class="founder-meta">
-                            <span class="mono-tag">Harvard CS50P</span>
-                            <span class="mono-tag">Postman API Expert</span>
-                            <span class="mono-tag">Vinayak Logistics Intern</span>
-                            <span class="mono-tag">Coding Blocks AI/ML</span>
-                        </div>
-                        <a href="https://anurag.openfrontierlabs.tech" class="btn btn-secondary">
-                            <i class="fa-solid fa-id-card"></i> View Personal Portfolio, Resume &amp; Certificates (anurag.openfrontierlabs.tech)
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-kicker">// Start a Project</div>
-                    <h2 class="section-title">Book Your Free Technical Audit</h2>
-                    <p class="section-desc">
-                        Send your workflow bottleneck via Email or WhatsApp. You will get a fast, concrete architecture response with zero fluff.
-                    </p>
-                </div>
-
-                <div class="contact-grid">
-                    <form id="studio-brief-form" class="glass-card brief-form">
-                        <div class="form-field">
-                            <label for="brief-name">Your Name</label>
-                            <input type="text" id="brief-name" name="name" required placeholder="Alex Rivera">
-                        </div>
-                        <div class="form-field">
-                            <label for="brief-email">Work Email</label>
-                            <input type="email" id="brief-email" name="email" required placeholder="alex@company.com">
-                        </div>
-                        <div class="form-field">
-                            <label for="brief-track">Engagement Track</label>
-                            <select id="brief-track" name="track">
-                                <option value="48-Hr System Audit">48-Hr System Audit (Architecture &amp; Prototype Plan)</option>
-                                <option value="AI Automation / FastAPI Sprint">AI Automation, RAG or Financial PDF Pipeline</option>
-                                <option value="Power BI / SQL Analytics Suite">Power BI DAX, Tableau or PostgreSQL Optimization</option>
-                                <option value="Edge CV / Full-Stack Build">Edge Computer Vision / Full-Stack Production Build</option>
-                            </select>
-                        </div>
-                        <div class="form-field">
-                            <label for="brief-details">Current Bottleneck or Goal</label>
-                            <textarea id="brief-details" name="details" required placeholder="Tell us about your PDFs, APIs, SQL workload, or product goal..."></textarea>
-                        </div>
-                        <div class="send-actions">
-                            <button type="button" id="send-via-email" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
-                            <button type="button" id="send-via-whatsapp" class="btn btn-secondary"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
-                        </div>
-                    </form>
-
-                    <div class="direct-panel">
-                        <div class="glass-card">
-                            <div class="card-index">// DIRECT STUDIO INBOX</div>
-                            <h3 style="margin-bottom: 10px;">Official B2B Email</h3>
-                            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px;">
-                                Verified custom domain inbox with SPF &amp; DKIM authentication.
-                            </p>
-                            <div class="copy-email-box">
-                                <span>anuragpareek@openfrontierlabs.tech</span>
-                                <button type="button" id="copy-studio-email" class="copy-btn">Copy Email</button>
-                            </div>
-                        </div>
-
-                        <div class="glass-card">
-                            <div class="card-index">// VERIFIED CHANNELS</div>
-                            <div class="channel-links">
-                                <a href="#" class="channel-row studio-email-link">
-                                    <span><i class="fa-solid fa-paper-plane" style="color: var(--neon-green);"></i> Email OpenFrontier Labs</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                                <a href="https://wa.me/916900438634" target="_blank" rel="noopener noreferrer" class="channel-row">
-                                    <span><i class="fa-brands fa-whatsapp" style="color: var(--neon-green);"></i> WhatsApp (+91 69004 38634)</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                                <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer" class="channel-row">
-                                    <span><i class="fa-brands fa-linkedin" style="color: var(--neon-cyan);"></i> LinkedIn Company Page</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                                <a href="https://www.linkedin.com/in/anuragpareek016" target="_blank" rel="noopener noreferrer" class="channel-row">
-                                    <span><i class="fa-brands fa-linkedin" style="color: var(--neon-cyan);"></i> Founder LinkedIn (anuragpareek016)</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                                <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer" class="channel-row">
-                                    <span><i class="fa-brands fa-github"></i> GitHub (anuragpareek016)</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                                <a href="https://anurag.openfrontierlabs.tech" class="channel-row">
-                                    <span><i class="fa-solid fa-id-badge" style="color: #c4b5fd;"></i> Personal Portfolio (anurag.openfrontierlabs.tech)</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span>&copy; 2026 OpenFrontier Labs · Founder: Anurag Pareek</span>
-            <div class="footer-links">
-                <a href="#pillars">Capabilities</a>
-                <a href="#systems">Systems</a>
-                <a href="#engagements">Engagements</a>
-                <a href="https://anurag.openfrontierlabs.tech">Founder Portfolio</a>
-                <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <header id="home" class="hero">
+        <div class="hero-content fade-in-up">
+            <span class="greeting">Welcome to</span>
+            <h1 id="typing-text" aria-label="OpenFrontier Labs" role="status" aria-live="polite">OPENFRONTIER LABS</h1>
+            <h2 class="subtitle"><span class="highlight">AI Agents, FastAPI &amp; Data Systems Studio</span></h2>
+            <p class="hero-text">
+                When manual PDFs, brittle LLM wrappers, SQL bottlenecks, or slow spreadsheets cost your team 10+ hours a week,
+                OpenFrontier Labs engineers deterministic, tested systems in Python, FastAPI, PostgreSQL RLS, Power BI, and Edge YOLO.
+                Led by <a href="https://anurag.openfrontierlabs.tech" style="color:#00ff66; text-decoration:underline;">Anurag Pareek</a> with 4+ hrs daily US EST &amp; UK/EU live overlap.
+            </p>
+            <div class="cta-buttons">
+                <a class="btn primary" href="#contact">Book Free Audit</a>
+                <a class="btn secondary" href="https://anurag.openfrontierlabs.tech">Founder Portfolio ↗</a>
+                <button type="button" class="btn secondary" id="hero-cli-trigger" aria-label="Toggle studio command line interface" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;"><i class="fa-solid fa-terminal" style="color:#00d2ff;"></i> CLI (~)</button>
+                <a class="btn secondary" href="#projects">Inspect Systems</a>
             </div>
         </div>
+
+        <div class="hero-visual fade-in-up delay-200">
+            <div class="floating-wrapper">
+                <div class="profile-image-container" id="hero-profile-container">
+                    <img src="assets/images/openfrontier-mark.png" alt="OpenFrontier Labs Emblem" class="profile-img" id="hero-normal-img">
+
+                    <div class="evervault-mask-layer" id="hero-evervault-mask" aria-hidden="true">
+                        <div class="evervault-duotone-wrapper">
+                            <img src="assets/images/openfrontier-mark.png" alt="" class="evervault-img">
+                            <div class="evervault-color-grade"></div>
+                            <div class="evervault-scanlines"></div>
+                            <canvas id="evervault-canvas" class="evervault-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="idea-bubble bubble-1"><i class="fa-solid fa-brain"></i></div>
+                    <div class="idea-bubble bubble-2"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="idea-bubble bubble-3"><i class="fa-solid fa-robot"></i></div>
+                    <div class="idea-bubble bubble-4"><i class="fa-solid fa-network-wired"></i></div>
+                    <div class="idea-bubble bubble-5"><i class="fa-solid fa-database"></i></div>
+                    <div class="idea-bubble bubble-6"><i class="fa-brands fa-python"></i></div>
+                    <div class="idea-bubble bubble-7"><i class="fa-solid fa-cloud"></i></div>
+                    <div class="idea-bubble bubble-8"><i class="fa-solid fa-terminal"></i></div>
+                    <div class="idea-bubble bubble-9"><i class="fa-solid fa-code"></i></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="benchmarks" class="section">
+        <div class="container">
+            <div class="pinned-section-wrapper">
+                <div class="pinned-heading">
+                    <h2 class="section-title">Verified Impact</h2>
+                </div>
+                <div class="section-content">
+                    <div class="about-grid">
+                        <div class="about-card glass scroll-reveal">
+                            <i class="fa-solid fa-bolt icon"></i>
+                            <h3>400x PDF Throughput</h3>
+                            <p>Vectorized Pandas financial statement extraction into QBO, CSV &amp; JSON at 45ms API latency with strict PostgreSQL RLS (Fintura).</p>
+                        </div>
+                        <div class="about-card glass scroll-reveal delay-100">
+                            <i class="fa-solid fa-server icon"></i>
+                            <h3>&lt;300ms RAG Latency</h3>
+                            <p>Containerized Cosine Similarity &amp; KNN vector search microservices running at 99.9% uptime on Google Cloud Run (Gita AI API).</p>
+                        </div>
+                        <div class="about-card glass scroll-reveal delay-200">
+                            <i class="fa-solid fa-chart-area icon"></i>
+                            <h3>+25% Fleet Accuracy</h3>
+                            <p>50,000+ record time-series forecasting &amp; SQL route optimization achieving -15% projected fuel cost plus executive Power BI DAX suites.</p>
+                        </div>
+                        <div class="about-card glass scroll-reveal delay-100">
+                            <i class="fa-solid fa-eye icon"></i>
+                            <h3>-40% Vision Errors</h3>
+                            <p>Offline-first Flutter DDD + quantized YOLOv8/ONNX warehouse carton auditing with calibrated IoU &amp; zero cloud dependency.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pillars" class="section">
+        <div class="container">
+            <div class="pinned-section-wrapper">
+                <div class="pinned-heading">
+                    <h2 class="section-title">Core Pillars</h2>
+                </div>
+                <div class="section-content">
+                    <div class="timeline" id="experience-container">
+                        <!-- Engineering pillars injected on cyber timeline by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="pinned-section-wrapper">
+                <div class="pinned-heading">
+                    <h2 class="section-title">Shipped Systems</h2>
+                </div>
+                <div class="section-content">
+                    <div class="about-grid" id="projects-container">
+                        <!-- Shipped repositories & live demos injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="engagements" class="section">
+        <div class="container">
+            <div class="pinned-section-wrapper">
+                <div class="pinned-heading">
+                    <h2 class="section-title">Engagement Tiers</h2>
+                </div>
+                <div class="section-content">
+                    <div class="about-grid">
+                        <div class="about-card glass scroll-reveal tier-card-flex">
+                            <div>
+                                <i class="fa-solid fa-magnifying-glass-chart icon"></i>
+                                <h3>01 · 48-Hr System Audit</h3>
+                                <p><strong>From $30/hr · Scoped Audit.</strong> Complete teardown of your manual PDF workflow, SQL bottleneck, or AI API latency + 60-sec architecture Loom before heavy build.</p>
+                            </div>
+                            <a href="#contact" class="btn secondary">Request 48-Hr Audit</a>
+                        </div>
+                        <div class="about-card glass scroll-reveal delay-100 tier-card-flex">
+                            <div>
+                                <i class="fa-solid fa-rocket icon"></i>
+                                <h3>02 · AI / Automation Sprint</h3>
+                                <p><strong>3–7 Day Sprint · Custom Quote.</strong> Dedicated FastAPI service, vectorized PDF parser, RAG API, or Power BI DAX / Tableau scorecard with Pytest &amp; clean docs.</p>
+                            </div>
+                            <a href="#contact" class="btn primary">Scope an MVP Sprint</a>
+                        </div>
+                        <div class="about-card glass scroll-reveal delay-200 tier-card-flex">
+                            <div>
+                                <i class="fa-solid fa-cubes icon"></i>
+                                <h3>03 · Full Production Build</h3>
+                                <p><strong>Milestone Delivery.</strong> Multi-tenant PostgreSQL RLS backend, React/Flutter UI, Docker/Cloud Run deployment, and 4+ hrs daily US EST / UK / EU live overlap.</p>
+                            </div>
+                            <a href="#contact" class="btn secondary">Discuss Full Build</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="pinned-section-wrapper">
+                <div class="pinned-heading">
+                    <h2 class="section-title">Core Stack</h2>
+                </div>
+                <div class="section-content">
+                    <div class="skills-wrapper glass scroll-reveal" id="skills-container">
+                        <!-- Stack tags injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="founder" class="section">
+        <div class="container">
+            <div class="pinned-section-wrapper">
+                <div class="pinned-heading">
+                    <h2 class="section-title">Founder</h2>
+                </div>
+                <div class="section-content">
+                    <div class="exec-card glass scroll-reveal">
+                        <div class="neon-trace"></div>
+                        <div class="founder-spotlight-inner">
+                            <img src="assets/images/anurag-profile.webp" alt="Anurag Pareek — Founder of OpenFrontier Labs" class="founder-thumb">
+                            <div style="flex:1; min-width: 240px;">
+                                <span class="exec-badge">FOUNDER &amp; PRINCIPAL SYSTEMS ENGINEER</span>
+                                <h3 class="exec-company" style="margin-top:6px;">Anurag Pareek</h3>
+                                <p class="exec-desc" style="margin-top:8px;">
+                                    B.Tech CSE (2022–2026) · Ex-Intern across Vinayak Logistics (50K+ records forecasting), Coding Blocks (AI/ML), Codsoft (SQL &amp; Tableau), and Upskill Campus. Harvard CS50P &amp; Postman API Student Expert certified.
+                                </p>
+                                <div class="exec-tags" style="margin-bottom: 14px;">
+                                    <span class="exec-tag">#Harvard_CS50P</span>
+                                    <span class="exec-tag">#Postman_Expert</span>
+                                    <span class="exec-tag">#Vinayak_Logistics</span>
+                                    <span class="exec-tag">#Coding_Blocks</span>
+                                </div>
+                                <a href="https://anurag.openfrontierlabs.tech" class="btn primary">Explore Personal Portfolio &amp; Resume ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="pinned-section-wrapper">
+                <div class="pinned-heading">
+                    <h2 class="section-title">Book Audit</h2>
+                </div>
+                <div class="section-content">
+                    <div class="contact-container glass scroll-reveal" style="width:100%; max-width:none;">
+                        <p class="contact-intro">
+                            Share your PDF pipeline, SQL bottleneck, or AI system goal. Reply arrives fast with a concrete technical plan.
+                        </p>
+
+                        <div class="copy-email-bar">
+                            <span><i class="fa-solid fa-envelope" style="color:#00ff66; margin-right:8px;"></i> anuragpareek@openfrontierlabs.tech</span>
+                            <button type="button" id="copy-studio-email" class="btn secondary" style="padding:6px 12px; font-size:0.75rem;">Copy Email</button>
+                        </div>
+
+                        <form id="whatsapp-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Alex Rivera">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Work Email</label>
+                                <input type="email" id="email" name="email" required placeholder="alex@company.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="track">Engagement Track</label>
+                                <select id="track" name="track" class="studio-select">
+                                    <option value="48-Hr System Audit">48-Hr System Audit (Architecture &amp; Loom Plan)</option>
+                                    <option value="AI Automation / FastAPI Sprint">AI Automation, RAG or Financial PDF Pipeline</option>
+                                    <option value="Power BI / SQL Analytics Suite">Power BI DAX, Tableau or PostgreSQL Optimization</option>
+                                    <option value="Edge CV / Full-Stack Build">Edge Computer Vision / Full-Stack Production Build</option>
+                                </select>
+                            </div>
+                            <div class="chat-input-bar">
+                                <textarea id="message" name="message" rows="2" required placeholder="Describe your workflow bottleneck or project scope..."></textarea>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+                                <button type="button" id="studio-send-email" class="btn primary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
+                                <button type="submit" class="btn secondary"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+                            </div>
+                        </form>
+
+                        <div class="direct-contact" style="margin-top: 22px;">
+                            <p>Direct Studio &amp; Founder Links:</p>
+                            <div class="contact-links">
+                                <a href="#" class="secure-contact contact-btn" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i> Email</a>
+                                <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" class="contact-btn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> Studio LinkedIn</a>
+                                <a href="https://github.com/anuragpareek016" target="_blank" class="contact-btn" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                                <a href="https://anurag.openfrontierlabs.tech" class="contact-btn"><i class="fa-solid fa-user-astronaut"></i> Founder Portfolio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="#" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://anurag.openfrontierlabs.tech" aria-label="Founder Portfolio" title="Founder Portfolio"><i class="fa-solid fa-user-astronaut"></i></a>
+            <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <p>&copy; 2026 OpenFrontier Labs · Founder: Anurag Pareek. All rights reserved.</p>
     </footer>
 
-    <script src="assets/js/studio.js?v=1" defer></script>
+    <script src="assets/js/data/experience_data.js?v=2" defer></script>
+    <script src="assets/js/data/projects_data.js?v=2" defer></script>
+    <script src="assets/js/data/skills_data.js?v=2" defer></script>
+
+    <script src="assets/js/core/script.js?v=2" defer></script>
+    <script src="assets/js/core/logo_effect.js?v=2" defer></script>
+    <script src="assets/js/core/particles.js?v=2" defer></script>
+    <script src="assets/js/features/sound_haptics.js?v=2" defer></script>
+    <script src="assets/js/features/terminal.js?v=2" defer></script>
+    <script src="assets/js/features/ide_sandbox.js?v=3" defer></script>
+    <script src="assets/js/features/identity.js?v=2" defer></script>
+    <script src="assets/js/features/ai_twin.js?v=2" defer></script>
+    <script src="assets/js/ui/reactive_grid.js?v=2" defer></script>
+    <script src="assets/js/ui/cyber_ui.js?v=2" defer></script>
+    <script src="assets/js/ui/radar_cursor.js?v=2" defer></script>
+    <script src="assets/js/ui/evervault_portrait.js?v=2" defer></script>
 </body>
 
 </html>

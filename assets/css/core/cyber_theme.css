@@ -1,0 +1,1776 @@
+/* 
+   ====================================================
+   HACKTRON ELITE CYBERSECURITY OS THEME
+   ====================================================
+*/
+
+:root {
+    --bg-color: #000000;
+    --glass-bg: #121815;
+    --text-color: #F5F5F5;
+    --primary-color: #F5F5F5;
+    --secondary-color: #9A9A9A;
+    --accent-color: #F3EAD8;
+    --border-color: rgba(255, 255, 255, 0.15);
+    --font-primary: 'IBM Plex Mono', monospace;
+    --font-heading: 'Space Grotesk', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    font-family: var(--font-primary) !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+}
+
+/* Remove Background Glows */
+.background-glow {
+    display: none !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6, .logo, .section-title, .hero-content h1 {
+    font-family: var(--font-heading) !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+}
+
+.hero-content h1 {
+    font-size: clamp(2rem, 8vw, 6rem) !important;
+    line-height: 1.1 !important;
+    text-transform: uppercase !important;
+    width: min(90%, 800px); max-width: none;
+    white-space: nowrap !important;
+    margin-left: 4px !important; /* Offset negative font bearing */
+    transition: all 0.1s ease !important;
+    cursor: crosshair !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--text-color) !important;
+    color: var(--text-color) !important;
+}
+
+.greeting {
+    margin-left: 4px !important;
+}
+
+.hero-subtitle {
+    font-family: var(--font-primary) !important;
+    color: var(--secondary-color) !important;
+    font-size: 1.1rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    margin-top: 1.5rem !important;
+    margin-left: 4px !important;
+}
+
+.hero-text {
+    text-align: justify !important;
+    line-height: 1.7 !important;
+    letter-spacing: 0.02em !important;
+    max-width: 600px !important;
+    margin-top: 1rem !important;
+    margin-left: 4px !important;
+}
+
+.cta-buttons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-top: 2rem !important;
+    margin-left: 4px !important;
+}
+
+/* Brutalist Cards & Containers */
+.glass, .cert-card, .card, .resume-card, .contact-container, .timeline-content, .game-card {
+    background: var(--glass-bg) !important;
+    border: none !important;
+    outline: none !important; /* Suppress browser default focus ring on click */
+    border-radius: 16px !important; /* Modern rounded corners */
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    position: relative;
+}
+
+/* Removed neon square corners from cards for clean aesthetic */
+
+/* Buttons */
+.btn, .tool-btn, button {
+    text-transform: uppercase !important;
+    font-family: var(--font-primary) !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.1em !important;
+    color: var(--text-color) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn:hover, .tool-btn:hover, button:hover {
+    background: rgba(255, 255, 255, 0.015) !important;
+    border-color: var(--secondary-color) !important;
+    transform: none !important;
+}
+
+/* Fix chat send button border */
+.chat-send-btn {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.chat-send-btn:hover {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+}
+
+/* Active Tools (like Light Mode toggle) */
+.btn.active-tool, .active-tool {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+.btn.active-tool i, .active-tool i,
+.btn.active-tool svg, .active-tool svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-bottom: none !important;
+    backdrop-filter: blur(2px) !important;
+}
+.nav-links a {
+    font-family: var(--font-primary) !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--secondary-color) !important;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-color) !important;
+}
+.nav-links a::after {
+    display: none !important; /* Remove underline animation */
+}
+
+/* Remove all intense pack glows and gradients */
+* {
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+.text-gradient {
+    background: none !important;
+    -webkit-text-fill-color: var(--text-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* Forms */
+input:not([type="range"]):not([type="color"]), textarea {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-family: var(--font-primary) !important;
+    color: var(--text-color) !important;
+}
+input:not([type="range"]):not([type="color"]):focus, textarea:focus {
+    border-color: var(--secondary-color) !important;
+    outline: none !important;
+}
+
+/* Fix Chat Input Bar Textarea Border */
+.chat-input-bar textarea {
+    border: none !important;
+}
+.chat-input-bar textarea:focus {
+    border: none !important;
+}
+
+/* Fix Range Sliders */
+input[type="range"] {
+    -webkit-appearance: none !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    height: 2px !important;
+    outline: none !important;
+    border-radius: 12px !important;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 12px !important;
+    height: 12px !important;
+    background: #fff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+}
+
+/* Tags / Pills */
+.skill-tag, .exec-tag {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-family: var(--font-primary) !important;
+    text-transform: uppercase !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* Cybernetic Crosshair Overlay */
+.cyber-crosshair-x, .cyber-crosshair-y {
+    position: fixed;
+    background: rgba(0, 255, 102, 0.35);
+    box-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
+    pointer-events: none;
+    z-index: 9998;
+}
+.cyber-crosshair-x {
+    width: 100vw;
+    height: 1px;
+    left: 0;
+    top: -100px;
+}
+.cyber-crosshair-y {
+    height: 100vh;
+    height: 100dvh;
+    width: 1px;
+    top: 0;
+    left: -100px;
+}
+.cyber-coords {
+    position: fixed;
+    color: rgba(0, 255, 102, 0.8);
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.5);
+    font-family: var(--font-primary);
+    font-size: 10px;
+    pointer-events: none;
+    z-index: 9999;
+    top: -100px;
+    left: -100px;
+    padding: 4px;
+    line-height: 1.2;
+}
+
+/* ASCII Background Element */
+.ascii-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-primary);
+    font-size: 8px;
+    line-height: 8px;
+    color: rgba(255, 255, 255, 0.02);
+    white-space: pre;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    text-align: center;
+}
+
+/* System Status Overlay */
+.system-status {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-family: var(--font-primary);
+    font-size: 9px;
+    color: var(--secondary-color);
+    z-index: 9999;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+.system-status span {
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 12px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* ==========================================================================
+   CIRCULAR HUD AUDIO BUTTON WITH LOGO ONLY (GREEN WHEN ON)
+   ========================================================================== */
+.hud-audio-pill {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    left: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.5rem !important;
+    background: rgba(18, 24, 21, 0.75) !important;
+    border: none !important;
+    outline: none !important;
+    color: #aaaaaa !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+    cursor: pointer !important;
+    z-index: 999999 !important;
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hud-audio-pill i,
+.hud-audio-pill svg {
+    color: #aaaaaa !important;
+    fill: #aaaaaa !important;
+    transition: all 0.3s ease !important;
+    margin: 0 !important;
+    filter: none !important;
+}
+
+.hud-audio-pill:hover {
+    transform: translateY(-3px) scale(1.08) !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6) !important;
+}
+
+.hud-audio-pill:hover i,
+.hud-audio-pill:hover svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    overflow: visible !important;
+}
+
+/* Turned ON: clean white look */
+.hud-audio-pill.enabled {
+    background: rgba(18, 24, 21, 0.75) !important;
+    color: #ffffff !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+.hud-audio-pill.enabled i,
+.hud-audio-pill.enabled svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    filter: none !important;
+}
+
+.hud-audio-pill.enabled:hover {
+    background: #000000 !important;
+    box-shadow: none !important;
+}
+
+.hud-audio-pill.enabled:hover i,
+.hud-audio-pill.enabled:hover svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    .hud-audio-pill {
+        bottom: 15px !important;
+        right: 15px !important;
+        left: auto !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* IDE Sandbox Overrides */
+.ide-hero-card {
+    background-color: var(--bg-color) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    margin-left: 4px !important;
+    position: relative !important;
+    overflow: visible !important;
+}
+.ide-topbar {
+    background: var(--glass-bg) !important;
+    border-bottom: none !important;
+    border-top-left-radius: 16px !important;
+    border-top-right-radius: 16px !important;
+}
+.ide-tab {
+    background: transparent !important;
+    border: none !important;
+    border-right: none !important;
+    border-top-left-radius: 16px !important;
+    color: var(--secondary-color) !important;
+    font-family: var(--font-primary) !important;
+    text-transform: uppercase !important;
+    font-size: 0.8rem !important;
+}
+.ide-run-btn {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: none !important;
+    color: #F5F5F5 !important;
+    border-top-right-radius: 16px !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-top-left-radius: 0 !important;
+    text-transform: uppercase !important;
+    font-weight: bold !important;
+    box-shadow: none !important;
+    font-family: var(--font-primary) !important;
+    padding: 6px 16px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+.ide-run-btn:hover {
+    background: #F5F5F5 !important;
+    color: #000000 !important;
+    border-color: #F5F5F5 !important;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4) !important;
+    transform: none !important;
+}
+.ide-code-area {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-bottom-left-radius: 16px !important;
+    border-bottom-right-radius: 16px !important;
+}
+.ide-textarea {
+    color: var(--text-color) !important;
+    font-family: var(--font-primary) !important;
+}
+
+/* Match Certificates exactly to Arcade style */
+.certificates-page .cert-icon-container i {
+    color: var(--primary-color) !important;
+}
+
+.certificates-page .cert-info p {
+    font-size: 0.85rem !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    line-height: 1.5 !important;
+    margin-bottom: 1.5rem !important;
+    font-family: var(--font-primary) !important;
+}
+
+/* Hacker Theme Modal Overrides */
+.modal-content {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8) !important;
+    height: 85vh !important;
+    height: 85dvh !important;
+}
+.modal-header {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-bottom: none !important;
+    padding: 0.8rem 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.modal-header h3 {
+    font-family: var(--font-primary) !important;
+    text-transform: uppercase !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 0.1em !important;
+    color: var(--text-color) !important;
+}
+.modal-header h3::before {
+    content: "[ ROOT@SECURE ] ~ ";
+    color: var(--secondary-color);
+}
+.close-modal {
+    top: 0.7rem !important;
+    right: 1rem !important;
+    font-size: 0 !important; /* Hide the &times; */
+    color: var(--secondary-color) !important;
+    transition: all 0.2s !important;
+}
+.close-modal::after {
+    content: "[ X ]";
+    font-size: 1rem !important;
+    font-family: var(--font-primary) !important;
+}
+.close-modal:hover::after {
+    color: #ff0055 !important;
+    text-shadow: 0 0 8px rgba(255, 0, 85, 0.6);
+}
+.pdf-viewer-container {
+    border-bottom-left-radius: 16px !important;
+    border-bottom-right-radius: 16px !important;
+    background: rgba(0, 0, 0, 0.1) !important;
+    padding: 2px !important; /* Tiny border gap */
+}
+.pdf-viewer-container iframe {
+    filter: invert(0) !important; /* Keeps PDF colors intact */
+    opacity: 0.95;
+}
+
+/* ==========================================================================
+   GLOBAL ROUNDED CORNER SYSTEM (16px/12px)
+   Overrides brutalist sharp edges for a modern premium feel.
+   ========================================================================== */
+
+/* Cards, Panels, and Containers: 16px */
+.glass, .card, .glass-panel, .project-card, .resume-card, .contact-container, 
+.timeline-content, .game-card, .stat-card, .ide-hero-card, .terminal-card, 
+.modal-content, .quake-terminal-hud {
+    border-radius: 16px !important;
+}
+
+/* Headers of Cards: Match top corners */
+.modal-header, .ide-topbar, .terminal-header, .term-header {
+    border-radius: 16px 16px 0 0 !important;
+}
+
+/* Bottom of Cards: Match bottom corners */
+.pdf-viewer-container, .ide-code-area, .term-body, .terminal-body {
+    border-radius: 0 0 16px 16px !important;
+}
+
+/* Buttons, Inputs, Tags, and Small Modules: 12px */
+.btn:not(.social-links a), input:not([type="range"]):not([type="color"]), textarea, select,
+.skill-tag, .exec-tag, .ide-run-btn, .ide-tab, .game-btn, .nav-links a,
+.tooltip-inner {
+    border-radius: 12px !important;
+}
+
+/* Enforce circular elements explicitly to prevent 12px overrides */
+.profile-img-container, .profile-img, .profile-img-container::before, 
+.timeline-dot, .social-links a, .term-dot, .color-dot {
+    border-radius: 50% !important;
+}
+
+/* ==========================================================================
+   GLOBAL UNIFIED ICON DESIGN SYSTEM
+   ========================================================================== */
+
+/* 1. Strip all containers that wrap icons from having backgrounds/borders */
+.social-links a,
+.footer-socials a,
+.project-links a,
+.game-icon,
+.cert-icon-container,
+.icon-box,
+.stat-icon,
+.feature-icon,
+.timeline-icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 8px !important; /* Keep slight spacing for flex rows */
+    width: auto !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 0 !important;
+}
+
+/* Fix margin for standalone icons if needed */
+.icon-box, .cert-icon-container, .game-icon {
+    margin: 0 0 1rem 0 !important;
+}
+
+/* 2. Unified Idle State for ALL Icons globally */
+i[class*="fa-"],
+i.fas,
+i.fab,
+i.fa-solid,
+i.fa-brands,
+svg.icon,
+.icon {
+    display: inline-block !important;
+    color: #AAAAAA !important;
+    opacity: 0.95 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    transform: scale(1) !important;
+}
+
+svg[class*="icon"] path,
+svg[class*="fa-"] path {
+    fill: #AAAAAA !important;
+    transition: fill 0.3s ease, transform 0.3s ease, filter 0.3s ease !important;
+}
+
+/* Space out icon if it's inside a text button */
+.btn i, .tool-btn i, .contact-btn i {
+    margin-right: 8px !important;
+}
+
+/* 3. Unified Hover State for ALL Icons globally */
+a:hover > i[class*="fa-"],
+button:hover > i[class*="fa-"],
+.certificate-card:hover .cert-icon-container i,
+.about-card:hover .icon,
+.project-card:hover .project-links a i,
+.exec-card:hover .exec-icon i,
+.article-card:hover .article-icon i,
+i[class*="fa-"]:hover,
+i.fas:hover,
+i.fab:hover,
+i.fa-solid:hover,
+i.fa-brands:hover,
+svg.icon:hover,
+.icon:hover {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    transform: scale(1.08) !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4) !important;
+    background: transparent !important;
+}
+
+a:hover > svg[class*="fa-"] path,
+button:hover > svg[class*="fa-"] path,
+svg[class*="icon"]:hover path {
+    fill: #FFFFFF !important;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)) !important;
+}
+
+/* Ensure no backgrounds pop up on hover for containers */
+.social-links a:hover,
+.footer-socials a:hover,
+.project-links a:hover,
+.icon-box:hover,
+.game-icon:hover,
+.cert-icon-container:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important; /* Move transform to the <i> tag */
+}
+
+/* Fix active-tool (Light Mode button) icon disappearing on hover */
+.btn.active-tool:hover i, .active-tool:hover i,
+.btn.active-tool:hover svg, .active-tool:hover svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+/* GLOBAL BORDER REMOVAL CATCH-ALL */
+.glass, .card, .exec-card, .project-card, .cert-card, .game-card, .article-card, .resume-card, .about-card, .contact-container, .contact-form, .contact-form input, .contact-form textarea, .btn, .submit-btn, .contact-btn, .tool-btn, button, input, textarea, select, .pill, .tag, .exec-tag, .skill-tag, .ide-hero-card, .modal-content, .dsa-container, .quake-terminal-hud, .quake-terminal-header, .hud-terminal-pill, .terminal-window, .term-header, .terminal-card, .id-status-module, .id-auth-label {
+    border: none !important;
+}
+
+/* Fix for game and cert icon boundaries disappearing on hover */
+.games-page .game-card:hover .game-icon,
+.games-page .game-card .game-icon:hover,
+.certificates-page .certificate-card:hover .cert-icon-container,
+.certificates-page .cert-icon-container:hover {
+    background: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Ensure run button icon is white in default state, and turns black when hovered */
+button.ide-run-btn i,
+button.ide-run-btn svg,
+button.ide-run-btn svg[class*="fa-"] path {
+    color: #F5F5F5 !important;
+    fill: #F5F5F5 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+button.ide-run-btn:hover i,
+button.ide-run-btn:hover svg,
+button.ide-run-btn:hover svg[class*="fa-"] path {
+    color: #000000 !important;
+    fill: #000000 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* ==========================================================================
+   INTERNSHIP EXPERIENCE & ABOUT SECTION ICON DESIGN LANGUAGE MATCH
+   ========================================================================== */
+/* Strip container box from Internship Experience icons so they float cleanly */
+.exec-icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Ensure both Internship and About section icons share identical floating styling, pure white default, size, and weight */
+.exec-icon i,
+.exec-icon svg,
+.about-card .icon,
+.about-card i,
+.about-card svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    opacity: 0.95 !important;
+    font-size: 2.5rem !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+}
+
+/* Identical hover interaction: slight brightening (1.0 opacity), subtle glow, and smooth scale */
+.exec-card:hover .exec-icon i,
+.exec-card:hover .exec-icon svg,
+.exec-card:hover .exec-icon svg path,
+.about-card:hover .icon,
+.about-card:hover i,
+.about-card:hover svg,
+.about-card:hover svg path {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    opacity: 1 !important;
+    transform: scale(1.08) !important;
+    text-shadow: none !important;
+    filter: none !important;
+    background: transparent !important;
+}
+
+/* ==========================================================================
+   BUTTON VISIBILITY & MONOCHROME VERTICAL BARS
+   ========================================================================== */
+/* Ensure buttons do not look like they are floating in air by adding a clean, visible light background and border */
+.btn:not(.ide-run-btn):not(.chat-send-btn),
+.tool-btn,
+.tab-btn,
+.read-more,
+.cert-link,
+.play-btn,
+.contact-btn,
+.contact-links a,
+.social-links a,
+.footer-socials a,
+.project-links a,
+.submit-btn,
+.category-list li,
+#hero-cli-trigger,
+button:not(.ide-run-btn):not(.chat-send-btn):not(.hamburger) {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    color: #FFFFFF !important;
+}
+
+/* Hover state for buttons */
+.btn:not(.ide-run-btn):not(.chat-send-btn):hover,
+.tool-btn:hover,
+.tab-btn:hover,
+.read-more:hover,
+.cert-link:hover,
+.play-btn:hover,
+.contact-btn:hover,
+.contact-links a:hover,
+.social-links a:hover,
+.footer-socials a:hover,
+.project-links a:hover,
+.submit-btn:hover,
+.category-list li:hover,
+#hero-cli-trigger:hover,
+button:not(.ide-run-btn):not(.chat-send-btn):not(.hamburger):hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: transparent !important;
+    outline: none !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+    color: #FFFFFF !important;
+}
+
+/* Active tab button */
+.tab-btn.active,
+.category-list li.active {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Sleek monochrome vertical bar for section headings (About, Experience, Skills, Projects) */
+.pinned-heading .section-title::after,
+.section-title::after {
+    background: #FFFFFF !important;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ==========================================================================
+   METALLIC MONOCHROME CYBER RAIL & MATCHING NODES/TRACES (SILVER/GREY/WHITE)
+   ========================================================================== */
+@keyframes cyberSilverPulse {
+    0% {
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.3), 0 0 16px rgba(180, 180, 180, 0.2);
+        filter: brightness(1);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(255, 255, 255, 0.7), 0 0 28px rgba(200, 200, 200, 0.4);
+        filter: brightness(1.2);
+    }
+    100% {
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.3), 0 0 16px rgba(180, 180, 180, 0.2);
+        filter: brightness(1);
+    }
+}
+
+/* Sleek luminous silver/grey/white metallic timeline rail */
+#experience .timeline::before,
+.timeline::before {
+    left: 11px !important;
+    width: 4px !important;
+    background: #ffffff !important; /* Solid colored line */
+    border-radius: 4px !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Timeline nodes: solid glowing white nodes (black glow as requested) */
+#experience .timeline-dot-connector,
+.timeline-dot-connector,
+.timeline-dot {
+    width: 14px !important;
+    height: 14px !important;
+    background: #FFFFFF !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6) !important;
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Hover state: solid white node with enhanced black glow */
+#experience .timeline-item:hover .timeline-dot-connector,
+#experience .timeline-item:hover .timeline-dot,
+#experience-container .timeline-item:hover .timeline-dot-connector,
+#experience-container .timeline-item:hover .timeline-dot,
+#experience .timeline-dot-connector:hover,
+#experience .timeline-dot:hover,
+#experience-container .timeline-dot-connector:hover,
+#experience-container .timeline-dot:hover,
+.timeline-item:hover .timeline-dot-connector,
+.timeline-item:hover .timeline-dot,
+.timeline-dot-connector:hover,
+.timeline-dot:hover {
+    background: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.8) !important;
+    transform: scale(1.25) !important;
+}
+
+/* Horizontal trace connecting dot to card in solid white */
+.timeline-dot-connector::after {
+    background: #FFFFFF !important;
+    height: 1.5px !important;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.6) !important;
+    z-index: 5 !important;
+    transition: all 0.3s ease !important;
+}
+
+/* ==========================================================================
+   MONOCHROME THEME: CARD TITLES (GREY ON HOVER) & BADGES/TAGS
+   ========================================================================== */
+/* On hover, card titles become sleek grey (company name stays at original color) */
+.timeline-content:hover h3,
+.project-card:hover h3,
+.cert-card:hover h3,
+.game-card:hover h3,
+.article-card:hover h3,
+.about-card:hover h3 {
+    color: #cccccc !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Company name stays bright white on hover — no dimming */
+.exec-card:hover .exec-company,
+.timeline-item:hover .exec-company {
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+/* Above tags (AI/ML INTERN, DATA SCIENCE INTERN) and skill tags use monochrome theme */
+.exec-badge,
+.exec-tag,
+.skill-tag,
+.tag,
+.role-badge,
+.intern-badge {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    font-family: monospace !important;
+    padding: 5px 14px !important;
+    font-size: 0.84rem !important;
+    border-radius: 20px !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Make technical skill tags compact, sleek, and beautiful */
+.skill-tag {
+    padding: 6px 15px !important;
+    font-size: 0.86rem !important;
+    border-radius: 20px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px !important;
+    margin: 4px !important;
+    display: inline-block !important;
+}
+
+.exec-tag {
+    border-radius: 6px !important;
+}
+
+.exec-badge:hover,
+.skill-tag:hover,
+.tag:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    outline: none !important;
+    transform: translateY(-2px) scale(1.03) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+.exec-tag:hover {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: none !important;
+    outline: none !important;
+    transform: translateY(-2px) scale(1.03) !important;
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ==========================================================================
+   SUPER-SPECIFIC OVERRIDE: REMOVE SQUARE BOX ON CONTACT SEND BUTTON HOVER
+   ========================================================================== */
+button.btn.primary.chat-send-btn,
+button.btn.primary.chat-send-btn:hover,
+button.btn.primary.chat-send-btn:focus,
+button.btn.primary.chat-send-btn:active,
+.chat-input-bar button.chat-send-btn,
+.chat-input-bar button.chat-send-btn:hover,
+.chat-input-bar button.chat-send-btn:focus,
+.chat-input-bar button.chat-send-btn:active,
+.chat-send-btn,
+.chat-send-btn:hover,
+.chat-send-btn:focus,
+.chat-send-btn:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+button.btn.primary.chat-send-btn:hover,
+.chat-input-bar button.chat-send-btn:hover,
+.chat-send-btn:hover {
+    transform: scale(1.15) !important;
+}
+
+/* Reduce glow on contact send button icon to very minimal on hover */
+button.btn.primary.chat-send-btn:hover i,
+button.btn.primary.chat-send-btn:hover svg,
+button.btn.primary.chat-send-btn:hover svg path,
+.chat-input-bar button.chat-send-btn:hover i,
+.chat-input-bar button.chat-send-btn:hover svg,
+.chat-input-bar button.chat-send-btn:hover svg path {
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* ==========================================================================
+   BULLETPROOF: REMOVE SOLID BORDERS FROM ALL BUTTONS & TOOLBAR BUTTONS
+   ========================================================================== */
+.btn,
+.btn.primary,
+.btn.secondary,
+.tool-btn,
+.tab-btn,
+.read-more,
+.cert-link,
+.play-btn,
+.control-group button,
+.control-group a.btn,
+.category-list li,
+#hero-cli-trigger,
+button:not(.ide-run-btn):not(.hamburger),
+a.btn:not(.ide-run-btn) {
+    outline: none !important;
+}
+
+/* Hover & Active state: ensure no solid borders appear on hover or active either */
+.btn:hover,
+.btn.primary:hover,
+.btn.secondary:hover,
+.tool-btn:hover,
+.tab-btn:hover,
+.tab-btn.active,
+.read-more:hover,
+.cert-link:hover,
+.play-btn:hover,
+.control-group button:hover,
+.control-group a.btn:hover,
+.category-list li:hover,
+.category-list li.active,
+#hero-cli-trigger:hover,
+button:not(.ide-run-btn):not(.hamburger):hover,
+a.btn:not(.ide-run-btn):hover {
+    outline: none !important;
+}
+
+/* ==========================================================================
+   BULLETPROOF CONTACT LINKS & SOCIAL BUTTONS HOVER VISIBILITY
+   ========================================================================== */
+.contact-btn,
+.contact-links a,
+.social-links a,
+.footer-socials a,
+.project-links a {
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    text-decoration: none !important;
+}
+
+.contact-btn i,
+.contact-btn svg,
+.contact-links a i,
+.contact-links a svg,
+.social-links a i,
+.social-links a svg,
+.footer-socials a i,
+.footer-socials a svg,
+.project-links a i,
+.project-links a svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    transition: all 0.3s ease !important;
+}
+
+.contact-btn:hover,
+.contact-links a:hover,
+.social-links a:hover,
+.footer-socials a:hover,
+.project-links a:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6) !important;
+}
+
+.contact-btn:hover i,
+.contact-btn:hover svg,
+.contact-btn:hover svg path,
+.contact-links a:hover i,
+.contact-links a:hover svg,
+.contact-links a:hover svg path,
+.social-links a:hover i,
+.social-links a:hover svg,
+.social-links a:hover svg path,
+.footer-socials a:hover i,
+.footer-socials a:hover svg,
+.footer-socials a:hover svg path,
+.project-links a:hover i,
+.project-links a:hover svg,
+.project-links a:hover svg path {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6)) !important;
+}
+
+/* GLOBAL CARD TRANSPARENCY ENFORCEMENT */
+.glass, .card, .exec-card, .project-card, .certificate-card, .cert-card, .game-card, .article-card, .resume-card, .about-card, .terminal-card, .ide-hero-card, .timeline-content, .contact-container, .modal-content, .dsa-container,
+.certificates-page .certificate-card, .games-page .game-card,
+body .glass, body .card, body .certificate-card, body .game-card, body .contact-container, .contact-page .contact-container {
+    background-color: var(--glass-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: none !important;
+    transition: all 0.3s ease-out !important;
+    position: relative; /* For pseudo-element */
+}
+
+/* Allow glowing cyan grid to shine through only on hover */
+.glass:hover, .card:hover, .exec-card:hover, .project-card:hover, .certificate-card:hover, .cert-card:hover, .game-card:hover, .article-card:hover, .resume-card:hover, .about-card:hover, .terminal-card:hover, .ide-hero-card:hover, .timeline-content:hover, .contact-container:hover, .modal-content:hover, .dsa-container:hover,
+.certificates-page .certificate-card:hover, .games-page .game-card:hover,
+body .glass:hover, body .card:hover, body .certificate-card:hover, body .game-card:hover, body .contact-container:hover, .contact-page .contact-container:hover {
+    background-color: #0a0e0c !important;
+}
+
+@property --trace-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* Hacker Trace Effect Pseudo-element */
+.glass:not(.timeline-content)::after, .card:not(.timeline-content)::after, .exec-card:not(.timeline-content)::after, .project-card::after, .certificate-card::after, .cert-card::after, .game-card::after, .article-card::after, .resume-card::after, .about-card::after, .terminal-card::after, .ide-hero-card::after, .contact-container::after, .modal-content::after, .dsa-container::after,
+.certificates-page .certificate-card::after, .games-page .game-card::after,
+body .glass:not(.timeline-content)::after, body .card:not(.timeline-content)::after, body .certificate-card::after, body .game-card::after, body .contact-container::after, .contact-page .contact-container::after,
+.neon-trace {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 10;
+    border: 2px dashed #00ff66;
+    -webkit-mask: conic-gradient(from 0deg at 50% 50%, #fff 0deg, #fff var(--trace-angle), transparent var(--trace-angle), transparent 360deg);
+    mask: conic-gradient(from 0deg at 50% 50%, #fff 0deg, #fff var(--trace-angle), transparent var(--trace-angle), transparent 360deg);
+    --trace-angle: 0deg;
+    transition: --trace-angle 0.35s linear, opacity 0.3s ease-out !important;
+    opacity: 0;
+}
+
+/* Neon Wireframe Trace Hover Activation */
+.glass:not(.timeline-content):hover::after, .card:not(.timeline-content):hover::after, .exec-card:not(.timeline-content):hover::after, .project-card:hover::after, .certificate-card:hover::after, .cert-card:hover::after, .game-card:hover::after, .article-card:hover::after, .resume-card:hover::after, .about-card:hover::after, .terminal-card:hover::after, .ide-hero-card:hover::after, .contact-container:hover::after, .modal-content:hover::after, .dsa-container:hover::after,
+.certificates-page .certificate-card:hover::after, .games-page .game-card:hover::after,
+body .glass:not(.timeline-content):hover::after, body .card:not(.timeline-content):hover::after, body .certificate-card:hover::after, body .game-card:hover::after, body .contact-container:hover::after, .contact-page .contact-container:hover::after,
+.timeline-content:hover .neon-trace {
+    --trace-angle: 360deg !important;
+    opacity: 1 !important;
+}
+
+/* Phosphor Glow for Icons inside Cards on Hover */
+.glass:hover i, .card:hover i, .exec-card:hover i, .project-card:hover i, .certificate-card:hover i, .article-card:hover i, .resume-card:hover i, .about-card:hover i, .contact-container:hover i, .dsa-container:hover i,
+.glass:hover svg, .card:hover svg, .exec-card:hover svg, .project-card:hover svg, .certificate-card:hover svg, .article-card:hover svg, .resume-card:hover svg, .about-card:hover svg, .contact-container:hover svg, .dsa-container:hover svg {
+    color: var(--primary-color) !important;
+    fill: var(--primary-color) !important;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.6)) !important;
+    transform: scale(1.05);
+    transition: all 0.3s ease-out !important;
+}
+
+/* ==========================================================================
+   PREMIUM RADAR CURSOR
+   ========================================================================== */
+#radar-cursor-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10000001;
+    will-change: transform;
+}
+
+.radar-spotlight {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.radar-main {
+    position: absolute;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s ease-out; /* For click scale */
+}
+
+/* Caret Mode */
+.radar-caret {
+    display: none;
+    width: 2px;
+    height: 20px;
+    background: #FFFFFF;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    border-radius: 1px;
+}
+
+.radar-text-mode .radar-svg {
+    display: none;
+}
+.radar-text-mode .radar-caret {
+    display: block;
+    animation: radar-caret-blink 1s infinite;
+}
+@keyframes radar-caret-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Base SVG styling */
+.radar-svg {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+}
+
+.radar-dot {
+    transition: fill 0.3s ease;
+}
+
+.radar-ring {
+    transition: r 0.3s ease, opacity 0.3s ease, stroke 0.3s ease;
+}
+
+/* Sweep Rotation */
+.radar-sweep {
+    transform-origin: 16px 16px;
+    animation: radar-spin 2.5s linear infinite;
+    will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+    .radar-sweep {
+        animation: none;
+    }
+}
+@keyframes radar-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hover States (Outer ring expands, sweeps faster, dot brightens) */
+.radar-hover .radar-svg {
+    transform: scale(1.12);
+}
+.radar-hover .radar-ring {
+    stroke: #FF3333 !important;
+    opacity: 0.8 !important;
+}
+.radar-hover .radar-dot {
+    fill: #FF3333 !important;
+    filter: drop-shadow(0 0 4px #FF3333) !important;
+}
+.radar-hover .radar-sweep {
+    animation-duration: 1.2s;
+}
+.radar-hover .radar-sweep path:first-child {
+    stroke: #FF3333 !important;
+}
+.radar-hover .radar-sweep path:last-child {
+    fill: rgba(255, 51, 51, 0.25) !important;
+}
+.radar-disabled {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+/* Click / Ambient Pulse */
+.radar-click-pulse {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+    animation: radar-click-expand 0.35s ease-out forwards;
+    pointer-events: none;
+}
+@keyframes radar-click-expand {
+    0% { width: 8px; height: 8px; opacity: 0.8; }
+    100% { width: 45px; height: 45px; opacity: 0; }
+}
+
+/* ==========================================================================
+   CONTACT FORM INPUT VISIBILITY FIX
+   ========================================================================== */
+.contact-form input,
+.form-group input,
+#name, #email,
+.chat-input-bar {
+    background: #1e1e24 !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 8px !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    transition: background 0.3s ease-out !important;
+}
+
+/* Keep textarea inside chat bar transparent without borders so send btn is inside the msg box */
+.chat-input-bar textarea,
+#message {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: clamp(0.5rem, 2vw, 1rem) !important;
+}
+
+.contact-form input:hover,
+.form-group input:hover,
+#name:hover, #email:hover,
+.chat-input-bar:hover,
+.contact-form input:focus,
+.form-group input:focus,
+#name:focus, #email:focus,
+.chat-input-bar:focus-within {
+    background: rgba(30, 30, 36, 0.82) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   ABSOLUTE BULLETPROOF OVERRIDE FOR CHAT SEND BUTTON & ICON GLOW
+   ========================================================================== */
+/* Style chat send button as logo only without any square or background */
+button.chat-send-btn,
+button.btn.chat-send-btn,
+button.btn.primary.chat-send-btn,
+.chat-input-bar .chat-send-btn,
+.chat-input-bar button.chat-send-btn,
+.chat-input-bar button[type="submit"],
+.chat-send-btn {
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: #FFFFFF !important;
+    border-radius: 0 !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transform: none !important;
+}
+
+.hud-audio-pill i,
+.hud-audio-pill svg {
+    font-size: 1.0rem !important;
+    transition: color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Remove glow/shadow from icon inside send button only */
+button.chat-send-btn i,
+button.chat-send-btn svg,
+button.chat-send-btn:hover i,
+button.chat-send-btn:hover svg,
+.chat-input-bar .chat-send-btn i,
+.chat-input-bar .chat-send-btn:hover i {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Minimal grow of logo ONLY when hovering directly over the send button itself */
+button.chat-send-btn:hover,
+button.btn.chat-send-btn:hover,
+button.btn.primary.chat-send-btn:hover,
+.chat-input-bar button.chat-send-btn:hover,
+.chat-input-bar button[type="submit"]:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+    transform: scale(1.15) !important;
+    transform-origin: center center !important;
+    cursor: pointer !important;
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   DRAWING CONTROLS DOCK & NAVBAR: CLEARLY VISIBLE MATTE BACKGROUND & GLASS BUTTONS
+   ========================================================================== */
+.drawing-controls {
+    background: rgba(22, 22, 26, 0.75) !important;
+    border: none !important;
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 50px !important;
+}
+
+.drawing-controls .btn,
+.drawing-controls button {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    border-radius: 12px !important;
+}
+
+.drawing-controls .btn:hover,
+.drawing-controls button:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+    color: #FFFFFF !important;
+}
+
+.drawing-controls .btn.active-tool,
+.drawing-controls button.active-tool {
+    background: rgba(0, 210, 255, 0.65) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.5) !important;
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   GLOBAL BULLETPROOF BUTTON CONSISTENCY OVERRIDE (50% TRANSPARENT MATTE GLASS)
+   ========================================================================== */
+.btn:not(.ide-run-btn):not(.chat-send-btn),
+.btn.primary:not(.ide-run-btn):not(.chat-send-btn),
+.btn.secondary:not(.ide-run-btn):not(.chat-send-btn),
+.cta-buttons .btn:not(.ide-run-btn):not(.chat-send-btn),
+.cta-buttons button:not(.ide-run-btn):not(.chat-send-btn),
+.cta-buttons a:not(.ide-run-btn):not(.chat-send-btn),
+.tool-btn,
+.tab-btn,
+.read-more,
+.cert-link,
+.certificates-page .cert-link,
+.certificates-page .certificate-card .cert-link,
+.play-btn,
+.games-page .play-btn,
+.games-page .game-card .play-btn,
+.contact-btn,
+.submit-btn,
+#hero-cli-trigger,
+.skill-tag,
+.exec-tag,
+.tag,
+button:not(.ide-run-btn):not(.chat-send-btn):not(.hamburger),
+a.btn:not(.ide-run-btn):not(.chat-send-btn) {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    color: #FFFFFF !important;
+}
+
+.btn:not(.ide-run-btn):not(.chat-send-btn):hover,
+.btn.primary:not(.ide-run-btn):not(.chat-send-btn):hover,
+.btn.secondary:not(.ide-run-btn):not(.chat-send-btn):hover,
+.cta-buttons .btn:not(.ide-run-btn):not(.chat-send-btn):hover,
+.cta-buttons button:not(.ide-run-btn):not(.chat-send-btn):hover,
+.cta-buttons a:not(.ide-run-btn):not(.chat-send-btn):hover,
+.tool-btn:hover,
+.tab-btn:hover,
+.tab-btn.active,
+.read-more:hover,
+.cert-link:hover,
+.certificates-page .cert-link:hover,
+.certificates-page .certificate-card:hover .cert-link,
+.play-btn:hover,
+.games-page .play-btn:hover,
+.games-page .game-card:hover .play-btn,
+.contact-btn:hover,
+.submit-btn:hover,
+#hero-cli-trigger:hover,
+.skill-tag:hover,
+.tag:hover,
+button:not(.ide-run-btn):not(.chat-send-btn):not(.hamburger):hover,
+a.btn:not(.ide-run-btn):not(.chat-send-btn):hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+    color: #FFFFFF !important;
+}
+
+/* Strip button style rectangle and shadows from Read Article links */
+.read-more,
+.read-more:hover,
+html body .read-more.read-more.read-more,
+html body .read-more.read-more.read-more:hover,
+html body.light-mode .read-more.read-more.read-more,
+html body.light-mode .read-more.read-more.read-more:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    font-size: 0.85rem !important;
+    color: var(--primary-color) !important;
+    transition: gap 0.3s ease !important;
+}
+
+.read-more:hover,
+html body .read-more.read-more.read-more:hover,
+html body.light-mode .read-more.read-more.read-more:hover {
+    color: #888888 !important;
+}
+
+.read-more i,
+.read-more:hover i,
+html body .read-more.read-more.read-more i,
+html body .read-more.read-more.read-more:hover i,
+html body.light-mode .read-more.read-more.read-more i,
+html body.light-mode .read-more.read-more.read-more:hover i {
+    color: inherit !important;
+}
+
+/* Ensure size preference buttons turn white with black text on hover */
+html body #font-dec-btn:hover,
+html body #font-inc-btn:hover,
+html body button.font-ctrl-btn:hover,
+#font-dec-btn:hover,
+#font-inc-btn:hover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* ==========================================================================
+   CODE COPY BUTTON — strip ALL global button styling, keep it ghost/minimal
+   ========================================================================== */
+html body .code-copy-btn,
+html body .markdown-body pre .code-copy-btn,
+html body #post-reader .code-copy-btn,
+.code-copy-btn,
+.code-copy-btn:hover,
+.code-copy-btn:focus,
+.code-copy-btn:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    text-transform: uppercase !important;
+}
+
+/* Fix: inline code inside pre should have NO box background */
+html body #reader-content.markdown-body pre code,
+html body #post-reader .markdown-body pre code {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    color: inherit !important;
+}
+
+/* ── IDE Hero Card: Neon Trace Border Override ────────────── */
+#ide-hero-sandbox.ide-hero-card,
+.resume-card {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+#ide-hero-sandbox.ide-hero-card::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    border-radius: inherit !important;
+    z-index: 10 !important;
+    border: 2px dashed #00ff66 !important;
+    -webkit-mask: conic-gradient(from 0deg at 50% 50%, #fff 0deg, #fff var(--trace-angle), transparent var(--trace-angle), transparent 360deg);
+    mask: conic-gradient(from 0deg at 50% 50%, #fff 0deg, #fff var(--trace-angle), transparent var(--trace-angle), transparent 360deg);
+    --trace-angle: 0deg;
+    transition: --trace-angle 0.35s linear, opacity 0.3s ease-out !important;
+    opacity: 0 !important;
+}
+
+#ide-hero-sandbox.ide-hero-card:hover::after {
+    --trace-angle: 360deg !important;
+    opacity: 1 !important;
+}
+
+/* ── Quake Terminal HUD: Neon Trace Border Override ───────── */
+#quake-terminal.quake-terminal-hud {
+    position: fixed !important;
+    overflow: visible !important;
+}
+
+#quake-terminal.quake-terminal-hud::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    border-radius: inherit !important;
+    z-index: 10 !important;
+    border: 2px dashed #00ff66 !important;
+    -webkit-mask: conic-gradient(from 0deg at 50% 50%, #fff 0deg, #fff var(--trace-angle), transparent var(--trace-angle), transparent 360deg);
+    mask: conic-gradient(from 0deg at 50% 50%, #fff 0deg, #fff var(--trace-angle), transparent var(--trace-angle), transparent 360deg);
+    --trace-angle: 0deg;
+    transition: --trace-angle 0.35s linear, opacity 0.3s ease-out !important;
+    opacity: 0 !important;
+}
+
+#quake-terminal.quake-terminal-hud:hover::after {
+    --trace-angle: 360deg !important;
+    opacity: 1 !important;
+}
+
+/* ── Terminal Input: Visible Caret Fix ────────────────────── */
+#term-input.term-input {
+    background: transparent !important;
+    color: #fff !important;
+    caret-color: #00ff66 !important;
+    border: none !important;
+}
+
+/* ── Desktop Navbar & Mobile Responsiveness Fixes ────────── */
+html, body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+}
+
+.navbar .nav-links a {
+    white-space: nowrap !important;
+}
+
+.about-card .btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.about-card .btn i,
+.about-card .btn svg {
+    font-size: 0.85rem !important;
+    margin: 0 !important;
+}
+
+#projects-container {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+}
+
+#projects-container .about-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+#projects-container .about-card h3 {
+    font-size: 1.25rem !important;
+    line-height: 1.3 !important;
+}
+
+#projects-container .about-card p {
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+}
+
+@media (max-width: 768px) {
+    main, .hero, .hero-content, .hero-visual {
+        max-width: 100% !important;
+        overflow-x: clip !important;
+    }
+
+    .hero-text {
+        text-align: left !important;
+        margin-left: 0 !important;
+    }
+
+    .hero-visual,
+    .floating-wrapper,
+    .profile-image-container {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #welcome-card,
+    .idea-bubble,
+    .system-status,
+    .id-coord-label {
+        display: none !important;
+    }
+
+    .hero-identity-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        padding: 0 4px !important;
+    }
+
+    .identity-name-container {
+        max-width: 100% !important;
+        justify-content: center !important;
+    }
+
+    .identity-name-container,
+    .id-char,
+    .id-cursor,
+    .id-bracket {
+        font-size: clamp(1.35rem, 6.2vw, 2.2rem) !important;
+    }
+
+    .cta-buttons .btn {
+        width: 100% !important;
+        white-space: normal !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    #ide-hero-sandbox.ide-hero-card {
+        max-width: 100% !important;
+    }
+}
+
+

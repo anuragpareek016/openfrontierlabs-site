@@ -1,0 +1,5687 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #e0e0e0;
+    --primary-color: #6c63ff;
+    --secondary-color: #00d4ff;
+    --glass-bg: #121815; /* Matte deep forest charcoal background */
+    /* More transparent dark glass */
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --card-hover: rgba(255, 255, 255, 0.015);
+    --font-main: 'Outfit', sans-serif;
+    color-scheme: dark;
+    /* Prevent forced dark mode inversion */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    line-height: 1.6;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+
+/* Allow selection in inputs */
+input,
+textarea {
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+}
+
+/* Background Glow Effect */
+.background-glow {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(108, 99, 255, 0.15), transparent 50%);
+    z-index: -1;
+    animation: pulse 10s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: none;
+    background: transparent;
+    border-bottom: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.navbar.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+}
+
+.logo {
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    /* Larger AP */
+    font-weight: 700;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    height: 50px;
+    /* Increased height */
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), text-shadow 0.6s ease;
+    /* Smoother transition */
+}
+
+/* Logo Container */
+.logo-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Floating Welcome Card */
+#welcome-card {
+    position: absolute;
+    left: auto;
+    right: 100%;
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%) translateX(-25px);
+    padding: 0.6rem 1.2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 100;
+    border: none !important;
+    background: rgba(18, 18, 26, 0.95);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+    border-radius: 20px;
+}
+
+#welcome-card.visible {
+    opacity: 1;
+    transform: translateY(-50%) translateX(-45px);
+}
+
+.welcome-text {
+    font-family: var(--font-main);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: #00ff66;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+/* Cursor for welcome card */
+.welcome-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background-color: #00ff66;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+}
+
+.logo:hover {
+    transform: scale(1.2);
+    /* Zoom in */
+    text-shadow: 0 0 20px rgba(108, 99, 255, 0.5);
+    /* opacity: 0; Removed to keep AP visible */
+}
+
+/* Cursor for typewriter effect */
+.logo-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background-color: var(--secondary-color);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger .line {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-color);
+    margin: 5px;
+    transition: 0.3s;
+}
+
+/* Typing Animation Cursor */
+.typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-start infinite;
+    color: var(--primary-color);
+    margin-left: 5px;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    position: relative;
+}
+
+.hero-content {
+    width: 100%; width: min(95%, 600px); max-width: none;
+}
+
+.greeting {
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    margin: 1rem 0;
+    background: linear-gradient(to right, #fff, #a5a5a5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+    min-height: 1.2em;
+    width: fit-content;
+    /* Restrict hover area to text width */
+    transition: all 0.3s ease;
+    /* Smooth transition for hover effect */
+}
+
+.hero-content h1:hover {
+    cursor: default;
+}
+
+.hero-content h1:hover .typing-cursor::after {
+    content: '.';
+    animation: none;
+    /* Stop blinking on hover for a cleaner look */
+    opacity: 1;
+    color: var(--secondary-color);
+    /* Match the neon stroke */
+}
+
+.subtitle {
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+    font-weight: 300;
+    margin-bottom: clamp(0.8rem, 3vw, 1.5rem);
+}
+
+.highlight {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.hero-text {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: #aaa;
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+}
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn.primary,
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border: 1px solid transparent;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    /* Match card radius */
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.btn.primary:hover,
+.btn.secondary:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(255, 255, 255, 0.25);
+    /* Slight lighten on hover */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Chat Interface */
+.chat-input-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.015);
+    /* Match input bg */
+    border-radius: 8px;
+    /* Match input radius */
+    padding-right: 0.5rem;
+    /* Space for button */
+    margin-top: 1rem;
+    /* Consistent spacing */
+    box-shadow: none;
+    /* Remove shadow to match inputs */
+    outline: none; /* Suppress browser focus ring on container */
+}
+
+.chat-input-bar textarea {
+    flex: 1;
+    background: transparent !important;
+    /* Override generic input style */
+    border: none;
+    padding: clamp(0.5rem, 2vw, 1rem);
+    /* Match input padding */
+    height: auto;
+    resize: none;
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+    line-height: 1.5;
+    box-shadow: none !important;
+}
+
+.chat-input-bar textarea:focus {
+    outline: none;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Focus state for the container to mimic input focus */
+.chat-input-bar:focus-within {
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 15px rgba(108, 99, 255, 0.3);
+}
+
+button.chat-send-btn,
+button.btn.chat-send-btn,
+button.btn.primary.chat-send-btn,
+.chat-input-bar button.chat-send-btn,
+.chat-input-bar button[type="submit"],
+.chat-send-btn {
+    width: auto !important;
+    height: auto !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transform: none !important;
+}
+
+button.chat-send-btn:hover,
+button.btn.chat-send-btn:hover,
+button.btn.primary.chat-send-btn:hover,
+button.chat-send-btn:focus,
+button.chat-send-btn:active,
+.chat-input-bar button.chat-send-btn:hover,
+.chat-input-bar button[type="submit"]:hover,
+.chat-send-btn:hover,
+.chat-send-btn:focus,
+.chat-send-btn:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    outline: none !important;
+    transform: scale(1.15) !important;
+    /* Minimal grow of logo only */
+}
+
+button.chat-send-btn i,
+button.chat-send-btn svg,
+.chat-send-btn i,
+.chat-send-btn svg {
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem) !important;
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+button.chat-send-btn:hover i,
+button.chat-send-btn:hover svg,
+.chat-send-btn:hover i,
+.chat-send-btn:hover svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    /* Create 3D space */
+}
+
+.floating-wrapper {
+    animation: float 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+    /* Preserve 3D for children */
+    margin-left: 150px;
+    /* Moved margin here */
+}
+
+.profile-image-container {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    position: relative;
+    /* Removed padding and background to remove the thick line */
+    box-shadow: 0 0 60px rgba(108, 99, 255, 0.6);
+    /* Enhanced glow intensity */
+    /* animation: float 6s ease-in-out infinite; MOVED TO WRAPPER */
+    /* margin-left: 150px; MOVED TO WRAPPER */
+    /* Shift rightward using margin */
+    transform-style: preserve-3d;
+    /* Enable 3D children */
+    transition: transform 0.1s ease-out;
+    /* Smooth movement */
+    will-change: transform;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    /* Prevent background bleed */
+    transition: transform 0.5s ease;
+    transform: translateZ(30px);
+    /* Increased from 20px */
+    /* Push forward slightly */
+}
+
+.profile-image-container:hover .profile-img {
+    transform: translateZ(30px) scale(1.05);
+    /* Match new Z value */
+}
+
+/* Optional: Add a rotating glow effect */
+.profile-image-container::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent, var(--primary-color), transparent 30%);
+    animation: rotate 4s linear infinite;
+    z-index: -1;
+    transform: translateZ(-20px);
+    /* Increased depth from -10px */
+    /* Push background back */
+}
+
+/* Idea Bubbles (Icons Only) */
+.idea-bubble {
+    position: absolute;
+    z-index: 10;
+    white-space: nowrap;
+    animation: float 4s ease-in-out infinite;
+    animation: float-bubble 4s ease-in-out infinite;
+    /* Use specific animation */
+    /* Removed background, border, padding, and backdrop-filter */
+    cursor: grab;
+    user-select: none;
+    /* Prevent text selection while dragging */
+    transform: translateZ(80px);
+    /* Pop out more */
+}
+
+.idea-bubble:active {
+    cursor: grabbing;
+}
+
+.idea-bubble.dragging {
+    animation-play-state: paused;
+    z-index: 100;
+    cursor: grabbing;
+    transition: none;
+    /* Disable transition for smooth dragging */
+}
+
+.idea-bubble i {
+    font-size: clamp(2rem, 6vw, 3rem);
+    /* Increased icon size */
+    color: var(--secondary-color);
+    /* Add glow to icons */
+    transition: transform 0.3s;
+}
+
+.idea-bubble:hover i {
+    transform: scale(1.2) rotate(10deg);
+    color: var(--primary-color);
+}
+
+.idea-bubble span {
+    font-weight: 600;
+    color: #fff;
+    font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+}
+
+/* Positioning Bubbles */
+/* Positioning Bubbles in an Arc */
+/* Center of container is at 50% 50% (175px, 175px) */
+/* Radius approx 260px */
+/* Offset by -25px to center the bubbles (approx 50px size) */
+
+.bubble-1 {
+    /* -80 deg */
+    left: 195px;
+    top: -106px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 0s;
+}
+
+.bubble-2 {
+    /* -60 deg */
+    left: 280px;
+    top: -75px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 1s;
+}
+
+.bubble-3 {
+    /* -40 deg */
+    left: 349px;
+    top: -17px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 2s;
+}
+
+.bubble-4 {
+    /* -20 deg */
+    left: 394px;
+    top: 61px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 1.5s;
+}
+
+.bubble-5 {
+    /* 0 deg */
+    left: 410px;
+    top: 150px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 0.5s;
+}
+
+.bubble-6 {
+    /* 20 deg */
+    left: 394px;
+    top: 239px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 2.5s;
+}
+
+.bubble-7 {
+    /* 40 deg */
+    left: 349px;
+    top: 317px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 1.2s;
+}
+
+.bubble-8 {
+    /* 60 deg */
+    left: 280px;
+    top: 375px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 2.8s;
+}
+
+.bubble-9 {
+    /* 80 deg */
+    left: 195px;
+    top: 406px;
+    right: auto;
+    bottom: auto;
+    animation-delay: 0.8s;
+}
+
+@keyframes spin-glow {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes float-bubble {
+
+    0%,
+    100% {
+        transform: translateY(0) translateZ(80px);
+        /* Increased from 50px */
+    }
+
+    50% {
+        transform: translateY(-20px) translateZ(80px);
+        /* Increased from 50px */
+    }
+}
+
+/* Sections */
+.section {
+    padding: 6rem 10%;
+    /* Performance optimization for offscreen rendering */
+    content-visibility: auto;
+    contain-intrinsic-size: 800px;
+}
+
+.section-title {
+    font-size: clamp(2rem, 6vw, 3rem);
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* Pinned Section Layout */
+.pinned-section-wrapper {
+    display: flex;
+    gap: 4rem;
+    position: relative;
+    align-items: flex-start;
+    /* Ensure both columns start at the top */
+}
+
+.pinned-heading {
+    flex: 0 0 200px;
+    /* Fixed width for the heading column */
+    position: sticky;
+    top: 120px;
+    /* Adjust based on navbar height */
+    height: fit-content;
+    text-align: right;
+    padding-right: 2rem;
+    border-right: none;
+    /* Removed border */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-top: 0;
+    /* Ensure no top margin */
+    padding-top: 0;
+    /* Ensure no top padding */
+}
+
+.pinned-heading .section-title {
+    text-align: right;
+    margin-bottom: 0;
+    margin-top: 0;
+    /* Ensure no top margin */
+    font-size: clamp(2rem, 6vw, 3rem);
+    position: relative;
+    line-height: 1.2;
+    /* Ensure consistent line height */
+}
+
+/* Override default section-title after for pinned layout */
+.pinned-heading .section-title::after {
+    right: -2.1rem;
+    /* Align with border */
+    left: auto;
+    transform: none;
+    width: 4px;
+    height: 100%;
+    top: 0;
+    background: var(--primary-color);
+    border-radius: 2px;
+    display: block;
+}
+
+.section-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Responsive Pinned Layout */
+@media (max-width: 900px) {
+    .pinned-section-wrapper {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .pinned-heading {
+        flex: none;
+        width: 100%;
+        position: sticky;
+        top: 70px;
+        /* Below navbar */
+        text-align: left;
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--glass-border);
+        padding-bottom: 1rem;
+        background: rgba(10, 10, 10, 0.95);
+        /* Background to cover content */
+        backdrop-filter: blur(2px);
+        z-index: 10;
+        margin-bottom: clamp(0.5rem, 2vw, 1rem);
+        align-items: flex-start;
+    }
+
+    .pinned-heading .section-title {
+        text-align: left;
+        font-size: clamp(1.6rem, 5vw, 2.2rem);
+        margin-bottom: 0;
+    }
+
+    .pinned-heading .section-title::after {
+        display: none;
+        /* Use border-bottom of container instead */
+    }
+}
+
+/* About Grid */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(2px);
+    border: none;
+    /* Removed solid border */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    /* Soft shadow for depth */
+    border-radius: 16px;
+    padding: clamp(1rem, 4vw, 2rem);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    /* Removed background/shadow/border changes */
+}
+
+.about-card:hover .icon {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.about-card:hover h3 {
+    color: var(--secondary-color);
+    text-shadow: 0 0 10px var(--secondary-color);
+}
+
+.about-card:hover p {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.about-card .icon {
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--secondary-color);
+    margin-bottom: clamp(0.8rem, 3vw, 1.5rem);
+    transition: 0.3s;
+}
+
+.about-card h3 {
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+    transition: 0.3s;
+}
+
+.about-card p {
+    transition: 0.3s;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    width: 100%; width: min(92%, 1000px); max-width: none;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    /* Slightly thicker core */
+    height: 100%;
+    /* Bright core gradient replaced with solid calligraphic/colored line */
+    background: #ffffff;
+    /* Initial glow */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    border-radius: 2px;
+    z-index: 0;
+}
+
+/* Big circle dot at the bottom of the timeline */
+.timeline::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    z-index: 1;
+}
+
+
+@keyframes fiber-pulse {
+    0% {
+        box-shadow: 0 0 8px rgba(0, 212, 255, 0.5), 0 0 15px rgba(108, 99, 255, 0.3);
+        opacity: 0.8;
+    }
+
+    100% {
+        box-shadow: 0 0 15px rgba(0, 212, 255, 0.9), 0 0 30px rgba(108, 99, 255, 0.7), 0 0 45px rgba(255, 0, 255, 0.4);
+        opacity: 1;
+    }
+}
+
+.timeline-item {
+    margin-bottom: 3rem;
+    width: 100%;
+    position: relative;
+}
+
+.timeline-content {
+    width: 45%;
+    margin-left: auto;
+    /* Default to right side */
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background 0.3s ease;
+    /* Bouncy transition */
+}
+
+.timeline-content:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    /* Removed background/shadow/border changes */
+}
+
+.timeline-content:hover h3 {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.timeline-content:hover .date {
+    background: rgba(108, 99, 255, 0.4);
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.4);
+    color: #fff;
+}
+
+.timeline-content:hover p {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.timeline-content h3,
+.timeline-content p,
+.timeline-content .date {
+    transition: 0.3s;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.timeline-content::before {
+    display: none !important;
+}
+
+.timeline-content:hover::before {
+    opacity: 0;
+    /* Hide on hover */
+    transition: opacity 0.3s ease;
+}
+
+.timeline-item:nth-child(odd) .timeline-content::before {
+    right: calc(-11.11% - 10px);
+}
+
+.timeline-item:nth-child(even) .timeline-content::before {
+    left: calc(-11.11% - 10px);
+}
+
+/* Mirror Year on Hover */
+.timeline-content::after {
+    content: attr(data-year);
+    position: absolute;
+    top: 20px;
+    padding: 0.2rem 0.8rem;
+    background: rgba(108, 99, 255, 0.4);
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.4);
+    color: #fff;
+    border-radius: 4px;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    font-weight: 600;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.timeline-content:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Odd items (Card on Left, Year on Right) */
+.timeline-item:nth-child(odd) .timeline-content::after {
+    left: 122%;
+    /* Position on the right side of the line */
+    right: auto;
+    text-align: left;
+}
+
+/* Even items (Card on Right, Year on Left) */
+.timeline-item:nth-child(even) .timeline-content::after {
+    right: 122%;
+    /* Position on the left side of the line */
+    left: auto;
+    text-align: right;
+}
+
+@keyframes flow-line {
+    0% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+@keyframes pulse-dot {
+    0% {
+        background-color: var(--primary-color);
+        box-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+        transform: scale(1);
+    }
+
+    100% {
+        background-color: var(--secondary-color);
+        box-shadow: 0 0 15px var(--secondary-color), 0 0 30px #ff00ff;
+        transform: scale(1.2);
+    }
+}
+
+.date {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    background: rgba(108, 99, 255, 0.2);
+    border-radius: 20px;
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+/* Skills */
+.skills-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 3rem;
+    overflow: visible !important;
+}
+
+.skill-tag {
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    box-shadow: none;
+    /* Removed inset shadow */
+    border-radius: 50px;
+    font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+    transition: 0.3s;
+    cursor: default;
+    position: relative;
+    /* Needed for tooltip positioning */
+}
+
+.skill-tag:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--primary-color);
+    z-index: 100;
+    /* Ensure tooltip is on top */
+}
+
+/* Tooltip Text */
+.skill-tag::after {
+    content: attr(data-desc);
+    position: absolute;
+    bottom: 125%;
+    /* Position above the tag */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    width: max-content;
+    max-width: 250px;
+    background: rgba(10, 10, 10, 0.9);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    border: none;
+    /* Removed border */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Tooltip Arrow */
+.skill-tag::before {
+    content: '';
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    border-width: 6px;
+    border-style: solid;
+    border-color: rgba(10, 10, 10, 0.9) transparent transparent transparent;
+    /* Match background */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover::after,
+.skill-tag:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Contact */
+.contact-wrapper {
+    text-align: center;
+    width: 100%; width: min(95%, 600px); max-width: none;
+    margin: 0 auto;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: clamp(1rem, 4vw, 2rem);
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.015);
+    border: none;
+    box-shadow: none;
+    /* Removed inset shadow */
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #000;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Footer */
+/* Footer */
+footer {
+    text-align: center;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: transparent;
+    color: #888;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: auto;
+    position: relative;
+    z-index: 100;
+    pointer-events: auto;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-socials a {
+    color: var(--text-color);
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+    transition: transform 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.footer-socials a:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 15px rgba(108, 99, 255, 0.3);
+}
+
+/* Animations */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s forwards;
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        padding-top: 100px;
+    }
+
+    .hero-content {
+        margin-top: clamp(1rem, 4vw, 2rem);
+    }
+
+    .cta-buttons {
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+        /* Mobile menu implementation needed if required, keeping simple for now */
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-content {
+        width: 100%;
+        padding-left: 45px;
+        margin-left: 0 !important;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content::before,
+    .timeline-item:nth-child(even) .timeline-content::before {
+        left: 10px;
+        /* Align center (10px + 10px) with line at 20px */
+        right: auto;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 7vw, 3.5rem);
+    }
+}
+
+
+
+/* Contact Page Styles */
+.contact-page {
+    padding-top: 120px;
+    /* Account for fixed navbar */
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-container {
+    width: 100%; width: min(95%, 600px); max-width: none;
+    margin: 0 auto;
+    /* Match .glass styles exactly */
+    background: var(--glass-bg);
+    backdrop-filter: blur(2px);
+    border: none;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: clamp(1rem, 4vw, 2rem);
+    /* Reduced from 3rem to match .glass */
+    transition: transform 0.3s, background 0.3s;
+}
+
+.contact-container:hover {
+    /* No lift transform — removed jump effect */
+}
+
+.contact-intro {
+    text-align: center;
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+    color: #aaa;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text-color);
+    margin-left: 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea,
+.form-group input,
+.form-group select,
+.form-group textarea,
+.login-box input {
+    width: 100%;
+    padding: clamp(0.5rem, 2vw, 1rem);
+    background: rgba(255, 255, 255, 0.015);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+    transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.login-box input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 15px rgba(108, 99, 255, 0.3);
+}
+
+.submit-btn {
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+    font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.direct-contact {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.015);
+    /* Subtle separator */
+    padding-top: 2rem;
+}
+
+.direct-contact p {
+    margin-bottom: clamp(0.8rem, 3vw, 1.5rem);
+    color: #888;
+}
+
+/* Resume Page */
+.resume-page {
+    padding-top: 120px;
+    /* Increased padding to prevent navbar overlap */
+    padding-bottom: 0;
+    /* Remove bottom padding */
+    flex: 1;
+    /* Take available space */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 0;
+    padding-right: 0;
+    overflow: visible;
+    /* Ensure no scroll trapping */
+}
+
+.resume-container {
+    width: 100%;
+    max-width: 100%;
+    flex: 1;
+    /* Fill remaining height */
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /* Remove gap */
+    padding: 0;
+    /* Remove padding */
+    margin: 0;
+}
+
+/* Ambient Resume Styles */
+#ambient-container {
+    width: 100%;
+    height: auto;
+    /* Force auto height */
+    flex: 1;
+    /* Fill available space */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0 0 0;
+    /* Remove bottom padding */
+    gap: 4rem;
+    /* Prevent inner scroll */
+}
+
+.pdf-page-wrapper {
+    position: relative;
+    width: 100%;
+    /* Full width */
+    max-width: 2000px;
+    /* Effectively unlimited for most screens */
+    display: flex;
+    justify-content: center;
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+}
+
+.content-layer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: none !important;
+    border: none !important;
+    transition: filter 0.4s ease;
+}
+
+#ambient-container.resume-dark-mode .content-layer {
+    filter: invert(0.92) hue-rotate(180deg) brightness(1.08) contrast(0.95) !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.ambient-layer {
+    display: none !important;
+}
+
+.pdf-page-canvas {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+    max-width: 95%;
+    /* Responsive width */
+    height: auto;
+}
+
+.resume-actions {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.resume-viewer iframe {
+    border: none;
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsive Resume */
+@media (max-width: 768px) {
+    .resume-container {
+        padding: 0;
+    }
+
+    .resume-actions {
+        bottom: 10px;
+        right: 10px;
+    }
+}
+
+/* Particle Canvas */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Games Page */
+.games-page {
+    padding-top: 120px;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.games-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #aaa;
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
+}
+
+/* Center games intro relative to navbar by pulling it across the 264px left column */
+.pinned-section-wrapper .section-content .games-intro {
+    margin-left: -264px;
+    width: calc(100% + 264px);
+}
+
+@media (max-width: 900px) {
+    .pinned-section-wrapper .section-content .games-intro {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    width: 100%; width: min(92%, 1000px); max-width: none;
+    margin: 0;
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card .game-icon {
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    margin-bottom: clamp(0.8rem, 3vw, 1.5rem);
+    color: var(--primary-color);
+    transition: transform 0.3s;
+}
+
+.game-card:hover .game-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.game-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.game-card p {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: #aaa;
+    margin-bottom: clamp(0.8rem, 3vw, 1.5rem);
+}
+
+.play-btn {
+    margin-top: auto;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.game-card:hover .play-btn {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.coming-soon {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.coming-soon:hover {
+    transform: none;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Certificates Page */
+.certificates-page {
+    padding-top: 120px;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+    /* Remove default padding from glass class override */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+
+.cert-icon-container {
+    width: 100%;
+    height: 200px;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    transition: background 0.3s;
+}
+
+/* .certificate-card:hover .cert-icon-container {
+    background: rgba(255, 255, 255, 0.015);
+} */
+
+.cert-icon-container i {
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--secondary-color);
+    transition: transform 0.3s, filter 0.3s;
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.1));
+}
+
+.certificate-card:hover .cert-icon-container i {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+}
+
+.cert-info {
+    padding: clamp(0.8rem, 3vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.cert-info h3 {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+    color: #fff;
+    line-height: 1.4;
+}
+
+.cert-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    font-weight: 600;
+    white-space: nowrap !important;
+    transition: color 0.3s;
+}
+
+.cert-link:hover {
+    color: var(--primary-color);
+}
+
+
+/* Premium Skeleton Loaders */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton-container { display:none !important; }
+
+.skeleton-container[aria-busy="true"] {
+    pointer-events: none;
+}
+
+.skeleton { display:none !important; }
+
+body:not(.light-mode) .skeleton {
+    background: #1e293b;
+    background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton { animation: none; }
+}
+
+.skeleton-title { width: 40%; height: 28px; border-radius: 6px; margin-bottom: 24px; }
+.skeleton-text { width: 100%; height: 16px; margin-bottom: 12px; }
+.skeleton-text.short { width: 60%; }
+.skeleton-text.medium { width: 85%; }
+.skeleton-avatar { width: 48px; height: 48px; border-radius: 50%; }
+.skeleton-button { width: 120px; height: 40px; border-radius: 8px; }
+
+/* Cards Grid Skeleton */
+.skeleton-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+body.light-mode .skeleton-card {
+    background: rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.skeleton-card .skeleton-img { width: 100%; height: 180px; border-radius: 8px; margin-bottom: 16px; }
+.skeleton-card .skeleton-title { width: 70%; height: 24px; margin-bottom: 8px; }
+
+.skeleton-fade-out {
+    animation: skeletonFadeOut 300ms ease-out forwards;
+}
+
+.content-fade-in {
+    animation: contentFadeIn 350ms ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes skeletonFadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(0); display: none; }
+}
+
+@keyframes contentFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+.loader {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: clamp(1rem, 4vw, 2rem);
+    color: #aaa;
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    width: 90%;
+    width: 100%; width: min(92%, 1000px); max-width: none;
+    height: 90vh;
+    height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #aaa;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.3s;
+}
+
+.close-modal:hover {
+    color: #fff;
+}
+
+.modal-header {
+    padding: clamp(0.8rem, 3vw, 1.5rem);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 4rem;
+    /* Space for close button */
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+    color: #fff;
+}
+
+.pdf-viewer-container {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #333;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+.pdf-viewer-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.btn.small {
+    padding: 0.5rem 1rem;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+/* Progress Bar */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* transform: translateX(-50%); Removed centering */
+    width: 100%;
+    /* Full width */
+    height: 1px;
+    /* Thinner */
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    box-shadow: 0 0 10px var(--secondary-color), 0 0 20px var(--primary-color);
+    transition: width 0.1s ease-out;
+    opacity: 0.8;
+    /* Make it a little opaque */
+    border-radius: 0 2px 2px 0;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 1.5rem 5%;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(2px);
+    }
+
+    .hamburger {
+        display: block;
+        z-index: 1001;
+    }
+
+    .hamburger.active .line:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active .line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .line:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+    height: 100dvh;
+        width: 70%;
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(4px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.5s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        opacity: 0;
+        transform: translateX(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .nav-links.active li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Stagger animation for links */
+    .nav-links.active li:nth-child(1) {
+        transition-delay: 0.1s;
+    }
+
+    .nav-links.active li:nth-child(2) {
+        transition-delay: 0.2s;
+    }
+
+    .nav-links.active li:nth-child(3) {
+        transition-delay: 0.3s;
+    }
+
+    .nav-links.active li:nth-child(4) {
+        transition-delay: 0.4s;
+    }
+
+    .nav-links.active li:nth-child(5) {
+        transition-delay: 0.5s;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding-top: 100px;
+        height: auto;
+        min-height: 100vh;
+    min-height: 100dvh;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        margin-top: clamp(1rem, 4vw, 2rem);
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.2rem, 7vw, 3.5rem);
+        margin: 1rem auto;
+    }
+
+    .cta-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-bottom: clamp(1rem, 4vw, 2rem);
+    }
+
+    .profile-image-container {
+        width: 250px;
+        height: 250px;
+        margin-left: 0;
+    }
+
+    /* Adjust bubbles for mobile */
+    .idea-bubble {
+        transform: scale(0.8);
+    }
+
+    .bubble-1 {
+        top: 0;
+        right: -10px;
+    }
+
+    .bubble-2 {
+        top: 40%;
+        right: -40px;
+    }
+
+    .bubble-3 {
+        bottom: 10%;
+        right: -20px;
+    }
+
+    .bubble-4 {
+        top: -20px;
+        right: 40px;
+    }
+
+    .bubble-5 {
+        bottom: 0;
+        right: 20px;
+    }
+
+    .bubble-6 {
+        top: 60%;
+        right: -20px;
+    }
+
+    .bubble-7 {
+        top: -30px;
+        right: -30px;
+    }
+
+    .bubble-8 {
+        bottom: -20px;
+        right: 40px;
+    }
+
+    .bubble-9 {
+        top: 20%;
+        right: -60px;
+    }
+
+    .section {
+        padding: 4rem 5%;
+    }
+
+    .pinned-section-wrapper {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .pinned-heading {
+        position: relative;
+        top: 0;
+        width: 100%;
+        text-align: left;
+        padding-right: 0;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--glass-border);
+        padding-bottom: 1rem;
+        margin-bottom: clamp(0.5rem, 2vw, 1rem);
+        background: transparent;
+        backdrop-filter: none;
+    }
+
+    .pinned-heading .section-title {
+        text-align: left;
+        font-size: clamp(1.6rem, 5vw, 2.2rem);
+    }
+
+    .pinned-heading .section-title::after {
+        display: none;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-content {
+        width: calc(100% - 50px);
+        margin-left: 50px !important;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+        margin-left: 50px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+
+    .subtitle {
+        font-size: clamp(1.1rem, 3vw, 1.3rem);
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+    }
+
+    .profile-image-container {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* Certificate Icon Glow */
+.cert-icon-container i {
+    transition: text-shadow 0.3s ease, transform 0.3s ease;
+    /* Default subtle glow or none */
+    text-shadow: 0 0 3px var(--cert-color);
+}
+
+.certificate-card:hover .cert-icon-container i {
+    /* Intense glow on hover */
+    text-shadow: 0 0 5px var(--cert-color), 0 0 0px var(--cert-color);
+    transform: scale(1.5);
+}
+
+/* Drawing Controls */
+.drawing-controls {
+    display: flex;
+    flex-wrap: nowrap !important;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem !important;
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+    position: relative;
+    z-index: 100;
+    background: rgba(22, 22, 26, 0.75) !important;
+    padding: 0.8rem 1.4rem !important;
+    border-radius: 50px !important;
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    max-width: 98% !important;
+    width: fit-content !important;
+    margin-left: auto;
+    margin-right: auto;
+    overflow-x: auto;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem !important;
+    flex-shrink: 0;
+}
+
+.control-group.properties {
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0 0.8rem !important;
+    flex-shrink: 0;
+}
+
+/* Tool Buttons */
+.drawing-controls .btn {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.85rem !important;
+    min-width: auto;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.4rem !important;
+    height: 38px !important;
+    line-height: 1 !important;
+    transform: none !important;
+    white-space: nowrap !important;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+}
+
+.drawing-controls .btn:hover {
+    transform: translateY(0px) !important;
+    background: rgba(255, 255, 255, 0.22) !important;
+    border: none !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+    color: #FFFFFF !important;
+}
+
+.drawing-controls .btn.active-tool {
+    background: rgba(0, 210, 255, 0.25) !important;
+    border: 1px solid #00d2ff !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.5) !important;
+    color: #FFFFFF !important;
+}
+
+/* Color Picker */
+.color-picker-wrapper {
+    position: relative;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--glass-border);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-picker-wrapper:hover {
+    transform: scale(1.1);
+}
+
+.color-picker-wrapper input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    /* Fix lint */
+    border: none;
+    width: 150%;
+    height: 150%;
+    position: absolute;
+    top: -25%;
+    left: -25%;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* Range Slider */
+.range-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-color);
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    /* Fix lint */
+    width: 100px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Drawing Toolbar */
+.drawing-toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+}
+
+.tool-btn {
+    background: var(--glass-bg);
+    backdrop-filter: blur(2px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tool-btn.active {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.tool-btn i {
+    font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+}
+
+/* Drawing Canvas */
+.drawing-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    /* Above content layer */
+    cursor: crosshair;
+    pointer-events: none;
+    /* Disabled by default */
+    mix-blend-mode: multiply;
+    /* Realistic ink blending */
+}
+
+.pdf-page-wrapper.drawing-active .drawing-layer {
+    pointer-events: auto;
+    /* Enable when active */
+}
+
+/* Ensure wrapper handles absolute positioning */
+.pdf-page-wrapper {
+    position: relative;
+}
+
+/* Resume Skeleton Loader */
+.resume-skeleton {
+    width: 100%;
+    width: 100%; width: min(90%, 800px); max-width: none;
+    /* Match typical resume width */
+    aspect-ratio: 1 / 1.414;
+    /* A4 Aspect Ratio */
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    display: none;
+    /* Hidden by default, shown via JS */
+}
+
+.resume-skeleton.visible {
+    display: block;
+}
+
+.skeleton-shimmer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(108, 99, 255, 0.1) 50%,
+            /* Neon tint */
+            transparent 100%);
+    transform: skewX(-20deg);
+    animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-150%) skewX(-20deg);
+    }
+
+    100% {
+        transform: translateX(150%) skewX(-20deg);
+    }
+}
+
+/* Fade out transition */
+.resume-skeleton.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* Beautiful Blog Cards */
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    border-radius: 16px;
+    background: #121218 !important; /* Solid matte background */
+    border: none !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    background: #161622 !important;
+}
+
+.blog-card-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.blog-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.blog-category {
+    background: rgba(108, 92, 231, 0.2);
+    color: var(--primary-color);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.blog-date {
+    color: #888;
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    font-family: 'Fira Code', monospace;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.blog-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 12px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blog-summary {
+    font-size: 0.95rem;
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blog-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.read-more {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s ease;
+}
+
+.blog-card:hover .read-more {
+    gap: 12px;
+}
+
+/* --- Blog Reading Preferences Toolbar --- */
+.blog-font-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px 6px 14px;
+    margin-bottom: 0;
+    background: rgba(255, 255, 255, 0.04);
+    border: none !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(2px);
+    position: static; /* Compact, sits alongside Back button */
+    transition: background 0.3s ease;
+}
+
+.blog-font-bar:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.font-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.2px;
+}
+
+.font-bar-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+body.light-mode .font-bar-controls {
+    background: transparent !important;
+    border: none !important;
+}
+
+body.light-mode .blog-font-bar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+}
+
+.font-ctrl-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #e1e1e6;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+}
+
+body.light-mode .font-ctrl-btn {
+    color: #333333;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+html body #font-dec-btn:hover,
+html body #font-inc-btn:hover,
+html body button.font-ctrl-btn:hover,
+html body button.font-ctrl-btn.active,
+#font-dec-btn:hover,
+#font-inc-btn:hover,
+.font-ctrl-btn.active,
+html body #back-button:hover,
+html body .theme-pill-btn:hover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+body.light-mode #font-dec-btn:hover,
+body.light-mode #font-inc-btn:hover,
+body.light-mode button.font-ctrl-btn:hover,
+body.light-mode button.font-ctrl-btn.active,
+body.light-mode .font-ctrl-btn.active,
+body.light-mode #back-button:hover,
+body.light-mode .theme-pill-btn:hover {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+.font-ctrl-btn:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.font-ctrl-btn:disabled {
+    color: rgba(255, 255, 255, 0.18);
+    cursor: not-allowed;
+}
+
+.font-ctrl-btn:focus-visible, .font-size-display:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.font-size-display {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    min-width: 44px;
+    text-align: center;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+    user-select: none;
+}
+
+.font-size-display:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--primary-color);
+}
+
+/* Toast notification */
+.font-size-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    right: auto;
+    background: rgba(22, 22, 30, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    z-index: 10000;
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.font-size-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* Additional Dynamic Scale rules for H4-H6 */
+.markdown-body h4 { font-size: calc(1.3rem * var(--blog-scale, 1)); transition: font-size 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.markdown-body h5 { font-size: calc(1.15rem * var(--blog-scale, 1)); transition: font-size 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.markdown-body h6 { font-size: calc(1rem * var(--blog-scale, 1)); transition: font-size 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (max-width: 600px) {
+    .blog-font-bar {
+        padding: 4px 8px;
+    }
+    .font-bar-left span {
+        display: none; /* Hide 'Size' label on tiny mobile screens to save space */
+    }
+    .font-ctrl-btn {
+        padding: 4px 8px;
+        min-width: 28px;
+        font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+    }
+    .font-size-display {
+        min-width: 40px;
+        font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+        padding: 4px 4px;
+    }
+}
+
+/* --- Intense Article Metadata Badge --- */
+.intense-meta-badge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: #aaa;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+.intense-meta-badge span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.intense-meta-badge .meta-divider {
+    color: #555;
+    user-select: none;
+}
+
+.intense-meta-badge .meta-category {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* --- Cyberpunk Scroll Progress Bar --- */
+.neon-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff007a, #6c5ce7, #00d2ff, #2ed573);
+    background-size: 300% 300%;
+    animation: neonFlow 3s ease infinite;
+    z-index: 999999;
+    width: 0%;
+    opacity: 0;
+    transition: width 0.08s ease-out, opacity 0.3s ease;
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.9), 0 0 5px rgba(0, 210, 255, 0.8);
+}
+
+@keyframes neonFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Code Block Copy Button --- */
+.markdown-body pre {
+    position: relative;
+}
+
+.copy-code-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    color: #dcdde1;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(5px);
+    z-index: 10;
+}
+
+.copy-code-btn:hover {
+    background: rgba(108, 92, 231, 0.45);
+    border-color: var(--primary-color);
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* ==================================================
+   MOBILE-FIRST UX OPTIMIZATION PACK
+   Targeting: max-width: 768px (Mobile & Fold devices)
+   ================================================== */
+
+@media (max-width: 768px) {
+    /* Safe Area & Body Resets */
+    body {
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+        overflow-x: hidden !important;
+        width: 100vw;
+    }
+
+    /* Typography Fluid Scaling */
+    .hero-content h1 {
+        font-size: clamp(2.5rem, 8vw, 3.5rem) !important;
+        margin: 0.5rem 0 !important;
+        word-break: break-word;
+    }
+    .greeting {
+        font-size: clamp(1rem, 4vw, 1.2rem) !important;
+    }
+    .subtitle {
+        font-size: clamp(1.2rem, 5vw, 1.8rem) !important;
+    }
+    .hero-text {
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+        padding: 0 8px !important;
+    }
+
+    /* Hero Section Fixes */
+    .hero {
+        padding: 80px 16px 40px 16px !important;
+        height: auto !important;
+        min-height: 100vh !important;
+    min-height: 100dvh !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-direction: column !important; /* Stack normally, text first */
+        gap: 24px;
+    }
+    
+    .hero-visual {
+        margin-bottom: 0;
+        transform: scale(0.9);
+    }
+    
+    .cta-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 12px !important;
+        padding: 0 8px !important;
+    }
+
+    .cta-buttons .btn {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        min-height: 52px !important;
+        padding: 14px 24px !important;
+        border-radius: 12px !important;
+        font-size: 1.05rem !important;
+        background: rgba(255, 255, 255, 0.15) !important;
+        border: none !important;
+        backdrop-filter: blur(2px) !important;
+        -webkit-backdrop-filter: blur(2px) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+        color: #fff !important;
+    }
+
+    /* Navbar & Mobile Menu */
+    .navbar {
+        padding: 12px 16px !important;
+        background: rgba(10, 10, 10, 0.5) !important;
+        backdrop-filter: blur(3px) saturate(180%) !important;
+        border: none !important;
+    }
+
+    .logo {
+        font-size: 1.8rem !important;
+    }
+
+    /* Fixed full-screen glass blur menu for mobile */
+    .nav-links {
+        display: flex !important;
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important;
+        width: 100vw !important;
+        height: 100vh !important;
+    height: 100dvh !important;
+        background: rgba(10, 10, 10, 0.95) !important;
+        backdrop-filter: blur(4px) !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 32px !important;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        z-index: 999 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .nav-links.active {
+        right: 0 !important;
+    }
+
+    .nav-links li {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .nav-links.active li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .nav-links a {
+        font-size: 1.5rem !important;
+        font-weight: 600 !important;
+        padding: 16px !important;
+        min-height: 48px;
+        min-width: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hamburger {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        z-index: 1000 !important;
+        padding: 12px !important; /* Larger touch target */
+        margin-right: -12px !important;
+        transition: transform 0.3s ease;
+    }
+    
+    .hamburger .line {
+        margin: 0 !important; /* Remove old margin to use flex gap */
+        width: 25px !important;
+        height: 3px !important;
+    }
+    
+    .hamburger.active .line:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    .hamburger.active .line:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Section Spacing & Grids */
+    .section {
+        padding: 60px 16px !important; /* Normalized 16px padding on sides */
+    }
+
+    .container {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .about-grid, .projects-container, .skills-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+    }
+
+    .about-card, .project-card, .skill-card {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px 20px !important;
+        border-radius: 16px !important;
+    }
+
+    /* Timeline */
+    .timeline {
+        padding: 0 0 0 16px !important; /* Hug the left line */
+        margin: 0 !important;
+    }
+
+    .timeline::before {
+        left: 20px !important; /* Move line closer to left edge */
+    }
+
+    .timeline-item {
+        width: 100% !important;
+        padding-left: 48px !important; /* Space for line and dot */
+        padding-right: 0 !important;
+        margin-bottom: 24px !important;
+        left: 0 !important;
+    }
+
+    .timeline-content {
+        width: 100% !important;
+        padding: 20px 16px !important;
+        margin: 0 !important;
+        border-radius: 16px !important;
+    }
+
+    .timeline-item::after {
+        left: 12px !important; /* Align dot with the line */
+        width: 16px !important;
+        height: 16px !important;
+        top: 24px !important;
+    }
+    
+    .timeline-item:nth-child(even)::after {
+        left: 12px !important; /* Force all dots to left */
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::before,
+    .timeline-item:nth-child(even) .timeline-content::before {
+        display: none !important; /* Remove arrow for cleaner mobile look */
+    }
+
+    /* Badges & Chips */
+    .tech-stack {
+        gap: 8px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .tech-stack span {
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+        border-radius: 12px !important;
+    }
+
+    /* General Touch Targets */
+    a, button, .icon {
+        min-height: 48px;
+    }
+    
+    /* Contact Form Fixes */
+    .contact-form input, .contact-form textarea {
+        font-size: 16px !important; /* Prevent iOS zoom */
+        padding: 14px !important;
+        border-radius: 12px !important;
+    }
+
+    /* Avoid horizontal scroll on codes/pre */
+    pre, code {
+        max-width: 100%;
+        overflow-x: auto;
+        border-radius: 8px;
+    }
+    
+    /* Blog Grid specifically */
+    .blog-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+    
+    /* Article Reader */
+    .reader-container {
+        padding: 20px 16px !important;
+    }
+    .markdown-body {
+        font-size: 16px !important; /* Better reading on phone */
+        line-height: 1.6 !important;
+    }
+    
+    /* Center images in blog */
+    .markdown-body img {
+        width: 100%;
+        border-radius: 8px;
+    }
+}
+
+/* ==========================================================================
+   Blog Reading UX Overhauls (v-100+)
+   ========================================================================== */
+
+/* 1. Focus Mode Styles */
+body.focus-mode-active #particles-js,
+body.focus-mode-active .background-glow,
+body.focus-mode-active .cyber-grid,
+body.focus-mode-active .grid-line,
+body.focus-mode-active .interactive-bg {
+    opacity: 0.03 !important;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+/* ================================================================
+   THEMED MARKDOWN BODY — Cyberpunk colour system
+   No gradients. Pure flat colours from the site palette.
+   Colour roles:
+     #ffffff / #e8e8e8  — body text / headings
+     var(--primary-color) / #2ed573  — neon green (accents, H2, links)
+     #ff4757  — red (warnings, H4 "Important")
+     #aaa / #666  — grey (meta, subtle, H3)
+     #1a1a2e / #12122a  — dark surfaces (code blocks, table rows)
+   ================================================================ */
+
+/* Base body text */
+#reader-content.markdown-body {
+    color: #d8d8d8;
+    font-size: calc(1.05rem * var(--blog-scale, 1));
+    line-height: 1.85;
+    font-family: var(--blog-font, 'Space Grotesk', 'Outfit', sans-serif) !important;
+    padding: 3rem clamp(1.5rem, 5vw, 4rem) !important;
+    background: #121218 !important; /* Matte dark background */
+    border: none !important;
+    border-radius: 16px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    margin-top: 1rem;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+/* ── Headings ─────────────────────────────────────────────── */
+
+/* H1 — Article title, pure white, large */
+#reader-content.markdown-body h1 {
+    color: var(--theme-h1-text, #ffffff) !important;
+    font-size: calc(2.2rem * var(--blog-scale, 1));
+    font-weight: 700;
+    margin: 1.5rem 0 0.8rem 0 !important;
+    padding: 0.8rem 1.2rem !important;
+    background: var(--theme-h1-bg, #1a1a24) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--theme-h1-shadow, 0 4px 15px rgba(0, 0, 0, 0.4)) !important;
+    border: none !important;
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* H2 — Section headers, bright blue */
+#reader-content.markdown-body h2 {
+    color: var(--theme-h2-text, #00d4ff) !important;
+    font-size: calc(1.75rem * var(--blog-scale, 1));
+    font-weight: 600;
+    margin: 1.5rem 0 0.8rem 0 !important;
+    transition: color 0.3s ease !important;
+}
+
+/* Little dot before important headings (H1) */
+#reader-content.markdown-body h1::before {
+    content: "•";
+    margin-right: 12px;
+    opacity: 0.6;
+    color: inherit;
+    display: inline-block;
+    position: static;
+}
+
+/* Arrow before other headings */
+#reader-content.markdown-body h2::before,
+#reader-content.markdown-body h3::before,
+#reader-content.markdown-body h4::before,
+#reader-content.markdown-body h5::before,
+#reader-content.markdown-body h6::before {
+    content: "➔";
+    margin-right: 12px;
+    opacity: 0.8;
+    color: var(--theme-h1-text, #00ff66);
+    display: inline-block;
+}
+
+/* H3 — Sub-sections, light grey */
+#reader-content.markdown-body h3 {
+    color: var(--theme-h3-text, #b0b8c1) !important;
+    font-size: calc(1.3rem * var(--blog-scale, 1));
+    font-weight: 600;
+    margin: 1.2rem 0 0.8rem 0 !important;
+    letter-spacing: 0.2px;
+    transition: color 0.3s ease !important;
+}
+
+/* H4 — "Important" markers, red */
+#reader-content.markdown-body h4 {
+    color: var(--theme-h4-text, #ff4757) !important;
+    font-size: calc(1.1rem * var(--blog-scale, 1));
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 1rem 0 0.6rem 0 !important;
+}
+
+
+/* H5 — Notes, muted grey */
+#reader-content.markdown-body h5 {
+    color: var(--theme-h5-text, #aaaaaa) !important;
+    font-size: calc(1rem * var(--blog-scale, 1));
+    font-weight: 500;
+    margin: 1.2rem 0 0 0 !important;
+}
+
+/* H6 — Caption-level, dimmer grey */
+#reader-content.markdown-body h6 {
+    color: var(--theme-h6-text, #888888) !important;
+    font-size: calc(0.9rem * var(--blog-scale, 1));
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 1rem 0 0 0 !important;
+}
+
+/* ── Body text elements ───────────────────────────────────── */
+#reader-content.markdown-body > *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+    margin-left: 1.2rem;
+    margin-right: 1.2rem;
+}
+
+#reader-content.markdown-body p {
+    margin-bottom: 1.2rem;
+    margin-top: 0;
+    color: #d0d0d0;
+}
+
+/* Bold — bright white so it POPS */
+#reader-content.markdown-body strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Italic — soft green tint */
+#reader-content.markdown-body em {
+    color: #8be9a0;
+    font-style: italic;
+}
+
+/* Strikethrough — muted red */
+#reader-content.markdown-body del {
+    color: #ff6b81;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* ── Links ────────────────────────────────────────────────── */
+#reader-content.markdown-body a {
+    color: var(--theme-link-color, var(--primary-color, #2ed573)) !important; /* Theme link color */
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+}
+#reader-content.markdown-body a:hover {
+    color: var(--theme-link-hover-color, #ffffff) !important; /* Theme hover color */
+    border-bottom-color: var(--theme-link-color, var(--primary-color, #2ed573)) !important;
+}
+
+/* ── Lists ────────────────────────────────────────────────── */
+#reader-content.markdown-body ul {
+    list-style: none;
+    padding-left: 1.2rem;
+    margin: 0.8rem 0 1.2rem 0;
+}
+#reader-content.markdown-body ul li {
+    position: relative;
+    padding-left: 1.8rem; /* Increased to prevent overlap */
+    margin-bottom: 0.45rem;
+    color: #d0d0d0;
+}
+#reader-content.markdown-body ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0.2rem; /* Adjusted slightly */
+    color: var(--primary-color, #2ed573);
+    font-size: 0.85em;
+    top: 0.1em;
+}
+
+/* Hide the triangle if the list item is a task (has a checkbox) */
+#reader-content.markdown-body ul li:has(input[type="checkbox"])::before {
+    display: none;
+}
+
+/* Style the markdown checkboxes so they don't look tiny and dull */
+/* Style the markdown checkboxes so they don't look tiny and dull */
+#reader-content.markdown-body ul li input[type="checkbox"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 1.2rem !important;
+    height: 1.2rem !important;
+    border: 2px solid var(--theme-h1-text, #00ff66) !important;
+    border-radius: 4px !important;
+    margin-right: 0.6rem !important;
+    vertical-align: middle !important;
+    position: relative !important;
+    top: -2px !important;
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    opacity: 1 !important; /* Force full opacity in case browser sets disabled state to 0.5 */
+    transition: all 0.2s ease !important;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5) !important;
+}
+
+#reader-content.markdown-body ul li input[type="checkbox"]:checked {
+    background: var(--theme-h1-text, #00ff66) !important;
+    border-color: var(--theme-h1-text, #00ff66) !important;
+}
+
+#reader-content.markdown-body ul li input[type="checkbox"]:checked::after {
+    content: '✔' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    color: #000 !important;
+    font-size: 0.8rem !important;
+    font-weight: 900 !important;
+}
+#reader-content.markdown-body ul ul li::before {
+    content: '–';
+    color: #888;
+}
+
+#reader-content.markdown-body ol {
+    padding-left: 1.8rem;
+    margin: 0.8rem 0 1.2rem 0;
+    counter-reset: list-counter;
+    list-style: none;
+}
+#reader-content.markdown-body ol li {
+    counter-increment: list-counter;
+    position: relative;
+    padding-left: 1.5rem; /* Increased further for more gap */
+    margin-bottom: 0.45rem;
+    color: #d0d0d0;
+}
+#reader-content.markdown-body ol li::before {
+    content: counter(list-counter) '.';
+    position: absolute;
+    left: -2.5rem; /* Push number further left */
+    color: var(--primary-color, #2ed573);
+    font-weight: 600;
+    font-size: 0.9em;
+    width: 2.5rem; /* Give numbers more space */
+    text-align: right;
+    padding-right: 0.8rem; /* Add more padding on right */
+}
+
+/* ── Blockquotes — 3 flavours by nesting ─────────────────── */
+
+/* Default blockquote — grey left-bar (general notes) */
+#reader-content.markdown-body blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.4rem;
+    border-left: 4px solid #555;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 8px 8px 0;
+    color: #aaa;
+}
+#reader-content.markdown-body blockquote p {
+    margin: 0;
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Nested blockquote (>> text) — green = tip/info */
+#reader-content.markdown-body blockquote blockquote {
+    border-left-color: var(--primary-color, #2ed573);
+    background: rgba(46, 213, 115, 0.06);
+    color: #8be9a0;
+}
+#reader-content.markdown-body blockquote blockquote p {
+    color: #8be9a0;
+}
+
+/* Triple-nested (>>> text) — red = warning/important */
+#reader-content.markdown-body blockquote blockquote blockquote {
+    border-left-color: #ff4757;
+    background: rgba(255, 71, 87, 0.07);
+    color: #ff8089;
+}
+#reader-content.markdown-body blockquote blockquote blockquote p {
+    color: #ff8089;
+}
+
+/* ── Inline code ──────────────────────────────────────────── */
+#reader-content.markdown-body code {
+    font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+    font-size: 0.88em;
+    color: var(--primary-color, #2ed573);
+    background: rgba(46, 213, 115, 0.1);
+    border: none !important;
+    border-radius: 4px;
+    padding: 0.15em 0.45em;
+}
+
+/* ── Code blocks ──────────────────────────────────────────── */
+#reader-content.markdown-body pre {
+    background: #181824; /* Greyish background */
+    border: none !important;
+    border-radius: 10px;
+    padding: 2.2rem 1.6rem 1.6rem 1.6rem; /* Extra top padding to space the terminal dots from the top */
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    position: relative !important; /* Needed for absolute copy button */
+}
+#reader-content.markdown-body pre::first-line {
+    line-height: 2.6 !important; /* Spacing below the terminal buttons to prevent touching the text */
+}
+#reader-content.markdown-body pre code {
+    color: #e0e0e0;
+    background: transparent !important; /* No box around code inside pre */
+    border: none !important;
+    padding: 0 !important;
+    font-size: 0.9em;
+    line-height: 1.75;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ── Copy button — absolute, top-right, no border box ──────── */
+/* Uses ultra-specific selectors to beat cyber_theme.css global button rule */
+#reader-content.markdown-body pre .code-copy-btn,
+#post-reader .markdown-body pre .code-copy-btn,
+.code-copy-btn {
+    position: absolute !important;
+    top: 0.42rem !important;          /* Sits in the terminal-dots row zone */
+    right: 1rem !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: rgba(180, 180, 180, 0.5) !important;
+    font-size: 0.78rem !important;    /* Bigger: was 0.72rem */
+    font-family: 'IBM Plex Mono', monospace !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    padding: 4px 10px !important;     /* More padding: was 2px 6px */
+    border-radius: 5px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    opacity: 0 !important;            /* Hidden until pre is hovered */
+    transition: opacity 0.18s ease, color 0.18s ease, background 0.18s ease !important;
+    z-index: 10 !important;
+    line-height: 1.2 !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    transform: none !important;
+    /* Prevents any inherited margin/offset from global rules */
+    margin: 0 !important;
+    vertical-align: unset !important;
+}
+
+#reader-content.markdown-body pre .code-copy-btn i,
+#post-reader .markdown-body pre .code-copy-btn i,
+.code-copy-btn i {
+    color: inherit !important;
+}
+
+/* Show the copy button only when hovering the code block */
+#reader-content.markdown-body pre:hover .code-copy-btn,
+#post-reader .markdown-body pre:hover .code-copy-btn,
+#reader-content.markdown-body pre .code-copy-btn:hover,
+#post-reader .markdown-body pre .code-copy-btn:hover {
+    opacity: 1 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Light Theme copy button */
+body.light-mode #reader-content.markdown-body pre:hover .code-copy-btn,
+body.light-mode #post-reader .markdown-body pre:hover .code-copy-btn,
+body.light-mode #reader-content.markdown-body pre .code-copy-btn:hover,
+body.light-mode #post-reader .markdown-body pre .code-copy-btn:hover {
+    opacity: 1 !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Sepia copy button adjustments */
+#post-reader.reader-sepia .markdown-body pre .code-copy-btn {
+    color: rgba(90, 80, 70, 0.5) !important;
+}
+#post-reader.reader-sepia .markdown-body pre:hover .code-copy-btn {
+    color: rgba(60, 50, 40, 0.85) !important;
+}
+#post-reader.reader-sepia .markdown-body pre .code-copy-btn:hover {
+    color: #1a1816 !important;
+    background: rgba(124, 115, 101, 0.1) !important;
+}
+
+
+/* ── Tables ───────────────────────────────────────────────── */
+#reader-content.markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.95em;
+    border-radius: 8px;
+    overflow: hidden;
+    border: none !important;
+}
+#reader-content.markdown-body thead tr {
+    background: #12122a;
+    color: var(--primary-color, #2ed573);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.82em;
+}
+#reader-content.markdown-body th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: none !important;
+}
+#reader-content.markdown-body td {
+    padding: 0.65rem 1rem;
+    color: #c8c8c8;
+    border-bottom: none !important;
+}
+#reader-content.markdown-body tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+#reader-content.markdown-body tbody tr:hover {
+    background: rgba(46, 213, 115, 0.05);
+}
+
+/* ── Horizontal rule ──────────────────────────────────────── */
+#reader-content.markdown-body hr {
+    display: none !important;
+}
+
+/* ── Images ───────────────────────────────────────────────── */
+#reader-content.markdown-body img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 1rem 0;
+    border: 1px solid #1e1e3a;
+}
+
+/* ── Keyboard / abbr ──────────────────────────────────────── */
+#reader-content.markdown-body kbd {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #1a1a2e;
+    border: 1px solid #333;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8em;
+    color: #ddd;
+}
+
+
+/* ================================================================
+   2. READER VIEW — Full-page article reader (no TOC)
+   #post-reader is teleported to <body> by JS in reader mode.
+   ================================================================ */
+
+/* Disable background body scrollbar when reader is active */
+body.reader-open {
+    overflow: hidden !important;
+}
+
+/* Hide cyber HUD status and coordinate overlays while reading */
+body.reader-open .system-status,
+body.reader-open .cyber-coords,
+body.reader-open .cyber-crosshair-x,
+body.reader-open .cyber-crosshair-y {
+    display: none !important;
+}
+
+/* Full-page scrollable reader overlay */
+#post-reader {
+    position: fixed !important;
+    top: 95px !important; /* Adjusted to clear navbar height and prevent overlapping */
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 5vh !important; /* Fixed bottom margin from screen edge */
+    overflow-y: auto !important;
+    z-index: 100 !important;
+    background: transparent !important;
+    padding: 0 clamp(2rem, 5vw, 5rem) 4rem clamp(2rem, 5vw, 5rem) !important; /* Symmetrical side padding on parent overlay */
+    box-sizing: border-box !important;
+    display: none; /* Controlled by JS show/hide */
+    margin: 0 !important;
+}
+
+/* Top bar — back button, metadata, size controls in one line (sticky header matching blog width) */
+#post-reader .post-reader-top-bar {
+    position: sticky !important;
+    top: 0.75rem !important; /* Floating sticky gap inside scroll container */
+    z-index: 100 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+    margin: 0.75rem 0 1.25rem 0 !important; /* Spaced from top and bottom content, fits container width exactly */
+    padding: 0.6rem 1.5rem !important; /* Compact vertical and horizontal padding */
+    background: rgba(18, 18, 24, 0.85) !important; /* Semi-transparent for glassmorphism */
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: none !important; /* Removed border outline */
+    border-radius: 8px !important; /* Curved corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Hidden state for top bar */
+#post-reader .post-reader-top-bar.hidden {
+    background: transparent !important;
+    box-shadow: none !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    pointer-events: none !important;
+}
+#post-reader .post-reader-top-bar.hidden > *:not(#toggle-bar-btn) {
+    display: none !important;
+}
+
+/* Floating Toggle Button for Top Bar */
+#toggle-bar-btn {
+    position: fixed !important;
+    top: 5.5rem !important; /* Positioned below the theme toggle button */
+    right: 24px !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: var(--theme-text, #fff) !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.5rem !important;
+    cursor: pointer !important;
+    z-index: 9999 !important;
+    transition: transform 0.3s ease, color 0.3s ease !important;
+    pointer-events: auto !important;
+    padding: 0 !important; /* Matches theme toggle button */
+    -webkit-tap-highlight-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+#toggle-bar-btn:hover, #toggle-bar-btn:focus, #toggle-bar-btn:active {
+    background: transparent !important;
+    transform: scale(1.1) !important;
+    color: var(--theme-accent, #ff4757) !important;
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Keep it black on hover in light mode */
+body.light-mode #toggle-bar-btn:hover,
+body.light-mode #toggle-bar-btn:focus,
+body.light-mode #toggle-bar-btn:active,
+body.light-mode #toggle-bar-btn:hover i,
+body.light-mode #toggle-bar-btn:focus i,
+body.light-mode #toggle-bar-btn:active i {
+    color: #000000 !important;
+    background: transparent !important;
+}
+
+/* ── Go to Top button (bottom-right corner) ─────────────── */
+#reader-go-top-btn {
+    position: fixed !important;
+    bottom: 80px !important;
+    right: 24px !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background: #000000 !important; /* Dark mode: black circle */
+    color: #ffffff !important;      /* Dark mode: white icon */
+    border: none !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    z-index: 9999 !important;
+    transition: transform 0.25s ease, opacity 0.25s ease !important;
+    opacity: 0.75 !important;
+    -webkit-tap-highlight-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4) !important;
+    outline: none !important;
+    padding: 0 !important;
+}
+
+body.reader-open #reader-go-top-btn {
+    display: flex !important;
+}
+
+#reader-go-top-btn:hover {
+    transform: scale(1.1) !important;
+    opacity: 1 !important;
+}
+
+/* Light mode: white circle, black icon */
+body.light-mode #reader-go-top-btn {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode #reader-go-top-btn:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Compact overrides for back button and size controls */
+#post-reader #back-button {
+    padding: 6px 14px !important;
+    font-size: 0.9rem !important;
+}
+
+#post-reader .blog-font-bar {
+    font-size: 0.9rem !important;
+}
+
+#post-reader .blog-font-bar .font-ctrl-btn {
+    padding: 4px 10px !important;
+    font-size: 0.85rem !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    line-height: 20px !important;
+}
+
+#post-reader .blog-font-bar .font-size-display {
+    font-size: 0.9rem !important;
+}
+
+/* Article content — centred readable column */
+#post-reader .post-reader-layout {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important; /* Inherits horizontal constraints from parent container */
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 3. Reading View Color Themes (Matte Options) */
+#post-reader.reader-dark {
+    --theme-bg: #121218;
+    --theme-text: #d8d8d8;
+    --theme-hdr-bg: #121218;
+    --theme-hdr-text: #ffffff;
+    --theme-btn-bg: rgba(255, 255, 255, 0.015);
+    --theme-btn-border: rgba(255, 255, 255, 0.04);
+    --theme-btn-text: #ffffff;
+    --theme-btn-hover-bg: rgba(255, 255, 255, 0.15);
+    --theme-btn-hover-text: #ffffff;
+    --theme-code-bg: rgba(0, 0, 0, 0.3);
+    --theme-code-text: #f8f8f2;
+    --theme-heading-color: #ffffff;
+    --theme-meta-text: #e0e0e0;
+    --theme-hr: rgba(255, 255, 255, 0.03);
+    --theme-body-text: #d0d0d0;
+    --theme-list-text: #d0d0d0;
+    --theme-strong-text: #ffffff;
+    --theme-em-text: #8be9a0;
+    --theme-bq-border: #555;
+    --theme-bq-bg: rgba(255, 255, 255, 0.03);
+    --theme-bq-text: #aaa;
+    --theme-table-head-bg: #12122a;
+    --theme-table-head-text: #ffffff;
+    --theme-table-row-alt: rgba(255, 255, 255, 0.02);
+    --theme-table-border: rgba(255, 255, 255, 0.07);
+    --theme-table-text: #d0d0d0;
+    --theme-hr-line: rgba(255, 255, 255, 0.03);
+    --theme-inline-code-bg: rgba(46, 213, 115, 0.1);
+    --theme-inline-code-text: var(--primary-color, #2ed573);
+    --theme-h1-bg: #161622;
+    --theme-h1-text: #00ff66;
+    --theme-h1-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    --theme-h2-text: #ffffff;
+    --theme-h2-border: #00ff66;
+    --theme-h3-bg: #181826;
+    --theme-h3-text: #b0b8c1;
+    --theme-h3-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    --theme-h4-text: #ff4757;
+    --theme-link-color: var(--primary-color, #2ed573);
+    --theme-link-hover-color: #ffffff;
+}
+
+#post-reader.reader-sepia {
+    --theme-bg: #f9f6ed; /* Premium warm paper */
+    --theme-text: #2d2b2a; /* High readability soft black */
+    --theme-hdr-bg: #f2ece0; /* Blended top bar background */
+    --theme-hdr-text: #5a5248;
+    --theme-btn-bg: rgba(124, 115, 101, 0.12);
+    --theme-btn-border: rgba(124, 115, 101, 0.3);
+    --theme-btn-text: #4a4540;
+    --theme-btn-hover-bg: rgba(124, 115, 101, 0.25);
+    --theme-btn-hover-text: #1a1816;
+    --theme-code-bg: #e8e0d0;
+    --theme-code-text: #2d2b2a;
+    --theme-heading-color: #2d2b2a;
+    --theme-meta-text: #6a6258;
+    --theme-hr: rgba(124, 115, 101, 0.15);
+    --theme-body-text: #2d2b2a;
+    --theme-list-text: #3a3632;
+    --theme-strong-text: #1a1816;
+    --theme-em-text: #6b4f2c;
+    --theme-bq-border: #c4b49a;
+    --theme-bq-bg: rgba(124, 115, 101, 0.07);
+    --theme-bq-text: #5a5248;
+    --theme-table-head-bg: #e0d8c8;
+    --theme-table-head-text: #2d2b2a;
+    --theme-table-row-alt: rgba(124, 115, 101, 0.04);
+    --theme-table-border: rgba(124, 115, 101, 0.18);
+    --theme-table-text: #2d2b2a;
+    --theme-hr-line: rgba(124, 115, 101, 0.2);
+    --theme-inline-code-bg: rgba(139, 90, 43, 0.08);
+    --theme-inline-code-text: #7a4f2b;
+    --theme-h1-bg: #ece5d8;
+    --theme-h1-text: #2d2b2a;
+    --theme-h1-shadow: 0 8px 20px rgba(124, 115, 101, 0.08);
+    --theme-h2-text: #2d2b2a;
+    --theme-h2-border: #7c7365;
+    --theme-h3-bg: #ece5d8;
+    --theme-h3-text: #2d2b2a;
+    --theme-h3-shadow: 0 4px 10px rgba(124, 115, 101, 0.05);
+    --theme-h4-text: #7c7365;
+    --theme-link-color: #b87333;
+    --theme-link-hover-color: #3d2314;
+}
+
+#post-reader.reader-light {
+    --theme-bg: #ffffff;
+    --theme-text: #1a1a1a;
+    --theme-hdr-bg: #f8f9fa;
+    --theme-hdr-text: #333333;
+    --theme-btn-bg: rgba(0, 0, 0, 0.05);
+    --theme-btn-border: rgba(0, 0, 0, 0.1);
+    --theme-btn-text: #333333;
+    --theme-btn-hover-bg: rgba(0, 0, 0, 0.1);
+    --theme-btn-hover-text: #000000;
+    --theme-code-bg: #f0f0f0;
+    --theme-code-text: #c7254e;
+    --theme-heading-color: #111111;
+    --theme-meta-text: #555555;
+    --theme-hr: rgba(0, 0, 0, 0.1);
+    --theme-body-text: #333333;
+    --theme-list-text: #333333;
+    --theme-strong-text: #000000;
+    --theme-em-text: #2563eb;
+    --theme-bq-border: #3b82f6;
+    --theme-bq-bg: rgba(0, 0, 0, 0.02);
+    --theme-bq-text: #444444;
+    --theme-table-head-bg: #f1f5f9;
+    --theme-table-head-text: #0f172a;
+    --theme-table-row-alt: rgba(0, 0, 0, 0.02);
+    --theme-table-border: rgba(0, 0, 0, 0.1);
+    --theme-table-text: #333333;
+    --theme-hr-line: rgba(0, 0, 0, 0.1);
+    --theme-inline-code-bg: transparent;
+    --theme-inline-code-text: #2563eb;
+    --theme-h1-bg: #f8fafc;
+    --theme-h1-text: #111111;
+    --theme-h1-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --theme-h2-bg: #f1f5f9;
+    --theme-h2-text: #111111;
+    --theme-h2-border: #3b82f6;
+    --theme-h3-bg: #f8fafc;
+    --theme-h3-text: #444444;
+    --theme-h3-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --theme-h4-text: #d97706;
+    --theme-link-color: #2563eb;
+    --theme-link-hover-color: #1d4ed8;
+}
+
+
+
+
+
+
+
+#post-reader.reader-slate {
+    --theme-bg: #1e2530;
+    --theme-text: #cbd5e1;
+    --theme-hdr-bg: #1e2530;
+    --theme-hdr-text: #94a3b8;
+    --theme-btn-bg: rgba(148, 163, 184, 0.08);
+    --theme-btn-border: rgba(148, 163, 184, 0.18);
+    --theme-btn-text: #cbd5e1;
+    --theme-btn-hover-bg: rgba(148, 163, 184, 0.18);
+    --theme-btn-hover-text: #ffffff;
+    --theme-code-bg: #151a22;
+    --theme-code-text: #e2e8f0;
+    --theme-heading-color: #ffffff;
+    --theme-meta-text: #94a3b8;
+    --theme-hr: rgba(148, 163, 184, 0.15);
+    --theme-body-text: #cbd5e1;
+    --theme-list-text: #cbd5e1;
+    --theme-strong-text: #ffffff;
+    --theme-em-text: #93c5fd;
+    --theme-bq-border: #475569;
+    --theme-bq-bg: rgba(148, 163, 184, 0.06);
+    --theme-bq-text: #94a3b8;
+    --theme-table-head-bg: #232c39;
+    --theme-table-head-text: #e2e8f0;
+    --theme-table-row-alt: rgba(148, 163, 184, 0.04);
+    --theme-table-border: rgba(148, 163, 184, 0.12);
+    --theme-table-text: #cbd5e1;
+    --theme-hr-line: rgba(148, 163, 184, 0.15);
+    --theme-inline-code-bg: rgba(0, 210, 255, 0.08);
+    --theme-inline-code-text: #00d2ff;
+    --theme-h1-bg: #28313e;
+    --theme-h1-text: #00d2ff;
+    --theme-h1-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    --theme-h2-text: #ffffff;
+    --theme-h2-border: #00d2ff;
+    --theme-h3-bg: #232c37;
+    --theme-h3-text: #cbd5e1;
+    --theme-h3-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    --theme-h4-text: #00d2ff;
+    --theme-link-color: #00d2ff;
+    --theme-link-hover-color: #ffffff;
+}
+
+#post-reader.reader-forest {
+    --theme-bg: #1b221e;
+    --theme-text: #ccd4cf;
+    --theme-hdr-bg: #1b221e;
+    --theme-hdr-text: #87998e;
+    --theme-btn-bg: rgba(135, 153, 142, 0.08);
+    --theme-btn-border: rgba(135, 153, 142, 0.18);
+    --theme-btn-text: #ccd4cf;
+    --theme-btn-hover-bg: rgba(135, 153, 142, 0.18);
+    --theme-btn-hover-text: #ffffff;
+    --theme-code-bg: #121815;
+    --theme-code-text: #d2dbd6;
+    --theme-heading-color: #ffffff;
+    --theme-meta-text: #87998e;
+    --theme-hr: rgba(135, 153, 142, 0.15);
+    --theme-body-text: #ccd4cf;
+    --theme-list-text: #ccd4cf;
+    --theme-strong-text: #ffffff;
+    --theme-em-text: #86efac;
+    --theme-bq-border: #3d5244;
+    --theme-bq-bg: rgba(135, 153, 142, 0.07);
+    --theme-bq-text: #9db5a8;
+    --theme-table-head-bg: #1f2b24;
+    --theme-table-head-text: #e0ebe4;
+    --theme-table-row-alt: rgba(135, 153, 142, 0.04);
+    --theme-table-border: rgba(135, 153, 142, 0.15);
+    --theme-table-text: #ccd4cf;
+    --theme-hr-line: rgba(135, 153, 142, 0.15);
+    --theme-inline-code-bg: rgba(98, 233, 185, 0.08);
+    --theme-inline-code-text: #62e9b9;
+    --theme-h1-bg: #242f29;
+    --theme-h1-text: #62e9b9;
+    --theme-h1-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    --theme-h2-text: #ffffff;
+    --theme-h2-border: #62e9b9;
+    --theme-h3-bg: #202a24;
+    --theme-h3-text: #ccd4cf;
+    --theme-h3-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    --theme-h4-text: #62e9b9;
+    --theme-link-color: #62e9b9;
+    --theme-link-hover-color: #ffffff;
+}
+
+/* Theme variable overrides across UI elements */
+#post-reader[class*="reader-"] #reader-content {
+    background: var(--theme-bg) !important;
+    color: var(--theme-text) !important;
+    transition: background 0.3s ease, color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .post-reader-top-bar {
+    background: var(--theme-hdr-bg) !important;
+    color: var(--theme-hdr-text) !important;
+    transition: background 0.3s ease, color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] #back-button {
+    background: var(--theme-btn-bg) !important;
+    border: var(--theme-btn-border) !important;
+    color: var(--theme-btn-text) !important;
+}
+
+#post-reader[class*="reader-"] #back-button:hover {
+    background: var(--theme-btn-hover-bg) !important;
+    color: var(--theme-btn-hover-text) !important;
+}
+
+#post-reader[class*="reader-"] .blog-font-bar .font-bar-controls {
+    background: transparent !important;
+    border: none !important;
+}
+
+#post-reader[class*="reader-"] .blog-font-bar .font-ctrl-btn {
+    background: transparent !important;
+    border: none !important;
+    color: var(--theme-btn-text) !important;
+}
+
+#post-reader[class*="reader-"] .blog-font-bar .font-bar-left,
+#post-reader[class*="reader-"] .blog-font-bar .font-bar-left span,
+#post-reader[class*="reader-"] .blog-font-bar .font-bar-left i {
+    color: var(--theme-hdr-text) !important;
+}
+
+#post-reader[class*="reader-"] .blog-font-bar .font-ctrl-btn:hover,
+#post-reader[class*="reader-"] .blog-font-bar .font-ctrl-btn.active {
+    background: var(--theme-btn-hover-bg) !important;
+    color: var(--theme-btn-hover-text) !important;
+}
+
+#post-reader[class*="reader-"] .blog-font-bar .font-size-display {
+    color: var(--theme-hdr-text) !important;
+    background: transparent !important;
+}
+
+#post-reader[class*="reader-"] .blog-font-bar .font-size-display:hover {
+    background: var(--theme-btn-hover-bg) !important;
+    color: var(--theme-btn-hover-text) !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body pre {
+    background: var(--theme-code-bg) !important;
+    border: var(--theme-btn-border) !important;
+    transition: background 0.3s ease, border-color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body pre code {
+    color: var(--theme-code-text) !important;
+    transition: color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .intense-meta-badge {
+    color: var(--theme-meta-text) !important;
+}
+
+#post-reader[class*="reader-"] .intense-meta-badge .meta-category {
+    color: var(--theme-heading-color) !important;
+}
+
+/* ── Per-theme body text, lists, emphasis, blockquotes, tables ──────────── */
+
+#post-reader[class*="reader-"] .markdown-body p {
+    color: var(--theme-body-text) !important;
+    transition: color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body ul li,
+#post-reader[class*="reader-"] .markdown-body ol li {
+    color: var(--theme-list-text) !important;
+    transition: color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body strong {
+    color: var(--theme-strong-text) !important;
+    transition: color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body em {
+    color: var(--theme-em-text) !important;
+    transition: color 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body blockquote {
+    border-left-color: var(--theme-bq-border) !important;
+    background: var(--theme-bq-bg) !important;
+    color: var(--theme-bq-text) !important;
+    transition: all 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body blockquote p {
+    color: var(--theme-bq-text) !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body code {
+    background: var(--theme-inline-code-bg) !important;
+    color: var(--theme-inline-code-text) !important;
+    border: none !important;
+    transition: all 0.3s ease !important;
+}
+
+/* ── Critical: pre code must NEVER get the inline code pill styling ── */
+/* This must come AFTER the inline code rule above to win the specificity race */
+#post-reader[class*="reader-"] .markdown-body pre code,
+#reader-content.markdown-body pre code {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: inherit !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+/* Table theming */
+#post-reader[class*="reader-"] .markdown-body thead tr {
+    background: var(--theme-table-head-bg) !important;
+    color: var(--theme-table-head-text) !important;
+    transition: all 0.3s ease !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body thead th {
+    color: var(--theme-table-head-text) !important;
+    border-bottom-color: var(--theme-table-border) !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body tbody tr {
+    background: transparent !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body tbody tr:nth-child(even) {
+    background: var(--theme-table-row-alt) !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body td {
+    color: var(--theme-table-text) !important;
+    border-bottom-color: var(--theme-table-border) !important;
+}
+
+#post-reader[class*="reader-"] .markdown-body hr {
+    border-color: var(--theme-hr-line) !important;
+    transition: border-color 0.3s ease !important;
+}
+
+/* ── Per-theme heading overrides (specific h1/h2/h3/h4 colors) ─────────── */
+/* Note: h1, h2, h3, h4 already use --theme-h1/h2/h3/h4-* vars from the base rules.
+   This block only sets h5/h6 and ensures content color matches theme text */
+#post-reader.reader-dark .markdown-body h5,
+#post-reader.reader-sepia .markdown-body h5,
+#post-reader.reader-slate .markdown-body h5,
+#post-reader.reader-forest .markdown-body h5,
+#post-reader[class*="reader-"] .markdown-body h6 {
+    color: var(--theme-meta-text) !important;
+    transition: color 0.3s ease !important;
+}
+
+/* Theme controls pill selector styles with light border outline */
+.theme-pill-btn {
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important; /* Visual boundary border */
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+}
+
+.theme-pill-btn:hover {
+    transform: scale(1.15) !important;
+}
+
+.theme-pill-btn.active {
+    transform: scale(1.15) !important;
+    border-color: var(--primary-color) !important; /* Neon green active indicator border */
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.4) !important;
+}
+
+.theme-controls {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important; /* Increased gap */
+}
+
+.theme-bar-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.font-bar-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+#post-reader .blog-font-bar {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 1.5rem !important;
+}
+
+/* Full page width expansion for post reader */
+.pinned-section-wrapper.reader-active {
+    gap: 0 !important;
+}
+
+.pinned-section-wrapper.reader-active .pinned-heading {
+    display: none !important;
+}
+
+.pinned-section-wrapper.reader-active .section-content {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+}
+
+
+/* Ensure content-visibility is disabled for sticky TOC containment */
+.section.games-page {
+    content-visibility: visible !important;
+}
+
+/* Ambient Focus Blur for reading view */
+body.reader-open #particle-canvas {
+    opacity: 0.05 !important;
+    filter: blur(2px);
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+body.reader-open .background-glow {
+    opacity: 0.12 !important;
+    filter: blur(25px);
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+body.reader-open .cyber-grid,
+body.reader-open .grid-line {
+    opacity: 0.05 !important;
+    filter: blur(2px);
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+/* ── Theme pill accent dot ─────────────────────────────────── */
+/* Small inner circle showing each theme's accent colour */
+.theme-pill-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+
+.theme-dot-accent {
+    display: block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    opacity: 0.9 !important;
+    flex-shrink: 0 !important;
+    pointer-events: none !important;
+}
+
+/* ── Sepia: font-bar buttons must be legible on cream bg ───── */
+#post-reader.reader-sepia .blog-font-bar .font-ctrl-btn {
+    color: var(--theme-btn-text, #4a4540) !important;
+    background: var(--theme-btn-bg, rgba(124, 115, 101, 0.12)) !important;
+    border: 1px solid var(--theme-btn-border, rgba(124, 115, 101, 0.3)) !important;
+}
+
+#post-reader.reader-sepia .blog-font-bar .font-ctrl-btn:hover {
+    background: var(--theme-btn-hover-bg, rgba(124, 115, 101, 0.25)) !important;
+    color: var(--theme-btn-hover-text, #1a1816) !important;
+}
+
+/* Override the global white-on-hover for font buttons inside sepia reader */
+#post-reader.reader-sepia #font-dec-btn:hover,
+#post-reader.reader-sepia #font-inc-btn:hover {
+    background: rgba(124, 115, 101, 0.3) !important;
+    background-color: rgba(124, 115, 101, 0.3) !important;
+    color: #1a1816 !important;
+}
+
+/* ── Sepia terminal / code block override ─────────────────── */
+/* Make the terminal pre block warmer and visible on cream background */
+#post-reader.reader-sepia .markdown-body pre {
+    background: #e4dcd0 !important;
+    border: 1px solid rgba(124, 115, 101, 0.2) !important;
+    box-shadow: 0 2px 12px rgba(124, 115, 101, 0.12) !important;
+}
+
+#post-reader.reader-sepia .markdown-body pre code {
+    color: #2d2b2a !important;
+    background: transparent !important;
+}
+
+/* ── Sepia list bullet / counter colours ──────────────────── */
+#post-reader.reader-sepia .markdown-body ul li::before {
+    color: #b87333 !important;
+}
+#post-reader.reader-sepia .markdown-body ol li::before {
+    color: #b87333 !important;
+}
+
+/* ══ Sepia theme: full font-bar / top-bar visibility fixes ══ */
+
+/* The dark pill container wrapping A−, size, A+ */
+#post-reader.reader-sepia .font-bar-controls {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Size percentage display "200%" */
+#post-reader.reader-sepia .blog-font-bar .font-size-display,
+#post-reader.reader-sepia #font-size-display {
+    color: #3a3632 !important;
+    background: transparent !important;
+}
+
+/* "Size" label + icon */
+#post-reader.reader-sepia .blog-font-bar .font-bar-left,
+#post-reader.reader-sepia .blog-font-bar .font-bar-left span,
+#post-reader.reader-sepia .blog-font-bar .font-bar-left i {
+    color: #5a5248 !important;
+}
+
+/* "Theme" label + palette icon */
+#post-reader.reader-sepia .blog-font-bar .theme-bar-section .font-bar-left,
+#post-reader.reader-sepia .blog-font-bar .theme-bar-section .font-bar-left span,
+#post-reader.reader-sepia .blog-font-bar .theme-bar-section .font-bar-left i {
+    color: #5a5248 !important;
+}
+
+/* A- and A+ buttons — warm visible brown-grey */
+#post-reader.reader-sepia .blog-font-bar .font-ctrl-btn {
+    color: #3a3632 !important;
+    background: rgba(124, 115, 101, 0.15) !important;
+    border: 1px solid rgba(124, 115, 101, 0.3) !important;
+    box-shadow: none !important;
+}
+
+/* A- and A+ hover state — clearly darker on cream */
+#post-reader.reader-sepia .blog-font-bar .font-ctrl-btn:hover,
+#post-reader.reader-sepia #font-dec-btn:hover,
+#post-reader.reader-sepia #font-inc-btn:hover {
+    background: rgba(124, 115, 101, 0.32) !important;
+    background-color: rgba(124, 115, 101, 0.32) !important;
+    color: #1a1816 !important;
+    border-color: rgba(124, 115, 101, 0.5) !important;
+    box-shadow: none !important;
+}
+
+/* Disabled A- or A+ on sepia */
+#post-reader.reader-sepia .blog-font-bar .font-ctrl-btn:disabled {
+    color: rgba(60, 54, 50, 0.3) !important;
+}
+
+/* Meta badge text on sepia top bar */
+#post-reader.reader-sepia .intense-meta-badge,
+#post-reader.reader-sepia .intense-meta-badge span,
+#post-reader.reader-sepia .intense-meta-badge i {
+    color: #6a6258 !important;
+}
+#post-reader.reader-sepia .intense-meta-badge .meta-category {
+    color: #3a3632 !important;
+    font-weight: 600 !important;
+}
+
+/* Floating Theme Toggle Button */
+.theme-toggle-btn {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(18, 24, 21, 0.85); /* Matte carbon */
+    border: none;
+    color: var(--secondary-color, #00d4ff);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1) translateY(-2px);
+    border-color: var(--secondary-color, #00d4ff);
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+/* Light Mode Overrides */
+body.light-mode {
+    --bg-color: #f8fafc !important; /* light slate background */
+    --text-color: #0f172a !important; /* dark slate text */
+    --primary-color: #0f172a !important; /* indigo */
+    --secondary-color: #0ea5e9 !important; /* cyan */
+    --glass-bg: rgba(255, 255, 255, 0.8) !important;
+    --glass-border: rgba(15, 23, 42, 0.12) !important;
+    --card-hover: rgba(15, 23, 42, 0.04) !important;
+    color-scheme: light;
+}
+
+body.light-mode .theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(15, 23, 42, 0.15);
+    color: #0f172a;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+}
+
+body.light-mode .theme-toggle-btn:hover {
+    box-shadow: 0 0 15px rgba(15, 23, 42, 0.3);
+    border-color: #0f172a;
+}
+
+/* Light Mode overrides for grids & elements */
+body.light-mode .navbar {
+    background: rgba(248, 250, 252, 0.5) !important;
+    border: none !important;
+}
+
+body.light-mode .nav-links a {
+    background: rgba(15, 23, 42, 0.015) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    color: #475569 !important;
+    border: none !important;
+    transition: all 0.25s ease !important;
+}
+
+body.light-mode .nav-links a:hover {
+    background: rgba(15, 23, 42, 0.05) !important;
+    color: #0f172a !important;
+    border: none !important;
+}
+
+body.light-mode .nav-links a.active {
+    background: rgba(15, 23, 42, 0.07) !important;
+    color: #0f172a !important;
+    border: none !important;
+}
+
+body.light-mode .glass {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: none !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-mode .logo {
+    color: #0f172a !important;
+}
+
+body.light-mode .logo-dot {
+    color: #0f172a !important;
+}
+
+body.light-mode p, 
+body.light-mode span, 
+body.light-mode h1, 
+body.light-mode h2, 
+body.light-mode h3, 
+body.light-mode h4, 
+body.light-mode h5, 
+body.light-mode h6,
+body.light-mode .greeting,
+body.light-mode .hero-text,
+body.light-mode .nav-links a,
+body.light-mode .logo,
+body.light-mode .welcome-text {
+    color: #0f172a !important;
+}
+
+body.light-mode .subtitle {
+    color: #475569 !important;
+}
+
+body.light-mode .highlight {
+    color: #0f172a !important;
+}
+
+body.light-mode footer {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+
+body.light-mode footer p {
+    color: #475569 !important;
+}
+
+body.light-mode footer a,
+body.light-mode footer i,
+body.light-mode footer svg {
+    color: #000000 !important;
+    fill: #000000 !important;
+}
+
+body.light-mode footer a:hover,
+body.light-mode footer i:hover {
+    color: #000000 !important;
+}
+
+/* Remove white square background/blur from footer social icon links in light mode */
+html body.light-mode .footer-socials a,
+body.light-mode .footer-socials a {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.light-mode .footer-socials a i {
+    color: #000000 !important;
+}
+
+body.light-mode .footer-socials a:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    transform: translateY(-3px);
+}
+
+body.light-mode .footer-socials a:hover i {
+    color: #000000 !important;
+}
+
+
+body.light-mode .blog-card {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-mode .blog-meta {
+    color: #475569 !important;
+}
+
+body.light-mode .blog-date, 
+body.light-mode .blog-category {
+    color: #475569 !important;
+}
+
+body.light-mode .background-glow {
+    background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.06), transparent 70%) !important;
+}
+
+/* Light Mode overrides for tags, buttons, tab buttons, timeline cards, etc. */
+body.light-mode button:not(.theme-toggle-btn):not(.hamburger),
+body.light-mode .btn,
+body.light-mode .tab-btn,
+body.light-mode .skill-tag,
+body.light-mode .exec-tag,
+body.light-mode .tag,
+body.light-mode .category-list li,
+body.light-mode .cert-link,
+body.light-mode .read-more,
+body.light-mode .play-btn,
+body.light-mode .contact-btn {
+    background: rgba(15, 23, 42, 0.08) !important;
+    border: none !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-mode button:not(.theme-toggle-btn):not(.hamburger) i,
+body.light-mode .btn i,
+body.light-mode .contact-btn i {
+    color: #0f172a !important;
+}
+
+body.light-mode button:not(.theme-toggle-btn):not(.hamburger):hover,
+body.light-mode .btn:hover,
+body.light-mode .tab-btn:hover,
+body.light-mode .skill-tag:hover,
+body.light-mode .exec-tag:hover,
+body.light-mode .tag:hover,
+body.light-mode .category-list li:hover,
+body.light-mode .cert-link:hover,
+body.light-mode .read-more:hover,
+body.light-mode .play-btn:hover,
+body.light-mode .contact-btn:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.light-mode button:not(.theme-toggle-btn):not(.hamburger):hover i,
+body.light-mode .btn:hover i,
+body.light-mode .contact-btn:hover i {
+    color: #ffffff !important;
+}
+
+/* Universal hover color for links in Light Mode */
+body.light-mode a:hover,
+body.light-mode .nav-links a:hover,
+body.light-mode .nav-links a.active,
+body.light-mode .project-links a:hover {
+    color: #000000 !important;
+}
+
+/* Specific button styles (primary and active states) */
+body.light-mode .tab-btn.active,
+body.light-mode .category-list li.active {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+
+/* Make .btn.primary match .btn.secondary — same glassmorphic pill in light mode */
+body.light-mode .btn.primary,
+body.light-mode a.btn.primary {
+    background: rgba(15, 23, 42, 0.08) !important;
+    background-color: rgba(15, 23, 42, 0.08) !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Cards backdrops in Light Mode */
+body.light-mode .game-card,
+body.light-mode .certificate-card,
+body.light-mode .blog-card,
+body.light-mode .article-card,
+body.light-mode .project-card,
+body.light-mode .about-card,
+body.light-mode .timeline-content,
+body.light-mode .card,
+body.light-mode .resume-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: none !important;
+    border-bottom: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Specific hover backdrops for all cards to prevent them turning black */
+body.light-mode .glass:hover,
+body.light-mode .exec-card:hover,
+body.light-mode .project-card:hover,
+body.light-mode .about-card:hover,
+body.light-mode .timeline-content:hover,
+body.light-mode .card:hover,
+body.light-mode .cert-card:hover,
+body.light-mode .certificate-card:hover,
+body.light-mode .game-card:hover,
+body.light-mode .article-card:hover,
+body.light-mode .modal-content:hover,
+body.light-mode .dsa-container:hover,
+body.light-mode .ide-hero-card:hover,
+body.light-mode .terminal-card:hover,
+body.light-mode .resume-card:hover,
+body.light-mode .contact-container:hover {
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 16px 42px rgba(15, 23, 42, 0.12) !important;
+    border-color: transparent !important;
+}
+
+/* High-specificity Form Input & Fields styling in Light Mode */
+html body.light-mode input[type="text"],
+html body.light-mode input[type="email"],
+html body.light-mode input[type="password"],
+html body.light-mode input:not([type="submit"]):not([type="button"]),
+html body.light-mode #name,
+html body.light-mode #email,
+html body.light-mode #message,
+html body.light-mode textarea,
+html body.light-mode select,
+html body.light-mode .chat-input-bar {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(15, 23, 42, 0.18) !important;
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.02) !important;
+}
+
+html body.light-mode input::placeholder,
+html body.light-mode #name::placeholder,
+html body.light-mode #email::placeholder,
+html body.light-mode #message::placeholder,
+html body.light-mode textarea::placeholder {
+    color: #64748b !important;
+}
+
+html body.light-mode input:focus,
+html body.light-mode #name:focus,
+html body.light-mode #email:focus,
+html body.light-mode #message:focus,
+html body.light-mode textarea:focus,
+html body.light-mode .chat-input-bar:focus-within {
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Make inner chat textarea borderless and transparent to avoid double box visual */
+html body.light-mode .chat-input-bar textarea,
+html body.light-mode .chat-input-bar #message,
+html body.light-mode .chat-input-bar textarea:focus,
+html body.light-mode .chat-input-bar #message:focus {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Chat Send Button Plane Icon */
+html body.light-mode .chat-input-bar button i,
+html body.light-mode .chat-input-bar button svg {
+    color: #0f172a !important;
+}
+html body.light-mode .chat-input-bar button:hover i,
+html body.light-mode .chat-input-bar button:hover svg {
+    color: #ffffff !important;
+}
+
+/* Force dark text color for all contents and headings inside any card block */
+body.light-mode .game-card h1, body.light-mode .game-card h2, body.light-mode .game-card h3, body.light-mode .game-card h4, body.light-mode .game-card p, body.light-mode .game-card span, body.light-mode .game-card i,
+body.light-mode .certificate-card h1, body.light-mode .certificate-card h2, body.light-mode .certificate-card h3, body.light-mode .certificate-card p, body.light-mode .certificate-card span, body.light-mode .certificate-card i,
+body.light-mode .project-card h1, body.light-mode .project-card h2, body.light-mode .project-card h3, body.light-mode .project-card p, body.light-mode .project-card span, body.light-mode .project-card i,
+body.light-mode .about-card h1, body.light-mode .about-card h2, body.light-mode .about-card h3, body.light-mode .about-card p, body.light-mode .about-card span, body.light-mode .about-card i,
+body.light-mode .timeline-content h1, body.light-mode .timeline-content h2, body.light-mode .timeline-content h3, body.light-mode .timeline-content h4, body.light-mode .timeline-content p, body.light-mode .timeline-content span, body.light-mode .timeline-content i,
+body.light-mode .resume-card h1, body.light-mode .resume-card h2, body.light-mode .resume-card h3, body.light-mode .resume-card p, body.light-mode .resume-card span, body.light-mode .resume-card i,
+body.light-mode .card h1, body.light-mode .card h2, body.light-mode .card h3, body.light-mode .card p, body.light-mode .card span, body.light-mode .card i {
+    color: #0f172a !important;
+}
+
+body.light-mode .timeline-content h3,
+body.light-mode .timeline-content h4,
+body.light-mode .timeline-content p,
+body.light-mode .project-card h3,
+body.light-mode .project-card p,
+body.light-mode .about-card h3,
+body.light-mode .about-card p,
+body.light-mode .card h3,
+body.light-mode .card p {
+    color: #0f172a !important;
+}
+
+/* Premium Cinematic Theme Toggle Button & SVG Styles */
+.theme-toggle-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(22, 22, 26, 0.5) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 10000;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, border-color 0.3s;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.light-mode .theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15) !important;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.08);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle-svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: #ffffff;
+    overflow: visible !important;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s;
+}
+
+body.light-mode .theme-toggle-svg {
+    color: #000000;
+}
+
+/* Moon crescent body and cutter */
+.theme-toggle-svg .sun-body {
+    fill: #ffffff;
+    stroke: #ffffff;
+    transition: fill 0.6s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.light-mode .theme-toggle-svg .sun-body {
+    fill: #000000 !important;
+    stroke: #000000 !important;
+}
+
+.theme-toggle-svg .moon-cutter {
+    transition: cx 0.6s cubic-bezier(0.16, 1, 0.3, 1), cy 0.6s cubic-bezier(0.16, 1, 0.3, 1), r 0.6s;
+    cx: 17;
+    cy: 7;
+    r: 6;
+}
+
+body.light-mode .theme-toggle-svg .moon-cutter {
+    cx: 24;
+    cy: 0;
+    r: 0;
+}
+
+/* Rays transition */
+.theme-toggle-svg .sun-rays {
+    stroke: #fbbf24;
+    stroke-width: 2;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    transform: scale(0.5) rotate(45deg);
+    transform-origin: center;
+}
+
+body.light-mode .theme-toggle-svg .sun-rays {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    stroke: #000000 !important;
+}
+
+/* Golden corona for eclipse */
+.theme-toggle-svg .sun-corona {
+    fill: none;
+    stroke: #fbbf24;
+    stroke-width: 1.5;
+    opacity: 0;
+    transform: scale(0.8);
+    transform-origin: center;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.8));
+}
+
+/* Animating eclipse states */
+.theme-toggle-btn.animating .theme-toggle-svg {
+    transform: rotate(220deg) scale(0.95);
+}
+
+.theme-toggle-btn.animating .moon-cutter {
+    cx: 12.5;
+    cy: 11.5;
+    r: 5.8;
+}
+
+.theme-toggle-btn.animating .sun-corona {
+    opacity: 0.9;
+    transform: scale(1.25);
+}
+
+/* Floating shimmer particles during transition */
+.theme-shimmer-particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fbbf24 30%, rgba(251, 191, 36, 0.2) 100%);
+    pointer-events: none;
+    z-index: 10001;
+    box-shadow: 0 0 8px #fbbf24;
+    animation: shimmer-fade-out 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shimmer-fade-out {
+    0% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Apple inspired View Transition Circular Reveal */
+::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+    animation: reveal-circle-transition 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    mix-blend-mode: normal;
+}
+
+@keyframes reveal-circle-transition {
+    from {
+        clip-path: circle(0px at var(--click-x, 90%) var(--click-y, 10%));
+    }
+    to {
+        clip-path: circle(var(--click-radius, 150%) at var(--click-x, 90%) var(--click-y, 10%));
+    }
+}
+
+/* Light Mode: Change neon trace border color to black — keep hidden by default, show on hover */
+body.light-mode .glass::after,
+body.light-mode .card::after,
+body.light-mode .exec-card::after,
+body.light-mode .project-card::after,
+body.light-mode .certificate-card::after,
+body.light-mode .cert-card::after,
+body.light-mode .game-card::after,
+body.light-mode .article-card::after,
+body.light-mode .resume-card::after,
+body.light-mode .about-card::after,
+body.light-mode .terminal-card::after,
+body.light-mode .ide-hero-card::after,
+body.light-mode .contact-container::after,
+body.light-mode .modal-content::after,
+body.light-mode .dsa-container::after,
+body.light-mode #ide-hero-sandbox::after,
+body.light-mode #quake-terminal::after,
+body.light-mode .neon-trace {
+    border-color: #000000 !important;
+    border-style: dashed !important;
+    opacity: 0;
+    display: block !important;
+}
+
+/* Activate black trace on hover in Light Mode */
+body.light-mode .glass:hover::after,
+body.light-mode .card:hover::after,
+body.light-mode .exec-card:hover::after,
+body.light-mode .project-card:hover::after,
+body.light-mode .certificate-card:hover::after,
+body.light-mode .cert-card:hover::after,
+body.light-mode .game-card:hover::after,
+body.light-mode .article-card:hover::after,
+body.light-mode .resume-card:hover::after,
+body.light-mode .about-card:hover::after,
+body.light-mode .terminal-card:hover::after,
+body.light-mode .ide-hero-card:hover::after,
+body.light-mode .contact-container:hover::after,
+body.light-mode .modal-content:hover::after,
+body.light-mode .dsa-container:hover::after {
+    border-color: #000000 !important;
+    border-style: dashed !important;
+    opacity: 1 !important;
+}
+
+/* Light Mode overrides for title lines, pinned section borders, and timeline rails */
+body.light-mode .section-title::after,
+body.light-mode .pinned-heading .section-title::after {
+    background: #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .timeline::before,
+body.light-mode #experience .timeline::before,
+body.light-mode .timeline::after,
+body.light-mode #experience .timeline::after {
+    background: #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .timeline-dot,
+body.light-mode .timeline-dot-connector,
+body.light-mode #experience .timeline-dot-connector,
+body.light-mode .timeline-dot-connector::after,
+body.light-mode #experience .timeline-dot-connector::after {
+    background: #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #experience .timeline-item:hover .timeline-dot-connector,
+body.light-mode #experience .timeline-item:hover .timeline-dot,
+body.light-mode .timeline-item:hover .timeline-dot-connector,
+body.light-mode .timeline-item:hover .timeline-dot {
+    background: #000000 !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Insane specificity Light Mode button visibility and hover overrides */
+html body.light-mode .btn,
+html body.light-mode button:not(.theme-toggle-btn):not(.hamburger),
+html body.light-mode .btn.btn.btn.btn.btn,
+html body.light-mode .btn.primary.primary.primary.primary,
+html body.light-mode .btn.secondary.secondary.secondary.secondary,
+html body.light-mode button.btn.btn.btn.btn.btn,
+html body.light-mode a.btn.btn.btn.btn.btn,
+html body.light-mode .cta-buttons .btn.btn.btn.btn,
+html body.light-mode .cta-buttons a.btn.btn.btn,
+html body.light-mode .cta-buttons button.btn.btn.btn,
+html body.light-mode .tab-btn.tab-btn.tab-btn,
+html body.light-mode .contact-btn.contact-btn.contact-btn,
+html body.light-mode .submit-btn.submit-btn.submit-btn,
+html body.light-mode .play-btn.play-btn.play-btn,
+html body.light-mode .read-more.read-more.read-more,
+html body.light-mode .cert-link.cert-link.cert-link,
+html body.light-mode #hero-cli-trigger,
+html body.light-mode #back-button {
+    background: rgba(15, 23, 42, 0.08) !important;
+    background-color: rgba(15, 23, 42, 0.08) !important;
+    border: none !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05) !important;
+    text-shadow: none !important;
+}
+
+html body.light-mode .btn i,
+html body.light-mode button:not(.theme-toggle-btn):not(.hamburger) i,
+html body.light-mode .contact-btn i,
+html body.light-mode .play-btn i,
+html body.light-mode .read-more i,
+html body.light-mode .btn.active-tool i,
+html body.light-mode .btn.active-tool svg,
+html body.light-mode .active-tool i,
+html body.light-mode .active-tool svg,
+html body.light-mode .cert-link i {
+    color: #0f172a !important;
+    fill: #0f172a !important;
+}
+
+html body.light-mode .btn.btn.btn.btn.btn:hover,
+html body.light-mode .btn.primary.primary.primary.primary:hover,
+html body.light-mode .btn.secondary.secondary.secondary.secondary:hover,
+html body.light-mode button.btn.btn.btn.btn.btn:hover,
+html body.light-mode a.btn.btn.btn.btn.btn:hover,
+html body.light-mode .cta-buttons .btn.btn.btn.btn:hover,
+html body.light-mode .cta-buttons a.btn.btn.btn:hover,
+html body.light-mode .cta-buttons button.btn.btn.btn:hover,
+html body.light-mode .tab-btn.tab-btn.tab-btn.tab-btn:hover,
+html body.light-mode .contact-btn.contact-btn.contact-btn:hover,
+html body.light-mode .submit-btn.submit-btn.submit-btn:hover,
+html body.light-mode .play-btn.play-btn.play-btn:hover,
+html body.light-mode .read-more.read-more.read-more:hover,
+html body.light-mode .cert-link.cert-link.cert-link:hover,
+html body.light-mode #hero-cli-trigger:hover,
+html body.light-mode .category-list li.category-list li:hover,
+html body.light-mode .category-list li:hover,
+html body.light-mode #back-button:hover {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+html body.light-mode .btn.btn.btn.btn.btn:hover i,
+html body.light-mode .btn.btn.btn.btn.btn:hover svg,
+html body.light-mode .btn.primary.primary.primary.primary:hover i,
+html body.light-mode .btn.secondary.secondary.secondary.secondary:hover i,
+html body.light-mode button.btn.btn.btn.btn:hover i,
+html body.light-mode button.btn.btn.btn.btn:hover svg,
+html body.light-mode a.btn.btn.btn.btn:hover i,
+html body.light-mode a.btn.btn.btn.btn:hover svg,
+html body.light-mode .cta-buttons .btn.btn.btn:hover i,
+html body.light-mode .contact-btn:hover i,
+html body.light-mode .cert-link:hover i,
+html body.light-mode .cert-link:hover {
+    color: #ffffff !important;
+}
+
+/* Force AP. Logo text to have a black gradient in Light Mode */
+body.light-mode .logo,
+html body.light-mode .logo {
+    background: linear-gradient(to right, #000000, #555555) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+}
+
+body.light-mode .logo-dot,
+html body.light-mode .logo-dot {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Highly specific overrides for certificates page buttons in Light Mode */
+html body.light-mode .certificates-page .cert-link,
+html body.light-mode .certificates-page .certificate-card .cert-link,
+html body.light-mode .certificates-page .certificate-card:hover .cert-link {
+    background: rgba(15, 23, 42, 0.08) !important;
+    border: none !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05) !important;
+}
+
+html body.light-mode .certificates-page .cert-link i,
+html body.light-mode .certificates-page .certificate-card .cert-link i {
+    color: #0f172a !important;
+}
+
+html body.light-mode .certificates-page .cert-link:hover,
+html body.light-mode .certificates-page .certificate-card:hover .cert-link:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+html body.light-mode .certificates-page .cert-link:hover i,
+html body.light-mode .certificates-page .certificate-card:hover .cert-link:hover i {
+    color: #ffffff !important;
+}
+
+/* Light Mode overrides for the 9 floating tech skill bubbles next to the hero profile */
+body.light-mode .idea-bubble i {
+    color: #000000 !important;
+}
+
+body.light-mode .idea-bubble:hover i {
+    color: #64748b !important; /* turns little grey on hover */
+}
+
+/* Specific Light Mode overrides: category pills and tabs hover to solid black with white text */
+body.light-mode .category-list li:hover,
+html body.light-mode .category-list li:hover,
+body.light-mode .tab-btn:hover,
+html body.light-mode .tab-btn:hover {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Light Mode overrides for Resume drawing toolbar dock and buttons */
+body.light-mode .drawing-controls {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+}
+
+body.light-mode .drawing-controls .btn,
+body.light-mode .drawing-controls button {
+    background: rgba(15, 23, 42, 0.06) !important;
+    border: none !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-mode .drawing-controls .btn i,
+body.light-mode .drawing-controls button i {
+    color: #0f172a !important;
+}
+
+body.light-mode .drawing-controls .btn:hover,
+body.light-mode .drawing-controls button:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.light-mode .drawing-controls .btn:hover i,
+body.light-mode .drawing-controls button:hover i {
+    color: #ffffff !important;
+}
+
+body.light-mode .drawing-controls .btn.active-tool,
+body.light-mode .drawing-controls button.active-tool {
+    background: rgba(15, 23, 42, 0.08) !important;
+    color: #0f172a !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-mode .drawing-controls .btn.active-tool i,
+body.light-mode .drawing-controls button.active-tool i {
+    color: #0f172a !important;
+}
+
+/* Light Mode overrides for Premium Radar Cursor */
+body.light-mode #radar-cursor-container .radar-spotlight {
+    background: radial-gradient(circle, rgba(15, 23, 42, 0.08) 0%, transparent 70%) !important;
+}
+
+body.light-mode #radar-cursor-container .radar-caret {
+    background: #000000 !important;
+    box-shadow: 0 0 6px rgba(15, 23, 42, 0.4) !important;
+}
+
+body.light-mode #radar-cursor-container .radar-dot {
+    fill: #000000 !important;
+}
+
+body.light-mode #radar-cursor-container circle.radar-ring,
+body.light-mode #radar-cursor-container .radar-ring {
+    stroke: #000000 !important;
+    opacity: 0.65 !important;
+}
+
+body.light-mode #radar-cursor-container .radar-svg > path,
+body.light-mode #radar-cursor-container .radar-sweep path:first-child {
+    stroke: #000000 !important;
+}
+
+body.light-mode #radar-cursor-container .radar-sweep path:last-child {
+    fill: rgba(0, 0, 0, 0.15) !important;
+}
+
+body.light-mode #radar-cursor-container .radar-svg {
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.15)) !important;
+}
+
+/* Force hover state of radar cursor to red in Light Mode */
+body.light-mode #radar-cursor-container .radar-hover circle.radar-ring,
+body.light-mode #radar-cursor-container .radar-hover .radar-ring {
+    stroke: #FF3333 !important;
+    opacity: 0.85 !important;
+}
+
+body.light-mode #radar-cursor-container .radar-hover .radar-dot {
+    fill: #FF3333 !important;
+    filter: drop-shadow(0 0 4px rgba(255, 51, 51, 0.4)) !important;
+}
+
+body.light-mode #radar-cursor-container .radar-hover .radar-sweep path:first-child {
+    stroke: #FF3333 !important;
+}
+
+body.light-mode #radar-cursor-container .radar-hover .radar-sweep path:last-child {
+    fill: rgba(255, 51, 51, 0.25) !important;
+}
+
+/* Force contact button logos/icons to turn white on hover in Light Mode */
+html body.light-mode .contact-btn:hover i,
+html body.light-mode .contact-btn.contact-btn.contact-btn:hover i {
+    color: #ffffff !important;
+}
+
+/* Force timeline icons (like calendar) to turn dark slate in Light Mode */
+body.light-mode .timeline-content i,
+body.light-mode .timeline-item i {
+    color: #0f172a !important;
+}
+
+/* Force IDE Run Code button hover colors in Light Mode */
+body.light-mode .ide-run-btn:hover,
+html body.light-mode .ide-run-btn.ide-run-btn.ide-run-btn:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+body.light-mode .ide-run-btn:hover i,
+html body.light-mode .ide-run-btn.ide-run-btn.ide-run-btn:hover i {
+    color: #ffffff !important;
+}
+
+/* Light Mode overrides for the cybernetic crosshairs (green horizontal & vertical lines and text) */
+body.light-mode .cyber-crosshair-x,
+body.light-mode .cyber-crosshair-y {
+    background: rgba(0, 0, 0, 0.25) !important;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .cyber-coords {
+    color: rgba(0, 0, 0, 0.75) !important;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Overrides for Certificate Card logos/icons in Light Mode */
+body.light-mode .cert-icon-container i,
+body.light-mode .certificate-card i {
+    color: #000000 !important;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.1)) !important;
+    transition: transform 0.3s ease !important;
+}
+
+body.light-mode .certificate-card:hover .cert-icon-container i,
+body.light-mode .certificate-card:hover i,
+body.light-mode .about-card:hover i,
+body.light-mode .about-card:hover .icon {
+    color: #000000 !important; /* Remain black on hover */
+    transform: scale(1.15) !important; /* Grow a little on hover */
+}
+
+/* Force timeline icons to remain dark slate on hover in Light Mode */
+body.light-mode .timeline-content:hover i,
+body.light-mode .timeline-item:hover i {
+    color: #0f172a !important;
+}
+
+/* Force arcade game card icons to remain dark slate on hover in Light Mode */
+body.light-mode .game-card:hover i,
+body.light-mode .game-card:hover svg {
+    color: #0f172a !important;
+}
+
+/* Global Light Mode border removal overrides */
+body.light-mode .navbar,
+body.light-mode .glass,
+body.light-mode button:not(.theme-toggle-btn):not(.hamburger),
+body.light-mode .btn,
+body.light-mode .tab-btn,
+body.light-mode .skill-tag,
+body.light-mode .exec-tag,
+body.light-mode .tag,
+body.light-mode .category-list li,
+body.light-mode .cert-link,
+body.light-mode .read-more,
+body.light-mode .play-btn,
+body.light-mode .contact-btn,
+body.light-mode .game-card,
+body.light-mode .certificate-card,
+body.light-mode .blog-card,
+body.light-mode .project-card,
+body.light-mode .about-card,
+body.light-mode .timeline-content,
+body.light-mode .card,
+body.light-mode .resume-card,
+body.light-mode input:not([type="submit"]):not([type="button"]),
+body.light-mode textarea,
+body.light-mode .chat-input-bar,
+body.light-mode .drawing-controls,
+body.light-mode .drawing-controls .btn,
+body.light-mode .drawing-controls button {
+    border: none !important;
+    border-bottom: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Force form input fields to not change background on hover in Light Mode */
+html body.light-mode input:not([type="submit"]):not([type="button"]):hover,
+html body.light-mode #name:hover,
+html body.light-mode #email:hover,
+html body.light-mode #message:hover,
+html body.light-mode textarea:hover {
+    background: #ffffff !important;
+}
+
+/* Except for textarea inside chat bar which is transparent */
+html body.light-mode .chat-input-bar textarea:hover,
+html body.light-mode .chat-input-bar #message:hover {
+    background: transparent !important;
+}
+
+/* Specific tab button border removal overrides */
+html body.light-mode .cta-buttons .btn.btn.btn.btn,
+html body.light-mode .cta-buttons a.btn.btn.btn,
+html body.light-mode .cta-buttons button.btn.btn.btn,
+html body.light-mode .tab-btn.tab-btn.tab-btn,
+html body.light-mode .contact-btn.contact-btn.contact-btn,
+html body.light-mode .submit-btn.submit-btn.submit-btn,
+html body.light-mode .play-btn.play-btn.play-btn,
+html body.light-mode .read-more.read-more.read-more,
+html body.light-mode .cert-link.cert-link.cert-link,
+html body.light-mode #hero-cli-trigger,
+html body.light-mode #back-button {
+    border: none !important;
+}
+
+/* Ensure the paper plane send button has no background box or border in Light Mode, even on hover */
+html body.light-mode .chat-input-bar button.chat-send-btn,
+html body.light-mode .chat-input-bar .chat-send-btn,
+html body.light-mode .chat-input-bar button.chat-send-btn:hover,
+html body.light-mode .chat-input-bar .chat-send-btn:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html body.light-mode .chat-input-bar button.chat-send-btn:hover i,
+html body.light-mode .chat-input-bar .chat-send-btn:hover i {
+    color: #0f172a !important;
+}
+
+/* Remove logo/icon glow on hover in arcade game cards in Light Mode */
+body.light-mode .game-card:hover .game-icon i,
+body.light-mode .game-card:hover .game-icon svg,
+body.light-mode .game-card:hover i,
+body.light-mode .game-card:hover svg {
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* Eradicate borders from the main floating navbar card globally */
+.navbar,
+html body .navbar,
+body.light-mode .navbar,
+html body.light-mode .navbar {
+    border: none !important;
+    border-bottom: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Eradicate borders for all high-specificity button styles in Light Mode */
+html body.light-mode .btn.primary.primary.primary.primary,
+html body.light-mode .btn.secondary.secondary.secondary.secondary,
+html body.light-mode .btn.btn.btn.btn.btn,
+html body.light-mode button:not(.theme-toggle-btn):not(.hamburger) {
+    border: none !important;
+    border-bottom: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Standardize audio pill and theme toggle button in Light Mode */
+body.light-mode .hud-audio-pill,
+body.light-mode .hud-audio-pill:hover,
+body.light-mode .hud-audio-pill.enabled,
+body.light-mode .hud-audio-pill.enabled:hover,
+html body.light-mode button.hud-audio-pill,
+html body.light-mode button.hud-audio-pill:hover,
+html body.light-mode button.hud-audio-pill.hud-audio-pill.hud-audio-pill,
+html body.light-mode button.hud-audio-pill.hud-audio-pill.hud-audio-pill:hover {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15) !important;
+    color: #000000 !important;
+}
+
+/* Remove border from Get in Touch (.btn.primary) and Save Contact (.btn.secondary) CTA buttons */
+body.light-mode a.btn.primary,
+body.light-mode button.btn.secondary,
+body.light-mode .btn.primary,
+body.light-mode .btn.secondary,
+html body.light-mode a.btn.primary,
+html body.light-mode button.btn.secondary,
+html body.light-mode a.btn.primary:hover,
+html body.light-mode button.btn.secondary:hover {
+    border: none !important;
+    border-color: transparent !important;
+}
+
+/* Light Mode: Make range slider thumb dark/visible (not white) */
+body.light-mode input[type="range"]::-webkit-slider-thumb {
+    background: #0f172a !important;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15) !important;
+}
+body.light-mode input[type="range"]::-moz-range-thumb {
+    background: #0f172a !important;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15) !important;
+}
+body.light-mode input[type="range"] {
+    background: rgba(15, 23, 42, 0.15) !important;
+}
+
+/* Light Mode: Make color-picker circle visibly bordered */
+body.light-mode .color-picker-wrapper {
+    border: 2px solid rgba(15, 23, 42, 0.3) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Light Mode: Fix all remaining button hovers to NOT go solid black */
+html body.light-mode .btn.btn.btn.btn.btn:hover,
+html body.light-mode .btn.primary.primary.primary.primary:hover,
+html body.light-mode .btn.secondary.secondary.secondary.secondary:hover,
+html body.light-mode button.btn.btn.btn.btn.btn:hover,
+html body.light-mode a.btn.btn.btn.btn.btn:hover,
+html body.light-mode .cta-buttons .btn.btn.btn.btn:hover,
+html body.light-mode .cta-buttons a.btn.btn.btn:hover,
+html body.light-mode .cta-buttons button.btn.btn.btn:hover,
+html body.light-mode .play-btn.play-btn.play-btn:hover,
+html body.light-mode .read-more.read-more.read-more:hover,
+html body.light-mode .cert-link.cert-link.cert-link:hover,
+html body.light-mode #hero-cli-trigger:hover,
+html body.light-mode #back-button:hover,
+html body.light-mode #theme-toggle-btn:hover,
+html body.light-mode .theme-toggle-btn:hover,
+html body.light-mode button.hud-audio-pill.hud-audio-pill.hud-audio-pill:hover {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html body.light-mode .btn.btn.btn.btn.btn:hover i,
+html body.light-mode .btn.btn.btn.btn.btn:hover svg,
+html body.light-mode .play-btn.play-btn.play-btn:hover i,
+html body.light-mode .read-more.read-more.read-more:hover i,
+html body.light-mode .cert-link.cert-link.cert-link:hover i,
+html body.light-mode #hero-cli-trigger:hover i,
+html body.light-mode #back-button:hover i,
+html body.light-mode button.hud-audio-pill.hud-audio-pill.hud-audio-pill:hover i,
+html body.light-mode button.hud-audio-pill.hud-audio-pill.hud-audio-pill:hover svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* Specifically force all parts of the theme toggle SVG to be white on hover (except moon cutter) */
+html body.light-mode #theme-toggle-btn:hover .theme-toggle-svg,
+html body.light-mode #theme-toggle-btn:hover .sun-body,
+html body.light-mode .theme-toggle-btn:hover .theme-toggle-svg,
+html body.light-mode .theme-toggle-btn:hover .sun-body {
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+}
+
+html body.light-mode #theme-toggle-btn:hover .sun-corona,
+html body.light-mode #theme-toggle-btn:hover .sun-rays line,
+html body.light-mode .theme-toggle-btn:hover .sun-corona,
+html body.light-mode .theme-toggle-btn:hover .sun-rays line {
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+    /* Do NOT set fill here, otherwise corona becomes a solid circle */
+}
+
+html body.light-mode #theme-toggle-btn:hover .moon-cutter,
+html body.light-mode .theme-toggle-btn:hover .moon-cutter {
+    fill: #000000 !important; /* Keep mask cutter black to avoid breaking mask */
+}
+
+/* Light Mode: Keep text inside timeline cards black on hover (override cyan/white hover states) */
+html body.light-mode .timeline-content:hover h3,
+html body.light-mode .timeline-content:hover .exec-company,
+html body.light-mode .timeline-content:hover p,
+html body.light-mode .timeline-item:hover .exec-company {
+    color: #0f172a !important;
+    text-shadow: none !important;
+}
+
+/* Dark Mode: Theme toggle button hover overrides (White background, Black icon) */
+html body:not(.light-mode) #theme-toggle-btn:hover,
+html body:not(.light-mode) .theme-toggle-btn:hover {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4) !important;
+}
+
+html body:not(.light-mode) #theme-toggle-btn:hover .theme-toggle-svg,
+html body:not(.light-mode) .theme-toggle-btn:hover .theme-toggle-svg,
+html body:not(.light-mode) #theme-toggle-btn:hover .sun-body,
+html body:not(.light-mode) .theme-toggle-btn:hover .sun-body {
+    color: #000000 !important;
+    fill: #000000 !important;
+    stroke: #000000 !important;
+}
+
+html body:not(.light-mode) #theme-toggle-btn:hover .sun-corona,
+html body:not(.light-mode) #theme-toggle-btn:hover .sun-rays line,
+html body:not(.light-mode) .theme-toggle-btn:hover .sun-corona,
+html body:not(.light-mode) .theme-toggle-btn:hover .sun-rays line {
+    stroke: #000000 !important;
+    color: #000000 !important;
+}
+
+/* Use consistent background for enabled audio pill in Light Mode */
+html body.light-mode button.hud-audio-pill.enabled,
+html body.light-mode button.hud-audio-pill.enabled.hud-audio-pill.hud-audio-pill {
+    background: rgba(255, 255, 255, 0.7) !important;
+    color: #000000 !important;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15) !important;
+    border: none !important;
+    outline: none !important;
+}
+html body.light-mode button.hud-audio-pill.enabled i,
+html body.light-mode button.hud-audio-pill.enabled svg,
+html body.light-mode button.hud-audio-pill.enabled.hud-audio-pill.hud-audio-pill i,
+html body.light-mode button.hud-audio-pill.enabled.hud-audio-pill.hud-audio-pill svg {
+    color: #000000 !important;
+}
+
+/* On hover, make background black and logo white (consistent with toggle) */
+html body.light-mode button.hud-audio-pill.enabled:hover,
+html body.light-mode button.hud-audio-pill.enabled.hud-audio-pill.hud-audio-pill:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+html body.light-mode button.hud-audio-pill.enabled:hover i,
+html body.light-mode button.hud-audio-pill.enabled:hover svg,
+html body.light-mode button.hud-audio-pill.enabled.hud-audio-pill.hud-audio-pill:hover i,
+html body.light-mode button.hud-audio-pill.enabled.hud-audio-pill.hud-audio-pill:hover svg {
+    color: #ffffff !important;
+}
+
+/* Theme palette filtering based on mode */
+body.light-mode .dark-theme-option { display: none !important; }
+body:not(.light-mode) .light-theme-option { display: none !important; }
+
+/* ====== SUPER SPECIFIC RULES FOR BACK & SHARE BUTTONS ====== */
+/* Dark Mode */
+html body:not(.light-mode) #post-reader #back-button:hover,
+html body:not(.light-mode) #post-reader .theme-pill-btn:hover,
+html body:not(.light-mode) #post-reader #font-dec-btn:hover,
+html body:not(.light-mode) #post-reader #font-inc-btn:hover,
+html body:not(.light-mode) #post-reader .font-bar-controls .font-ctrl-btn:hover,
+html body:not(.light-mode) #post-reader .font-bar-controls .font-ctrl-btn.active {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
+}
+html body:not(.light-mode) #post-reader #back-button:hover i,
+html body:not(.light-mode) #post-reader .theme-pill-btn:hover i,
+html body:not(.light-mode) #post-reader #font-dec-btn:hover i,
+html body:not(.light-mode) #post-reader #font-inc-btn:hover i,
+html body:not(.light-mode) #post-reader .font-bar-controls .font-ctrl-btn:hover i {
+    color: #000000 !important;
+}
+
+/* Light Mode */
+html body.light-mode #post-reader #back-button:hover,
+html body.light-mode #post-reader .theme-pill-btn:hover,
+html body.light-mode #post-reader #font-dec-btn:hover,
+html body.light-mode #post-reader #font-inc-btn:hover,
+html body.light-mode #post-reader .font-bar-controls .font-ctrl-btn:hover,
+html body.light-mode #post-reader .font-bar-controls .font-ctrl-btn.active {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+html body.light-mode #post-reader #back-button:hover i,
+html body.light-mode #post-reader .theme-pill-btn:hover i,
+html body.light-mode #post-reader #font-dec-btn:hover i,
+html body.light-mode #post-reader #font-inc-btn:hover i,
+html body.light-mode #post-reader .font-bar-controls .font-ctrl-btn:hover i {
+    color: #ffffff !important;
+}
+
+/* Share Button: Transparent background, just change logo color */
+html body #post-reader .blog-share-btn:hover,
+html body #post-reader .meta-share-link:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+html body:not(.light-mode) #post-reader .blog-share-btn:hover,
+html body:not(.light-mode) #post-reader .meta-share-link:hover,
+html body:not(.light-mode) #post-reader .blog-share-btn:hover i,
+html body:not(.light-mode) #post-reader .meta-share-link:hover i {
+    color: #ffffff !important;
+}
+html body.light-mode #post-reader .blog-share-btn:hover,
+html body.light-mode #post-reader .meta-share-link:hover,
+html body.light-mode #post-reader .blog-share-btn:hover i,
+html body.light-mode #post-reader .meta-share-link:hover i {
+    color: #000000 !important;
+}
+
+/* Light Mode: Make the main top bar look like a card */
+html body.light-mode #post-reader .post-reader-top-bar,
+html body.light-mode #post-reader[class*="reader-"] .post-reader-top-bar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+}
