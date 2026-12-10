@@ -13,7 +13,7 @@ const experienceData = [
         year: "400x Throughput",
         tags: ["Pandas Vectorized", "PostgreSQL RLS", "QBO / CSV / JSON", "45ms API", "OCR Fallback"],
         icon: "fa-solid fa-file-invoice-dollar",
-        desc: "High-speed vectorized Pandas parsing turning messy multi-page bank statements and vendor PDFs into validated QBO, CSV, and JSON schemas—secured with engine-enforced PostgreSQL Row-Level Security."
+        desc: "High-speed vectorized Pandas parsing turning messy multi-page bank statements and vendor PDFs into validated QBO, CSV, and JSON schemas - secured with engine-enforced PostgreSQL Row-Level Security."
     },
     {
         role: "03 // DATA ANALYTICS & EXECUTIVE BI",

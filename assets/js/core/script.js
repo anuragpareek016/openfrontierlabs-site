@@ -121,9 +121,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const stackTags = (project.stack || [])
                 .map(tag => `<span class="exec-tag">#${escapeHTML(tag)}</span>`)
                 .join('');
-            const demoHTML = project.demo
-                ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer" class="btn secondary project-demo-btn"><i class="fa-solid fa-bolt"></i> ${project.title.includes('FlipBook') ? 'Windows Repo' : 'Live Demo'}</a>`
-                : '';
 
             card.innerHTML = `
                 ${cornerRepoHTML}
@@ -131,10 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3>${escapeHTML(project.title)}</h3>
                     <p>${escapeHTML(project.desc)}</p>
                 </div>
-                <div class="project-card-bottom">
-                    ${stackTags ? `<div class="exec-tags">${stackTags}</div>` : ''}
-                    ${demoHTML ? `<div class="project-actions">${demoHTML}</div>` : ''}
-                </div>
+                ${stackTags ? `<div class="project-card-bottom"><div class="exec-tags">${stackTags}</div></div>` : ''}
             `;
             projectsContainer.appendChild(card);
         });
@@ -233,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const track = (document.getElementById('track')?.value || 'AI Automation').trim();
             const message = (document.getElementById('message')?.value || '').trim();
             const studioEmail = atob('YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==');
-            const subject = encodeURIComponent(`[OpenFrontier Labs] ${track} — ${name}`);
+            const subject = encodeURIComponent(`[OpenFrontier Labs] ${track} - ${name}`);
             const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTrack: ${track}\n\nBottleneck / Scope:\n${message}\n`);
             window.location.href = `mailto:${studioEmail}?subject=${subject}&body=${body}`;
         });

@@ -67,7 +67,7 @@ function initAITwin() {
 
     const kb = [
         { q: ["price", "cost", "rate", "tier", "sprint", "audit"], a: "Engagements start with a <b>48-Hr System Audit</b> or scoped sprints (anchored from <b>$30/hr</b>), up to Full Production Builds with Docker &amp; Pytest suites." },
-        { q: ["pdf", "fintura", "rls", "bank", "invoice", "qbo"], a: "We build vectorized Pandas financial PDF pipelines into QBO/CSV/JSON—like <b>Fintura</b> (400x speedup, 45ms API, PostgreSQL Row-Level Security)." },
+        { q: ["pdf", "fintura", "rls", "bank", "invoice", "qbo"], a: "We build vectorized Pandas financial PDF pipelines into QBO/CSV/JSON - like <b>Fintura</b> (400x speedup, 45ms API, PostgreSQL Row-Level Security)." },
         { q: ["ai", "rag", "fastapi", "bot", "telegram", "llm"], a: "We ship containerized FastAPI &amp; RAG semantic search APIs (&lt;300ms query latency on GCP Cloud Run) and async Telegram/WhatsApp agents." },
         { q: ["sql", "power bi", "tableau", "analytics", "forecast", "data"], a: "We optimize PostgreSQL/MySQL queries with CTEs/Windows and deliver Power BI DAX &amp; Tableau LOD dashboards (modeled 50K+ records at +25% accuracy)." },
         { q: ["founder", "anurag", "portfolio", "resume"], a: "OpenFrontier Labs is led by <b>Anurag Pareek</b>. View his full resume, certificates, and interactive CLI at <a href='https://anurag.openfrontierlabs.tech' style='color:#00ff66;'>anurag.openfrontierlabs.tech</a>." },
