@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     heroContent.replaceChild(wrapper, oldTypingText);
 
     const nameStr = "OPENFRONTIER LABS";
+    const keepIndices = new Set([0, 4, 13]); // O, F, L
     const charsContainer = document.getElementById('id-name-chars');
     const scanLine = wrapper.querySelector('.id-scan-line');
     const statusText = document.getElementById('id-status-text');
@@ -39,18 +40,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const particlesContainer = document.getElementById('id-particles');
 
     const charElements = [];
+    const trimElements = [];
+    const spaceElements = [];
     for (let i = 0; i < nameStr.length; i++) {
         const char = nameStr[i];
         if (char === ' ') {
             const space = document.createElement('span');
+            space.className = 'id-space';
             space.style.width = '0.65rem';
+            space.dataset.natW = '11';
             charsContainer.appendChild(space);
+            spaceElements.push(space);
         } else {
             const span = document.createElement('span');
-            span.className = 'id-char';
+            const isMonogram = keepIndices.has(i);
+            span.className = isMonogram ? 'id-char id-monogram' : 'id-char id-trim';
             span.textContent = char;
             charsContainer.appendChild(span);
             charElements.push(span);
+            if (!isMonogram) trimElements.push(span);
         }
     }
 
@@ -59,10 +67,32 @@ document.addEventListener('DOMContentLoaded', () => {
     cursorSpan.textContent = '_';
     charsContainer.appendChild(cursorSpan);
 
+    function captureNaturalWidths() {
+        trimElements.forEach(el => {
+            if (!wrapper.classList.contains('collapsed')) {
+                const w = Math.ceil(el.getBoundingClientRect().width);
+                if (w > 0) el.dataset.natW = String(w);
+            }
+        });
+        spaceElements.forEach(sp => {
+            if (!wrapper.classList.contains('collapsed')) {
+                const w = Math.ceil(sp.getBoundingClientRect().width) || 11;
+                sp.dataset.natW = String(w);
+            }
+        });
+    }
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(captureNaturalWidths);
+    }
+    setTimeout(captureNaturalWidths, 200);
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let isDetecting = false;
     let isHovering = false;
     let authTimeout;
+    let stageTimeout;
+    let collapseTimeout;
+    let expandCleanupTimeout;
 
     function runIdleScan() {
         if (prefersReducedMotion || isHovering) return;
@@ -161,9 +191,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     wrapper.addEventListener('mouseenter', () => {
         if (prefersReducedMotion) return;
+        clearTimeout(expandCleanupTimeout);
         isHovering = true;
         isDetecting = false;
-        wrapper.classList.remove('detecting');
+        wrapper.classList.remove('detecting', 'collapsed', 'verified');
+        charElements.forEach(el => { el.style.color = ''; el.style.textShadow = ''; });
+        trimElements.forEach(el => { el.style.maxWidth = ''; });
+        spaceElements.forEach(sp => { sp.style.width = '0.65rem'; sp.style.maxWidth = ''; });
+        captureNaturalWidths();
+        wrapper.style.minWidth = `${Math.ceil(wrapper.getBoundingClientRect().width)}px`;
         wrapper.classList.add('hovering');
         updateStatus("OPENFRONTIER DETECTED");
 
@@ -189,11 +225,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, i * 50);
             });
 
-            setTimeout(() => {
+            stageTimeout = setTimeout(() => {
                 if (!isHovering) return;
                 wrapper.classList.add('verified');
                 updateStatus("SYSTEMS VERIFIED ✓");
                 authLabelsContainer.innerHTML = '';
+
+                collapseTimeout = setTimeout(() => {
+                    if (!isHovering) return;
+                    captureNaturalWidths();
+                    trimElements.forEach(el => {
+                        el.style.maxWidth = `${el.dataset.natW || Math.ceil(el.getBoundingClientRect().width)}px`;
+                    });
+                    spaceElements.forEach(sp => {
+                        const nw = sp.dataset.natW || '11';
+                        sp.style.width = `${nw}px`;
+                        sp.style.maxWidth = `${nw}px`;
+                    });
+                    void charsContainer.offsetWidth;
+                    wrapper.classList.add('collapsed');
+                    updateStatus("NODE: OFL ✓");
+                }, 950);
             }, 350);
         }, 350);
     });
@@ -202,7 +254,38 @@ document.addEventListener('DOMContentLoaded', () => {
         if (prefersReducedMotion) return;
         isHovering = false;
         clearTimeout(authTimeout);
+        clearTimeout(stageTimeout);
+        clearTimeout(collapseTimeout);
+
+        const wasCollapsed = wrapper.classList.contains('collapsed');
+        if (wasCollapsed) {
+            trimElements.forEach(el => { el.style.maxWidth = '0px'; });
+            spaceElements.forEach(sp => { sp.style.width = '0px'; sp.style.maxWidth = '0px'; });
+            void charsContainer.offsetWidth;
+            wrapper.classList.remove('collapsed');
+            requestAnimationFrame(() => {
+                trimElements.forEach(el => { el.style.maxWidth = `${el.dataset.natW || 60}px`; });
+                spaceElements.forEach(sp => {
+                    const nw = sp.dataset.natW || '11';
+                    sp.style.width = `${nw}px`;
+                    sp.style.maxWidth = `${nw}px`;
+                });
+            });
+            expandCleanupTimeout = setTimeout(() => {
+                if (!isHovering) {
+                    trimElements.forEach(el => { el.style.maxWidth = ''; });
+                    spaceElements.forEach(sp => { sp.style.width = '0.65rem'; sp.style.maxWidth = ''; });
+                    wrapper.style.minWidth = '';
+                }
+            }, 580);
+        } else {
+            trimElements.forEach(el => { el.style.maxWidth = ''; });
+            spaceElements.forEach(sp => { sp.style.width = '0.65rem'; sp.style.maxWidth = ''; });
+            wrapper.style.minWidth = '';
+        }
+
         wrapper.classList.remove('hovering', 'verified');
+        charElements.forEach(el => { el.style.color = ''; el.style.textShadow = ''; });
         authLabelsContainer.innerHTML = '';
         particlesContainer.innerHTML = '';
         wrapper.style.transform = 'translate(0, 0) rotateX(0) rotateY(0)';
