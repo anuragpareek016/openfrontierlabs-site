@@ -195,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isHovering = true;
         isDetecting = false;
         wrapper.classList.remove('detecting', 'collapsed', 'verified');
+        cursorSpan.textContent = '_';
         charElements.forEach(el => { el.style.color = ''; el.style.textShadow = ''; });
         trimElements.forEach(el => { el.style.maxWidth = ''; });
         spaceElements.forEach(sp => { sp.style.width = '0.65rem'; sp.style.maxWidth = ''; });
@@ -244,7 +245,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                     void charsContainer.offsetWidth;
                     wrapper.classList.add('collapsed');
-                    updateStatus("NODE: OFL ✓");
+                    cursorSpan.textContent = '.';
+                    updateStatus("NODE: OFL.");
                 }, 950);
             }, 350);
         }, 350);
@@ -285,6 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         wrapper.classList.remove('hovering', 'verified');
+        cursorSpan.textContent = '_';
         charElements.forEach(el => { el.style.color = ''; el.style.textShadow = ''; });
         authLabelsContainer.innerHTML = '';
         particlesContainer.innerHTML = '';
