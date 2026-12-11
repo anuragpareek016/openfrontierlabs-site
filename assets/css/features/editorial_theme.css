@@ -82,13 +82,17 @@ body.light-mode .fluid-ribbon.navy-anchor-bottom {
 
 /* Tactile fine film grain & quiet WebGL contours */
 .fluid-grain-overlay {
-    opacity: 0.065 !important;
+    z-index: 9990 !important;
+    opacity: 0.26 !important;
     mix-blend-mode: overlay !important;
+    background-size: 130px 130px !important;
 }
 
 body.light-mode .fluid-grain-overlay {
-    opacity: 0.045 !important;
+    z-index: 9990 !important;
+    opacity: 0.105 !important;
     mix-blend-mode: multiply !important;
+    background-size: 130px 130px !important;
 }
 
 #reactive-bg-canvas {
