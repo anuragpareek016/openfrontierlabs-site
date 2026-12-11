@@ -874,8 +874,134 @@ html body a.ofl-case-service-ref:hover {
     grid-template-columns: 240px 1.25fr 1.25fr;
 }
 
+/* Sprint Cadence Grid (process.html) */
+.ofl-cadence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ofl-cadence-card {
+    padding: 26px 28px;
+    border-radius: 20px;
+    background: rgba(24, 23, 21, 0.88);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.light-mode .ofl-cadence-card {
+    background: #f7f4ec;
+    box-shadow: 0 10px 26px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ofl-cadence-step {
+    display: inline-block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.71rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: #d97757 !important;
+    margin-bottom: 8px;
+}
+
+body.light-mode .ofl-cadence-step {
+    color: #c25937 !important;
+}
+
+.ofl-cadence-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: 1.52rem !important;
+    font-weight: 400 !important;
+    line-height: 1.18 !important;
+    margin: 0 0 8px 0 !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode .ofl-cadence-title {
+    color: #141413 !important;
+}
+
+.ofl-cadence-desc {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.6;
+    color: rgba(245, 242, 235, 0.78);
+}
+
+body.light-mode .ofl-cadence-desc {
+    color: #44403c;
+}
+
+/* FAQ Accordion (process.html) */
+.ofl-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ofl-faq-item {
+    border-radius: 18px;
+    background: rgba(31, 30, 27, 0.88);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+
+body.light-mode .ofl-faq-item {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 22px rgba(20, 20, 19, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.ofl-faq-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    font-family: var(--ofl-ed-font-serif);
+    font-size: 1.32rem;
+    line-height: 1.25;
+}
+
+.ofl-faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+html body:not(.light-mode) .ofl-faq-summary span {
+    color: #f5f2eb !important;
+}
+
+html body.light-mode .ofl-faq-summary span {
+    color: #141413 !important;
+}
+
+.ofl-faq-icon {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 1.15rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: #d97757 !important;
+    transition: transform 0.2s ease;
+}
+
+.ofl-faq-item[open] .ofl-faq-icon {
+    transform: rotate(45deg);
+}
+
+.ofl-faq-body {
+    padding: 0 24px 20px;
+    font-size: 0.93rem;
+    line-height: 1.62;
+    color: rgba(245, 242, 235, 0.78);
+}
+
+body.light-mode .ofl-faq-body {
+    color: #44403c;
+}
+
 @media (max-width: 960px) {
-    .ofl-bench-row {
+    .ofl-bench-row,
+    .ofl-cadence-grid {
         grid-template-columns: 1fr;
     }
 }
