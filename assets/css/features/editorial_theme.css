@@ -1,8 +1,8 @@
 /* ==========================================================================
    OPENFRONTIER LABS — ANTHROPIC × WISPR EDITORIAL STUDIO THEME
    Pairs warm alabaster paper (#f7f4ec) & matte obsidian (#151412) pacing
-   with tactile film grain, Instrument Serif + italic typography,
-   terracotta/pastel accents, Wispr navbar mode pill & matte showcase deck.
+   with tactile film grain, Newsreader optical Serif + DM Sans (Anthropic
+   Sans / Serif proportions), terracotta/pastel accents, and matte cards.
    ========================================================================== */
 
 :root {
@@ -15,9 +15,11 @@
     --ofl-ed-obsidian: #151412;
     --ofl-ed-obsidian-card: rgba(31, 30, 27, 0.88);
     --ofl-ed-obsidian-ink: #f5f2eb;
-    --ofl-ed-font-serif: 'Instrument Serif', 'Newsreader', Georgia, serif;
-    --ofl-ed-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --ofl-ed-font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+    --ofl-ed-font-serif: 'Newsreader', Georgia, serif;
+    --ofl-ed-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ofl-ed-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-primary: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Base typography & matte canvas */
@@ -173,7 +175,21 @@ body.light-mode .studio-ed-tab.is-active {
     box-shadow: 0 2px 6px rgba(20, 20, 19, 0.08) !important;
 }
 
-/* Editorial Hero Headline (Instrument Serif + Italic Accent) */
+html body .navbar .logo,
+html body .navbar .nav-links li a,
+html body .nav-links a {
+    font-family: var(--ofl-ed-font-sans) !important;
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+}
+
+html body .navbar .nav-links li a,
+html body .nav-links a {
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+}
+
+/* Editorial Hero Headline (Newsreader Optical Serif + Italic Accent) */
 .hero-content .greeting {
     display: none !important;
 }
@@ -204,12 +220,13 @@ body.light-mode .studio-ed-tab.is-active {
 
 html body .hero-content h1.editorial-hero-title {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(2.9rem, 5.2vw, 4.55rem) !important;
+    font-variation-settings: 'opsz' 60;
+    font-size: clamp(2.55rem, 4.4vw, 3.85rem) !important;
     font-weight: 400 !important;
     font-style: normal !important;
     text-transform: none !important;
-    line-height: 1.03 !important;
-    letter-spacing: -0.02em !important;
+    line-height: 1.09 !important;
+    letter-spacing: -0.022em !important;
     margin: 0 !important;
     color: var(--ofl-ed-obsidian-ink) !important;
     text-shadow: none !important;
@@ -312,15 +329,34 @@ html body.light-mode .cta-buttons button#hero-cli-trigger {
     color: #141413 !important;
 }
 
-/* Section Titles */
+/* Section Titles (Newsreader Optical Serif) */
 .section-title,
 .pinned-heading h2 {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
+    font-variation-settings: 'opsz' 48;
+    font-size: clamp(1.95rem, 3vw, 2.55rem) !important;
     font-weight: 400 !important;
-    letter-spacing: -0.02em !important;
-    line-height: 1.08 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.12 !important;
     color: var(--ofl-ed-obsidian-ink) !important;
+}
+
+/* Anthropic Sans Card Titles & Interactive Controls */
+html body .about-card h3,
+html body .timeline-content h3,
+html body .exec-company {
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 32;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.24 !important;
+}
+
+html body .btn {
+    font-family: var(--ofl-ed-font-sans) !important;
+    text-transform: none !important;
+    letter-spacing: -0.005em !important;
+    font-weight: 500 !important;
 }
 
 body.light-mode .section-title,
@@ -548,10 +584,12 @@ html body:not(.light-mode) #projects .about-card.wispr-sky {
 html body #projects .about-card h3,
 html body.light-mode #projects .about-card h3,
 html body:not(.light-mode) #projects .about-card h3 {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-size: 1.7rem !important;
-    font-weight: 400 !important;
-    line-height: 1.14 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 32;
+    font-size: 1.38rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.22 !important;
     color: #141413 !important;
     text-shadow: none !important;
     margin-bottom: 10px !important;
@@ -832,10 +870,12 @@ body.light-mode .ofl-principle-row:last-child {
 }
 
 .ofl-principle-copy h3 {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-size: 1.55rem !important;
-    font-weight: 400 !important;
-    line-height: 1.2 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 32;
+    font-size: 1.28rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.25 !important;
     margin: 0 0 8px 0 !important;
     color: #f5f2eb !important;
 }
@@ -887,9 +927,11 @@ body.light-mode .ofl-bento-card {
 
 .ofl-bento-title {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(2rem, 3.2vw, 2.65rem) !important;
+    font-variation-settings: 'opsz' 48;
+    font-size: clamp(1.9rem, 3vw, 2.45rem) !important;
     font-weight: 400 !important;
-    line-height: 1.08 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.12 !important;
     margin: 0 0 14px 0 !important;
     color: #f5f2eb !important;
 }
@@ -1066,10 +1108,12 @@ body.light-mode .ofl-note-meta {
 }
 
 .ofl-note-title {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-size: 1.72rem !important;
-    font-weight: 400 !important;
-    line-height: 1.18 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 32;
+    font-size: 1.34rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.24 !important;
     margin: 0 !important;
     color: #f5f2eb !important;
 }
@@ -1080,7 +1124,7 @@ body.light-mode .ofl-note-title {
 
 .ofl-note-summary {
     margin: 0;
-    font-family: var(--ofl-ed-font-sans, 'Inter', sans-serif) !important;
+    font-family: var(--ofl-ed-font-sans) !important;
     font-size: 0.96rem !important;
     font-weight: 400 !important;
     text-transform: none !important;
@@ -1190,9 +1234,11 @@ body.light-mode .ofl-ed-modal-close {
 
 .ofl-ed-modal-title {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(1.85rem, 3.2vw, 2.35rem) !important;
+    font-variation-settings: 'opsz' 48;
+    font-size: clamp(1.75rem, 3vw, 2.2rem) !important;
     font-weight: 400 !important;
-    line-height: 1.12 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.15 !important;
     margin: 0 0 12px 0 !important;
 }
 
@@ -1280,10 +1326,10 @@ html body .ofl-ed-modal-actions button.ofl-ed-btn {
     border-radius: 999px !important;
     border: none !important;
     box-shadow: none !important;
-    font-family: var(--ofl-ed-font-mono) !important;
-    font-size: 0.76rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.005em !important;
     text-decoration: none !important;
     cursor: pointer !important;
     transition: transform 0.2s ease, opacity 0.2s ease !important;
@@ -1470,8 +1516,10 @@ body.light-mode .ofl-footer-ticker {
 }
 
 .ofl-footer-name {
-    font-family: var(--ofl-ed-font-serif);
-    font-size: 1.5rem;
+    font-family: var(--ofl-ed-font-sans);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.25rem;
     color: #f5f2eb;
 }
 

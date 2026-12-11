@@ -79,10 +79,11 @@ section.container > .ofl-cta-band {
 
 .ofl-subhero-title {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(2.65rem, 5.2vw, 4.35rem) !important;
+    font-variation-settings: 'opsz' 60;
+    font-size: clamp(2.45rem, 4.5vw, 3.85rem) !important;
     font-weight: 400 !important;
-    line-height: 1.04 !important;
-    letter-spacing: -0.024em !important;
+    line-height: 1.09 !important;
+    letter-spacing: -0.022em !important;
     margin: 0 0 18px 0 !important;
     color: #f5f2eb !important;
 }
@@ -136,9 +137,12 @@ body.light-mode .ofl-subhero-metrics {
 }
 
 .ofl-stat-val {
-    font-family: var(--ofl-ed-font-serif);
-    font-size: 1.85rem;
-    line-height: 1.05;
+    font-family: var(--ofl-ed-font-sans);
+    font-variation-settings: 'opsz' 36;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-size: 1.7rem;
+    line-height: 1.1;
     color: #f5f2eb;
 }
 
@@ -274,11 +278,11 @@ html body.light-mode button.ofl-filter-pill {
     box-shadow: none !important;
     border-radius: 999px !important;
     padding: 8px 14px !important;
-    font-family: var(--ofl-ed-font-mono) !important;
-    font-size: 0.72rem !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-size: 0.8rem !important;
     font-weight: 500 !important;
-    letter-spacing: 0.04em !important;
-    text-transform: uppercase !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
     cursor: pointer !important;
     background: rgba(255, 255, 255, 0.07) !important;
     color: rgba(245, 242, 235, 0.78) !important;
@@ -370,9 +374,11 @@ html body.light-mode .ofl-practice-band:not(.ofl-practice-band--ink) .ofl-practi
 html body .ofl-practice-title,
 html body.light-mode .ofl-practice-band--ink .ofl-practice-title {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(1.95rem, 3.4vw, 2.75rem) !important;
+    font-variation-settings: 'opsz' 48;
+    font-size: clamp(1.85rem, 3.1vw, 2.5rem) !important;
     font-weight: 400 !important;
-    line-height: 1.08 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.12 !important;
     margin: 0 !important;
     color: #f5f2eb !important;
 }
@@ -479,10 +485,12 @@ body.light-mode .ofl-service-sla {
 }
 
 .ofl-service-title {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-size: 1.65rem !important;
-    font-weight: 400 !important;
-    line-height: 1.15 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 32;
+    font-size: 1.32rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.24 !important;
     margin: 0 0 8px 0 !important;
     color: #f5f2eb !important;
 }
@@ -615,12 +623,12 @@ html body.light-mode a.ofl-svc-btn {
     outline: none !important;
     box-shadow: none !important;
     border-radius: 999px !important;
-    padding: 8px 14px !important;
-    font-family: var(--ofl-ed-font-mono) !important;
-    font-size: 0.73rem !important;
-    font-weight: 600 !important;
+    padding: 8px 15px !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
     text-transform: none !important;
-    letter-spacing: 0.02em !important;
+    letter-spacing: -0.005em !important;
     text-decoration: none !important;
     cursor: pointer !important;
     display: inline-flex !important;
@@ -695,8 +703,12 @@ body.light-mode .ofl-fit-row {
 }
 
 .ofl-fit-tier {
-    font-family: var(--ofl-ed-font-serif);
-    font-size: 1.28rem;
+    font-family: var(--ofl-ed-font-sans);
+    font-variation-settings: 'opsz' 28;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.15rem;
+    line-height: 1.25;
     color: #f5f2eb;
     margin-bottom: 4px;
 }
@@ -755,9 +767,11 @@ body.light-mode .ofl-fit-text {
 html body .ofl-cta-band h2,
 html body.light-mode .ofl-cta-band h2 {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(1.85rem, 3vw, 2.5rem) !important;
+    font-variation-settings: 'opsz' 48;
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem) !important;
     font-weight: 400 !important;
-    line-height: 1.12 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.14 !important;
     margin: 0 0 8px 0 !important;
     color: #f5f2eb !important;
 }
@@ -933,10 +947,12 @@ body.light-mode .ofl-cadence-step {
 }
 
 .ofl-cadence-title {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-size: 1.52rem !important;
-    font-weight: 400 !important;
-    line-height: 1.18 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 32;
+    font-size: 1.28rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.25 !important;
     margin: 0 0 8px 0 !important;
     color: #f5f2eb !important;
 }
@@ -983,9 +999,11 @@ body.light-mode .ofl-faq-item {
     justify-content: space-between;
     gap: 16px;
     padding: 20px 24px;
-    font-family: var(--ofl-ed-font-serif);
-    font-size: 1.32rem;
-    line-height: 1.25;
+    font-family: var(--ofl-ed-font-sans);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-size: 1.14rem;
+    line-height: 1.3;
 }
 
 .ofl-faq-summary::-webkit-details-marker {
