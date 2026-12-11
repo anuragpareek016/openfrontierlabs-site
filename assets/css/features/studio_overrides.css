@@ -35,6 +35,7 @@ body.light-mode #hero-profile-container {
 
 #hero-profile-container::before {
     display: none !important;
+    content: none !important;
 }
 
 .ofl-hero-mark {
@@ -44,7 +45,7 @@ body.light-mode #hero-profile-container {
     overflow: visible;
     color: #ffffff !important;
     transform: translateZ(30px);
-    filter: drop-shadow(0 0 22px rgba(122, 229, 255, 0.24)) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.34));
+    filter: none !important;
     transition: filter 0.35s ease;
     user-select: none;
 }
@@ -59,7 +60,7 @@ body.light-mode #hero-profile-container {
 
 html body.light-mode #hero-profile-container .ofl-hero-mark {
     color: #0f172a !important;
-    filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.16));
+    filter: none !important;
 }
 
 html body.light-mode #ofl-arc-main {
@@ -86,10 +87,8 @@ html body.light-mode #ofl-pivot-core {
 }
 
 .ofl-pivot-aura {
-    opacity: 0.22;
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: opacity 0.28s ease, transform 0.28s ease;
+    display: none !important;
+    opacity: 0 !important;
     pointer-events: none;
 }
 
@@ -121,8 +120,8 @@ html body.light-mode #ofl-pivot-core {
 .ofl-pivot-btn:focus-visible .ofl-pivot-aura,
 .ofl-pivot-btn.is-nudged .ofl-pivot-aura,
 #hero-profile-container.is-pivot-charging .ofl-pivot-aura {
-    opacity: 0.92;
-    transform: scale(1.18);
+    display: none !important;
+    opacity: 0 !important;
 }
 
 .ofl-pivot-btn:hover .ofl-pivot-guide,
@@ -139,7 +138,8 @@ html body.light-mode #ofl-pivot-core {
 }
 
 body.light-mode .ofl-pivot-aura {
-    opacity: 0.14;
+    display: none !important;
+    opacity: 0 !important;
 }
 
 body.light-mode .ofl-pivot-btn:hover .ofl-pivot-core,

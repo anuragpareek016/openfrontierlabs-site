@@ -143,20 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function measureOrb() {
-        const orbEl = document.getElementById('hero-profile-container');
-        if (!orbEl || !width || !height) {
-            orbCurrent[3] = 0.0;
-            return;
-        }
-        const rect = orbEl.getBoundingClientRect();
-        if (rect.width <= 0 || rect.bottom < -120 || rect.top > height + 120) {
-            orbCurrent[3] = 0.0;
-            return;
-        }
-        orbCurrent[0] = (rect.left + rect.width * 0.5) / width;
-        orbCurrent[1] = 1.0 - ((rect.top + rect.height * 0.5) / height);
-        orbCurrent[2] = (rect.height * 0.5) / height;
-        orbCurrent[3] = 1.0;
+        // Keep full-circle WebGL halo disabled behind the hero emblem
+        orbCurrent[3] = 0.0;
     }
 
     window.updateGridTheme = function () {
@@ -214,16 +202,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     document.addEventListener('mouseover', (e) => {
-        if (e.target.closest('#hero-profile-container, .profile-img')) {
-            orbHoverTarget = 1.0;
-        }
         const bubble = e.target.closest('.idea-bubble');
         if (bubble) {
             const mood = detectIconMood(bubble);
             if (mood) {
                 moodColorTarget = mood;
                 moodMixTarget = 0.90;
-                orbHoverTarget = Math.max(orbHoverTarget, 0.78);
             }
         }
         // Soft ambient pulse when hovering identity without drawing any rectangle around the name
@@ -466,21 +450,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 vec3 prismSpec = prismHue(prismAngle + mDist * 0.8);
 
                 // ----------------------------------------------------------
-                // 4) Portrait / OFL Orb Solar Eclipse Ring & Mood Halo
+                // 4) Portrait / OFL Orb Halo Disabled (clean transparent mark)
                 // ----------------------------------------------------------
                 float eclipseRing = 0.0;
                 float orbMoodGlow = 0.0;
-                if (u_orb.w > 0.01) {
-                    vec2 od = (uv - u_orb.xy) * vec2(aspect, 1.0);
-                    float oLen = length(od);
-                    float oRad = u_orb.z;
-                    float proximity = exp(-pow(max(0.0, length((u_mouse - u_orb.xy) * vec2(aspect, 1.0)) - oRad * 1.15) / 0.28, 2.0));
-                    float ringDist = abs(oLen - oRad * (1.03 + 0.012 * sin(t * 1.6)));
-                    float ringProfile = exp(-pow(ringDist / 0.022, 2.0));
-                    float eclipseStr = max(u_orbHover, proximity * 0.55) * u_orb.w;
-                    eclipseRing = ringProfile * eclipseStr * 0.45;
-                    orbMoodGlow = exp(-pow(max(0.0, oLen - oRad * 0.95) / 0.20, 2.0)) * u_moodMix * 0.28;
-                }
 
                 // Soft cursor lens + comet ribbon glow
                 float cursorLens = exp(-mDist * mDist * 10.5) * (0.12 + min(0.18, velMag * 1.8)) * (0.30 + 0.70 * u_pointerActive);

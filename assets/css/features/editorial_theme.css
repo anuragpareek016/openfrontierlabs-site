@@ -419,7 +419,7 @@ body.light-mode #hero-profile-container {
 
 .ofl-hero-mark {
     color: #f5f2eb !important;
-    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.28)) !important;
+    filter: none !important;
 }
 
 #ofl-arc-main {
@@ -432,7 +432,7 @@ body.light-mode #hero-profile-container {
 
 html body.light-mode #hero-profile-container .ofl-hero-mark {
     color: #141413 !important;
-    filter: drop-shadow(0 8px 18px rgba(20, 20, 19, 0.1)) !important;
+    filter: none !important;
 }
 
 html body.light-mode #ofl-arc-main {
@@ -979,13 +979,14 @@ html body.light-mode .ofl-bento-card button.ofl-bento-tab.is-active:focus {
 }
 
 .ofl-bento-visual {
-    padding: 16px;
-    border-radius: 20px;
-    background: rgba(20, 20, 19, 0.35);
+    padding: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
 body.light-mode .ofl-bento-visual {
-    background: rgba(255, 255, 255, 0.56);
+    background: transparent !important;
 }
 
 /* ==========================================================================
