@@ -1,0 +1,673 @@
+/* ==========================================================================
+   OPENFRONTIER LABS — ANTHROPIC × WISPR EDITORIAL STUDIO THEME
+   Pairs warm alabaster paper (#f7f4ec) & matte obsidian (#151412) pacing
+   with tactile film grain, Instrument Serif + italic typography,
+   terracotta/pastel accents, Wispr navbar mode pill & matte showcase deck.
+   ========================================================================== */
+
+:root {
+    --ofl-ed-cream: #f7f4ec;
+    --ofl-ed-cream-card: rgba(255, 255, 255, 0.74);
+    --ofl-ed-cream-sand: #ede9df;
+    --ofl-ed-ink: #141413;
+    --ofl-ed-muted: #57534e;
+    --ofl-ed-terracotta: #d97757;
+    --ofl-ed-obsidian: #151412;
+    --ofl-ed-obsidian-card: rgba(31, 30, 27, 0.88);
+    --ofl-ed-obsidian-ink: #f5f2eb;
+    --ofl-ed-font-serif: 'Instrument Serif', 'Newsreader', Georgia, serif;
+    --ofl-ed-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ofl-ed-font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+}
+
+/* Base typography & matte canvas */
+html body {
+    font-family: var(--ofl-ed-font-sans) !important;
+    background: var(--ofl-ed-obsidian) !important;
+    color: var(--ofl-ed-obsidian-ink) !important;
+}
+
+html body.light-mode {
+    background: var(--ofl-ed-cream) !important;
+    color: var(--ofl-ed-ink) !important;
+}
+
+/* Calm atmospheric backdrop replacing loud neon gradients */
+.fluid-mesh-backdrop {
+    background: #151412 !important;
+}
+
+body.light-mode .fluid-mesh-backdrop {
+    background: #f7f4ec !important;
+}
+
+.fluid-ribbon {
+    filter: blur(110px) !important;
+    opacity: 0.22 !important;
+}
+
+.fluid-ribbon.periwinkle-left {
+    background: radial-gradient(circle, rgba(217, 119, 87, 0.34) 0%, transparent 72%) !important;
+}
+
+.fluid-ribbon.violet-bottom-left {
+    background: radial-gradient(circle, rgba(168, 152, 232, 0.26) 0%, transparent 72%) !important;
+}
+
+.fluid-ribbon.magenta-right,
+.fluid-ribbon.neon-pink-right {
+    background: radial-gradient(circle, rgba(217, 119, 87, 0.28) 0%, rgba(180, 140, 110, 0.14) 55%, transparent 78%) !important;
+}
+
+.fluid-ribbon.navy-anchor-top,
+.fluid-ribbon.navy-anchor-bottom {
+    background: radial-gradient(circle, rgba(22, 21, 19, 0.8) 0%, transparent 72%) !important;
+}
+
+body.light-mode .fluid-ribbon.periwinkle-left {
+    background: radial-gradient(circle, rgba(224, 196, 174, 0.55) 0%, transparent 72%) !important;
+    opacity: 0.45 !important;
+}
+
+body.light-mode .fluid-ribbon.magenta-right,
+body.light-mode .fluid-ribbon.neon-pink-right {
+    background: radial-gradient(circle, rgba(217, 119, 87, 0.22) 0%, transparent 74%) !important;
+    opacity: 0.42 !important;
+}
+
+body.light-mode .fluid-ribbon.navy-anchor-top,
+body.light-mode .fluid-ribbon.navy-anchor-bottom {
+    background: radial-gradient(circle, rgba(247, 244, 236, 0.9) 0%, transparent 75%) !important;
+}
+
+/* Tactile fine film grain & quiet WebGL contours */
+.fluid-grain-overlay {
+    opacity: 0.065 !important;
+    mix-blend-mode: overlay !important;
+}
+
+body.light-mode .fluid-grain-overlay {
+    opacity: 0.045 !important;
+    mix-blend-mode: multiply !important;
+}
+
+#reactive-bg-canvas {
+    opacity: 0.16 !important;
+}
+
+body.light-mode #reactive-bg-canvas {
+    opacity: 0.12 !important;
+}
+
+#particle-canvas {
+    opacity: 0.14 !important;
+}
+
+/* Suppress harsh neon perimeter traces & crosshair HUD clutter */
+.neon-trace,
+.cyber-crosshair-x,
+.cyber-crosshair-y,
+.cyber-coords {
+    display: none !important;
+}
+
+/* Frosted Navbar + Wispr-style Dual Mode Pill */
+.navbar {
+    background: rgba(24, 23, 21, 0.78) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+    border: none !important;
+}
+
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.82) !important;
+    box-shadow: 0 8px 26px rgba(20, 20, 19, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.studio-ed-switcher {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    margin-left: 8px;
+    gap: 2px;
+}
+
+body.light-mode .studio-ed-switcher {
+    background: rgba(20, 20, 19, 0.06);
+}
+
+.studio-ed-tab {
+    border: none !important;
+    background: transparent !important;
+    color: rgba(245, 242, 235, 0.65) !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-size: 0.73rem !important;
+    font-weight: 500 !important;
+    padding: 5px 11px !important;
+    border-radius: 999px !important;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background 0.22s ease, color 0.22s ease !important;
+}
+
+body.light-mode .studio-ed-tab {
+    color: rgba(20, 20, 19, 0.62) !important;
+}
+
+.studio-ed-tab.is-active {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+}
+
+body.light-mode .studio-ed-tab.is-active {
+    background: #ffffff !important;
+    color: #141413 !important;
+    box-shadow: 0 2px 6px rgba(20, 20, 19, 0.08) !important;
+}
+
+/* Editorial Hero Headline (Instrument Serif + Italic Accent) */
+.hero-content .greeting {
+    display: none !important;
+}
+
+.editorial-hero-header {
+    margin-bottom: 18px;
+}
+
+.editorial-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ofl-ed-terracotta);
+    margin-bottom: 12px;
+}
+
+.editorial-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ofl-ed-terracotta);
+}
+
+html body .hero-content h1.editorial-hero-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(2.9rem, 5.2vw, 4.55rem) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    line-height: 1.03 !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 !important;
+    color: var(--ofl-ed-obsidian-ink) !important;
+    text-shadow: none !important;
+}
+
+html body.light-mode .hero-content h1.editorial-hero-title {
+    color: var(--ofl-ed-ink) !important;
+}
+
+html body .hero-content h1.editorial-hero-title em,
+html body .section-title em {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    color: var(--ofl-ed-terracotta) !important;
+}
+
+.subtitle .highlight,
+body.light-mode .subtitle .highlight {
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-weight: 500 !important;
+    font-size: 1.08rem !important;
+    color: rgba(245, 242, 235, 0.78) !important;
+}
+
+body.light-mode .subtitle .highlight {
+    color: var(--ofl-ed-muted) !important;
+}
+
+.hero-text,
+body:not(.light-mode) .hero-text {
+    color: rgba(245, 242, 235, 0.82) !important;
+    line-height: 1.65 !important;
+}
+
+body.light-mode .hero-text {
+    color: #3f3d39 !important;
+}
+
+/* Explicit Obsidian Dark Mode ink & button & IDE spec card styling */
+html body:not(.light-mode) .navbar .logo,
+html body:not(.light-mode) .navbar .nav-links li a,
+html body:not(.light-mode) .nav-links a,
+html body:not(.light-mode) .idea-bubble i,
+html body:not(.light-mode) .hero-brand-link,
+html body:not(.light-mode) .btn.secondary,
+html body:not(.light-mode) .footer-socials a,
+html body:not(.light-mode) footer p {
+    color: #f5f2eb !important;
+}
+
+html body:not(.light-mode) .navbar .nav-links li a.active,
+html body:not(.light-mode) .nav-links a.active {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+}
+
+html body:not(.light-mode) .ide-hero-card {
+    background: #1f1e1b !important;
+    color: #f5f2eb !important;
+}
+
+html body:not(.light-mode) .ide-hero-card pre,
+html body:not(.light-mode) .ide-hero-card code,
+html body:not(.light-mode) .ide-code-area,
+html body:not(.light-mode) .ide-body {
+    background: #141311 !important;
+    color: #e8e4dc !important;
+}
+
+html body:not(.light-mode) .ide-hero-card .preset-btn,
+html body:not(.light-mode) .ide-hero-card .ide-run-btn,
+html body:not(.light-mode) .ide-hero-card button.preset-btn,
+html body:not(.light-mode) .ide-hero-card button.ide-run-btn {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #f5f2eb !important;
+    border-color: transparent !important;
+}
+
+html body:not(.light-mode) .cta-buttons .btn.primary {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+}
+
+html body:not(.light-mode) .cta-buttons .btn.secondary,
+html body:not(.light-mode) .cta-buttons button#hero-cli-trigger {
+    background: rgba(255, 255, 255, 0.09) !important;
+    color: #f5f2eb !important;
+}
+
+html body.light-mode .cta-buttons .btn.primary {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+}
+
+html body.light-mode .cta-buttons .btn.secondary,
+html body.light-mode .cta-buttons button#hero-cli-trigger {
+    background: rgba(20, 20, 19, 0.07) !important;
+    color: #141413 !important;
+}
+
+/* Section Titles */
+.section-title,
+.pinned-heading h2 {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.08 !important;
+    color: var(--ofl-ed-obsidian-ink) !important;
+}
+
+body.light-mode .section-title,
+body.light-mode .pinned-heading h2 {
+    color: var(--ofl-ed-ink) !important;
+}
+
+.pinned-heading::after {
+    background: rgba(245, 242, 235, 0.25) !important;
+}
+
+body.light-mode .pinned-heading::after {
+    background: rgba(20, 20, 19, 0.2) !important;
+}
+
+/* Tactile Editorial Cards across Benchmarks, Pillars, Tiers, Skills, Founder */
+body:not(.light-mode) .glass,
+body:not(.light-mode) .about-card,
+body:not(.light-mode) .exec-card,
+body:not(.light-mode) .timeline-content,
+body:not(.light-mode) .skills-wrapper,
+body:not(.light-mode) .ide-hero-card {
+    background: rgba(31, 30, 27, 0.88) !important;
+    background-color: rgba(31, 30, 27, 0.88) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+body:not(.light-mode) .glass:hover,
+body:not(.light-mode) .about-card:hover,
+body:not(.light-mode) .exec-card:hover {
+    background: rgba(39, 37, 34, 0.94) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+body.light-mode .glass,
+body.light-mode .about-card,
+body.light-mode .exec-card,
+body.light-mode .timeline-content,
+body.light-mode .skills-wrapper,
+body.light-mode .ide-hero-card {
+    background: rgba(255, 255, 255, 0.74) !important;
+    background-color: rgba(255, 255, 255, 0.74) !important;
+    box-shadow: 0 10px 28px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+body.light-mode .about-card:hover,
+body.light-mode .exec-card:hover {
+    background: rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 16px 38px rgba(20, 20, 19, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+/* Primary Buttons: Anthropic Pill Contrast */
+.btn.primary,
+body:not(.light-mode) .btn.primary {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+}
+
+body.light-mode .btn.primary {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+    border-radius: 999px !important;
+}
+
+.btn.secondary {
+    border-radius: 999px !important;
+}
+
+/* Core Pillars Calm Hairline Rail */
+#pillars .timeline::before {
+    width: 2px !important;
+    background: rgba(245, 242, 235, 0.24) !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #pillars .timeline::before {
+    background: rgba(20, 20, 19, 0.18) !important;
+}
+
+body.light-mode #pillars .timeline-dot-connector {
+    background: #d97757 !important;
+    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.2) !important;
+}
+
+#pillars .timeline-item:hover .timeline-dot-connector {
+    background: #d97757 !important;
+}
+
+/* Interactive Pivot Logo Theme Harmony */
+#hero-profile-container,
+body.light-mode #hero-profile-container {
+    --ofl-pivot-accent: #d97757;
+}
+
+.ofl-hero-mark {
+    color: #f5f2eb !important;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.28)) !important;
+}
+
+#ofl-arc-main {
+    stroke: #f5f2eb !important;
+}
+
+#ofl-pivot-core {
+    fill: #f5f2eb !important;
+}
+
+html body.light-mode #hero-profile-container .ofl-hero-mark {
+    color: #141413 !important;
+    filter: drop-shadow(0 8px 18px rgba(20, 20, 19, 0.1)) !important;
+}
+
+html body.light-mode #ofl-arc-main {
+    stroke: #141413 !important;
+}
+
+html body.light-mode #ofl-pivot-core {
+    fill: #141413 !important;
+}
+
+/* ==========================================================================
+   WISPR-STYLE MATTE CHARCOAL SHOWCASE BAND (#projects)
+   Framed rounded matte band with asymmetric pastel system cards
+   that subtly glide horizontally on vertical scroll.
+   ========================================================================== */
+#projects {
+    background: #171615 !important;
+    padding: 88px 0 !important;
+    max-width: min(1560px, calc(100% - 48px));
+    margin: 48px auto !important;
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+}
+
+#projects .section-title,
+#projects .pinned-heading h2 {
+    color: #f7f4ec !important;
+}
+
+#projects .pinned-heading::after {
+    background: rgba(247, 244, 236, 0.24) !important;
+}
+
+#projects .about-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    transition: transform 0.2s ease-out;
+}
+
+html body #projects .about-card,
+html body.light-mode #projects .about-card,
+html body:not(.light-mode) #projects .about-card {
+    border-radius: 24px 10px 24px 14px !important;
+    padding: 26px 28px !important;
+    color: #141413 !important;
+    border: none !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+}
+
+html body #projects .about-card::after,
+html body.light-mode #projects .about-card::after,
+html body:not(.light-mode) #projects .about-card::after {
+    display: none !important;
+}
+
+html body #projects .about-card:hover,
+html body.light-mode #projects .about-card:hover,
+html body:not(.light-mode) #projects .about-card:hover {
+    transform: translateY(-5px) rotate(-0.4deg) !important;
+    box-shadow: 0 28px 54px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body #projects .about-card.wispr-apricot,
+html body.light-mode #projects .about-card.wispr-apricot,
+html body:not(.light-mode) #projects .about-card.wispr-apricot {
+    background: #f5b982 !important;
+    background-color: #f5b982 !important;
+}
+
+html body #projects .about-card.wispr-coral,
+html body.light-mode #projects .about-card.wispr-coral,
+html body:not(.light-mode) #projects .about-card.wispr-coral {
+    background: #ef9178 !important;
+    background-color: #ef9178 !important;
+}
+
+html body #projects .about-card.wispr-lavender,
+html body.light-mode #projects .about-card.wispr-lavender,
+html body:not(.light-mode) #projects .about-card.wispr-lavender {
+    background: #cabcf7 !important;
+    background-color: #cabcf7 !important;
+}
+
+html body #projects .about-card.wispr-mint,
+html body.light-mode #projects .about-card.wispr-mint,
+html body:not(.light-mode) #projects .about-card.wispr-mint {
+    background: #92e2b8 !important;
+    background-color: #92e2b8 !important;
+}
+
+html body #projects .about-card.wispr-sand,
+html body.light-mode #projects .about-card.wispr-sand,
+html body:not(.light-mode) #projects .about-card.wispr-sand {
+    background: #ebe4d6 !important;
+    background-color: #ebe4d6 !important;
+}
+
+html body #projects .about-card.wispr-sky,
+html body.light-mode #projects .about-card.wispr-sky,
+html body:not(.light-mode) #projects .about-card.wispr-sky {
+    background: #9adcf7 !important;
+    background-color: #9adcf7 !important;
+}
+
+html body #projects .about-card h3,
+html body.light-mode #projects .about-card h3,
+html body:not(.light-mode) #projects .about-card h3 {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: 1.7rem !important;
+    font-weight: 400 !important;
+    line-height: 1.14 !important;
+    color: #141413 !important;
+    text-shadow: none !important;
+    margin-bottom: 10px !important;
+}
+
+html body #projects .about-card p,
+html body:not(.light-mode) #projects .about-card p,
+html body.light-mode #projects .about-card p {
+    color: rgba(20, 20, 19, 0.84) !important;
+    text-shadow: none !important;
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+}
+
+html body #projects .about-card .exec-tag,
+html body.light-mode #projects .about-card .exec-tag,
+html body:not(.light-mode) #projects .about-card .exec-tag {
+    background: rgba(20, 20, 19, 0.11) !important;
+    color: #141413 !important;
+    border: none !important;
+}
+
+html body #projects .about-card .project-corner-repo,
+html body.light-mode #projects .about-card .project-corner-repo,
+html body:not(.light-mode) #projects .about-card .project-corner-repo {
+    background: rgba(20, 20, 19, 0.12) !important;
+    color: #141413 !important;
+}
+
+html body #projects .about-card .project-corner-repo i,
+html body #projects .about-card .project-corner-repo svg {
+    color: #141413 !important;
+    fill: #141413 !important;
+}
+
+/* Framed Atmospheric Editorial Card for Book Audit (#contact) */
+#contact .audit-card,
+body.light-mode #contact .audit-card,
+body:not(.light-mode) #contact .audit-card {
+    background: linear-gradient(145deg, #1b1817 0%, #241d1a 55%, #161513 100%) !important;
+    color: #f7f4ec !important;
+    border-radius: 28px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+body.light-mode #contact .audit-card .contact-intro,
+body.light-mode #contact .audit-card label,
+body.light-mode #contact .audit-card .audit-direct-label,
+body.light-mode #contact .audit-card .audit-email-addr,
+body:not(.light-mode) #contact .audit-card .contact-intro,
+body:not(.light-mode) #contact .audit-card label,
+body:not(.light-mode) #contact .audit-card .audit-direct-label,
+body:not(.light-mode) #contact .audit-card .audit-email-addr {
+    color: rgba(247, 244, 236, 0.88) !important;
+}
+
+body.light-mode #contact .audit-eyebrow,
+body:not(.light-mode) #contact .audit-eyebrow {
+    color: #ffb26e !important;
+}
+
+body.light-mode #contact .audit-email-pill,
+body:not(.light-mode) #contact .audit-email-pill {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f7f4ec !important;
+}
+
+body.light-mode #contact .audit-copy-btn,
+body:not(.light-mode) #contact .audit-copy-btn {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+}
+
+body.light-mode #contact #name,
+body.light-mode #contact #email,
+body.light-mode #contact .studio-select,
+body.light-mode #contact .audit-brief-wrap,
+body:not(.light-mode) #contact #name,
+body:not(.light-mode) #contact #email,
+body:not(.light-mode) #contact .studio-select,
+body:not(.light-mode) #contact .audit-brief-wrap {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+body.light-mode #contact #name::placeholder,
+body.light-mode #contact #email::placeholder,
+body.light-mode #contact .audit-brief-wrap textarea::placeholder,
+body:not(.light-mode) #contact #name::placeholder,
+body:not(.light-mode) #contact #email::placeholder,
+body:not(.light-mode) #contact .audit-brief-wrap textarea::placeholder {
+    color: rgba(255, 255, 255, 0.44) !important;
+}
+
+body.light-mode #contact .btn.primary,
+body:not(.light-mode) #contact .btn.primary {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+}
+
+body.light-mode #contact .audit-card .btn.secondary,
+body.light-mode #contact .audit-direct-links .contact-btn,
+body:not(.light-mode) #contact .audit-card .btn.secondary,
+body:not(.light-mode) #contact .audit-direct-links .contact-btn {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #f7f4ec !important;
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+    .studio-ed-switcher {
+        display: none;
+    }
+
+    #projects {
+        max-width: calc(100% - 20px);
+        margin: 28px auto !important;
+        border-radius: 22px;
+        padding: 52px 0 !important;
+    }
+
+    #projects .about-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    html body .hero-content h1.editorial-hero-title {
+        font-size: clamp(2.15rem, 8.6vw, 2.75rem) !important;
+    }
+}

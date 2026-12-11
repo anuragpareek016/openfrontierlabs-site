@@ -244,9 +244,9 @@ window.addEventListener('scroll', () => {
     }
 }, { passive: true });
 
-// Theme Eclipse Toggle (Matching Portfolio Exact Behavior)
+// Theme Eclipse Toggle (Editorial Cream Default for OpenFrontier Studio)
 (function () {
-    const savedTheme = localStorage.getItem('theme-preference') || 'dark';
+    const savedTheme = localStorage.getItem('studio-theme-preference') || 'light';
     if (savedTheme === 'light') document.body.classList.add('light-mode');
     else document.body.classList.remove('light-mode');
 })();
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             const performSwap = () => {
                 const isLight = document.body.classList.toggle('light-mode');
-                localStorage.setItem('theme-preference', isLight ? 'light' : 'dark');
+                localStorage.setItem('studio-theme-preference', isLight ? 'light' : 'dark');
                 if (window.updateGridTheme) window.updateGridTheme();
             };
             if (document.startViewTransition) document.startViewTransition(performSwap);
