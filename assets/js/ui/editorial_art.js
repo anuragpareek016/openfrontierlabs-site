@@ -38,14 +38,14 @@
                     <rect class="ofl-s-ink ofl-s-card" x="22" y="64" width="66" height="62" rx="12"></rect>
                     <line class="ofl-s-ink" x1="36" y1="86" x2="74" y2="86"></line>
                     <line class="ofl-s-ink" x1="36" y1="100" x2="64" y2="100"></line>
-                    <path class="ofl-s-ink" d="M 94 95 L 118 95"></path>
+                    <path class="ofl-s-ink" d="M 94 95 L 116.5 95"></path>
                     <polyline class="ofl-s-ink" points="112,89 119,95 112,101"></polyline>
                     <rect class="ofl-s-terracotta ofl-s-ink-stroke" x="124" y="48" width="76" height="94" rx="16"></rect>
                     <line class="ofl-s-dark-ink" x1="142" y1="78" x2="142" y2="112"></line>
                     <line class="ofl-s-dark-ink" x1="155" y1="68" x2="155" y2="122"></line>
                     <line class="ofl-s-dark-ink" x1="168" y1="74" x2="168" y2="116"></line>
                     <line class="ofl-s-dark-ink" x1="181" y1="84" x2="181" y2="106"></line>
-                    <path class="ofl-s-ink" d="M 206 95 L 230 95"></path>
+                    <path class="ofl-s-ink" d="M 206 95 L 228.5 95"></path>
                     <polyline class="ofl-s-ink" points="224,89 231,95 224,101"></polyline>
                     <rect class="ofl-s-oat ofl-s-ink-stroke" x="236" y="60" width="66" height="70" rx="12"></rect>
                     <polyline class="ofl-s-ink" points="254,96 264,106 284,84"></polyline>

@@ -15,13 +15,15 @@
                 <line class="ofl-d-ink" x1="14" y1="29" x2="25" y2="29"></line>
                 <line class="ofl-d-ink" x1="14" y1="36" x2="21" y2="36"></line>
                 <rect class="ofl-d-pill ofl-d-apricot ofl-d-ink-stroke" x="42" y="19" width="35" height="27" rx="8"></rect>
-                <polyline class="ofl-d-pill-ink ofl-d-spark" points="56,25 52,32.5 58,32.5 54,40"></polyline>
+                <g class="ofl-d-bolt">
+                    <polyline class="ofl-d-pill-ink" points="56.5,24.5 52,32.5 58,32.5 53.5,40.5"></polyline>
+                </g>
                 <line class="ofl-d-pill-ink" x1="63" y1="28" x2="71" y2="28"></line>
                 <line class="ofl-d-pill-ink" x1="63" y1="33.5" x2="71" y2="33.5"></line>
                 <line class="ofl-d-pill-ink" x1="63" y1="39" x2="68" y2="39"></line>
-                <g class="ofl-d-glide">
-                    <path class="ofl-d-ink" d="M 30 11 Q 44 3 56 11"></path>
-                    <polyline class="ofl-d-ink" points="51.5,7.5 56.5,11.2 51.5,14.5"></polyline>
+                <g class="ofl-d-arc-lift">
+                    <path class="ofl-d-ink" d="M 28 11 Q 43 2 57 12.5"></path>
+                    <polyline class="ofl-d-ink" points="55.4,7.1 57,12.5 51.4,12.5"></polyline>
                 </g>
             `
         },
@@ -37,14 +39,16 @@
                 </g>
                 <rect class="ofl-d-ink ofl-d-surface" x="49" y="13" width="30" height="30" rx="9"></rect>
                 <g class="ofl-d-glide">
-                    <line class="ofl-d-ink" x1="37.5" y1="28" x2="45" y2="28"></line>
-                    <polyline class="ofl-d-ink" points="42.2,24.8 45.6,28 42.2,31.2"></polyline>
+                    <line class="ofl-d-ink" x1="37" y1="28" x2="44.2" y2="28"></line>
+                    <polyline class="ofl-d-ink" points="41.2,24.5 45,28 41.2,31.5"></polyline>
                 </g>
                 <g class="ofl-d-lens">
                     <circle class="ofl-d-ink" cx="61.5" cy="27.5" r="5.8"></circle>
                     <line class="ofl-d-ink" x1="66" y1="32" x2="70.5" y2="36.5"></line>
                 </g>
-                <path class="ofl-d-ink-fill ofl-d-spark" d="M 71.5 18.5 L 72.7 21.3 L 75.5 22.5 L 72.7 23.7 L 71.5 26.5 L 70.3 23.7 L 67.5 22.5 L 70.3 21.3 Z"></path>
+                <g class="ofl-d-spark">
+                    <path class="ofl-d-ink-fill" d="M 71.5 18.5 L 72.7 21.3 L 75.5 22.5 L 72.7 23.7 L 71.5 26.5 L 70.3 23.7 L 67.5 22.5 L 70.3 21.3 Z"></path>
+                </g>
             `
         },
         'fleet-forecast': {
@@ -56,7 +60,7 @@
                 <circle class="ofl-d-ink-fill" cx="25" cy="29" r="2.2"></circle>
                 <circle class="ofl-d-ink-fill" cx="34" cy="34" r="2.2"></circle>
                 <circle class="ofl-d-ink-fill" cx="48" cy="21" r="2.4"></circle>
-                <g class="ofl-d-glide">
+                <g class="ofl-d-float">
                     <rect class="ofl-d-pill ofl-d-mint ofl-d-ink-stroke" x="50" y="7" width="27" height="27" rx="13.5"></rect>
                     <line class="ofl-d-pill-ink" x1="59" y1="20.5" x2="68" y2="20.5"></line>
                     <line class="ofl-d-pill-ink" x1="63.5" y1="16" x2="63.5" y2="25"></line>
@@ -71,19 +75,18 @@
                 <path class="ofl-d-ink" d="M 10 36 L 10 45 L 19 45"></path>
                 <path class="ofl-d-ink" d="M 65 45 L 74 45 L 74 36"></path>
                 <rect class="ofl-d-pill ofl-d-lavender ofl-d-ink-stroke" x="20" y="15" width="44" height="26" rx="9"></rect>
-                <g class="ofl-d-lens">
+                <g class="ofl-d-focus">
                     <path class="ofl-d-pill-ink" d="M 28 28 Q 42 18 56 28 Q 42 38 28 28 Z"></path>
-                    <circle class="ofl-d-pill-fill" cx="42" cy="28" r="3.4"></circle>
+                    <circle class="ofl-d-pill-fill ofl-d-pupil" cx="42" cy="28" r="3.4"></circle>
                 </g>
-                <circle class="ofl-d-ink-fill ofl-d-spark" cx="62" cy="11" r="2.2"></circle>
             `
         },
         'pillar-ai': {
             viewBox: '0 0 84 56',
             body: `
                 <g class="ofl-d-orbit">
-                    <path class="ofl-d-ink" d="M 22 15 A 22 22 0 1 1 21 40"></path>
-                    <polyline class="ofl-d-ink" points="16,13 23,14.5 21,21"></polyline>
+                    <path class="ofl-d-ink" d="M 57.9 12.1 A 22.5 22.5 0 1 1 29.1 9.6"></path>
+                    <polyline class="ofl-d-ink" points="23.4,9.3 29.1,9.6 27.4,15.1"></polyline>
                 </g>
                 <rect class="ofl-d-pill ofl-d-lavender ofl-d-ink-stroke" x="25" y="18" width="34" height="20" rx="10"></rect>
                 <g class="ofl-d-bars">
@@ -112,9 +115,9 @@
         'pillar-bi': {
             viewBox: '0 0 84 56',
             body: `
-                <g class="ofl-d-glide">
-                    <path class="ofl-d-ink" d="M 18 14 Q 30 4 42 13 Q 54 4 65 13"></path>
-                    <polyline class="ofl-d-ink" points="61,10 66,13.5 61,16.5"></polyline>
+                <g class="ofl-d-arc-lift">
+                    <path class="ofl-d-ink" d="M 18 15 Q 30 5 42 15 Q 54 5 66 15"></path>
+                    <polyline class="ofl-d-ink" points="64.7,9.5 66,15 60.4,14.7"></polyline>
                 </g>
                 <g class="ofl-d-hop ofl-hop-1">
                     <rect class="ofl-d-pill ofl-d-cyan ofl-d-ink-stroke" x="8" y="24" width="20" height="21" rx="6"></rect>
@@ -149,7 +152,9 @@
                 <line class="ofl-d-ink" x1="61" y1="22" x2="67" y2="22"></line>
                 <line class="ofl-d-ink" x1="61" y1="34" x2="67" y2="34"></line>
                 <rect class="ofl-d-pill ofl-d-mint ofl-d-ink-stroke" x="23" y="14" width="38" height="28" rx="9"></rect>
-                <polyline class="ofl-d-pill-ink ofl-d-check" points="34,29 40,34 51,22"></polyline>
+                <g class="ofl-d-check">
+                    <polyline class="ofl-d-pill-ink" points="34,29 40,34 51,22"></polyline>
+                </g>
             `
         },
         'tier-audit': {
@@ -180,7 +185,9 @@
                     <polyline class="ofl-d-pill-ink" points="39,22 45.5,28 39,34"></polyline>
                     <polyline class="ofl-d-pill-ink" points="48.5,22 55,28 48.5,34"></polyline>
                 </g>
-                <path class="ofl-d-ink-fill ofl-d-spark" d="M 74 8 L 75.4 11.2 L 78.6 12.6 L 75.4 14 L 74 17.2 L 72.6 14 L 69.4 12.6 L 72.6 11.2 Z"></path>
+                <g class="ofl-d-spark">
+                    <path class="ofl-d-ink-fill" d="M 74 8 L 75.4 11.2 L 78.6 12.6 L 75.4 14 L 74 17.2 L 72.6 14 L 69.4 12.6 L 72.6 11.2 Z"></path>
+                </g>
             `
         },
         'tier-build': {
@@ -194,7 +201,9 @@
                     <polyline class="ofl-d-pill-ink" points="44,22 50,26 60,16"></polyline>
                     <circle class="ofl-d-pill-fill" cx="65" cy="24" r="2"></circle>
                 </g>
-                <path class="ofl-d-ink-fill ofl-d-spark" d="M 21 10 L 22.4 13 L 25.4 14.4 L 22.4 15.8 L 21 18.8 L 19.6 15.8 L 16.6 14.4 L 19.6 13 Z"></path>
+                <g class="ofl-d-spark">
+                    <path class="ofl-d-ink-fill" d="M 21 10 L 22.4 13 L 25.4 14.4 L 22.4 15.8 L 21 18.8 L 19.6 15.8 L 16.6 14.4 L 19.6 13 Z"></path>
+                </g>
             `
         }
     };
