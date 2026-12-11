@@ -48,45 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (el) el.innerHTML = html;
     });
 
-    // 3. Inject Wispr-style [Cream | Obsidian] navbar mode pill synced with #theme-toggle-btn
-    const logoContainer = document.querySelector('.navbar .logo-container');
-    if (logoContainer) {
-        const switcher = document.createElement('div');
-        switcher.className = 'studio-ed-switcher';
-        switcher.setAttribute('role', 'group');
-        switcher.setAttribute('aria-label', 'Color theme switcher');
-        switcher.innerHTML = `
-            <button type="button" class="studio-ed-tab" data-mode="light">Cream</button>
-            <button type="button" class="studio-ed-tab" data-mode="dark">Obsidian</button>
-        `;
-        logoContainer.appendChild(switcher);
-
-        const syncTabs = () => {
-            const isLight = document.body.classList.contains('light-mode');
-            switcher.querySelectorAll('.studio-ed-tab').forEach((btn) => {
-                const match = (btn.dataset.mode === 'light' && isLight) || (btn.dataset.mode === 'dark' && !isLight);
-                btn.classList.toggle('is-active', match);
-            });
-            localStorage.setItem(KEY, isLight ? 'light' : 'dark');
-            if (window.updateGridTheme) window.updateGridTheme();
-        };
-
-        switcher.addEventListener('click', (e) => {
-            const btn = e.target.closest('.studio-ed-tab');
-            if (!btn) return;
-            const wantLight = btn.dataset.mode === 'light';
-            if (wantLight) {
-                document.body.classList.add('light-mode');
-            } else {
-                document.body.classList.remove('light-mode');
-            }
-            syncTabs();
-        });
-
-        const obs = new MutationObserver(syncTabs);
-        obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-        syncTabs();
-    }
+    // 3. Theme switcher remains handled cleanly outside navbar via #theme-toggle-btn
 
     // 4. Shared Anthropic Reading Drawer Modal for Field Notes & Shipped System Cards
     const modal = document.createElement('div');
@@ -427,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     cards.forEach((card, idx) => {
                         const row = Math.floor(idx / 2);
                         const dir = row % 2 === 0 ? -1 : 1;
-                        const shiftX = (progress * 26 * dir).toFixed(1);
+                        const shiftX = (progress * 12 * dir).toFixed(1);
                         card.style.setProperty('--ed-glide', `${shiftX}px`);
                         if (!card.matches(':hover')) {
                             card.style.transform = `translateX(${shiftX}px)`;

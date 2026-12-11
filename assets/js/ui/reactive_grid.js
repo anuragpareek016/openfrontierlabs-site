@@ -451,25 +451,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 float eclipseRing = 0.0;
                 float orbMoodGlow = 0.0;
 
-                // Compact, localized multi-octave cursor light smudge ("roshni") + tight comet wake
-                float pointerPresence = 0.55 + 0.45 * u_pointerActive;
-                float broadRoshni = exp(-mDist * mDist * 22.0) * (0.28 + min(0.22, velMag * 1.4));
-                float coreRoshni  = exp(-mDist * mDist * 65.0) * (0.42 + min(0.26, velMag * 1.8));
+                // Whisper-subtle atmospheric cursor shimmer that never washes out text contrast
+                float pointerPresence = 0.45 + 0.55 * u_pointerActive;
+                float broadRoshni = exp(-mDist * mDist * 28.0) * (0.045 + min(0.04, velMag * 0.35));
+                float coreRoshni  = exp(-mDist * mDist * 75.0) * (0.055 + min(0.05, velMag * 0.45));
                 float cursorLens  = (broadRoshni + coreRoshni) * pointerPresence;
-                float cometGlow   = cometMask * 0.44;
+                float cometGlow   = cometMask * 0.10;
 
                 // Combine transparent optical effects in premultiplied RGBA
                 vec3 effectRgb = vec3(0.0);
                 float effectA = 0.0;
 
                 vec3 darkLensCol = mix(terracottaTone, mix(periwinkleTone, amberTone, 0.45), smoothstep(0.2, 0.85, u_mouse.x));
-                darkLensCol = mix(darkLensCol, vec3(1.0, 0.92, 0.84), clamp(coreRoshni * 0.85, 0.0, 0.72));
+                darkLensCol = mix(darkLensCol, vec3(0.92, 0.64, 0.50), clamp(coreRoshni * 0.50, 0.0, 0.25));
                 vec3 lightLensCol = mix(vec3(0.92, 0.47, 0.31), vec3(0.98, 0.70, 0.40), smoothstep(0.15, 0.85, u_mouse.y));
                 vec3 lensCol = mix(darkLensCol, lightLensCol, u_light);
                 lensCol = mix(lensCol, u_moodColor, u_moodMix * 0.75);
 
-                float lightAtten = mix(1.0, 0.52, u_light);
-                float softGlowA = clamp((cursorLens + cometGlow + hoverPlate + specBeam + rippleGlow * 1.25 + sweepBand * 0.26 + orbMoodGlow + u_pulse * 0.10) * lightAtten, 0.0, 0.86);
+                float lightAtten = mix(1.0, 0.40, u_light);
+                float softGlowA = clamp((cursorLens + cometGlow + hoverPlate + specBeam + rippleGlow * 0.75 + sweepBand * 0.16 + orbMoodGlow + u_pulse * 0.06) * lightAtten, 0.0, 0.14);
                 effectRgb += lensCol * softGlowA;
                 effectA = max(effectA, softGlowA);
 
