@@ -457,10 +457,17 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // 9. Upgrade <footer> with Slim Availability Ticker + 4-Column Legal Colophon
+    // 9. Upgrade <footer> with Slim Ticker, 4-Column Legal Colophon & Curved Orbital Horizon + Kinetic Wordmark
     const anchorPrefix = document.getElementById('principles') ? '' : 'index.html';
     const footerEl = document.querySelector('footer');
     if (footerEl) {
+        const wordmarkText = 'OPENFRONTIER LABS';
+        const wordmarkSpans = Array.from(wordmarkText)
+            .map((ch, idx) => ch === ' '
+                ? `<span class="ofl-wm-ch is-space" style="--i:${idx}" aria-hidden="true">&nbsp;</span>`
+                : `<span class="ofl-wm-ch" style="--i:${idx}">${ch}</span>`)
+            .join('');
+
         footerEl.classList.add('ofl-editorial-footer');
         footerEl.innerHTML = `
             <div class="ofl-footer-ticker">
@@ -507,6 +514,30 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="${anchorPrefix}#contact">Book 48-Hr Audit →</a>
                 </div>
             </div>
+            <div class="ofl-footer-horizon-stage">
+                <div class="ofl-horizon-svg-wrap" aria-hidden="true">
+                    <svg class="ofl-horizon-svg" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice">
+                        <defs>
+                            <radialGradient id="oflHorizonGlow" cx="50%" cy="100%" r="65%">
+                                <stop offset="0%" stop-color="#d97757" stop-opacity="0.22"></stop>
+                                <stop offset="55%" stop-color="#d97757" stop-opacity="0.06"></stop>
+                                <stop offset="100%" stop-color="#d97757" stop-opacity="0"></stop>
+                            </radialGradient>
+                        </defs>
+                        <path class="ofl-horizon-glow" d="M -40 128 Q 720 -18 1480 128 L 1480 132 L -40 132 Z" fill="url(#oflHorizonGlow)"></path>
+                        <path id="ofl-horizon-orbit-path" class="ofl-horizon-arc-main" d="M -40 122 Q 720 -14 1480 122"></path>
+                        <path id="ofl-horizon-inner-path" class="ofl-horizon-arc-inner" d="M 40 128 Q 720 6 1400 128"></path>
+                        <circle id="ofl-orbit-halo" class="ofl-orbit-beacon-halo" cx="720" cy="54" r="11"></circle>
+                        <circle id="ofl-orbit-dot" class="ofl-orbit-beacon-core" cx="720" cy="54" r="3.6"></circle>
+                        <circle id="ofl-orbit-subdot" class="ofl-orbit-subdot" cx="420" cy="70" r="2.2"></circle>
+                    </svg>
+                </div>
+                <div class="ofl-footer-wordmark-row container">
+                    <div class="ofl-footer-wordmark" id="ofl-footer-wordmark" aria-label="OpenFrontier Labs">
+                        ${wordmarkSpans}
+                    </div>
+                </div>
+            </div>
             <div class="ofl-footer-bottom container">
                 <span>&copy; 2026 OpenFrontier Labs · Built by Anurag Pareek. All rights reserved.</span>
                 <span class="ofl-footer-legal-links">
@@ -518,6 +549,105 @@ document.addEventListener('DOMContentLoaded', () => {
                 </span>
             </div>
         `;
+
+        // Mount Orbital Horizon Telemetry Dot + Wordmark Curtain Reveal + Spring-Wave Letter Lift
+        const wordmarkEl = footerEl.querySelector('#ofl-footer-wordmark');
+        const mainOrbit = footerEl.querySelector('#ofl-horizon-orbit-path');
+        const innerOrbit = footerEl.querySelector('#ofl-horizon-inner-path');
+        const orbitDot = footerEl.querySelector('#ofl-orbit-dot');
+        const orbitHalo = footerEl.querySelector('#ofl-orbit-halo');
+        const subDot = footerEl.querySelector('#ofl-orbit-subdot');
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (wordmarkEl) {
+            const revealWordmark = () => {
+                wordmarkEl.classList.add('is-revealed');
+                setTimeout(() => wordmarkEl.classList.add('is-interactive'), 520);
+            };
+            if (reduced) {
+                wordmarkEl.classList.add('is-revealed', 'is-interactive');
+            } else if ('IntersectionObserver' in window) {
+                const wmObserver = new IntersectionObserver((entries) => {
+                    if (entries[0]?.isIntersecting) {
+                        revealWordmark();
+                        wmObserver.disconnect();
+                    }
+                }, { threshold: 0.05 });
+                wmObserver.observe(wordmarkEl);
+            } else {
+                revealWordmark();
+            }
+
+            if (!reduced) {
+                const letters = Array.from(wordmarkEl.querySelectorAll('.ofl-wm-ch:not(.is-space)'));
+                wordmarkEl.addEventListener('pointermove', (e) => {
+                    wordmarkEl.classList.add('is-revealed', 'is-interactive');
+                    const isLight = document.body.classList.contains('light-mode');
+                    const px = e.clientX;
+                    letters.forEach((span) => {
+                        const r = span.getBoundingClientRect();
+                        const cx = r.left + r.width * 0.5;
+                        const dist = Math.abs(px - cx);
+                        const influence = Math.exp(-(dist * dist) / (78 * 78));
+                        const lift = (-12 * influence).toFixed(2);
+                        const scl = (1 + 0.065 * influence).toFixed(3);
+                        span.style.transform = `translateY(${lift}px) scale(${scl})`;
+                        if (influence > 0.28) {
+                            span.style.color = isLight ? '#c25937' : '#d97757';
+                            span.style.textShadow = isLight
+                                ? `0 8px 18px rgba(194, 89, 55, ${(influence * 0.25).toFixed(2)})`
+                                : `0 6px 22px rgba(217, 119, 87, ${(influence * 0.45).toFixed(2)})`;
+                        } else {
+                            span.style.color = '';
+                            span.style.textShadow = '';
+                        }
+                    });
+                });
+                wordmarkEl.addEventListener('pointerleave', () => {
+                    letters.forEach((span) => {
+                        span.style.transform = '';
+                        span.style.color = '';
+                        span.style.textShadow = '';
+                    });
+                });
+            }
+        }
+
+        if (mainOrbit && orbitDot && orbitHalo && !reduced && mainOrbit.getTotalLength) {
+            const totalMain = mainOrbit.getTotalLength();
+            const totalInner = innerOrbit?.getTotalLength ? innerOrbit.getTotalLength() : 0;
+            let orbitActive = true;
+            let startTs = performance.now();
+
+            const tickOrbit = (now) => {
+                if (!orbitActive) return;
+                const elapsed = (now - startTs) * 0.001;
+                const phase = (elapsed * 0.065) % 1;
+                const pt = mainOrbit.getPointAtLength(totalMain * phase);
+                orbitDot.setAttribute('cx', pt.x.toFixed(1));
+                orbitDot.setAttribute('cy', pt.y.toFixed(1));
+                orbitHalo.setAttribute('cx', pt.x.toFixed(1));
+                orbitHalo.setAttribute('cy', pt.y.toFixed(1));
+
+                if (subDot && totalInner > 0) {
+                    const phase2 = 1 - ((elapsed * 0.045 + 0.35) % 1);
+                    const pt2 = innerOrbit.getPointAtLength(totalInner * phase2);
+                    subDot.setAttribute('cx', pt2.x.toFixed(1));
+                    subDot.setAttribute('cy', pt2.y.toFixed(1));
+                }
+                requestAnimationFrame(tickOrbit);
+            };
+
+            if ('IntersectionObserver' in window) {
+                const orbIo = new IntersectionObserver((entries) => {
+                    orbitActive = Boolean(entries[0]?.isIntersecting);
+                    if (orbitActive) requestAnimationFrame(tickOrbit);
+                }, { threshold: 0.02 });
+                orbIo.observe(footerEl);
+            } else {
+                requestAnimationFrame(tickOrbit);
+            }
+        }
     }
 
     // 9b. Tactile Masking Tape & Wire Paperclip Fasteners on Editorial Cards & Artwork Plates
