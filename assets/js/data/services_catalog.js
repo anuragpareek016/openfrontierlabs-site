@@ -305,7 +305,7 @@
                 'No N+1 ORM loops under high concurrency'
             ],
             stack: ['Python', 'EXPLAIN ANALYZE', 'Prompt Caching', 'Redis', 'FastAPI', 'Pytest'],
-            proof: { name: 'Performance Tuning', url: 'https://anurag.openfrontierlabs.tech' },
+            proof: { name: 'Performance Tuning', url: '//anurag.openfrontierlabs.tech' },
             trackOption: '48-Hr System Audit',
             trackLabel: 'AI App Rescue & Latency Optimization'
         },
@@ -334,7 +334,7 @@
                 'No opaque deep models when classical time-series beats them'
             ],
             stack: ['Python', 'Pandas', 'Statsmodels', 'Scikit-Learn', 'PostgreSQL', 'SMOTE'],
-            proof: { name: 'Logistics Analytics', url: 'https://anurag.openfrontierlabs.tech' },
+            proof: { name: 'Logistics Analytics', url: '//anurag.openfrontierlabs.tech' },
             trackOption: 'Power BI / SQL Analytics Suite',
             trackLabel: 'Demand Forecasting & Route Optimization'
         },
@@ -363,7 +363,7 @@
                 'No unnormalized wide flat tables crashing BI refresh'
             ],
             stack: ['Power BI DAX', 'Tableau LOD', 'PostgreSQL CTEs', 'SQL Tuning', 'Python ETL'],
-            proof: { name: 'BI Dashboards', url: 'https://anurag.openfrontierlabs.tech' },
+            proof: { name: 'BI Dashboards', url: '//anurag.openfrontierlabs.tech' },
             trackOption: 'Power BI / SQL Analytics Suite',
             trackLabel: 'Executive BI & SQL Warehouse Suite'
         },

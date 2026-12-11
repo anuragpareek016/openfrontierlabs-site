@@ -113,7 +113,7 @@
                 'Published executive Power BI DAX and Tableau LOD scorecards tracking route utilization and forecast accuracy daily.'
             ],
             stack: ['Python', 'Statsmodels ARIMA', 'PostgreSQL CTEs', 'Power BI DAX', 'Tableau LOD'],
-            demo: 'https://anurag.openfrontierlabs.tech',
+            demo: '//anurag.openfrontierlabs.tech',
             relatedService: {
                 label: 'Demand Forecasting & Executive BI',
                 href: 'services.html#svc-forecasting-optimization'

@@ -140,8 +140,11 @@ function initQuakeTerm() {
                 printOut(`
                     <div style="color:#e1e1e6; margin-bottom:6px;"><strong>⚡ OPENFRONTIER LABS STUDIO CLI</strong></div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; font-size: 0.8rem;">
-                        <div><b style="color:#00d2ff;">services</b> : View 4 engineering pillars</div>
-                        <div><b style="color:#00d2ff;">projects</b> : Inspect verified shipped repos</div>
+                        <div><b style="color:#00d2ff;">services</b> : Open 12-Service Catalog (services.html)</div>
+                        <div><b style="color:#00d2ff;">projects</b> : Inspect 7 Shipped Systems (systems.html)</div>
+                        <div><b style="color:#00d2ff;">sprints</b> : Sprint Cadence &amp; SLA (process.html)</div>
+                        <div><b style="color:#00d2ff;">research</b> : Field Dispatches (research.html)</div>
+                        <div><b style="color:#00ff66;">about</b> : Studio Thesis &amp; Credentials (about.html)</div>
                         <div><b style="color:#00ff66;">founder</b> : Open anurag.openfrontierlabs.tech</div>
                         <div><b style="color:#2ed573;">book audit</b> : Jump to studio brief builder</div>
                         <div><b style="color:#00d2ff;">ping</b> : Check studio availability &amp; overlap</div>
@@ -168,14 +171,25 @@ function initQuakeTerm() {
                         • FlipBook Reader / Mac-SOC / Telegram AI Bot -> github.com/anuragpareek016
                     </div>
                 `);
+            } else if (cmd === 'sprints' || cmd === 'process') {
+                printOut(`<strong style="color:#00d2ff;">Opening Sprint Workflow &amp; SLA -> process.html</strong>`);
+                setTimeout(() => { window.location.href = 'process.html'; }, 300);
+            } else if (cmd === 'research' || cmd === 'notes') {
+                printOut(`<strong style="color:#00d2ff;">Opening Engineering Field Notes -> research.html</strong>`);
+                setTimeout(() => { window.location.href = 'research.html'; }, 300);
+            } else if (cmd === 'about') {
+                printOut(`<strong style="color:#00ff66;">Opening Studio Profile &amp; Credentials -> about.html</strong>`);
+                setTimeout(() => { window.location.href = 'about.html'; }, 300);
             } else if (cmd === 'founder' || cmd === 'portfolio') {
-                printOut(`<strong style="color:#00ff66;">Opening Founder Portfolio -> https://anurag.openfrontierlabs.tech</strong>`);
-                setTimeout(() => { window.location.href = 'https://anurag.openfrontierlabs.tech'; }, 400);
+                printOut(`<strong style="color:#00ff66;">Opening Founder Portfolio -> anurag.openfrontierlabs.tech</strong>`);
+                setTimeout(() => { window.location.href = '//anurag.openfrontierlabs.tech'; }, 400);
             } else if (cmd === 'book audit' || cmd === 'sudo hire' || cmd === 'hire' || cmd === 'contact') {
                 printOut(`<strong style="color: #2ed573;">✓ Jumping to Technical Audit scheduler (#contact)...</strong>`);
                 if (window.CyberSound) window.CyberSound.playSuccess();
                 toggleTerm();
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                const contactEl = document.getElementById('contact');
+                if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+                else window.location.href = 'index.html#contact';
             } else if (cmd.startsWith('ping')) {
                 printOut(`PING openfrontierlabs.tech: 64 bytes icmp_seq=0 ttl=64 time=0.14 ms <strong style="color:#2ed573;">[4+ HRS US EST / UK / EU OVERLAP READY]</strong>`);
             } else if (cmd === 'neofetch') {

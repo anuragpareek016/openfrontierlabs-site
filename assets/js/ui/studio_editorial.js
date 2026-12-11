@@ -453,6 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="systems.html">Shipped Systems (7)</a>
                     <a href="process.html">Sprint Workflow &amp; SLA</a>
                     <a href="research.html">Field Notes &amp; Research (6)</a>
+                    <a href="about.html">About Studio &amp; Founder</a>
                     <a href="${anchorPrefix}#principles">Our Principles</a>
                     <a href="${anchorPrefix}#pillars">Core Pillars</a>
                     <a href="${anchorPrefix}#notes">Field Notes</a>
@@ -488,8 +489,11 @@ document.addEventListener('DOMContentLoaded', () => {
             trackSelect.value = paramTrack;
         }
         const msgEl = document.getElementById('message');
-        if (msgEl && paramService && !msgEl.value) {
+        if (msgEl && paramService) {
             msgEl.placeholder = `Share your bottleneck, data volume, or target timeline for: ${paramService}...`;
+            if (!msgEl.value.trim()) {
+                msgEl.value = `Interested in: ${paramService} (${paramTrack || 'Scoped Build'}).\nWorkflow bottleneck / target timeline: `;
+            }
         }
         if (window.location.hash === '#contact') {
             setTimeout(() => {

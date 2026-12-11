@@ -147,7 +147,7 @@
             stack: ['PostgreSQL CTEs', 'Statsmodels ARIMA', 'Pandas', 'Power BI DAX', 'Tableau LOD'],
             relatedLink: { label: 'Case 04: Vinayak Fleet BI', href: 'systems.html#case-vinayak-forecasting' },
             serviceLink: { label: '04.A Forecasting & BI', href: 'services.html#svc-forecasting-optimization' },
-            demo: 'https://anurag.openfrontierlabs.tech',
+            demo: '//anurag.openfrontierlabs.tech',
             trackOption: 'Power BI / SQL Analytics Suite',
             trackLabel: '50K+ SQL CTE & Time-Series BI Pipeline'
         },

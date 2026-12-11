@@ -15,26 +15,32 @@ html body.light-mode .navbar .nav-links li a.is-current-page {
     background: rgba(20, 20, 19, 0.08) !important;
 }
 
-/* Keep 6-link frosted navbar single-line across standard & compact desktop viewports */
+/* Keep 7-link frosted navbar single-line across desktop & compact laptop viewports */
 html body .navbar .nav-links a {
     white-space: nowrap !important;
-    padding: 7px 12px !important;
+    padding: 7px 11px !important;
 }
 
-@media (max-width: 1180px) and (min-width: 769px) {
+@media (max-width: 1260px) and (min-width: 851px) {
     html body .navbar {
-        gap: 1.25rem !important;
-        padding: 10px 20px !important;
+        gap: 1rem !important;
+        padding: 9px 18px !important;
+    }
+    html body .navbar .nav-links {
+        gap: 0.25rem !important;
     }
     html body .navbar .nav-links a {
         font-size: 0.78rem !important;
-        padding: 6px 10px !important;
+        padding: 6px 8px !important;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 850px) {
     .nav-links.active li:nth-child(6) {
         transition-delay: 0.6s;
+    }
+    .nav-links.active li:nth-child(7) {
+        transition-delay: 0.7s;
     }
 }
 
@@ -1123,4 +1129,79 @@ body.light-mode .ofl-dispatch-snippet pre {
 body.light-mode .ofl-invariant-code {
     background: rgba(20, 20, 19, 0.06);
     color: #141413;
+}
+
+/* ==========================================================================
+   ABOUT & FOUNDER CAPABILITIES PAGE EXTENSIONS (about.html)
+   ========================================================================== */
+.ofl-founder-profile-banner {
+    display: grid;
+    grid-template-columns: 164px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    border-radius: 22px;
+    background: rgba(24, 23, 21, 0.9);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.light-mode .ofl-founder-profile-banner {
+    background: #f7f4ec;
+    box-shadow: 0 10px 28px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ofl-founder-avatar {
+    width: 164px;
+    height: 164px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.ofl-founder-banner-body {
+    min-width: 0;
+}
+
+.ofl-founder-banner-body .ofl-service-title {
+    margin-bottom: 8px !important;
+}
+
+.ofl-founder-banner-body .ofl-service-tagline {
+    margin-bottom: 16px;
+}
+
+.ofl-founder-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ofl-fit-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    .ofl-founder-profile-banner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 18px;
+    }
+    .ofl-founder-avatar {
+        width: 120px;
+        height: 120px;
+    }
+    html body button#hud-audio-toggle.hud-audio-pill {
+        right: 86px !important;
+        bottom: 22px !important;
+    }
+}
+
+/* Prevent HUD Audio toggle from overlapping AI Twin concierge button */
+html body button#hud-audio-toggle.hud-audio-pill {
+    right: 96px !important;
+    bottom: 30px !important;
 }
