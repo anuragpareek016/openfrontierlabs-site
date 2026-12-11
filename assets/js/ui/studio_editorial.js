@@ -144,6 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (scopeBtn) {
             scopeBtn.addEventListener('click', () => {
                 closeEditorialModal();
+                if (cfg.scopeUrl && !document.getElementById('contact')) {
+                    window.location.href = cfg.scopeUrl;
+                    return;
+                }
                 const sel = document.getElementById('track');
                 if (sel && cfg.track) sel.value = cfg.track;
                 const contact = document.getElementById('contact');
@@ -155,6 +159,8 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
     }
+
+    window.OFLOpenModal = openEditorialModal;
 
     function closeEditorialModal() {
         modal.classList.remove('is-open');
@@ -416,6 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 9. Upgrade <footer> with Wispr Availability Ticker + Anthropic 3-Column Colophon
+    const anchorPrefix = document.getElementById('principles') ? '' : 'index.html';
     const footerEl = document.querySelector('footer');
     if (footerEl) {
         footerEl.classList.add('ofl-editorial-footer');
@@ -439,23 +446,51 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Index</h4>
-                    <a href="#principles">Our Principles</a>
-                    <a href="#pillars">Core Pillars</a>
-                    <a href="#notes">Field Notes</a>
-                    <a href="#projects">Shipped Systems</a>
-                    <a href="#engagements">Engagement Tiers</a>
+                    <a href="services.html">Services Catalog (12)</a>
+                    <a href="${anchorPrefix}#principles">Our Principles</a>
+                    <a href="${anchorPrefix}#pillars">Core Pillars</a>
+                    <a href="${anchorPrefix}#notes">Field Notes</a>
+                    <a href="${anchorPrefix}#projects">Shipped Systems</a>
+                    <a href="${anchorPrefix}#engagements">Engagement Tiers</a>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Direct Channels</h4>
                     <a href="mailto:anuragpareek@openfrontierlabs.tech">anuragpareek@openfrontierlabs.tech</a>
                     <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer">Studio LinkedIn ↗</a>
                     <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a href="#contact">Book 48-Hr Audit →</a>
+                    <a href="${anchorPrefix}#contact">Book 48-Hr Audit →</a>
                 </div>
             </div>
             <div class="ofl-footer-bottom container">
                 <span>&copy; 2026 OpenFrontier Labs · Built by Anurag Pareek. All rights reserved.</span>
             </div>
         `;
+    }
+
+    // 10. Pre-select #contact #track & brief hint when arriving via ?track=...&service=...
+    const params = new URLSearchParams(window.location.search);
+    const paramTrack = params.get('track');
+    const paramService = params.get('service');
+    const trackSelect = document.getElementById('track');
+    if (trackSelect && (paramTrack || paramService)) {
+        if (paramService) {
+            const optVal = `${paramTrack || 'Custom Scope'} — ${paramService}`;
+            const opt = document.createElement('option');
+            opt.value = optVal;
+            opt.textContent = `${paramService} (${paramTrack || 'Scoped Build'})`;
+            trackSelect.insertBefore(opt, trackSelect.firstChild);
+            trackSelect.value = optVal;
+        } else if (paramTrack) {
+            trackSelect.value = paramTrack;
+        }
+        const msgEl = document.getElementById('message');
+        if (msgEl && paramService && !msgEl.value) {
+            msgEl.placeholder = `Share your bottleneck, data volume, or target timeline for: ${paramService}...`;
+        }
+        if (window.location.hash === '#contact') {
+            setTimeout(() => {
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+            }, 80);
+        }
     }
 });

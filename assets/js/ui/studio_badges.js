@@ -205,6 +205,47 @@
                     <path class="ofl-d-ink-fill" d="M 21 10 L 22.4 13 L 25.4 14.4 L 22.4 15.8 L 21 18.8 L 19.6 15.8 L 16.6 14.4 L 19.6 13 Z"></path>
                 </g>
             `
+        },
+        'service-mcp': {
+            viewBox: '0 0 84 56',
+            body: `
+                <rect class="ofl-d-ink ofl-d-surface" x="7" y="16" width="24" height="24" rx="8"></rect>
+                <circle class="ofl-d-ink" cx="19" cy="28" r="4.5"></circle>
+                <g class="ofl-d-glide">
+                    <line class="ofl-d-ink" x1="33.5" y1="28" x2="44.2" y2="28"></line>
+                    <polyline class="ofl-d-ink" points="41.2,24.5 45,28 41.2,31.5"></polyline>
+                </g>
+                <rect class="ofl-d-pill ofl-d-lavender ofl-d-ink-stroke" x="48" y="13" width="29" height="30" rx="9"></rect>
+                <polyline class="ofl-d-pill-ink" points="56,23.5 62.5,23.5 62.5,32.5 69,32.5"></polyline>
+                <circle class="ofl-d-pill-fill" cx="56" cy="23.5" r="2.2"></circle>
+                <circle class="ofl-d-pill-fill" cx="69" cy="32.5" r="2.2"></circle>
+            `
+        },
+        'service-rescue': {
+            viewBox: '0 0 84 56',
+            body: `
+                <rect class="ofl-d-ink ofl-d-surface" x="8" y="15" width="44" height="29" rx="8"></rect>
+                <polyline class="ofl-d-ink" points="14,29.5 21,29.5 24.5,22.5 29.5,35.5 33.5,28 41,28"></polyline>
+                <rect class="ofl-d-pill ofl-d-apricot ofl-d-ink-stroke" x="47" y="10" width="29" height="26" rx="8"></rect>
+                <g class="ofl-d-bolt">
+                    <polyline class="ofl-d-pill-ink" points="62,15.5 58,22.5 63.5,22.5 59.5,29.5"></polyline>
+                </g>
+            `
+        },
+        'service-android': {
+            viewBox: '0 0 84 56',
+            body: `
+                <rect class="ofl-d-ink ofl-d-surface" x="14" y="9" width="32" height="38" rx="7"></rect>
+                <line class="ofl-d-ink" x1="26" y1="14" x2="34" y2="14"></line>
+                <line class="ofl-d-ink" x1="21" y1="22" x2="32" y2="22"></line>
+                <line class="ofl-d-ink" x1="21" y1="29" x2="30" y2="29"></line>
+                <g class="ofl-d-float">
+                    <rect class="ofl-d-pill ofl-d-mint ofl-d-ink-stroke" x="38" y="17" width="34" height="24" rx="8"></rect>
+                    <polyline class="ofl-d-pill-ink" points="49,25 45,29 49,33"></polyline>
+                    <polyline class="ofl-d-pill-ink" points="61,25 65,29 61,33"></polyline>
+                    <line class="ofl-d-pill-ink" x1="56.5" y1="24" x2="53.5" y2="34"></line>
+                </g>
+            `
         }
     };
 

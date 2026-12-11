@@ -1,0 +1,773 @@
+/* ==========================================================================
+   OPENFRONTIER LABS — EDITORIAL MULTI-PAGE DESIGN SYSTEM (SERVICES & HUBS)
+   Extends editorial_theme.css with Anthropic alternating Cream / Sand / Ink
+   practice bands, technical architecture flows, and filterable catalog UI.
+   ========================================================================== */
+
+/* Active link marker across standalone pages */
+html body .navbar .nav-links li a.is-current-page {
+    color: #f5f2eb !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+html body.light-mode .navbar .nav-links li a.is-current-page {
+    color: #141413 !important;
+    background: rgba(20, 20, 19, 0.08) !important;
+}
+
+/* Subpage Editorial Hero */
+.ofl-subhero {
+    position: relative;
+    padding: 138px 0 56px;
+    z-index: 2;
+}
+
+.ofl-subhero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 36px;
+    align-items: end;
+}
+
+.ofl-subhero-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(2.65rem, 5.2vw, 4.35rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.024em !important;
+    margin: 0 0 18px 0 !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode .ofl-subhero-title {
+    color: #141413 !important;
+}
+
+.ofl-subhero-title em {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-style: italic !important;
+    color: #d97757 !important;
+}
+
+.ofl-subhero-lead {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    max-width: 660px;
+    margin: 0 0 24px 0;
+    color: rgba(245, 242, 235, 0.78);
+}
+
+body.light-mode .ofl-subhero-lead {
+    color: #44403c;
+}
+
+.ofl-subhero-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.ofl-subhero-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(245, 242, 235, 0.14);
+}
+
+body.light-mode .ofl-subhero-metrics {
+    border-top-color: rgba(20, 20, 19, 0.12);
+}
+
+.ofl-stat-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ofl-stat-val {
+    font-family: var(--ofl-ed-font-serif);
+    font-size: 1.85rem;
+    line-height: 1.05;
+    color: #f5f2eb;
+}
+
+body.light-mode .ofl-stat-val {
+    color: #141413;
+}
+
+.ofl-stat-label {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.71rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.6);
+}
+
+body.light-mode .ofl-stat-label {
+    color: #78716c;
+}
+
+/* Scenario Quick Matcher Strip */
+.ofl-matcher-box {
+    margin-top: 32px;
+    padding: 22px 26px;
+    border-radius: 22px;
+    background: rgba(31, 30, 27, 0.85);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.light-mode .ofl-matcher-box {
+    background: #ede9df;
+    box-shadow: 0 10px 28px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.ofl-matcher-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ofl-matcher-kicker {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #d97757;
+}
+
+.ofl-matcher-note {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.75rem;
+    color: rgba(245, 242, 235, 0.72);
+}
+
+body.light-mode .ofl-matcher-note {
+    color: #44403c;
+}
+
+.ofl-scenario-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html body button.ofl-scenario-pill,
+html body.light-mode button.ofl-scenario-pill {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f5f2eb !important;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+html body.light-mode button.ofl-scenario-pill {
+    background: rgba(255, 255, 255, 0.8) !important;
+    color: #141413 !important;
+}
+
+html body button.ofl-scenario-pill:hover,
+html body button.ofl-scenario-pill.is-active {
+    background: #d97757 !important;
+    color: #141413 !important;
+}
+
+html body.light-mode button.ofl-scenario-pill:hover,
+html body.light-mode button.ofl-scenario-pill.is-active {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+}
+
+/* Filter Pill Rail */
+.ofl-filter-section {
+    padding: 12px 0 28px;
+    position: relative;
+    z-index: 3;
+}
+
+.ofl-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.13);
+}
+
+body.light-mode .ofl-filter-bar {
+    border-bottom-color: rgba(20, 20, 19, 0.12);
+}
+
+.ofl-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html body button.ofl-filter-pill,
+html body.light-mode button.ofl-filter-pill {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.72rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: rgba(245, 242, 235, 0.78) !important;
+    transition: background 0.18s ease, color 0.18s ease !important;
+}
+
+html body.light-mode button.ofl-filter-pill {
+    background: rgba(20, 20, 19, 0.06) !important;
+    color: #44403c !important;
+}
+
+html body button.ofl-filter-pill.is-active,
+html body button.ofl-filter-pill:hover {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+}
+
+html body.light-mode button.ofl-filter-pill.is-active,
+html body.light-mode button.ofl-filter-pill:hover {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+}
+
+.ofl-filter-count {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.74rem;
+    color: rgba(245, 242, 235, 0.62);
+}
+
+body.light-mode .ofl-filter-count {
+    color: #78716c;
+}
+
+/* Practice Bands (Anthropic Cream / Ink / Sand Rhythm) */
+.ofl-practice-band {
+    padding: 54px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.ofl-practice-band--ink {
+    max-width: min(1240px, calc(100% - 36px));
+    margin: 22px auto !important;
+    border-radius: 30px;
+    padding: 58px 34px !important;
+    background: #171614 !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+
+.ofl-practice-band--sand {
+    max-width: min(1240px, calc(100% - 36px));
+    margin: 22px auto !important;
+    border-radius: 30px;
+    padding: 58px 34px !important;
+    background: rgba(31, 30, 27, 0.72);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.25);
+}
+
+body.light-mode .ofl-practice-band--sand {
+    background: #ede9df;
+    box-shadow: 0 14px 36px rgba(20, 20, 19, 0.05);
+}
+
+.ofl-practice-header {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+html body .ofl-practice-code,
+html body.light-mode .ofl-practice-code {
+    display: inline-block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #d97757 !important;
+    margin-bottom: 8px;
+}
+
+html body.light-mode .ofl-practice-band:not(.ofl-practice-band--ink) .ofl-practice-code {
+    color: #c25937 !important;
+}
+
+html body .ofl-practice-title,
+html body.light-mode .ofl-practice-band--ink .ofl-practice-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(1.95rem, 3.4vw, 2.75rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.08 !important;
+    margin: 0 !important;
+    color: #f5f2eb !important;
+}
+
+html body.light-mode .ofl-practice-band:not(.ofl-practice-band--ink) .ofl-practice-title {
+    color: #141413 !important;
+}
+
+.ofl-practice-title em {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-style: italic !important;
+    color: #d97757 !important;
+}
+
+html body .ofl-practice-sub,
+html body.light-mode .ofl-practice-band--ink .ofl-practice-sub {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: rgba(245, 242, 235, 0.78) !important;
+}
+
+html body.light-mode .ofl-practice-band:not(.ofl-practice-band--ink) .ofl-practice-sub {
+    color: #44403c !important;
+}
+
+/* Deep Service Cards Grid */
+.ofl-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ofl-services-grid--triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ofl-service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 28px 28px 24px;
+    border-radius: 22px;
+    background: rgba(31, 30, 27, 0.9);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.ofl-service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode .ofl-service-card {
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 10px 28px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+body.light-mode .ofl-practice-band--ink .ofl-service-card {
+    background: #f7f4ec;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.ofl-service-card.is-highlighted {
+    outline: 2px solid #d97757;
+    outline-offset: 2px;
+}
+
+.ofl-service-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.ofl-service-meta-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.ofl-service-code {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: #d97757;
+}
+
+.ofl-service-sla {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(245, 242, 235, 0.86);
+}
+
+body.light-mode .ofl-service-sla {
+    background: rgba(20, 20, 19, 0.07);
+    color: #292524;
+}
+
+.ofl-service-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: 1.65rem !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+    margin: 0 0 8px 0 !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode .ofl-service-title {
+    color: #141413 !important;
+}
+
+.ofl-service-tagline {
+    margin: 0 0 14px 0;
+    font-size: 0.92rem;
+    line-height: 1.56;
+    color: rgba(245, 242, 235, 0.82);
+}
+
+body.light-mode .ofl-service-tagline {
+    color: #44403c;
+}
+
+/* 3-Step Flow Blueprint inside Card */
+.ofl-service-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    background: rgba(20, 20, 19, 0.42);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.71rem;
+    color: #f5f2eb;
+}
+
+body.light-mode .ofl-service-flow {
+    background: rgba(20, 20, 19, 0.05);
+    color: #141413;
+}
+
+.ofl-flow-arrow {
+    color: #d97757;
+    font-weight: 700;
+}
+
+/* Deliverables List */
+.ofl-service-deliverables {
+    margin: 0 0 14px 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 12px;
+}
+
+.ofl-service-deliverables li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(245, 242, 235, 0.76);
+}
+
+body.light-mode .ofl-service-deliverables li {
+    color: #44403c;
+}
+
+.ofl-service-deliverables li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #d97757;
+    font-weight: 700;
+}
+
+.ofl-service-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ofl-stack-chip {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.69rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(245, 242, 235, 0.78);
+}
+
+body.light-mode .ofl-stack-chip {
+    background: rgba(20, 20, 19, 0.06);
+    color: #292524;
+}
+
+.ofl-service-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode .ofl-service-footer {
+    border-top-color: rgba(20, 20, 19, 0.1);
+}
+
+.ofl-service-timing {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    color: rgba(245, 242, 235, 0.65);
+}
+
+body.light-mode .ofl-service-timing {
+    color: #78716c;
+}
+
+.ofl-service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html body button.ofl-svc-btn,
+html body a.ofl-svc-btn,
+html body.light-mode button.ofl-svc-btn,
+html body.light-mode a.ofl-svc-btn {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.73rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0.02em !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    transition: transform 0.18s ease, opacity 0.18s ease !important;
+}
+
+html body button.ofl-svc-btn--ghost,
+html body a.ofl-svc-btn--ghost {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #f5f2eb !important;
+}
+
+html body.light-mode button.ofl-svc-btn--ghost,
+html body.light-mode a.ofl-svc-btn--ghost {
+    background: rgba(20, 20, 19, 0.08) !important;
+    color: #141413 !important;
+}
+
+html body a.ofl-svc-btn--primary,
+html body.light-mode .ofl-cta-band a.ofl-svc-btn--primary {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+}
+
+html body.light-mode a.ofl-svc-btn--primary {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+}
+
+html body .ofl-svc-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+/* Engagement Fit Comparison Table */
+.ofl-fit-section {
+    padding: 58px 0 36px;
+    position: relative;
+    z-index: 2;
+}
+
+.ofl-fit-card {
+    border-radius: 24px;
+    padding: 10px 28px;
+    background: rgba(31, 30, 27, 0.88);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.light-mode .ofl-fit-card {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 28px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.ofl-fit-row {
+    display: grid;
+    grid-template-columns: 230px 1.2fr 150px 1.3fr;
+    align-items: start;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+}
+
+.ofl-fit-row:last-child {
+    border-bottom: none;
+}
+
+body.light-mode .ofl-fit-row {
+    border-bottom-color: rgba(20, 20, 19, 0.1);
+}
+
+.ofl-fit-tier {
+    font-family: var(--ofl-ed-font-serif);
+    font-size: 1.28rem;
+    color: #f5f2eb;
+    margin-bottom: 4px;
+}
+
+body.light-mode .ofl-fit-tier {
+    color: #141413;
+}
+
+.ofl-fit-entry {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.71rem;
+    color: #d97757;
+}
+
+.ofl-fit-cell-label {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.52);
+    margin-bottom: 4px;
+}
+
+body.light-mode .ofl-fit-cell-label {
+    color: #78716c;
+}
+
+.ofl-fit-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(245, 242, 235, 0.82);
+}
+
+body.light-mode .ofl-fit-text {
+    color: #292524;
+}
+
+/* Pre-footer Hybrid CTA Banner */
+.ofl-cta-band {
+    max-width: min(1240px, calc(100% - 36px));
+    margin: 26px auto 12px;
+    padding: 40px 44px;
+    border-radius: 26px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) auto;
+    gap: 24px;
+    align-items: center;
+    background: #171614;
+    color: #f5f2eb;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+    position: relative;
+    z-index: 2;
+}
+
+html body .ofl-cta-band h2,
+html body.light-mode .ofl-cta-band h2 {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(1.85rem, 3vw, 2.5rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.12 !important;
+    margin: 0 0 8px 0 !important;
+    color: #f5f2eb !important;
+}
+
+.ofl-cta-band h2 em {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-style: italic !important;
+    color: #d97757 !important;
+}
+
+html body .ofl-cta-band p,
+html body.light-mode .ofl-cta-band p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.58;
+    color: rgba(245, 242, 235, 0.8) !important;
+    max-width: 620px;
+}
+
+/* Mobile Responsive Multi-page Layout */
+@media (max-width: 960px) {
+    .ofl-subhero-grid,
+    .ofl-practice-header,
+    .ofl-services-grid,
+    .ofl-services-grid--triple,
+    .ofl-cta-band {
+        grid-template-columns: 1fr;
+    }
+
+    .ofl-subhero-aside {
+        align-items: flex-start;
+    }
+
+    .ofl-subhero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ofl-fit-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ofl-subhero {
+        padding: 108px 0 36px;
+    }
+
+    .ofl-practice-band--ink,
+    .ofl-practice-band--sand,
+    .ofl-cta-band {
+        max-width: calc(100% - 20px);
+        padding: 34px 18px !important;
+        border-radius: 22px;
+    }
+
+    .ofl-service-deliverables {
+        grid-template-columns: 1fr;
+    }
+
+    .ofl-fit-card {
+        padding: 8px 18px;
+    }
+}
