@@ -105,52 +105,52 @@ body.light-mode #reactive-grid-canvas {
     opacity: 0.78 !important;
 }
 
-/* Radiant Liquid Glass + "Roshni" Cursor Smudge Boost (Crisp Text + Atmospheric Aura) */
+/* Radiant Liquid Glass + Compact "Roshni" Cursor Smudge (Crisp Text + Tight Localized Aura) */
 html body #radar-cursor-container .liquid-cursor-lens {
-    width: 72px;
-    height: 72px;
-    margin-left: -36px;
-    margin-top: -36px;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
     background: radial-gradient(
         circle at 50% 50%,
         rgba(255, 232, 208, 0.30) 0%,
-        rgba(217, 119, 87, 0.24) 30%,
-        rgba(168, 152, 232, 0.12) 60%,
+        rgba(217, 119, 87, 0.22) 32%,
+        rgba(168, 152, 232, 0.10) 60%,
         transparent 100%
     ) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow:
-        0 0 42px rgba(217, 119, 87, 0.34),
-        0 0 84px rgba(168, 152, 232, 0.20) !important;
+        0 0 16px rgba(217, 119, 87, 0.34),
+        0 0 30px rgba(168, 152, 232, 0.18) !important;
 }
 
 html body #radar-cursor-container .liquid-cursor-lens.is-action {
-    width: 84px;
-    height: 84px;
-    margin-left: -42px;
-    margin-top: -42px;
+    width: 50px;
+    height: 50px;
+    margin-left: -25px;
+    margin-top: -25px;
     background: radial-gradient(
         circle at 50% 50%,
         rgba(255, 244, 230, 0.38) 0%,
-        rgba(217, 119, 87, 0.28) 36%,
-        rgba(255, 178, 110, 0.14) 68%,
+        rgba(217, 119, 87, 0.26) 36%,
+        rgba(255, 178, 110, 0.12) 66%,
         transparent 100%
     ) !important;
     box-shadow:
-        0 0 52px rgba(217, 119, 87, 0.45),
-        0 0 96px rgba(255, 178, 110, 0.26) !important;
+        0 0 22px rgba(217, 119, 87, 0.44),
+        0 0 40px rgba(255, 178, 110, 0.22) !important;
 }
 
 html body #radar-cursor-container .liquid-cursor-lens.is-card {
-    width: 78px;
-    height: 78px;
-    margin-left: -39px;
-    margin-top: -39px;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
     background: radial-gradient(
         circle at 50% 50%,
         rgba(255, 232, 208, 0.22) 0%,
-        rgba(217, 119, 87, 0.18) 38%,
+        rgba(217, 119, 87, 0.16) 40%,
         transparent 100%
     ) !important;
 }
@@ -158,38 +158,38 @@ html body #radar-cursor-container .liquid-cursor-lens.is-card {
 html body #radar-cursor-container .liquid-cursor-dot {
     background: #fff7ee !important;
     box-shadow:
-        0 0 14px 2px rgba(255, 224, 194, 0.88),
-        0 0 32px 6px rgba(217, 119, 87, 0.50) !important;
+        0 0 10px 1.5px rgba(255, 224, 194, 0.86),
+        0 0 20px 3px rgba(217, 119, 87, 0.45) !important;
 }
 
 html body.light-mode #radar-cursor-container .liquid-cursor-lens {
-    width: 72px;
-    height: 72px;
-    margin-left: -36px;
-    margin-top: -36px;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
     background: radial-gradient(
         circle at 50% 50%,
         rgba(217, 119, 87, 0.26) 0%,
-        rgba(245, 185, 130, 0.20) 42%,
-        rgba(217, 119, 87, 0.07) 72%,
+        rgba(245, 185, 130, 0.18) 42%,
+        rgba(217, 119, 87, 0.06) 72%,
         transparent 100%
     ) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow:
-        0 0 34px rgba(217, 119, 87, 0.28),
-        0 0 68px rgba(245, 185, 130, 0.22) !important;
+        0 0 14px rgba(217, 119, 87, 0.26),
+        0 0 28px rgba(245, 185, 130, 0.20) !important;
 }
 
 html body.light-mode #radar-cursor-container .liquid-cursor-lens.is-action {
-    width: 84px;
-    height: 84px;
-    margin-left: -42px;
-    margin-top: -42px;
+    width: 50px;
+    height: 50px;
+    margin-left: -25px;
+    margin-top: -25px;
     background: radial-gradient(
         circle at 50% 50%,
         rgba(217, 119, 87, 0.34) 0%,
-        rgba(245, 185, 130, 0.24) 48%,
+        rgba(245, 185, 130, 0.22) 48%,
         transparent 100%
     ) !important;
 }
@@ -197,8 +197,8 @@ html body.light-mode #radar-cursor-container .liquid-cursor-lens.is-action {
 html body.light-mode #radar-cursor-container .liquid-cursor-dot {
     background: #141413 !important;
     box-shadow:
-        0 0 14px 2px rgba(217, 119, 87, 0.55),
-        0 0 26px 5px rgba(245, 185, 130, 0.38) !important;
+        0 0 10px 1.5px rgba(217, 119, 87, 0.55),
+        0 0 18px 3px rgba(245, 185, 130, 0.35) !important;
 }
 
 #particle-canvas {

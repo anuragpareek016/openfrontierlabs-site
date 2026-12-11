@@ -371,11 +371,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     vec2 t4 = vec2(u_trail[4].x * aspect, u_trail[4].y);
                     vec2 t5 = vec2(u_trail[5].x * aspect, u_trail[5].y);
 
-                    float g0 = exp(-pow(sdSegment(pAspect, t0, t1) / 0.068, 2.0)) * 1.00;
-                    float g1 = exp(-pow(sdSegment(pAspect, t1, t2) / 0.058, 2.0)) * 0.84;
-                    float g2 = exp(-pow(sdSegment(pAspect, t2, t3) / 0.048, 2.0)) * 0.68;
-                    float g3 = exp(-pow(sdSegment(pAspect, t3, t4) / 0.038, 2.0)) * 0.52;
-                    float g4 = exp(-pow(sdSegment(pAspect, t4, t5) / 0.026, 2.0)) * 0.36;
+                    float g0 = exp(-pow(sdSegment(pAspect, t0, t1) / 0.032, 2.0)) * 1.00;
+                    float g1 = exp(-pow(sdSegment(pAspect, t1, t2) / 0.026, 2.0)) * 0.84;
+                    float g2 = exp(-pow(sdSegment(pAspect, t2, t3) / 0.020, 2.0)) * 0.68;
+                    float g3 = exp(-pow(sdSegment(pAspect, t3, t4) / 0.015, 2.0)) * 0.52;
+                    float g4 = exp(-pow(sdSegment(pAspect, t4, t5) / 0.010, 2.0)) * 0.36;
 
                     cometMask = max(max(max(g0, g1), max(g2, g3)), g4) * u_trailEnergy;
                     cometWarp = ((t1 - t0) * g0 + (t2 - t1) * g1 + (t3 - t2) * g2 + (t4 - t3) * g3 + (t5 - t4) * g4) * 0.55;
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 vec2 md = uvInteractive - u_mouse;
                 vec2 mdAspect = vec2(md.x * aspect, md.y);
                 float mDist = length(mdAspect);
-                float mFalloff = exp(-mDist * mDist * 6.5);
+                float mFalloff = exp(-mDist * mDist * 20.0);
                 float velMag = length(u_vel);
                 vec2 perp = vec2(-mdAspect.y, mdAspect.x);
                 vec2 cursorWarp = (-u_vel * 1.15 + perp * velMag * 1.45 - mdAspect * 0.22) * mFalloff
@@ -415,10 +415,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 float contourRaw = abs(fract(wavePhase) - 0.5);
                 float ambientContour = smoothstep(0.042, 0.008, contourRaw);
 
-                // Ambient contour softly visible everywhere, intensifies inside cursor torch / ripples / trail
+                // Ambient contour softly visible everywhere, intensifies inside compact cursor torch / ripples / trail
                 float torchZone = clamp(
-                    exp(-mDist * mDist * 8.5) * (0.35 + 0.65 * u_pointerActive) +
-                    cometMask * 0.70 +
+                    exp(-mDist * mDist * 24.0) * (0.35 + 0.65 * u_pointerActive) +
+                    cometMask * 0.65 +
                     rippleCrest * 0.90 +
                     sweepBand * 0.75,
                     0.0, 1.0
@@ -456,12 +456,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 float eclipseRing = 0.0;
                 float orbMoodGlow = 0.0;
 
-                // Radiant multi-octave cursor light smudge ("roshni") + comet wake
+                // Compact, localized multi-octave cursor light smudge ("roshni") + tight comet wake
                 float pointerPresence = 0.55 + 0.45 * u_pointerActive;
-                float broadRoshni = exp(-mDist * mDist * 3.6) * (0.30 + min(0.26, velMag * 1.8));
-                float coreRoshni  = exp(-mDist * mDist * 14.5) * (0.44 + min(0.32, velMag * 2.4));
+                float broadRoshni = exp(-mDist * mDist * 22.0) * (0.28 + min(0.22, velMag * 1.4));
+                float coreRoshni  = exp(-mDist * mDist * 65.0) * (0.42 + min(0.26, velMag * 1.8));
                 float cursorLens  = (broadRoshni + coreRoshni) * pointerPresence;
-                float cometGlow   = cometMask * 0.54;
+                float cometGlow   = cometMask * 0.44;
 
                 // Combine transparent optical effects in premultiplied RGBA
                 vec3 effectRgb = vec3(0.0);
