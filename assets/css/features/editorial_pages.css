@@ -19,7 +19,7 @@ html body.light-mode .navbar .nav-links li a.is-current-page {
 main > header > .container,
 main > section > .container,
 main > section.container,
-#services-catalog-root .ofl-practice-band:not(.ofl-practice-band--ink):not(.ofl-practice-band--sand) > .container,
+main .ofl-practice-band:not(.ofl-practice-band--ink):not(.ofl-practice-band--sand) > .container,
 footer.ofl-editorial-footer > .container {
     width: min(1240px, calc(100% - 48px));
     max-width: 1240px;
@@ -607,7 +607,8 @@ html body.light-mode a.ofl-svc-btn {
 }
 
 html body button.ofl-svc-btn--ghost,
-html body a.ofl-svc-btn--ghost {
+html body a.ofl-svc-btn--ghost,
+html body.light-mode #projects a.ofl-svc-btn--ghost {
     background: rgba(255, 255, 255, 0.1) !important;
     color: #f5f2eb !important;
 }
@@ -787,7 +788,7 @@ html body.light-mode .ofl-cta-band p {
     main > header > .container,
     main > section > .container,
     main > section.container,
-    #services-catalog-root .ofl-practice-band:not(.ofl-practice-band--ink):not(.ofl-practice-band--sand) > .container,
+    main .ofl-practice-band:not(.ofl-practice-band--ink):not(.ofl-practice-band--sand) > .container,
     footer.ofl-editorial-footer > .container {
         width: calc(100% - 28px) !important;
         max-width: calc(100% - 28px) !important;
@@ -814,5 +815,67 @@ html body.light-mode .ofl-cta-band p {
 
     .ofl-fit-card {
         padding: 8px 18px;
+    }
+}
+
+/* ==========================================================================
+   CASE STUDIES & SYSTEMS PAGE EXTENSIONS (systems.html)
+   ========================================================================== */
+.ofl-case-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.ofl-case-metric {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(217, 119, 87, 0.16);
+    color: #ffb26e;
+}
+
+body.light-mode .ofl-case-metric {
+    background: rgba(217, 119, 87, 0.14);
+    color: #a84b2c;
+}
+
+.ofl-case-arch {
+    grid-template-columns: 1fr !important;
+}
+
+html body a.ofl-case-repo-link,
+html body a.ofl-case-service-ref {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.71rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    color: rgba(245, 242, 235, 0.72) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.18s ease;
+}
+
+html body.light-mode a.ofl-case-repo-link,
+html body.light-mode a.ofl-case-service-ref {
+    color: #57534e !important;
+}
+
+html body a.ofl-case-repo-link:hover,
+html body a.ofl-case-service-ref:hover {
+    color: #d97757 !important;
+}
+
+.ofl-bench-row {
+    grid-template-columns: 240px 1.25fr 1.25fr;
+}
+
+@media (max-width: 960px) {
+    .ofl-bench-row {
+        grid-template-columns: 1fr;
     }
 }

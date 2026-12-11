@@ -447,10 +447,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="ofl-footer-col">
                     <h4>Index</h4>
                     <a href="services.html">Services Catalog (12)</a>
+                    <a href="systems.html">Shipped Systems (7)</a>
                     <a href="${anchorPrefix}#principles">Our Principles</a>
                     <a href="${anchorPrefix}#pillars">Core Pillars</a>
                     <a href="${anchorPrefix}#notes">Field Notes</a>
-                    <a href="${anchorPrefix}#projects">Shipped Systems</a>
                     <a href="${anchorPrefix}#engagements">Engagement Tiers</a>
                 </div>
                 <div class="ofl-footer-col">
