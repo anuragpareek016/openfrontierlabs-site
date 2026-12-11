@@ -40,9 +40,12 @@ html body .navbar:not(.ofl-notch-ready) .nav-links a {
         gap: 14px !important;
         padding: 22px 18px 0 18px !important;
     }
-    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
-        min-width: 54px !important;
-        padding: 7px 6px 10px !important;
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item,
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
+        width: 66px !important;
+        min-width: 66px !important;
+        max-width: 66px !important;
+        padding: 7px 4px 10px !important;
     }
 }
 

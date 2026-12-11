@@ -249,7 +249,7 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
     }
 
     body.light-mode .ofl-nav-notch-svg {
-        filter: drop-shadow(0 5px 14px rgba(20, 20, 19, 0.065));
+        filter: drop-shadow(0 2px 6px rgba(20, 20, 19, 0.045));
     }
 
     .ofl-nav-notch-path {
@@ -259,6 +259,8 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
 
     body.light-mode .ofl-nav-notch-path {
         fill: #ffffff !important;
+        stroke: rgba(20, 20, 19, 0.06) !important;
+        stroke-width: 1px !important;
     }
 
     .ofl-nav-orb {
@@ -283,7 +285,7 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
     body.light-mode .ofl-nav-orb {
         background: #ffffff;
         color: #141413;
-        box-shadow: 0 2px 8px rgba(20, 20, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+        box-shadow: 0 2px 6px rgba(20, 20, 19, 0.07), 0 0 0 1px rgba(20, 20, 19, 0.045) !important;
     }
 
     .ofl-nav-orb svg {
@@ -331,7 +333,7 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
         height: 62px !important;
         display: flex !important;
         align-items: stretch !important;
-        gap: 4px !important;
+        gap: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
     }
@@ -340,28 +342,42 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
         height: 62px;
         display: flex;
         align-items: stretch;
+        flex: 0 0 auto;
     }
 
-    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item,
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
         height: 62px !important;
-        min-width: 62px;
-        padding: 7px 9px 10px !important;
+        width: 72px !important;
+        min-width: 72px !important;
+        max-width: 72px !important;
+        padding: 7px 6px 10px !important;
         border-radius: 14px !important;
         background: transparent !important;
         background-color: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         box-shadow: none !important;
+        box-sizing: border-box !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: flex-end !important;
         gap: 4px !important;
-        color: rgba(255, 255, 255, 0.45) !important;
         text-decoration: none !important;
-        transition: color 0.2s ease !important;
+        transition: color 0.22s ease !important;
     }
 
-    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
-        color: rgba(20, 20, 19, 0.46) !important;
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item,
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item .ofl-nav-icon,
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item .ofl-nav-label {
+        color: rgba(255, 255, 255, 0.45) !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item,
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item .ofl-nav-icon,
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item .ofl-nav-label {
+        color: rgba(20, 20, 19, 0.44) !important;
     }
 
     html body .navbar.ofl-notch-ready .nav-links a::before,
@@ -377,7 +393,8 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        color: inherit !important;
+        transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
     }
 
     .ofl-nav-icon svg {
@@ -394,7 +411,9 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
         font-weight: 500 !important;
         letter-spacing: -0.01em !important;
         line-height: 1.1 !important;
+        color: inherit !important;
         white-space: nowrap;
+        transition: color 0.22s ease, font-weight 0.2s ease;
     }
 
     html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched .ofl-nav-icon {
@@ -405,13 +424,13 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
     html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched,
     html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched .ofl-nav-label {
         color: #ffffff !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
     }
 
     html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched,
     html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched .ofl-nav-label {
         color: #141413 !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
     }
 }
 

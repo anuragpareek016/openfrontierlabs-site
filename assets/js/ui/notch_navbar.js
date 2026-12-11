@@ -78,8 +78,10 @@
         let hoveredItem = null;
         let currentCx = null;
         let targetCx = null;
+        let springVel = 0;
         let lastIconKey = null;
         let rafId = null;
+        let lastViewportW = window.innerWidth;
 
         function isDesktop() {
             return window.innerWidth > 850;
@@ -142,7 +144,7 @@
         let lastTime = performance.now();
 
         function animateLoop(now) {
-            const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+            const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) * 0.001));
             lastTime = now;
 
             if (!isDesktop()) {
@@ -154,14 +156,28 @@
                 return;
             }
 
-            const k = reduced ? 1 : (1 - Math.exp(-dt * 18.0));
-            currentCx += (targetCx - currentCx) * k;
+            if (reduced) {
+                currentCx = targetCx;
+                springVel = 0;
+                renderNotchGeometry(currentCx);
+                rafId = null;
+                return;
+            }
+
+            // Critically-damped 2nd-order spring for continuous C1 silky hover sweeps across all items
+            const stiffness = 280;
+            const damping = 30;
+            const disp = targetCx - currentCx;
+            const acc = disp * stiffness - springVel * damping;
+            springVel += acc * dt;
+            currentCx += springVel * dt;
             renderNotchGeometry(currentCx);
 
-            if (Math.abs(targetCx - currentCx) > 0.25 && !reduced) {
+            if (Math.abs(targetCx - currentCx) > 0.15 || Math.abs(springVel) > 1.0) {
                 rafId = requestAnimationFrame(animateLoop);
             } else {
                 currentCx = targetCx;
+                springVel = 0;
                 renderNotchGeometry(currentCx);
                 rafId = null;
             }
@@ -175,6 +191,7 @@
             targetCx = cx;
             if (instant || reduced || currentCx == null) {
                 currentCx = cx;
+                springVel = 0;
                 renderNotchGeometry(cx);
                 return;
             }
@@ -201,6 +218,7 @@
                 const startCx = measureItemCx(prevItem);
                 if (startCx != null) {
                     currentCx = startCx;
+                    springVel = 0;
                     renderNotchGeometry(startCx);
                 }
                 prevIdx = null;
@@ -210,11 +228,13 @@
             }
         }
 
-        // Hover glides notch smoothly; leaving navbar returns cleanly to active page
+        // Hover glides notch smoothly across every tab; continuous pointer tracking prevents gap drops
         items.forEach((item) => {
             item.el.addEventListener('mouseenter', () => {
-                hoveredItem = item;
-                glideTo(item, false);
+                if (hoveredItem !== item) {
+                    hoveredItem = item;
+                    glideTo(item, false);
+                }
             });
             item.el.addEventListener('focus', () => {
                 hoveredItem = item;
@@ -237,6 +257,25 @@
                 }
             });
         });
+
+        navLinksEl.addEventListener('mousemove', (e) => {
+            if (!isDesktop()) return;
+            let closest = null;
+            let bestDist = Infinity;
+            for (const it of items) {
+                const r = it.el.getBoundingClientRect();
+                const mid = r.left + r.width * 0.5;
+                const d = Math.abs(e.clientX - mid);
+                if (d < bestDist) {
+                    bestDist = d;
+                    closest = it;
+                }
+            }
+            if (closest && closest !== hoveredItem) {
+                hoveredItem = closest;
+                glideTo(closest, false);
+            }
+        }, { passive: true });
 
         navbar.addEventListener('mouseleave', () => {
             hoveredItem = null;
@@ -268,20 +307,24 @@
             }
         }
 
-        // Re-measure cleanly on resize & font finish
+        // Re-measure cleanly only when viewport width changes or on non-gliding font load (never snap mid-glide!)
         if ('ResizeObserver' in window) {
             const ro = new ResizeObserver(() => {
-                if (isDesktop()) glideTo(hoveredItem || activeItem, true);
+                if (!isDesktop()) return;
+                const snap = window.innerWidth !== lastViewportW || currentCx == null;
+                lastViewportW = window.innerWidth;
+                glideTo(hoveredItem || activeItem, snap && !rafId);
             });
             ro.observe(navbar);
         }
         window.addEventListener('resize', () => {
-            if (isDesktop()) glideTo(hoveredItem || activeItem, true);
+            lastViewportW = window.innerWidth;
+            if (isDesktop()) glideTo(hoveredItem || activeItem, !rafId);
         }, { passive: true });
 
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(() => {
-                if (isDesktop()) glideTo(hoveredItem || activeItem, true);
+                if (isDesktop()) glideTo(hoveredItem || activeItem, !rafId);
             });
         }
 
