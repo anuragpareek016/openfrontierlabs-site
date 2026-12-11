@@ -43,26 +43,421 @@
 
 .studio-select {
     width: 100%;
-    padding: 0.8rem 1rem;
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.25) !important;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 13px 42px 13px 16px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.07) !important;
     color: var(--text-color) !important;
     font-family: var(--font-primary) !important;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     border: none !important;
+    cursor: pointer;
 }
 
-.copy-email-bar {
+.studio-select option {
+    background: #121738;
+    color: #ffffff;
+}
+
+body.light-mode .studio-select option {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+/* Match Core Pillars (#pillars) vertical single-column timeline to personal portfolio (#experience) */
+#pillars .section-content,
+#contact .section-content {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+#pillars .timeline {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding-left: 35px !important;
+}
+
+#pillars .timeline::before {
+    left: 11px !important;
+    width: 4px !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4) !important;
+    transform: none !important;
+}
+
+#pillars .timeline::after {
+    left: 13px !important;
+    transform: translateX(-50%) !important;
+}
+
+#pillars .timeline-item {
+    width: 100% !important;
+    margin-bottom: 2.2rem !important;
+    padding: 0 !important;
+}
+
+#pillars .timeline-item:last-child {
+    margin-bottom: 0 !important;
+}
+
+#pillars .timeline-item:nth-child(odd) .timeline-content,
+#pillars .timeline-item:nth-child(even) .timeline-content {
+    width: 100% !important;
+    margin: 0 !important;
+    float: none !important;
+}
+
+#pillars .timeline-content::before,
+#pillars .timeline-content::after {
+    display: none !important;
+}
+
+#pillars .exec-card:hover {
+    transform: translateY(-4px) !important;
+}
+
+body.light-mode #pillars .timeline::before {
+    background: #0f172a !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #pillars .timeline::after {
+    background: #0f172a !important;
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.14) !important;
+}
+
+body.light-mode #pillars .timeline-dot-connector {
+    background: #0f172a !important;
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.12) !important;
+}
+
+body.light-mode #pillars .timeline-item:hover .timeline-dot-connector {
+    background: #00c96d !important;
+    box-shadow: 0 0 0 5px rgba(0, 201, 109, 0.25) !important;
+}
+
+/* Executive Book Audit (#contact) layout & borderless translucent form controls */
+#contact .audit-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 30px 34px !important;
+    text-align: left;
+}
+
+#contact .audit-header-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    max-width: 100%;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#contact .audit-header-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+#contact .audit-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7ae5ff;
+    margin-bottom: 8px;
+}
+
+#contact .audit-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00ff66;
+    box-shadow: 0 0 8px rgba(0, 255, 102, 0.75);
+}
+
+#contact .audit-card .contact-intro {
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    max-width: 540px;
+    opacity: 0.88;
+}
+
+#contact .audit-email-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 9px 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    color: var(--text-color);
+    flex-shrink: 0;
+}
+
+#contact .audit-email-pill i {
+    color: #00ff66;
+    font-size: 0.84rem;
+}
+
+#contact .audit-email-addr {
+    opacity: 0.92;
+    white-space: nowrap;
+}
+
+#contact .audit-copy-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#contact .audit-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+#contact .audit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#contact .audit-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#contact .audit-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+}
+
+#contact .audit-form label {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.78;
+    margin: 0 !important;
+}
+
+#contact #name,
+#contact #email,
+#contact .studio-select,
+#contact .audit-brief-wrap {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-family: var(--font-primary) !important;
+    font-size: 0.92rem !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#contact #name,
+#contact #email {
+    padding: 13px 16px !important;
+}
+
+#contact #name::placeholder,
+#contact #email::placeholder,
+#contact .audit-brief-wrap textarea::placeholder {
+    color: rgba(255, 255, 255, 0.44) !important;
+}
+
+#contact #name:focus,
+#contact #email:focus,
+#contact .studio-select:focus,
+#contact .audit-brief-wrap:focus-within {
+    outline: none;
+    background: rgba(255, 255, 255, 0.11) !important;
+    box-shadow: 0 0 0 2px rgba(122, 229, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+#contact .audit-select-wrap {
+    position: relative;
+    width: 100%;
+}
+
+#contact .audit-select-chevron {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 0.78rem;
+    opacity: 0.74;
+    color: var(--text-color);
+}
+
+#contact .audit-brief-wrap {
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+#contact .audit-brief-wrap textarea {
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    color: inherit !important;
+    padding: 14px 16px !important;
+    resize: vertical;
+    min-height: 96px;
+    font-family: var(--font-primary) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.5;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#contact .audit-footer-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+    padding-top: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#contact .audit-submit-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#contact .audit-direct-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.35);
-    margin: 14px 0 18px;
-    font-size: 0.85rem;
-    word-break: break-all;
+}
+
+#contact .audit-direct-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+#contact .audit-direct-links .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 !important;
+    justify-content: flex-end;
+}
+
+#contact .audit-direct-links .contact-btn {
+    padding: 8px 13px !important;
+    font-size: 0.8rem !important;
+    border-radius: 10px !important;
+}
+
+body.light-mode #contact .audit-header-bar {
+    box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode #contact .audit-eyebrow {
+    color: #0284c7;
+}
+
+body.light-mode #contact .audit-status-dot {
+    background: #00b359;
+    box-shadow: 0 0 8px rgba(0, 179, 89, 0.45);
+}
+
+body.light-mode #contact .audit-email-pill {
+    background: rgba(15, 23, 42, 0.06);
+    color: #0f172a;
+}
+
+body.light-mode #contact .audit-email-pill i {
+    color: #00a854;
+}
+
+body.light-mode #contact .audit-copy-btn {
+    background: rgba(15, 23, 42, 0.11);
+    color: #0f172a;
+}
+
+body.light-mode #contact .audit-copy-btn:hover {
+    background: rgba(15, 23, 42, 0.2);
+}
+
+body.light-mode #contact #name,
+body.light-mode #contact #email,
+body.light-mode #contact .studio-select,
+body.light-mode #contact .audit-brief-wrap {
+    background: rgba(15, 23, 42, 0.055) !important;
+    color: #0f172a !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+}
+
+body.light-mode #contact #name::placeholder,
+body.light-mode #contact #email::placeholder,
+body.light-mode #contact .audit-brief-wrap textarea::placeholder {
+    color: rgba(15, 23, 42, 0.48) !important;
+}
+
+body.light-mode #contact #name:focus,
+body.light-mode #contact #email:focus,
+body.light-mode #contact .studio-select:focus,
+body.light-mode #contact .audit-brief-wrap:focus-within {
+    background: rgba(255, 255, 255, 0.82) !important;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.35) !important;
+}
+
+body.light-mode #contact .audit-footer-bar {
+    box-shadow: inset 0 1px 0 rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode #contact .audit-direct-links .contact-btn {
+    background: rgba(15, 23, 42, 0.06) !important;
+    color: #0f172a !important;
+}
+
+body.light-mode #contact .audit-direct-links .contact-btn:hover {
+    background: rgba(15, 23, 42, 0.13) !important;
 }
 
 .preset-tabs {
@@ -145,8 +540,60 @@ body.light-mode #hero-profile-container .profile-img {
         margin-right: 4px !important;
     }
 
-    .copy-email-bar {
+    #contact .audit-card {
+        width: 100% !important;
+        padding: 20px 16px !important;
+    }
+
+    #contact .audit-header-bar {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    #contact .audit-email-pill {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 8px 6px 12px;
+        font-size: 0.68rem;
+    }
+
+    #contact .audit-email-addr {
+        min-width: 0;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #contact .audit-copy-btn {
+        flex-shrink: 0;
+    }
+
+    #contact .studio-select {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #contact .audit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #contact .audit-footer-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #contact .audit-direct-links {
+        justify-content: space-between;
+    }
+
+    #contact .audit-direct-links .contact-links {
+        justify-content: flex-start;
     }
 }

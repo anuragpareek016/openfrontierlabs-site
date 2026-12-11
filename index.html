@@ -58,7 +58,7 @@
 
     <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=29">
     <link rel="stylesheet" href="assets/css/features/identity.css?v=5">
-    <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=6">
+    <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=7">
 </head>
 
 <body>
@@ -86,7 +86,6 @@
             <li><a href="#projects">Systems</a></li>
             <li><a href="#engagements">Sprints</a></li>
             <li><a href="#contact">Book Audit</a></li>
-            <li><a href="https://anurag.openfrontierlabs.tech" style="color:#00ff66 !important;">Founder ↗</a></li>
         </ul>
         <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
             <div class="line"></div>
@@ -107,7 +106,6 @@
             </p>
             <div class="cta-buttons">
                 <a class="btn primary" href="#contact">Book Free Audit</a>
-                <a class="btn secondary" href="https://anurag.openfrontierlabs.tech">Founder Portfolio ↗</a>
                 <button type="button" class="btn secondary" id="hero-cli-trigger" aria-label="Toggle studio command line interface" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;"><i class="fa-solid fa-terminal" style="color:#00d2ff;"></i> CLI (~)</button>
                 <a class="btn secondary" href="#projects">Inspect Systems</a>
             </div>
@@ -297,52 +295,65 @@
                     <h2 class="section-title">Book Audit</h2>
                 </div>
                 <div class="section-content">
-                    <div class="contact-container glass scroll-reveal" style="width:100%; max-width:none;">
-                        <p class="contact-intro">
-                            Share your PDF pipeline, SQL bottleneck, or AI system goal. Reply arrives fast with a concrete technical plan.
-                        </p>
-
-                        <div class="copy-email-bar">
-                            <span><i class="fa-solid fa-envelope" style="color:#00ff66; margin-right:8px;"></i> anuragpareek@openfrontierlabs.tech</span>
-                            <button type="button" id="copy-studio-email" class="btn secondary" style="padding:6px 12px; font-size:0.75rem;">Copy Email</button>
+                    <div class="contact-container glass scroll-reveal audit-card">
+                        <div class="audit-header-bar">
+                            <div class="audit-header-copy">
+                                <span class="audit-eyebrow"><span class="audit-status-dot" aria-hidden="true"></span> DIRECT ENGINEERING DESK</span>
+                                <p class="contact-intro">
+                                    Share your PDF pipeline, SQL bottleneck, or AI system goal. Receive a concrete technical plan within 48 hours.
+                                </p>
+                            </div>
+                            <div class="audit-email-pill">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                <span class="audit-email-addr">anuragpareek@openfrontierlabs.tech</span>
+                                <button type="button" id="copy-studio-email" class="audit-copy-btn">Copy</button>
+                            </div>
                         </div>
 
-                        <form id="whatsapp-form" class="contact-form">
-                            <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" name="name" required placeholder="Alex Rivera">
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Work Email</label>
-                                <input type="email" id="email" name="email" required placeholder="alex@company.com">
+                        <form id="whatsapp-form" class="contact-form audit-form">
+                            <div class="audit-form-grid">
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="name" name="name" required placeholder="Alex Rivera">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Work Email</label>
+                                    <input type="email" id="email" name="email" required placeholder="alex@company.com">
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label for="track">Engagement Track</label>
-                                <select id="track" name="track" class="studio-select">
-                                    <option value="48-Hr System Audit">48-Hr System Audit (Architecture &amp; Loom Plan)</option>
-                                    <option value="AI Automation / FastAPI Sprint">AI Automation, RAG or Financial PDF Pipeline</option>
-                                    <option value="Power BI / SQL Analytics Suite">Power BI DAX, Tableau or PostgreSQL Optimization</option>
-                                    <option value="Edge CV / Full-Stack Build">Edge Computer Vision / Full-Stack Production Build</option>
-                                </select>
+                                <div class="audit-select-wrap">
+                                    <select id="track" name="track" class="studio-select">
+                                        <option value="48-Hr System Audit">48-Hr System Audit (Architecture &amp; Loom Plan)</option>
+                                        <option value="AI Automation / FastAPI Sprint">AI Automation, RAG or Financial PDF Pipeline</option>
+                                        <option value="Power BI / SQL Analytics Suite">Power BI DAX, Tableau or PostgreSQL Optimization</option>
+                                        <option value="Edge CV / Full-Stack Build">Edge Computer Vision / Full-Stack Production Build</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down audit-select-chevron" aria-hidden="true"></i>
+                                </div>
                             </div>
-                            <div class="chat-input-bar">
-                                <textarea id="message" name="message" rows="2" required placeholder="Describe your workflow bottleneck or project scope..."></textarea>
+                            <div class="form-group">
+                                <label for="message">Project Brief / Bottleneck</label>
+                                <div class="chat-input-bar audit-brief-wrap">
+                                    <textarea id="message" name="message" rows="3" required placeholder="Describe your workflow bottleneck, target metrics, or stack..."></textarea>
+                                </div>
                             </div>
-                            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-                                <button type="button" id="studio-send-email" class="btn primary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
-                                <button type="submit" class="btn secondary"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+                            <div class="audit-footer-bar">
+                                <div class="audit-submit-group">
+                                    <button type="button" id="studio-send-email" class="btn primary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
+                                    <button type="submit" class="btn secondary"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+                                </div>
+                                <div class="audit-direct-links">
+                                    <span class="audit-direct-label">Direct Channels</span>
+                                    <div class="contact-links">
+                                        <a href="#" class="secure-contact contact-btn" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i> Email</a>
+                                        <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" class="contact-btn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                                        <a href="https://github.com/anuragpareek016" target="_blank" class="contact-btn" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                                    </div>
+                                </div>
                             </div>
                         </form>
-
-                        <div class="direct-contact" style="margin-top: 22px;">
-                            <p>Direct Studio &amp; Founder Links:</p>
-                            <div class="contact-links">
-                                <a href="#" class="secure-contact contact-btn" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i> Email</a>
-                                <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" class="contact-btn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> Studio LinkedIn</a>
-                                <a href="https://github.com/anuragpareek016" target="_blank" class="contact-btn" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-                                <a href="https://anurag.openfrontierlabs.tech" class="contact-btn"><i class="fa-solid fa-user-astronaut"></i> Founder Portfolio</a>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -352,7 +363,6 @@
     <footer>
         <div class="footer-socials">
             <a href="#" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-            <a href="https://anurag.openfrontierlabs.tech" aria-label="Founder Portfolio" title="Founder Portfolio"><i class="fa-solid fa-user-astronaut"></i></a>
             <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
             <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
