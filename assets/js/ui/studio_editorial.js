@@ -25,23 +25,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const editorialHeader = document.createElement('div');
         editorialHeader.className = 'editorial-hero-header';
         editorialHeader.innerHTML = `
-            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> APPLIED AI &amp; SYSTEMS ENGINEERING STUDIO</span>
+            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> OPENFRONTIER LABS · AI &amp; DATA STUDIO</span>
             <h1 class="editorial-hero-title">
-                Applied AI &amp; data systems,<br><em>built to last in production.</em>
+                Deterministic systems,<br><em>engineered to scale.</em>
             </h1>
         `;
         identityEl.parentNode.replaceChild(editorialHeader, identityEl);
     }
 
-    // 2. Apply varied editorial serif + selective italic rhythm to section headings
+    // 2. Apply editorial serif + italic rhythm to existing section headings
     const sectionTitles = {
-        '#benchmarks .section-title': 'Measured Impact',
-        '#pillars .section-title': 'Core Capabilities',
+        '#benchmarks .section-title': 'Verified <em>Impact</em>',
+        '#pillars .section-title': 'Core <em>Pillars</em>',
         '#projects .section-title': 'Shipped <em>Systems</em>',
-        '#engagements .section-title': 'How We Work',
-        '#skills .section-title': 'Technical Stack',
-        '#founder .section-title': 'Engineering Lead',
-        '#contact .section-title': 'Book <em>an Audit</em>'
+        '#engagements .section-title': 'Engagement <em>Tiers</em>',
+        '#skills .section-title': 'Core <em>Stack</em>',
+        '#founder .section-title': 'Engineering <em>Lead</em>',
+        '#contact .section-title': 'Book <em>Audit</em>'
     };
     Object.entries(sectionTitles).forEach(([sel, html]) => {
         const el = document.querySelector(sel);
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             pipeline: {
                 kicker: '02 · VECTORIZED ENGINE',
-                title: 'Vectorized Python + Postgres RLS core',
+                title: 'Deterministic Python + Postgres RLS core',
                 copy: 'OpenFrontier slots cleanly behind your existing API or database — vectorized Pandas extraction, semantic retrieval, and engine-level RLS.',
                 svg: data.SPOT_ART.bento.pipeline
             },
@@ -341,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (bottom) {
             const inspectCue = document.createElement('span');
             inspectCue.className = 'ofl-system-cue';
-            inspectCue.textContent = 'View Case →';
+            inspectCue.textContent = 'System Card ↗';
             bottom.appendChild(inspectCue);
         }
         const proj = sysData[i];
@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const openProject = (e) => {
                 if (e.target.closest('a.project-corner-repo')) return;
                 openEditorialModal({
-                    kicker: `${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
+                    kicker: `SYSTEM CARD // ${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
                     title: proj.title,
                     lead: proj.desc,
                     metrics: (proj.stack || []).map((t) => `#${t}`),
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="ofl-footer-name">OpenFrontier Labs</span>
                     </div>
                     <p class="ofl-footer-thesis">
-                        Applied AI engineering, financial document intelligence, and SQL/BI systems built for speed and auditability.
+                        Applied AI engineering, financial document intelligence, and SQL/BI systems engineered for deterministic scale.
                     </p>
                 </div>
                 <div class="ofl-footer-col">

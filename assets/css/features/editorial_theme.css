@@ -107,35 +107,27 @@ body.light-mode #reactive-bg-canvas {
     opacity: 0.14 !important;
 }
 
-/* Suppress harsh neon perimeter traces, crosshair clutter, and legacy HUD */
+/* Suppress harsh neon perimeter traces & crosshair HUD clutter */
 .neon-trace,
 .cyber-crosshair-x,
 .cyber-crosshair-y,
-.cyber-coords,
-.system-status {
+.cyber-coords {
     display: none !important;
 }
 
 /* Frosted Navbar + Wispr-style Dual Mode Pill */
 .navbar {
     z-index: 9995 !important;
-    background: rgba(24, 23, 21, 0.86) !important;
+    background: rgba(24, 23, 21, 0.78) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
     border: none !important;
-    transition: opacity 0.14s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
-.navbar.hidden {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: translateY(-140%) !important;
 }
 
 body.light-mode .navbar {
-    background: rgba(252, 250, 245, 0.88) !important;
-    box-shadow: 0 8px 26px rgba(20, 20, 19, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    background: rgba(255, 255, 255, 0.82) !important;
+    box-shadow: 0 8px 26px rgba(20, 20, 19, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 
 .studio-ed-switcher {
@@ -171,14 +163,14 @@ body.light-mode .studio-ed-tab {
 }
 
 .studio-ed-tab.is-active {
-    background: #f5f2eb !important;
-    color: #141413 !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
 }
 
 body.light-mode .studio-ed-tab.is-active {
-    background: #141413 !important;
-    color: #f7f4ec !important;
-    box-shadow: 0 2px 6px rgba(20, 20, 19, 0.14) !important;
+    background: #ffffff !important;
+    color: #141413 !important;
+    box-shadow: 0 2px 6px rgba(20, 20, 19, 0.08) !important;
 }
 
 /* Editorial Hero Headline (Instrument Serif + Italic Accent) */
@@ -234,7 +226,6 @@ html body .section-title em {
     font-weight: 400 !important;
     text-transform: none !important;
     color: var(--ofl-ed-terracotta) !important;
-    padding-left: 0.08em;
 }
 
 .subtitle .highlight,
@@ -491,12 +482,12 @@ html body section.section {
 html body #projects .about-card,
 html body.light-mode #projects .about-card,
 html body:not(.light-mode) #projects .about-card {
-    border-radius: 20px !important;
+    border-radius: 24px 10px 24px 14px !important;
     padding: 26px 28px !important;
     color: #141413 !important;
     border: none !important;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
 }
 
 html body #projects .about-card::after,
@@ -508,36 +499,36 @@ html body:not(.light-mode) #projects .about-card::after {
 html body #projects .about-card:hover,
 html body.light-mode #projects .about-card:hover,
 html body:not(.light-mode) #projects .about-card:hover {
-    transform: translateY(-4px) !important;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38) !important;
+    transform: translateY(-5px) rotate(-0.4deg) !important;
+    box-shadow: 0 28px 54px rgba(0, 0, 0, 0.45) !important;
 }
 
 html body #projects .about-card.wispr-apricot,
 html body.light-mode #projects .about-card.wispr-apricot,
 html body:not(.light-mode) #projects .about-card.wispr-apricot {
-    background: #efe5d6 !important;
-    background-color: #efe5d6 !important;
+    background: #f5b982 !important;
+    background-color: #f5b982 !important;
 }
 
 html body #projects .about-card.wispr-coral,
 html body.light-mode #projects .about-card.wispr-coral,
 html body:not(.light-mode) #projects .about-card.wispr-coral {
-    background: #f0dfd6 !important;
-    background-color: #f0dfd6 !important;
+    background: #ef9178 !important;
+    background-color: #ef9178 !important;
 }
 
 html body #projects .about-card.wispr-lavender,
 html body.light-mode #projects .about-card.wispr-lavender,
 html body:not(.light-mode) #projects .about-card.wispr-lavender {
-    background: #e5e2ea !important;
-    background-color: #e5e2ea !important;
+    background: #cabcf7 !important;
+    background-color: #cabcf7 !important;
 }
 
 html body #projects .about-card.wispr-mint,
 html body.light-mode #projects .about-card.wispr-mint,
 html body:not(.light-mode) #projects .about-card.wispr-mint {
-    background: #dfeae1 !important;
-    background-color: #dfeae1 !important;
+    background: #92e2b8 !important;
+    background-color: #92e2b8 !important;
 }
 
 html body #projects .about-card.wispr-sand,
@@ -550,8 +541,8 @@ html body:not(.light-mode) #projects .about-card.wispr-sand {
 html body #projects .about-card.wispr-sky,
 html body.light-mode #projects .about-card.wispr-sky,
 html body:not(.light-mode) #projects .about-card.wispr-sky {
-    background: #e0e8ec !important;
-    background-color: #e0e8ec !important;
+    background: #9adcf7 !important;
+    background-color: #9adcf7 !important;
 }
 
 html body #projects .about-card h3,
@@ -665,44 +656,8 @@ body.light-mode #contact .audit-card .btn.secondary,
 body.light-mode #contact .audit-direct-links .contact-btn,
 body:not(.light-mode) #contact .audit-card .btn.secondary,
 body:not(.light-mode) #contact .audit-direct-links .contact-btn {
-    background: rgba(255, 255, 255, 0.11) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
     color: #f7f4ec !important;
-}
-
-html body.light-mode #contact .audit-card .btn.secondary i,
-html body:not(.light-mode) #contact .audit-card .btn.secondary i,
-html body.light-mode #contact .audit-card .contact-btn i,
-html body:not(.light-mode) #contact .audit-card .contact-btn i {
-    color: #f7f4ec !important;
-    fill: #f7f4ec !important;
-}
-
-html body.light-mode #contact .audit-card .btn.primary i,
-html body:not(.light-mode) #contact .audit-card .btn.primary i {
-    color: #141413 !important;
-    fill: #141413 !important;
-}
-
-html body.light-mode #contact .audit-card .btn.primary:hover,
-html body:not(.light-mode) #contact .audit-card .btn.primary:hover {
-    background: #d97757 !important;
-    color: #ffffff !important;
-}
-
-html body.light-mode #contact .audit-card .btn.primary:hover i,
-html body:not(.light-mode) #contact .audit-card .btn.primary:hover i,
-html body.light-mode #contact .audit-card .btn.secondary:hover i,
-html body.light-mode #contact .audit-card .contact-btn:hover i {
-    color: #ffffff !important;
-    fill: #ffffff !important;
-}
-
-html body.light-mode #contact .audit-card .btn.secondary:hover,
-html body:not(.light-mode) #contact .audit-card .btn.secondary:hover,
-html body.light-mode #contact .audit-card .contact-btn:hover,
-html body:not(.light-mode) #contact .audit-card .contact-btn:hover {
-    background: rgba(255, 255, 255, 0.2) !important;
-    color: #ffffff !important;
 }
 
 /* ==========================================================================
@@ -1673,380 +1628,4 @@ body.light-mode .ofl-footer-bottom {
         grid-template-columns: 1fr;
         gap: 22px;
     }
-
-    #hud-audio-toggle.hud-audio-pill,
-    html body button#hud-audio-toggle.hud-audio-pill {
-        left: 14px !important;
-        right: auto !important;
-        bottom: 14px !important;
-    }
-
-    .ai-twin-sidecar {
-        bottom: 14px !important;
-        right: 14px !important;
-    }
-
-    .ofl-proof-cols {
-        grid-template-columns: 1fr !important;
-    }
-}
-
-/* ==========================================================================
-   AUTHENTIC STUDIO POLISH: PIVOT CAPTION, QUIET CONCIERGE, PROOF DRAWER
-   ========================================================================== */
-.hero .floating-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-}
-
-.ofl-mark-caption {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-family: var(--ofl-ed-font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(245, 242, 235, 0.56);
-    text-align: center;
-}
-
-body.light-mode .ofl-mark-caption {
-    color: #78716c;
-}
-
-/* Subtle Founder Photo Crop + Credential Styling */
-#founder .founder-thumb {
-    box-shadow: 0 8px 24px rgba(20, 20, 19, 0.14);
-    transform: scale(1.06);
-    object-position: center 22%;
-}
-
-/* Quiet Concierge Pill replacing neon purple chatbot FAB */
-.ai-twin-sidecar {
-    bottom: 22px !important;
-    right: 24px !important;
-    z-index: 9994 !important;
-}
-
-html body.light-mode #ai-twin-sidecar button#ai-twin-fab,
-html body #ai-twin-sidecar button#ai-twin-fab {
-    width: auto !important;
-    height: auto !important;
-    padding: 9px 15px !important;
-    border-radius: 999px !important;
-    border: none !important;
-    outline: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    background: #171614 !important;
-    background-color: #171614 !important;
-    color: #f7f4ec !important;
-    font-family: var(--ofl-ed-font-mono) !important;
-    font-size: 0.72rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.05em !important;
-    text-transform: uppercase !important;
-    box-shadow: 0 12px 30px rgba(20, 20, 19, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-    transform: none !important;
-}
-
-html body:not(.light-mode) #ai-twin-sidecar button#ai-twin-fab {
-    background: #f5f2eb !important;
-    background-color: #f5f2eb !important;
-    color: #141413 !important;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4) !important;
-}
-
-html body.light-mode #ai-twin-sidecar button#ai-twin-fab:hover {
-    transform: translateY(-2px) !important;
-    background: #292524 !important;
-    background-color: #292524 !important;
-    color: #f7f4ec !important;
-    opacity: 0.96;
-}
-
-html body #ai-twin-sidecar button#ai-twin-fab span,
-html body.light-mode #ai-twin-sidecar button#ai-twin-fab span,
-html body.light-mode #ai-twin-sidecar button#ai-twin-fab:hover span {
-    color: #f7f4ec !important;
-}
-
-html body:not(.light-mode) #ai-twin-sidecar button#ai-twin-fab span,
-html body:not(.light-mode) #ai-twin-sidecar button#ai-twin-fab:hover span {
-    color: #141413 !important;
-}
-
-html body:not(.light-mode) #ai-twin-sidecar button#ai-twin-fab:hover {
-    transform: translateY(-2px) !important;
-    background: #e7dfd0 !important;
-    background-color: #e7dfd0 !important;
-    color: #141413 !important;
-}
-
-.ai-twin-fab-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #d97757;
-    flex-shrink: 0;
-}
-
-.ai-twin-window {
-    bottom: 52px !important;
-    background: #1c1b18 !important;
-    border: none !important;
-    border-radius: 20px !important;
-    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-}
-
-body.light-mode .ai-twin-window {
-    background: #f7f4ec !important;
-    box-shadow: 0 26px 64px rgba(20, 20, 19, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-}
-
-.ai-win-header {
-    background: #171614 !important;
-    color: #f7f4ec !important;
-    font-family: var(--ofl-ed-font-mono) !important;
-    font-size: 0.76rem !important;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-.ai-win-header span,
-html body.light-mode .ai-win-header span {
-    color: #f7f4ec !important;
-}
-
-.ai-win-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #d97757;
-    margin-right: 6px;
-}
-
-html body button.ai-close-btn,
-html body.light-mode #ai-twin-sidecar button.ai-close-btn,
-html body.light-mode #ai-twin-sidecar button.ai-close-btn:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
-    background-color: rgba(255, 255, 255, 0.12) !important;
-    border: none !important;
-    border-radius: 999px !important;
-    color: #f7f4ec !important;
-    font-size: 1.15rem !important;
-    line-height: 1 !important;
-    padding: 3px 9px !important;
-    margin: 0 !important;
-    width: auto !important;
-    cursor: pointer !important;
-    box-shadow: none !important;
-}
-
-body.light-mode .ai-win-body {
-    color: #141413 !important;
-}
-
-body.light-mode .ai-msg.bot {
-    background: rgba(20, 20, 19, 0.07) !important;
-    color: #141413 !important;
-}
-
-.ai-msg.bot {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #f5f2eb !important;
-}
-
-.ai-msg.user {
-    background: #d97757 !important;
-    color: #ffffff !important;
-}
-
-.ai-win-link {
-    color: #d97757 !important;
-    font-weight: 600;
-    text-decoration: underline;
-}
-
-.ai-win-input {
-    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-    background: rgba(0, 0, 0, 0.18) !important;
-}
-
-body.light-mode .ai-win-input {
-    border-top: 1px solid rgba(20, 20, 19, 0.1) !important;
-    background: rgba(20, 20, 19, 0.04) !important;
-}
-
-body.light-mode .ai-input-field {
-    color: #141413 !important;
-}
-
-html body button.ai-send-btn,
-html body.light-mode button.ai-send-btn {
-    width: 30px !important;
-    height: 30px !important;
-    border-radius: 50% !important;
-    background: #d97757 !important;
-    color: #ffffff !important;
-    border: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    cursor: pointer !important;
-}
-
-html body button.ai-send-btn i,
-html body.light-mode button.ai-send-btn i {
-    color: #ffffff !important;
-    fill: #ffffff !important;
-}
-
-/* Quiet bottom-left Audio toggle so bottom-right stays completely uncluttered */
-html body button#hud-audio-toggle.hud-audio-pill,
-html body.light-mode button#hud-audio-toggle.hud-audio-pill {
-    left: 22px !important;
-    right: auto !important;
-    bottom: 22px !important;
-    width: 36px !important;
-    height: 36px !important;
-    font-size: 0.9rem !important;
-    background: rgba(24, 23, 21, 0.72) !important;
-    color: rgba(245, 242, 235, 0.75) !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
-}
-
-html body.light-mode button#hud-audio-toggle.hud-audio-pill {
-    background: rgba(255, 255, 255, 0.85) !important;
-    color: #44403c !important;
-    box-shadow: 0 6px 16px rgba(20, 20, 19, 0.08) !important;
-}
-
-html body.light-mode button#hud-audio-toggle.hud-audio-pill i {
-    color: #44403c !important;
-    fill: #44403c !important;
-}
-
-/* Real Before -> After Engineering Proof Inspector (#ide-hero-sandbox) */
-@media (min-width: 769px) {
-    .hero {
-        padding-top: 132px !important;
-    }
-    .hero-text {
-        margin: 12px 0 !important;
-    }
-}
-
-#ide-hero-sandbox.ofl-proof-card {
-    max-width: 600px !important;
-    padding: 0 !important;
-    overflow: hidden;
-    border-radius: 18px !important;
-}
-
-#ide-hero-sandbox.ofl-proof-card::after,
-#ide-hero-sandbox.ofl-proof-card:hover::after {
-    display: none !important;
-    border: none !important;
-}
-
-html body.light-mode #ide-hero-sandbox a.ide-run-btn {
-    background: rgba(20, 20, 19, 0.09) !important;
-    color: #141413 !important;
-    border: none !important;
-}
-
-html body.light-mode #ide-hero-sandbox a.ide-run-btn:hover {
-    background: #141413 !important;
-    color: #f7f4ec !important;
-}
-
-#ide-hero-sandbox .studio-preset-strip .preset-btn {
-    padding: 5px 10px !important;
-    font-size: 0.68rem !important;
-    white-space: nowrap;
-}
-
-.ofl-proof-cols {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 10px;
-    margin: 10px 0 8px;
-}
-
-.ofl-proof-pane {
-    padding: 10px 12px;
-    border-radius: 11px;
-    font-family: var(--ofl-ed-font-mono);
-    font-size: 0.72rem;
-    line-height: 1.5;
-}
-
-.ofl-proof-pane--before {
-    background: rgba(20, 20, 19, 0.055);
-    color: #57534e;
-}
-
-body:not(.light-mode) .ofl-proof-pane--before {
-    background: rgba(255, 255, 255, 0.045);
-    color: rgba(245, 242, 235, 0.62);
-}
-
-.ofl-proof-pane--after {
-    background: rgba(217, 119, 87, 0.12);
-    color: #141413;
-}
-
-body:not(.light-mode) .ofl-proof-pane--after {
-    background: rgba(217, 119, 87, 0.14);
-    color: #f5f2eb;
-}
-
-.ofl-proof-pane-head {
-    display: block;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 5px;
-    color: #78716c;
-}
-
-.ofl-proof-pane--after .ofl-proof-pane-head {
-    color: #c25534;
-}
-
-body:not(.light-mode) .ofl-proof-pane--after .ofl-proof-pane-head {
-    color: #ffb26e;
-}
-
-.ofl-proof-pre {
-    margin: 0;
-    padding: 0;
-    background: transparent !important;
-    font-family: inherit;
-    font-size: 0.71rem;
-    line-height: 1.48;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-
-.ofl-proof-note {
-    font-family: var(--ofl-ed-font-sans);
-    font-size: 0.8rem;
-    line-height: 1.48;
-    color: #57534e;
-    margin-top: 6px;
-}
-
-body:not(.light-mode) .ofl-proof-note {
-    color: rgba(245, 242, 235, 0.78);
 }

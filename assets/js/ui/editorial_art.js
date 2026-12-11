@@ -121,44 +121,44 @@
     const PRINCIPLES = [
         {
             num: '01',
-            title: 'Code validates what models generate',
-            desc: 'Never leave financial math, SQL filters, or schema rules to LLM probability. Use typed validators and constraint assertions everywhere.'
+            title: 'Determinism over LLM wrapper fragility',
+            desc: 'We never put probabilistic prompts where vectorization, typed schemas, or SQL constraints belong. LLMs reason; deterministic code validates.'
         },
         {
             num: '02',
-            title: 'Isolation enforced inside PostgreSQL',
-            desc: 'Multi-tenant isolation belongs inside database Row-Level Security policies — never just hope inside an application middleware check.'
+            title: 'Isolation enforced at the database engine',
+            desc: 'Multi-tenant security belongs in PostgreSQL Row-Level Security policies — never just hope in an API middleware filter.'
         },
         {
             num: '03',
-            title: 'Pytest & EXPLAIN ANALYZE before handoff',
-            desc: 'Every FastAPI route, PDF parser, and analytical query ships with automated regression tests, latency timings, and readable docs.'
+            title: 'Pytest suites & EXPLAIN ANALYZE before handoff',
+            desc: 'Every FastAPI route, PDF extractor, and analytical query ships with automated tests, benchmark numbers, and readable docs.'
         },
         {
             num: '04',
-            title: 'Direct engineers with 4+ hrs daily live overlap',
-            desc: 'Work directly with the engineer writing your code on Slack, GitHub, and Loom across US EST and UK/EU windows — zero account managers.'
+            title: 'Async execution with 4+ hrs daily live overlap',
+            desc: 'Direct engineer access via GitHub/Slack/Loom without account managers, overlapping live across US EST and UK/EU windows.'
         }
     ];
 
     const STACK_MATRIX = [
         {
-            code: 'AI & BACKEND INFRA',
+            code: '01 // AI & BACKEND INFRA',
             sla: '<300ms RAG · AsyncIO',
             tags: ['Python', 'FastAPI', 'LLMs & RAG', 'Docker', 'GCP Cloud Run', 'Postman']
         },
         {
-            code: 'DATA & POSTGRES RLS',
+            code: '02 // DATA & POSTGRES RLS',
             sla: '400x PDF · Row Security',
             tags: ['PostgreSQL & RLS', 'Pandas & NumPy', 'SQL / MySQL', 'Scikit-learn']
         },
         {
-            code: 'EXECUTIVE BI & APPS',
+            code: '03 // EXECUTIVE BI & APPS',
             sla: '50K+ Rows · +25% Accuracy',
             tags: ['Power BI (DAX)', 'Tableau', 'React & Vite', 'Flutter DDD']
         },
         {
-            code: 'EDGE VISION & SHIPPING',
+            code: '04 // EDGE VISION & SHIPPING',
             sla: '-40% Errors · CI/CD',
             tags: ['YOLO / Edge CV', 'Git / GitHub', 'Pytest Suites', 'macOS Security']
         }

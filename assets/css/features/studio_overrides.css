@@ -392,68 +392,58 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
 
 .about-card:hover .ofl-d-arc-lift,
 .exec-card:hover .ofl-d-arc-lift,
-.ofl-service-card:hover .ofl-d-arc-lift,
-.ofl-featured-split:hover .ofl-d-arc-lift {
+.ofl-service-card:hover .ofl-d-arc-lift {
     transform: translateY(-1.5px);
 }
 
 .about-card:hover .ofl-d-float,
 .exec-card:hover .ofl-d-float,
-.ofl-service-card:hover .ofl-d-float,
-.ofl-featured-split:hover .ofl-d-float {
+.ofl-service-card:hover .ofl-d-float {
     transform: translateY(-2px);
 }
 
 .about-card:hover .ofl-d-glide,
 .exec-card:hover .ofl-d-glide,
-.ofl-service-card:hover .ofl-d-glide,
-.ofl-featured-split:hover .ofl-d-glide {
+.ofl-service-card:hover .ofl-d-glide {
     transform: translateX(2.5px);
 }
 
 .about-card:hover .ofl-d-tick,
 .exec-card:hover .ofl-d-tick,
-.ofl-service-card:hover .ofl-d-tick,
-.ofl-featured-split:hover .ofl-d-tick {
+.ofl-service-card:hover .ofl-d-tick {
     animation: ofl-badge-tick 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about-card:hover .ofl-d-lens,
 .exec-card:hover .ofl-d-lens,
-.ofl-service-card:hover .ofl-d-lens,
-.ofl-featured-split:hover .ofl-d-lens {
+.ofl-service-card:hover .ofl-d-lens {
     transform: scale(1.06) rotate(-5deg);
 }
 
 .about-card:hover .ofl-d-focus,
 .exec-card:hover .ofl-d-focus,
-.ofl-service-card:hover .ofl-d-focus,
-.ofl-featured-split:hover .ofl-d-focus {
+.ofl-service-card:hover .ofl-d-focus {
     transform: scale(1.04);
 }
 
 .about-card:hover .ofl-d-pupil,
 .exec-card:hover .ofl-d-pupil,
-.ofl-service-card:hover .ofl-d-pupil,
-.ofl-featured-split:hover .ofl-d-pupil {
+.ofl-service-card:hover .ofl-d-pupil {
     transform: scale(1.18);
 }
 
 .about-card:hover .ofl-d-bolt,
 .exec-card:hover .ofl-d-bolt,
 .ofl-service-card:hover .ofl-d-bolt,
-.ofl-featured-split:hover .ofl-d-bolt,
 .about-card:hover .ofl-d-check,
 .exec-card:hover .ofl-d-check,
-.ofl-service-card:hover .ofl-d-check,
-.ofl-featured-split:hover .ofl-d-check {
+.ofl-service-card:hover .ofl-d-check {
     animation: ofl-check-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about-card:hover .ofl-d-spark,
 .exec-card:hover .ofl-d-spark,
-.ofl-service-card:hover .ofl-d-spark,
-.ofl-featured-split:hover .ofl-d-spark {
+.ofl-service-card:hover .ofl-d-spark {
     animation: ofl-spark-pulse 0.8s ease-in-out infinite alternate !important;
 }
 

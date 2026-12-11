@@ -21,21 +21,20 @@ function initAITwin() {
     sidecar.innerHTML = `
         <div class="ai-twin-window" id="ai-twin-win">
             <div class="ai-win-header">
-                <span><span class="ai-win-dot" aria-hidden="true"></span> OpenFrontier Studio · Desk</span>
-                <button type="button" class="ai-close-btn" id="ai-close-btn" aria-label="Close studio assistant">&times;</button>
+                <span><i class="fa-solid fa-robot"></i> OpenFrontier Studio Bot</span>
+                <i class="fa-solid fa-xmark" style="cursor:pointer;" id="ai-close-btn"></i>
             </div>
             <div class="ai-win-body" id="ai-twin-body">
-                <div class="ai-msg bot">Hi — ask about our 48-hour audits, Fintura financial PDF parser, Postgres RLS migrations, Power BI DAX dashboards, or booking directly with Anurag.</div>
+                <div class="ai-msg bot">Hi! I'm the OpenFrontier Labs studio assistant. Ask about FastAPI RAG pipelines, Fintura PDF extraction, Power BI/SQL optimization, pricing sprints, or Anurag's portfolio!</div>
             </div>
             <div class="ai-win-input">
-                <input type="text" id="ai-input" class="ai-input-field" placeholder="Ask about timelines, stack, Fintura..." autocomplete="off">
-                <button type="button" id="ai-send-btn" class="ai-send-btn" aria-label="Send message"><i class="fa-solid fa-arrow-up"></i></button>
+                <input type="text" id="ai-input" class="ai-input-field" placeholder="Ask about services, sprints, Fintura..." autocomplete="off">
+                <button id="ai-send-btn" style="background:none;border:none;color:#00d2ff;cursor:pointer;" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
             </div>
         </div>
-        <button type="button" class="ai-twin-fab" id="ai-twin-fab" title="Ask OpenFrontier Studio" aria-label="Open Studio Q&amp;A">
-            <span class="ai-twin-fab-dot" aria-hidden="true"></span>
-            <span>Ask Studio</span>
-        </button>
+        <div class="ai-twin-fab" id="ai-twin-fab" title="Chat with OpenFrontier Labs">
+            💬
+        </div>
     `;
     document.body.appendChild(sidecar);
 
@@ -71,7 +70,7 @@ function initAITwin() {
         { q: ["pdf", "fintura", "rls", "bank", "invoice", "qbo"], a: "We build vectorized Pandas financial PDF pipelines into QBO/CSV/JSON - like <b>Fintura</b> (400x speedup, 45ms API, PostgreSQL Row-Level Security)." },
         { q: ["ai", "rag", "fastapi", "bot", "telegram", "llm"], a: "We ship containerized FastAPI &amp; RAG semantic search APIs (&lt;300ms query latency on GCP Cloud Run) and async Telegram/WhatsApp agents." },
         { q: ["sql", "power bi", "tableau", "analytics", "forecast", "data"], a: "We optimize PostgreSQL/MySQL queries with CTEs/Windows and deliver Power BI DAX &amp; Tableau LOD dashboards (modeled 50K+ records at +25% accuracy)." },
-        { q: ["founder", "anurag", "portfolio", "resume"], a: "OpenFrontier Labs is led by <b>Anurag Pareek</b>. View his resume, certificates, and engineering notes at <a href='https://anurag.openfrontierlabs.tech' class='ai-win-link' target='_blank' rel='noopener noreferrer'>anurag.openfrontierlabs.tech ↗</a>." },
+        { q: ["founder", "anurag", "portfolio", "resume"], a: "OpenFrontier Labs is led by <b>Anurag Pareek</b>. View his full resume, certificates, and interactive CLI at <a href='https://anurag.openfrontierlabs.tech' style='color:#00ff66;'>anurag.openfrontierlabs.tech</a>." },
         { q: ["hire", "contact", "email", "whatsapp", "book"], a: "Email <b>anuragpareek@openfrontierlabs.tech</b> or use the brief builder right under <b>Book Audit</b> to send via Email or WhatsApp!" }
     ];
 
