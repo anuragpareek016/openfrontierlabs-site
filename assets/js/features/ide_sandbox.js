@@ -1,5 +1,6 @@
 /* ==========================================================================
-   LIVE STUDIO TELEMETRY & VS CODE SANDBOX — OPENFRONTIER LABS
+   BEFORE / AFTER ENGINEERING PROOF INSPECTOR — OPENFRONTIER LABS
+   Grounded system benchmarks replacing synthetic template code snippets.
    ========================================================================== */
 
 function initIDESandbox() {
@@ -7,120 +8,116 @@ function initIDESandbox() {
     const ctaBtns = document.querySelector('.hero-content .cta-buttons');
     if (!heroContent || document.getElementById('ide-hero-sandbox')) return;
 
-    const presets = {
+    const benchmarks = {
         fintura: {
-            code: `const Studio = {
-    system: "Fintura Financial PDF Engine",
-    speedup: "400x Vectorized Pandas",
-    security: "PostgreSQL RLS (45ms API)"
-};`,
-            subtitle: "400x Financial PDF & PostgreSQL RLS Studio"
+            tab: 'Fintura · PDF',
+            label: 'FINTURA · 400X PDF & POSTGRES RLS',
+            beforeHead: 'BEFORE · MANUAL / PER-PAGE LLM',
+            beforeCode: '11.4s/doc OCR + prompt loop\nUnchecked negative debits\nWHERE org_id = ? filter only',
+            afterHead: 'SHIPPED · PANDAS + RLS ENGINE',
+            afterCode: '45ms P95 FastAPI · 400x speedup\nassert sum(debits) == sum(credits)\nRLS tenant_id = jwt.sub UUID lock',
+            note: 'Reconciles multi-bank statements into QBO, CSV & JSON without sending raw ledgers to LLM prompts.',
+            caseHref: 'systems.html#case-fintura',
+            subtitle: '400x Financial PDF & PostgreSQL RLS Studio'
+        },
+        sql: {
+            tab: 'SQL · 50K+',
+            label: 'VINAYAK · FORECASTING & SQL TUNING',
+            beforeHead: 'BEFORE · STATIC CSV & SEQ SCAN',
+            beforeCode: 'Seq Scan on shipments (1,840 ms)\nStatic monthly averages\nManual Friday sheet merges',
+            afterHead: 'SHIPPED · CTE + ARIMA PIPELINE',
+            afterCode: '18ms indexed CTE star schema\n+25% forecast accuracy (ARIMA)\n-15% projected route fuel cost',
+            note: 'Validated over 50,000+ fleet records with Power BI DAX & Tableau LOD executive scorecards.',
+            caseHref: 'systems.html#case-vinayak-forecasting',
+            subtitle: 'SQL Tuning, Forecasting & Power BI DAX Studio'
         },
         rag: {
-            code: `const Studio = {
-    system: "Gita AI Semantic RAG",
-    latency: "<300ms on GCP Cloud Run",
-    uptime: "99.9% Dockerized Microservice"
-};`,
-            subtitle: "Production FastAPI & <300ms RAG Studio"
+            tab: 'RAG · <300ms',
+            label: 'GITA AI · SEMANTIC RETRIEVAL',
+            beforeHead: 'BEFORE · KEYWORD / WRAPPER CHAIN',
+            beforeCode: '2.4s wrapper cold starts\nMissed paraphrased intent\nUncited free-form answers',
+            afterHead: 'SHIPPED · COSINE / KNN FASTAPI',
+            afterCode: '<300ms P95 on GCP Cloud Run\n99.9% uptime · Pytest top-k\nPydantic-cited JSON responses',
+            note: 'Slim Alpine Docker microservice stripping bloated framework wrappers from vector search.',
+            caseHref: 'systems.html#case-gita-ai',
+            subtitle: 'Production FastAPI & <300ms RAG Studio'
         },
-        bi: {
-            code: `const Studio = {
-    system: "Vinayak Fleet & KPI Analytics",
-    scale: "50,000+ Records Modeled",
-    impact: "+25% Accuracy | -15% Fuel Cost"
-};`,
-            subtitle: "SQL Tuning, Forecasting & Power BI DAX Studio"
-        },
-        cv: {
-            code: `const Studio = {
-    system: "Logistics Vision AI (Edge YOLO)",
-    runtime: "Offline Flutter DDD + ONNX",
-    impact: "-40% Warehouse Counting Errors"
-};`,
-            subtitle: "Offline Edge Computer Vision & ERP Studio"
+        yolo: {
+            tab: 'Edge YOLO',
+            label: 'LOGISTICS VISION · WAREHOUSE CV',
+            beforeHead: 'BEFORE · CLOUD API / MANUAL COUNT',
+            beforeCode: 'Wi-Fi stalls on loading docks\nDouble counts on stacked boxes\nPer-frame cloud inference fees',
+            afterHead: 'SHIPPED · ON-DEVICE YOLOV8 ONNX',
+            afterCode: 'IoU 0.70 · Conf 0.27 calibration\n-40% warehouse audit variance\nFlutter DDD offline queue sync',
+            note: 'Runs completely offline on the loading bay floor and syncs reconciled counts over FastAPI.',
+            caseHref: 'systems.html#case-logistics-vision',
+            subtitle: 'Offline Edge Computer Vision & ERP Studio'
         }
     };
 
-    const ideCard = document.createElement('div');
-    ideCard.id = 'ide-hero-sandbox';
-    ideCard.className = 'ide-hero-card fade-in-up delay-300';
-    ideCard.style.margin = "20px 0 25px 0";
-    ideCard.style.maxWidth = "560px";
-    ideCard.innerHTML = `
+    const card = document.createElement('div');
+    card.id = 'ide-hero-sandbox';
+    card.className = 'ide-hero-card ofl-proof-card fade-in-up delay-300';
+    card.style.margin = '10px 0 14px 0';
+
+    function renderBenchmark(key) {
+        const b = benchmarks[key] || benchmarks.fintura;
+        card.innerHTML = `
             <div class="ide-topbar">
                 <div class="ide-tabs">
-                    <span class="ide-tab"><span class="ide-artifact-dot" aria-hidden="true"></span> studio.config.js</span>
+                    <span class="ide-tab"><span class="ide-artifact-dot" aria-hidden="true"></span> ${b.label}</span>
                 </div>
-                <button type="button" id="ide-run-btn" class="ide-run-btn" title="Execute studio spec to update hero DOM">
-                    <i class="fa-solid fa-play"></i> Run Spec
-                </button>
+                <a href="${b.caseHref}" class="ide-run-btn" style="text-decoration:none;">Read Case &rarr;</a>
             </div>
             <div class="ide-code-area">
                 <div class="studio-preset-strip">
-                    <button type="button" class="preset-btn active" data-preset="fintura">Fintura</button>
-                    <button type="button" class="preset-btn" data-preset="rag">RAG API</button>
-                    <button type="button" class="preset-btn" data-preset="bi">Power BI</button>
-                    <button type="button" class="preset-btn" data-preset="cv">Edge YOLO</button>
+                    ${Object.entries(benchmarks).map(([k, item]) => `
+                        <button type="button" class="preset-btn${k === key ? ' active' : ''}" data-preset="${k}">${item.tab}</button>
+                    `).join('')}
                 </div>
-                <div class="ide-comment-line">// Switch presets above or edit &amp; click Run Spec</div>
-                <textarea id="ide-code-editor" class="ide-textarea" spellcheck="false">${presets.fintura.code}</textarea>
-                <div id="ide-status-msg" class="ide-status-line">▶ Studio telemetry loaded (400x PDF · &lt;300ms RAG · +25% BI · -40% Edge CV)</div>
+                <div class="ofl-proof-cols">
+                    <div class="ofl-proof-pane ofl-proof-pane--before">
+                        <span class="ofl-proof-pane-head">${b.beforeHead}</span>
+                        <pre class="ofl-proof-pre">${b.beforeCode}</pre>
+                    </div>
+                    <div class="ofl-proof-pane ofl-proof-pane--after">
+                        <span class="ofl-proof-pane-head">${b.afterHead}</span>
+                        <pre class="ofl-proof-pre">${b.afterCode}</pre>
+                    </div>
+                </div>
+                <div class="ofl-proof-note">${b.note}</div>
             </div>
-    `;
-
-    if (ctaBtns) {
-        heroContent.insertBefore(ideCard, ctaBtns);
-    } else {
-        heroContent.appendChild(ideCard);
+        `;
     }
 
-    const runBtn = document.getElementById('ide-run-btn');
-    const editor = document.getElementById('ide-code-editor');
-    const statusMsg = document.getElementById('ide-status-msg');
-    const subtitle = document.querySelector('.hero-content .subtitle');
-    const presetButtons = ideCard.querySelectorAll('.preset-btn');
+    renderBenchmark('fintura');
 
-    presetButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            presetButtons.forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            const preset = presets[btn.dataset.preset];
-            if (!preset) return;
-            editor.value = preset.code;
-            if (subtitle) {
-                const span = document.createElement('span');
-                span.className = 'highlight';
-                span.textContent = preset.subtitle;
-                subtitle.innerHTML = '';
-                subtitle.appendChild(span);
-            }
-            statusMsg.innerHTML = `<span class="ide-status-ok">✓ Switched preset: ${preset.subtitle}</span>`;
-            if (window.CyberSound) window.CyberSound.playBlip();
-        });
-    });
+    if (ctaBtns) {
+        heroContent.insertBefore(card, ctaBtns);
+    } else {
+        heroContent.appendChild(card);
+    }
 
-    runBtn.onclick = () => {
-        const code = editor.value;
-        try {
-            const sysMatch = code.match(/system:\s*["']([^"']+)["']/);
-            const impactMatch = code.match(/(?:speedup|latency|impact|security|uptime):\s*["']([^"']+)["']/);
-            const newSys = sysMatch ? sysMatch[1] : "OpenFrontier Labs";
-            const newMetric = impactMatch ? impactMatch[1] : "AI Automation & Data Systems";
-
-            if (subtitle) {
-                const highlightSpan = document.createElement('span');
-                highlightSpan.className = 'highlight';
-                highlightSpan.textContent = `${newSys} (${newMetric})`;
-                subtitle.innerHTML = '';
-                subtitle.appendChild(highlightSpan);
-            }
-
-            statusMsg.innerHTML = `<span class="ide-status-ok">✓ Executed cleanly · Hero spec updated.</span>`;
-            if (window.CyberSound) window.CyberSound.playSuccess();
-        } catch (e) {
-            statusMsg.innerHTML = `<span style="color:#e74c3c;">SyntaxError: check string quotes</span>`;
+    card.addEventListener('click', (e) => {
+        const btn = e.target.closest('.preset-btn');
+        if (!btn) return;
+        const key = btn.dataset.preset;
+        if (!benchmarks[key]) return;
+        renderBenchmark(key);
+        const subtitle = document.querySelector('.hero-content .subtitle');
+        if (subtitle) {
+            const span = document.createElement('span');
+            span.className = 'highlight';
+            span.textContent = benchmarks[key].subtitle;
+            subtitle.innerHTML = '';
+            subtitle.appendChild(span);
         }
-    };
+        if (window.CyberSound) window.CyberSound.playBlip();
+    });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initIDESandbox); else initIDESandbox();
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initIDESandbox);
+} else {
+    initIDESandbox();
+}

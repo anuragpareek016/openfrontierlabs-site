@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `<button type="button" class="ofl-filter-pill is-active" data-filter="all">All Services (${activeServices.length})</button>`,
             ...PRACTICES.map((p) => {
                 const cnt = activeServices.filter((s) => s.practice === p.id).length;
-                const shortLabel = p.code.split('//')[0].trim() + ' · ' + p.id.replace('-', ' & ').toUpperCase();
+                const shortLabel = p.code.split('·')[0].trim() + ' · ' + p.id.replace('-', ' & ').toUpperCase();
                 return `<button type="button" class="ofl-filter-pill" data-filter="${p.id}">${shortLabel} (${cnt})</button>`;
             })
         ];
@@ -65,15 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const badgeHtml = window.OFLBadges
             ? window.OFLBadges.getHTML(svc.badge)
             : '';
-        const flowHtml = (svc.flow || [])
-            .map((node, i) => `<span>${node}</span>${i < svc.flow.length - 1 ? '<span class="ofl-flow-arrow" aria-hidden="true">→</span>' : ''}`)
-            .join('');
         const delivHtml = (svc.deliverables || [])
+            .slice(0, 3)
             .map((item) => `<li>${item}</li>`)
             .join('');
-        const stackHtml = (svc.stack || [])
-            .map((t) => `<span class="ofl-stack-chip">#${t}</span>`)
-            .join('');
+        const stackLine = (svc.stack || []).slice(0, 4).join(' · ');
         const trackQuery = encodeURIComponent(svc.trackOption || '48-Hr System Audit');
         const labelQuery = encodeURIComponent(svc.trackLabel || svc.title);
 
@@ -89,9 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <h3 class="ofl-service-title">${svc.title}</h3>
                     <p class="ofl-service-tagline">${svc.tagline}</p>
-                    <div class="ofl-service-flow" aria-label="Architecture pipeline">${flowHtml}</div>
                     <ul class="ofl-service-deliverables">${delivHtml}</ul>
-                    <div class="ofl-service-stack">${stackHtml}</div>
+                    <p class="ofl-service-stack-line"><span>Stack:</span> ${stackLine}</p>
                 </div>
                 <div class="ofl-service-footer">
                     <span class="ofl-service-timing">${svc.timeline} · ${svc.entryTier}</span>
@@ -177,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
             metrics: [svc.sla, svc.entryTier, ...svc.stack.slice(0, 3).map((t) => `#${t}`)],
             problem: svc.bottleneck,
             points: [
+                ...(svc.flow && svc.flow.length ? [`Pipeline: ${svc.flow.join(' -> ')}`] : []),
                 svc.architecture,
                 ...svc.deliverables.map((d) => `Deliverable: ${d}`),
                 ...(svc.antiPatterns || []).map((a) => `Guardrail: ${a}`)

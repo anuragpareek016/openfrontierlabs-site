@@ -20,7 +20,7 @@
             enabled: true,
             featured: true,
             domain: 'doc-fintech',
-            code: 'CASE 01 · FINTECH & DOCUMENT ENGINE',
+            code: 'FINTECH · ENGINE',
             badge: 'pdf-throughput',
             title: 'Fintura — Financial PDF & RLS Platform',
             tagline: 'Vectorized Python/FastAPI bank statement extraction delivering 400x parsing throughput at 45ms API latency with engine-enforced PostgreSQL Row-Level Security.',
@@ -28,10 +28,21 @@
             flow: ['Multi-Bank Statements', 'Vectorized Pandas + OCR', 'Validated QBO / CSV / JSON'],
             bottleneck: 'Accounting teams were burning 10+ hours weekly on brittle regex scripts and slow per-page LLM loops that hallucinated negative balances across complex multi-page tables.',
             architecture: [
-                'Engineered a deterministic two-stage parser combining vectorized Pandas column coordinate reconstruction with calibrated OCR fallback strictly on scanned image pages.',
-                'Enforced strict multi-tenant data isolation inside PostgreSQL via Row-Level Security policies bound to verified JWT tenant claims per transaction.',
-                'Added double-entry accounting balance invariants (Total Debits == Credits) validating every row prior to QBO, CSV, or JSON serialization.'
+                'Engineered a two-stage parser combining vectorized Pandas column coordinate reconstruction with calibrated OCR fallback strictly on scanned image pages.',
+                'Enforced multi-tenant data isolation inside PostgreSQL via Row-Level Security policies bound to verified JWT tenant claims per transaction.',
+                'Added double-entry accounting balance assertions (Total Debits == Credits) validating every row prior to QBO, CSV, or JSON serialization.'
             ],
+            proofSnippet: {
+                title: 'postgres_rls_and_ledger_invariant.sql',
+                lines: [
+                    '-- Engine-enforced tenant isolation (PostgreSQL)',
+                    'CREATE POLICY tenant_isolation ON ledger_entries',
+                    "  USING (tenant_id = current_setting('app.tenant_id')::uuid);",
+                    '',
+                    '# Double-entry Python assertion prior to QBO/JSON export',
+                    'assert round(sum_debits, 2) == round(sum_credits, 2)'
+                ]
+            },
             stack: ['Python', 'FastAPI', 'Pandas', 'PostgreSQL RLS', 'Docker', 'Pytest'],
             repo: 'https://github.com/anuragpareek016/fintura',
             demo: 'https://fintura-eight.vercel.app',
@@ -47,7 +58,7 @@
             enabled: true,
             featured: false,
             domain: 'ai-agents',
-            code: 'CASE 02 · SEMANTIC RETRIEVAL & CLOUD RUN',
+            code: 'SEMANTIC RAG · CLOUD RUN',
             badge: 'rag-latency',
             title: 'Gita AI API — Semantic RAG Microservice',
             tagline: 'Stateless Dockerized semantic search and Retrieval-Augmented Generation microservice running under 300ms latency at 99.9% uptime on Google Cloud Run.',
@@ -73,7 +84,7 @@
             enabled: true,
             featured: true,
             domain: 'vision-native',
-            code: 'CASE 03 · OFFLINE EDGE COMPUTER VISION',
+            code: 'EDGE VISION · YOLOV8',
             badge: 'edge-vision',
             title: 'Logistics Vision AI — Edge Carton Auditor',
             tagline: 'Offline-first Flutter DDD mobile client executing quantized YOLOv8/ONNX inference on warehouse floors with calibrated IoU (0.70) and 40% lower error variance.',
@@ -85,6 +96,17 @@
                 'Tuned NMS Intersection-over-Union (0.70) and confidence (0.27) thresholds against stacked carton lighting conditions to eliminate double counting.',
                 'Built a Clean Architecture Flutter (Riverpod DDD) app storing local audit sessions offline before batch syncing via FastAPI.'
             ],
+            proofSnippet: {
+                title: 'calibrated_onnx_nms_profile.json',
+                lines: [
+                    '{',
+                    '  "runtime": "YOLOv8 Quantized ONNX (Offline)",',
+                    '  "nms_iou_threshold": 0.70,',
+                    '  "confidence_cutoff": 0.27,',
+                    '  "sync": "Riverpod DDD Queue -> FastAPI"',
+                    '}'
+                ]
+            },
             stack: ['YOLOv8', 'ONNX Runtime', 'Flutter DDD', 'FastAPI', 'OpenCV'],
             repo: 'https://github.com/anuragpareek016/Logistics-Vision-AI',
             demo: 'https://logistics-vision-ai.vercel.app',
@@ -100,7 +122,7 @@
             enabled: true,
             featured: false,
             domain: 'data-bi',
-            code: 'CASE 04 · FORECASTING & EXECUTIVE BI',
+            code: 'FORECASTING · EXECUTIVE BI',
             badge: 'fleet-forecast',
             title: 'Vinayak Fleet & Demand Analytics Suite',
             tagline: 'Time-series demand modeling (ARIMA/SARIMA) and PostgreSQL route optimization across 50,000+ logistics records (+25% forecast accuracy, -15% projected fuel cost).',
@@ -126,7 +148,7 @@
             enabled: true,
             featured: false,
             domain: 'vision-native',
-            code: 'CASE 05 · NATIVE GPU DESKTOP ENGINE',
+            code: 'NATIVE GPU · DESKTOP',
             badge: 'service-android',
             title: 'FlipBook Reader — Native 3D PDF Engine',
             tagline: 'Cross-platform macOS and Windows native PDF reader rendering tactile spring-damped 3D page curls, dynamic fold shadows, and instant viewport caching.',
@@ -153,7 +175,7 @@
             enabled: true,
             featured: false,
             domain: 'security',
-            code: 'CASE 06 · ENDPOINT TELEMETRY & DEFENSE',
+            code: 'ENDPOINT TELEMETRY',
             badge: 'service-rescue',
             title: 'Mac-SOC — Endpoint Telemetry Utility',
             tagline: 'Lightweight macOS endpoint security monitor delivering sub-50ms process inspection, LaunchAgent persistence auditing, and automated pf firewall quarantine.',
@@ -179,7 +201,7 @@
             enabled: true,
             featured: false,
             domain: 'ai-agents',
-            code: 'CASE 07 · ASYNC CONVERSATIONAL ENGINE',
+            code: 'ASYNC WORKERS',
             badge: 'pillar-ai',
             title: 'Telegram AI Bot — Async Agentic Assistant',
             tagline: 'High-concurrency asynchronous Telegram bot powered by aiogram and Gemini with clean command routers, session memory, and rate-limit safety guards.',
