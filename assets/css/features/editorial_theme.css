@@ -219,14 +219,14 @@ html body .nav-links a {
 }
 
 html body .hero-content h1.editorial-hero-title {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-variation-settings: 'opsz' 60;
-    font-size: clamp(2.55rem, 4.4vw, 3.85rem) !important;
-    font-weight: 400 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 40;
+    font-size: clamp(2.4rem, 4.2vw, 3.65rem) !important;
+    font-weight: 600 !important;
     font-style: normal !important;
     text-transform: none !important;
     line-height: 1.09 !important;
-    letter-spacing: -0.022em !important;
+    letter-spacing: -0.03em !important;
     margin: 0 !important;
     color: var(--ofl-ed-obsidian-ink) !important;
     text-shadow: none !important;
@@ -238,11 +238,11 @@ html body.light-mode .hero-content h1.editorial-hero-title {
 
 html body .hero-content h1.editorial-hero-title em,
 html body .section-title em {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-style: italic !important;
-    font-weight: 400 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
     text-transform: none !important;
-    color: var(--ofl-ed-terracotta) !important;
+    color: inherit !important;
 }
 
 .subtitle .highlight,
@@ -329,15 +329,16 @@ html body.light-mode .cta-buttons button#hero-cli-trigger {
     color: #141413 !important;
 }
 
-/* Section Titles (Newsreader Optical Serif) */
+/* Section Titles (Upright Anthropic Sans, zero italic splits) */
 .section-title,
 .pinned-heading h2 {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-variation-settings: 'opsz' 48;
-    font-size: clamp(1.95rem, 3vw, 2.55rem) !important;
-    font-weight: 400 !important;
-    letter-spacing: -0.022em !important;
-    line-height: 1.12 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 40;
+    font-size: clamp(1.85rem, 2.8vw, 2.35rem) !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    letter-spacing: -0.028em !important;
+    line-height: 1.14 !important;
     color: var(--ofl-ed-obsidian-ink) !important;
 }
 
@@ -926,12 +927,13 @@ body.light-mode .ofl-bento-card {
 }
 
 .ofl-bento-title {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-variation-settings: 'opsz' 48;
-    font-size: clamp(1.9rem, 3vw, 2.45rem) !important;
-    font-weight: 400 !important;
-    letter-spacing: -0.022em !important;
-    line-height: 1.12 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 40;
+    font-size: clamp(1.75rem, 2.7vw, 2.25rem) !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    letter-spacing: -0.028em !important;
+    line-height: 1.14 !important;
     margin: 0 0 14px 0 !important;
     color: #f5f2eb !important;
 }
@@ -941,9 +943,9 @@ body.light-mode .ofl-bento-title {
 }
 
 .ofl-bento-title em {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-style: italic !important;
-    color: #d97757 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-style: normal !important;
+    color: inherit !important;
 }
 
 .ofl-bento-copy {
@@ -1233,12 +1235,12 @@ body.light-mode .ofl-ed-modal-close {
 }
 
 .ofl-ed-modal-title {
-    font-family: var(--ofl-ed-font-serif) !important;
-    font-variation-settings: 'opsz' 48;
-    font-size: clamp(1.75rem, 3vw, 2.2rem) !important;
-    font-weight: 400 !important;
-    letter-spacing: -0.02em !important;
-    line-height: 1.15 !important;
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 40;
+    font-size: clamp(1.55rem, 2.6vw, 1.95rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.18 !important;
     margin: 0 0 12px 0 !important;
 }
 
