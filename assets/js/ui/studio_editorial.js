@@ -1,8 +1,8 @@
 /* ==========================================================================
    OPENFRONTIER LABS — EDITORIAL STUDIO CONTROLLER (ANTHROPIC × WISPR)
-   Sets Editorial Serif + Italic typography, syncs [Cream | Obsidian] navbar pill
-   with theme-preference storage, styles Shipped Systems matte pastel cards,
-   and adds subtle scroll-linked glide animation.
+   Orchestrates Serif + Italic hero & section typography, [Cream | Obsidian]
+   navbar switcher, Principles Manifesto, Interactive Workflow Bento, Field
+   Notes & System Card Reading Modal, Spec Matrix, and Editorial Colophon Footer.
    ========================================================================== */
 
 (function () {
@@ -17,6 +17,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const KEY = 'studio-theme-preference';
+    const data = window.OFLEditorialData || {};
 
     // 1. Replace typing-text / identity block with Anthropic × Wispr Editorial Serif header
     const identityEl = document.getElementById('hero-identity') || document.getElementById('typing-text');
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         identityEl.parentNode.replaceChild(editorialHeader, identityEl);
     }
 
-    // 2. Apply editorial serif + italic rhythm to section headings
+    // 2. Apply editorial serif + italic rhythm to existing section headings
     const sectionTitles = {
         '#benchmarks .section-title': 'Verified <em>Impact</em>',
         '#pillars .section-title': 'Core <em>Pillars</em>',
@@ -87,7 +88,237 @@ document.addEventListener('DOMContentLoaded', () => {
         syncTabs();
     }
 
-    // 4. Pastel asymmetric cards + subtle horizontal glide on Wispr matte Shipped Systems band
+    // 4. Shared Anthropic Reading Drawer Modal for Field Notes & Shipped System Cards
+    const modal = document.createElement('div');
+    modal.id = 'ofl-editorial-modal';
+    modal.className = 'ofl-ed-modal';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+        <div class="ofl-ed-modal-backdrop" data-close="1"></div>
+        <article class="ofl-ed-modal-sheet">
+            <header class="ofl-ed-modal-top">
+                <span class="ofl-ed-modal-kicker" id="ofl-m-kicker"></span>
+                <button type="button" class="ofl-ed-modal-close" aria-label="Close case study" data-close="1">&times;</button>
+            </header>
+            <h2 class="ofl-ed-modal-title" id="ofl-m-title"></h2>
+            <p class="ofl-ed-modal-lead" id="ofl-m-lead"></p>
+            <div class="ofl-ed-modal-metrics" id="ofl-m-metrics"></div>
+            <div class="ofl-ed-modal-body" id="ofl-m-body"></div>
+            <div class="ofl-ed-modal-actions" id="ofl-m-actions"></div>
+        </article>
+    `;
+    document.body.appendChild(modal);
+
+    function openEditorialModal(cfg) {
+        document.getElementById('ofl-m-kicker').textContent = cfg.kicker || '';
+        document.getElementById('ofl-m-title').textContent = cfg.title || '';
+        document.getElementById('ofl-m-lead').textContent = cfg.lead || '';
+
+        const metricsEl = document.getElementById('ofl-m-metrics');
+        metricsEl.innerHTML = (cfg.metrics || [])
+            .map((m) => `<span class="ofl-ed-metric-pill">${m}</span>`)
+            .join('');
+
+        const bodyEl = document.getElementById('ofl-m-body');
+        bodyEl.innerHTML = `
+            ${cfg.problem ? `<div class="ofl-ed-modal-block"><h4>Bottleneck</h4><p>${cfg.problem}</p></div>` : ''}
+            ${cfg.points && cfg.points.length ? `<div class="ofl-ed-modal-block"><h4>Architecture &amp; Execution</h4><ul>${cfg.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}
+        `;
+
+        const actionsEl = document.getElementById('ofl-m-actions');
+        const links = [];
+        if (cfg.track) {
+            links.push(`<button type="button" class="ofl-ed-btn ofl-ed-btn-primary ofl-ed-scope-btn" data-track="${cfg.track}">Build Something Similar →</button>`);
+        }
+        if (cfg.repo) {
+            links.push(`<a href="${cfg.repo}" target="_blank" rel="noopener noreferrer" class="ofl-ed-btn ofl-ed-btn-secondary"><i class="fa-brands fa-github"></i> View Repository</a>`);
+        }
+        if (cfg.demo) {
+            links.push(`<a href="${cfg.demo}" target="_blank" rel="noopener noreferrer" class="ofl-ed-btn ofl-ed-btn-secondary">Live System ↗</a>`);
+        }
+        actionsEl.innerHTML = links.join('');
+
+        const scopeBtn = actionsEl.querySelector('.ofl-ed-scope-btn');
+        if (scopeBtn) {
+            scopeBtn.addEventListener('click', () => {
+                closeEditorialModal();
+                const sel = document.getElementById('track');
+                if (sel && cfg.track) sel.value = cfg.track;
+                const contact = document.getElementById('contact');
+                if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditorialModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close="1"]')) closeEditorialModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeEditorialModal();
+    });
+
+    // 5. Inject Anthropic "Engineering Principles" section + Spot Illustration after #benchmarks
+    const benchmarksSec = document.getElementById('benchmarks');
+    if (benchmarksSec && data.PRINCIPLES && data.SPOT_ART) {
+        const principlesSec = document.createElement('section');
+        principlesSec.id = 'principles';
+        principlesSec.className = 'section ofl-editorial-section';
+        principlesSec.innerHTML = `
+            <div class="container">
+                <div class="pinned-section-wrapper">
+                    <div class="pinned-heading ofl-principles-aside">
+                        <h2 class="section-title">Our <em>Principles</em></h2>
+                        <div class="ofl-spot-wrap">${data.SPOT_ART.principles}</div>
+                    </div>
+                    <div class="section-content">
+                        <div class="ofl-principles-list">
+                            ${data.PRINCIPLES.map((p) => `
+                                <div class="ofl-principle-row">
+                                    <span class="ofl-principle-num">${p.num}</span>
+                                    <div class="ofl-principle-copy">
+                                        <h3>${p.title}</h3>
+                                        <p>${p.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        benchmarksSec.parentNode.insertBefore(principlesSec, benchmarksSec.nextSibling);
+    }
+
+    // 6. Inject Interactive "Before -> Pipeline -> After" Bento + "Field Notes" section after #pillars
+    const pillarsSec = document.getElementById('pillars');
+    if (pillarsSec && data.FIELD_NOTES && data.SPOT_ART) {
+        const workflowSec = document.createElement('section');
+        workflowSec.id = 'workflow';
+        workflowSec.className = 'section ofl-editorial-section';
+        const bentoSteps = {
+            before: {
+                kicker: '01 · MANUAL INPUT',
+                title: 'Scattered statements & brittle wrappers',
+                copy: 'Teams lose 10+ hours every week manually reconciling PDF tables, waiting on slow SQL views, or patching fragile prompt chains.',
+                svg: data.SPOT_ART.bento.before
+            },
+            pipeline: {
+                kicker: '02 · VECTORIZED ENGINE',
+                title: 'Deterministic Python + Postgres RLS core',
+                copy: 'OpenFrontier slots cleanly behind your existing API or database — vectorized Pandas extraction, semantic retrieval, and engine-level RLS.',
+                svg: data.SPOT_ART.bento.pipeline
+            },
+            after: {
+                kicker: '03 · VERIFIED OUTPUT',
+                title: '45ms structured APIs & crisp BI telemetry',
+                copy: 'Validated QBO/JSON feeds, sub-300ms vector queries, and Power BI DAX scorecards backed by Pytest invariants.',
+                svg: data.SPOT_ART.bento.after
+            }
+        };
+
+        workflowSec.innerHTML = `
+            <div class="container">
+                <div class="ofl-bento-card">
+                    <div class="ofl-bento-left">
+                        <span class="ofl-bento-kicker" id="ofl-bento-kicker">${bentoSteps.before.kicker}</span>
+                        <h2 class="ofl-bento-title">Fits your workflow.<br><em>Upgrades the engine.</em></h2>
+                        <p class="ofl-bento-copy" id="ofl-bento-copy">${bentoSteps.before.copy}</p>
+                        <div class="ofl-bento-tabs" role="tablist" aria-label="Pipeline architecture stages">
+                            <button type="button" class="ofl-bento-tab is-active" data-step="before">01 Manual Input</button>
+                            <button type="button" class="ofl-bento-tab" data-step="pipeline">02 Vector Pipeline</button>
+                            <button type="button" class="ofl-bento-tab" data-step="after">03 Verified Output</button>
+                        </div>
+                    </div>
+                    <div class="ofl-bento-visual" id="ofl-bento-visual">${bentoSteps.before.svg}</div>
+                </div>
+            </div>
+        `;
+        pillarsSec.parentNode.insertBefore(workflowSec, pillarsSec.nextSibling);
+
+        const tabs = workflowSec.querySelectorAll('.ofl-bento-tab');
+        const bKicker = workflowSec.querySelector('#ofl-bento-kicker');
+        const bCopy = workflowSec.querySelector('#ofl-bento-copy');
+        const bVis = workflowSec.querySelector('#ofl-bento-visual');
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach((t) => t.classList.remove('is-active'));
+                tab.classList.add('is-active');
+                const step = bentoSteps[tab.dataset.step];
+                if (!step) return;
+                bKicker.textContent = step.kicker;
+                bCopy.textContent = step.copy;
+                bVis.innerHTML = step.svg;
+            });
+        });
+
+        const notesSec = document.createElement('section');
+        notesSec.id = 'notes';
+        notesSec.className = 'section ofl-editorial-section';
+        notesSec.innerHTML = `
+            <div class="container">
+                <div class="pinned-section-wrapper">
+                    <div class="pinned-heading">
+                        <h2 class="section-title">Field <em>Notes</em></h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="ofl-notes-list">
+                            ${data.FIELD_NOTES.map((n, idx) => `
+                                <article class="ofl-note-row" role="button" tabindex="0" data-note-idx="${idx}">
+                                    <div class="ofl-note-head">
+                                        <span class="ofl-note-code">${n.code}</span>
+                                        <span class="ofl-note-meta">${n.meta}</span>
+                                    </div>
+                                    <h3 class="ofl-note-title">${n.title}</h3>
+                                    <p class="ofl-note-summary">${n.summary}</p>
+                                    <span class="ofl-note-read">Read Dispatch →</span>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        workflowSec.parentNode.insertBefore(notesSec, workflowSec.nextSibling);
+
+        notesSec.querySelectorAll('.ofl-note-row').forEach((row) => {
+            const openNote = () => {
+                const note = data.FIELD_NOTES[Number(row.dataset.noteIdx)];
+                if (!note) return;
+                openEditorialModal({
+                    kicker: note.code,
+                    title: note.title,
+                    lead: note.summary,
+                    metrics: note.metrics,
+                    problem: note.problem,
+                    points: note.architecture,
+                    track: note.track,
+                    repo: note.repo,
+                    demo: note.demo
+                });
+            };
+            row.addEventListener('click', openNote);
+            row.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openNote();
+                }
+            });
+        });
+    }
+
+    // 7. Pastel asymmetric cards + clickable System Card drawer + scroll glide on #projects
     const PALETTE_CLASSES = [
         'wispr-apricot',
         'wispr-coral',
@@ -97,8 +328,44 @@ document.addEventListener('DOMContentLoaded', () => {
         'wispr-sky'
     ];
     const cards = Array.from(document.querySelectorAll('#projects-container > div'));
+    const sysData = typeof projectsData !== 'undefined' ? projectsData : [];
     cards.forEach((card, i) => {
-        card.classList.add(PALETTE_CLASSES[i % PALETTE_CLASSES.length]);
+        card.classList.add(PALETTE_CLASSES[i % PALETTE_CLASSES.length], 'ofl-system-card');
+        const bottom = card.querySelector('.project-card-bottom');
+        if (bottom) {
+            const inspectCue = document.createElement('span');
+            inspectCue.className = 'ofl-system-cue';
+            inspectCue.textContent = 'System Card ↗';
+            bottom.appendChild(inspectCue);
+        }
+        const proj = sysData[i];
+        if (proj) {
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            const openProject = (e) => {
+                if (e.target.closest('a.project-corner-repo')) return;
+                openEditorialModal({
+                    kicker: `SYSTEM CARD // ${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
+                    title: proj.title,
+                    lead: proj.desc,
+                    metrics: (proj.stack || []).map((t) => `#${t}`),
+                    points: [
+                        `Engineered & tested by OpenFrontier Labs for reproducible production deployment.`,
+                        `Primary stack: ${(proj.stack || []).join(', ')}.`
+                    ],
+                    track: i === 2 ? 'Edge CV / Full-Stack Build' : 'AI Automation / FastAPI Sprint',
+                    repo: proj.repo,
+                    demo: proj.demo
+                });
+            };
+            card.addEventListener('click', openProject);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProject(e);
+                }
+            });
+        }
     });
 
     const projectGrid = document.getElementById('projects-container');
@@ -128,5 +395,67 @@ document.addEventListener('DOMContentLoaded', () => {
                 ticking = false;
             });
         }, { passive: true });
+    }
+
+    // 8. Upgrade #skills-container into Anthropic Editorial Specification Matrix
+    const skillsContainer = document.getElementById('skills-container');
+    if (skillsContainer && data.STACK_MATRIX) {
+        skillsContainer.classList.remove('scroll-reveal');
+        skillsContainer.classList.add('ofl-spec-matrix', 'visible');
+        skillsContainer.innerHTML = data.STACK_MATRIX.map((row) => `
+            <div class="ofl-spec-row">
+                <div class="ofl-spec-meta">
+                    <span class="ofl-spec-code">${row.code}</span>
+                    <span class="ofl-spec-sla">${row.sla}</span>
+                </div>
+                <div class="ofl-spec-tags">
+                    ${row.tags.map((t) => `<span class="skill-tag">${t}</span>`).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // 9. Upgrade <footer> with Wispr Availability Ticker + Anthropic 3-Column Colophon
+    const footerEl = document.querySelector('footer');
+    if (footerEl) {
+        footerEl.classList.add('ofl-editorial-footer');
+        footerEl.innerHTML = `
+            <div class="ofl-footer-ticker">
+                <span class="ofl-ticker-dot" aria-hidden="true"></span>
+                <span>OPEN FOR 48-HR SYSTEM AUDITS &amp; MVP SPRINTS · 4+ HRS DAILY US EST / UK / EU OVERLAP</span>
+            </div>
+            <div class="ofl-footer-grid container">
+                <div class="ofl-footer-brand">
+                    <div class="ofl-footer-mark-row">
+                        <svg class="studio-brand-svg" viewBox="0 0 400 400" overflow="visible" aria-hidden="true">
+                            <path d="M 75.42 257.40 A 150 150 0 1 0 75.42 142.60" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="butt"></path>
+                            <circle cx="68" cy="200" r="45" fill="currentColor"></circle>
+                        </svg>
+                        <span class="ofl-footer-name">OpenFrontier Labs</span>
+                    </div>
+                    <p class="ofl-footer-thesis">
+                        Applied AI engineering, financial document intelligence, and SQL/BI systems engineered for deterministic scale.
+                    </p>
+                </div>
+                <div class="ofl-footer-col">
+                    <h4>Index</h4>
+                    <a href="#principles">Our Principles</a>
+                    <a href="#pillars">Core Pillars</a>
+                    <a href="#notes">Field Notes</a>
+                    <a href="#projects">Shipped Systems</a>
+                    <a href="#engagements">Engagement Tiers</a>
+                </div>
+                <div class="ofl-footer-col">
+                    <h4>Direct Channels</h4>
+                    <a href="mailto:anuragpareek@openfrontierlabs.tech">anuragpareek@openfrontierlabs.tech</a>
+                    <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer">Studio LinkedIn ↗</a>
+                    <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="#contact">Book 48-Hr Audit →</a>
+                </div>
+            </div>
+            <div class="ofl-footer-bottom container">
+                <span>&copy; 2026 OpenFrontier Labs · Built by Anurag Pareek. All rights reserved.</span>
+            </div>
+        `;
     }
 });

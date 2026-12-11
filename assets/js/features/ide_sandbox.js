@@ -48,25 +48,25 @@ function initIDESandbox() {
     ideCard.style.margin = "20px 0 25px 0";
     ideCard.style.maxWidth = "560px";
     ideCard.innerHTML = `
-        <div class="ide-topbar">
-            <div class="ide-tabs">
-                <span class="ide-tab"><i class="fa-brands fa-js" style="color: #f1c40f;"></i> studio.config.js</span>
+            <div class="ide-topbar">
+                <div class="ide-tabs">
+                    <span class="ide-tab"><span class="ide-artifact-dot" aria-hidden="true"></span> studio.config.js</span>
+                </div>
+                <button type="button" id="ide-run-btn" class="ide-run-btn" title="Execute studio spec to update hero DOM">
+                    <i class="fa-solid fa-play"></i> Run Spec
+                </button>
             </div>
-            <button type="button" id="ide-run-btn" class="ide-run-btn" title="Execute studio spec to update hero DOM">
-                <i class="fa-solid fa-play"></i> Run Spec
-            </button>
-        </div>
-        <div class="ide-code-area">
-            <div class="studio-preset-strip">
-                <button type="button" class="preset-btn active" data-preset="fintura">Fintura</button>
-                <button type="button" class="preset-btn" data-preset="rag">RAG API</button>
-                <button type="button" class="preset-btn" data-preset="bi">Power BI</button>
-                <button type="button" class="preset-btn" data-preset="cv">Edge YOLO</button>
+            <div class="ide-code-area">
+                <div class="studio-preset-strip">
+                    <button type="button" class="preset-btn active" data-preset="fintura">Fintura</button>
+                    <button type="button" class="preset-btn" data-preset="rag">RAG API</button>
+                    <button type="button" class="preset-btn" data-preset="bi">Power BI</button>
+                    <button type="button" class="preset-btn" data-preset="cv">Edge YOLO</button>
+                </div>
+                <div class="ide-comment-line">// Switch presets above or edit &amp; click Run Spec</div>
+                <textarea id="ide-code-editor" class="ide-textarea" spellcheck="false">${presets.fintura.code}</textarea>
+                <div id="ide-status-msg" class="ide-status-line">▶ Studio telemetry loaded (400x PDF · &lt;300ms RAG · +25% BI · -40% Edge CV)</div>
             </div>
-            <div style="color: #6c5ce7; margin-bottom: 6px;">// Switch presets above or edit &amp; click Run Spec</div>
-            <textarea id="ide-code-editor" class="ide-textarea" spellcheck="false">${presets.fintura.code}</textarea>
-            <div id="ide-status-msg" style="font-size: 0.78rem; color: #8c7ae6; margin-top: 6px; min-height: 16px;">▶ Studio telemetry loaded (400x PDF · &lt;300ms RAG · +25% BI · -40% Edge CV)</div>
-        </div>
     `;
 
     if (ctaBtns) {
@@ -91,12 +91,11 @@ function initIDESandbox() {
             if (subtitle) {
                 const span = document.createElement('span');
                 span.className = 'highlight';
-                span.style.color = '#00ff66';
                 span.textContent = preset.subtitle;
                 subtitle.innerHTML = '';
                 subtitle.appendChild(span);
             }
-            statusMsg.innerHTML = `<span style="color:#2ed573;">✓ Switched benchmark preset: ${preset.subtitle}</span>`;
+            statusMsg.innerHTML = `<span class="ide-status-ok">✓ Switched preset: ${preset.subtitle}</span>`;
             if (window.CyberSound) window.CyberSound.playBlip();
         });
     });
@@ -112,13 +111,12 @@ function initIDESandbox() {
             if (subtitle) {
                 const highlightSpan = document.createElement('span');
                 highlightSpan.className = 'highlight';
-                highlightSpan.style.color = '#00ff66';
                 highlightSpan.textContent = `${newSys} (${newMetric})`;
                 subtitle.innerHTML = '';
                 subtitle.appendChild(highlightSpan);
             }
 
-            statusMsg.innerHTML = `<span style="color:#2ed573;">✓ Executed safely! Hero spec updated.</span>`;
+            statusMsg.innerHTML = `<span class="ide-status-ok">✓ Executed cleanly · Hero spec updated.</span>`;
             if (window.CyberSound) window.CyberSound.playSuccess();
         } catch (e) {
             statusMsg.innerHTML = `<span style="color:#e74c3c;">SyntaxError: check string quotes</span>`;

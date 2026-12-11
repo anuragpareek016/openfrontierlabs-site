@@ -660,6 +660,903 @@ body:not(.light-mode) #contact .audit-direct-links .contact-btn {
     color: #f7f4ec !important;
 }
 
+/* ==========================================================================
+   CLAUDE ARTIFACT SPEC WINDOW (#ide-hero-sandbox)
+   ========================================================================== */
+.ide-artifact-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d97757;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.ide-comment-line {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.76rem;
+    margin-bottom: 8px;
+    color: #78716c !important;
+}
+
+.ide-status-line {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.75rem;
+    margin-top: 8px;
+    min-height: 16px;
+    color: #57534e !important;
+}
+
+.ide-status-ok {
+    color: #16a34a !important;
+}
+
+body:not(.light-mode) .ide-comment-line {
+    color: rgba(245, 242, 235, 0.55) !important;
+}
+
+body:not(.light-mode) .ide-status-line {
+    color: rgba(245, 242, 235, 0.68) !important;
+}
+
+body:not(.light-mode) .ide-status-ok {
+    color: #69f2ad !important;
+}
+
+body.light-mode .ide-hero-card .preset-btn {
+    background: rgba(20, 20, 19, 0.06) !important;
+    color: #44403c !important;
+}
+
+body.light-mode .ide-hero-card .preset-btn.active {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+}
+
+body:not(.light-mode) .ide-hero-card .preset-btn.active {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+}
+
+/* ==========================================================================
+   ANTHROPIC ORGANIC SPOT ART & PRINCIPLES MANIFESTO (#principles)
+   ========================================================================== */
+.ofl-principles-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ofl-spot-wrap {
+    max-width: 190px;
+}
+
+.ofl-spot-art,
+.ofl-bento-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.ofl-s-ink,
+.ofl-s-ink-stroke {
+    stroke: #f5f2eb;
+    stroke-width: 2.3;
+}
+
+.ofl-s-ink-fill {
+    fill: #f5f2eb;
+}
+
+.ofl-s-card {
+    fill: rgba(255, 255, 255, 0.05);
+}
+
+.ofl-s-oat {
+    fill: rgba(235, 228, 214, 0.16);
+}
+
+.ofl-s-oat-stroke {
+    stroke: #141413;
+    stroke-width: 2.2;
+}
+
+.ofl-s-terracotta,
+.ofl-s-terracotta-fill {
+    fill: #d97757;
+}
+
+.ofl-s-mint {
+    fill: #92e2b8;
+}
+
+.ofl-s-dark-ink {
+    stroke: #141413;
+    stroke-width: 2.4;
+}
+
+body.light-mode .ofl-s-ink,
+body.light-mode .ofl-s-ink-stroke {
+    stroke: #141413;
+}
+
+body.light-mode .ofl-s-ink-fill {
+    fill: #141413;
+}
+
+body.light-mode .ofl-s-card {
+    fill: #ffffff;
+}
+
+body.light-mode .ofl-s-oat {
+    fill: #e7dfd0;
+}
+
+body.light-mode .ofl-s-oat-stroke {
+    stroke: #f7f4ec;
+}
+
+.ofl-principles-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ofl-principle-row {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 18px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(245, 242, 235, 0.12);
+}
+
+.ofl-principle-row:last-child {
+    border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+}
+
+body.light-mode .ofl-principle-row {
+    border-top-color: rgba(20, 20, 19, 0.11);
+}
+
+body.light-mode .ofl-principle-row:last-child {
+    border-bottom-color: rgba(20, 20, 19, 0.11);
+}
+
+.ofl-principle-num {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #d97757;
+    padding-top: 5px;
+}
+
+.ofl-principle-copy h3 {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: 1.55rem !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    margin: 0 0 8px 0 !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode .ofl-principle-copy h3 {
+    color: #141413 !important;
+}
+
+.ofl-principle-copy p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: rgba(245, 242, 235, 0.78);
+    max-width: 660px;
+}
+
+body.light-mode .ofl-principle-copy p {
+    color: #4a4742;
+}
+
+/* ==========================================================================
+   INTERACTIVE BEFORE -> PIPELINE -> AFTER BENTO (#workflow)
+   ========================================================================== */
+.ofl-bento-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 36px;
+    padding: 40px 44px;
+    border-radius: 28px;
+    background: rgba(31, 30, 27, 0.9);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.light-mode .ofl-bento-card {
+    background: #ede9df;
+    box-shadow: 0 14px 36px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.ofl-bento-kicker {
+    display: inline-block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #d97757;
+    margin-bottom: 10px;
+}
+
+.ofl-bento-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(2rem, 3.2vw, 2.65rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.08 !important;
+    margin: 0 0 14px 0 !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode .ofl-bento-title {
+    color: #141413 !important;
+}
+
+.ofl-bento-title em {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-style: italic !important;
+    color: #d97757 !important;
+}
+
+.ofl-bento-copy {
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: rgba(245, 242, 235, 0.8);
+    margin: 0 0 22px 0;
+    max-width: 540px;
+}
+
+body.light-mode .ofl-bento-copy {
+    color: #44403c;
+}
+
+.ofl-bento-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html body .ofl-bento-card button.ofl-bento-tab,
+html body .ofl-bento-card button.ofl-bento-tab:hover,
+html body .ofl-bento-card button.ofl-bento-tab:focus,
+html body .ofl-bento-card button.ofl-bento-tab:active {
+    border: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.74rem !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(245, 242, 235, 0.72) !important;
+    box-shadow: none !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+}
+
+html body.light-mode .ofl-bento-card button.ofl-bento-tab,
+html body.light-mode .ofl-bento-card button.ofl-bento-tab:hover,
+html body.light-mode .ofl-bento-card button.ofl-bento-tab:focus,
+html body.light-mode .ofl-bento-card button.ofl-bento-tab:active {
+    background: rgba(20, 20, 19, 0.07) !important;
+    color: #44403c !important;
+    border: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+}
+
+html body.light-mode .ofl-bento-card button.ofl-bento-tab:hover {
+    background: rgba(20, 20, 19, 0.13) !important;
+    color: #141413 !important;
+}
+
+html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #f5f2eb !important;
+}
+
+html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab.is-active,
+html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab.is-active:hover,
+html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab.is-active:focus {
+    background: #d97757 !important;
+    color: #141413 !important;
+    font-weight: 600 !important;
+}
+
+html body.light-mode .ofl-bento-card button.ofl-bento-tab.is-active,
+html body.light-mode .ofl-bento-card button.ofl-bento-tab.is-active:hover,
+html body.light-mode .ofl-bento-card button.ofl-bento-tab.is-active:focus {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+    font-weight: 600 !important;
+}
+
+.ofl-bento-visual {
+    padding: 16px;
+    border-radius: 20px;
+    background: rgba(20, 20, 19, 0.35);
+}
+
+body.light-mode .ofl-bento-visual {
+    background: rgba(255, 255, 255, 0.56);
+}
+
+/* ==========================================================================
+   FIELD NOTES DISPATCHES (#notes) & READING MODAL (#ofl-editorial-modal)
+   ========================================================================== */
+.ofl-notes-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ofl-note-row {
+    width: 100%;
+    text-align: left;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 26px 8px !important;
+    border-top: 1px solid rgba(245, 242, 235, 0.13) !important;
+    border-radius: 0 !important;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease !important;
+}
+
+.ofl-note-row:last-child {
+    border-bottom: 1px solid rgba(245, 242, 235, 0.13) !important;
+}
+
+body.light-mode .ofl-note-row {
+    border-top-color: rgba(20, 20, 19, 0.11) !important;
+}
+
+body.light-mode .ofl-note-row:last-child {
+    border-bottom-color: rgba(20, 20, 19, 0.11) !important;
+}
+
+.ofl-note-row:hover {
+    transform: translateX(6px);
+    background: rgba(245, 242, 235, 0.04) !important;
+}
+
+body.light-mode .ofl-note-row:hover {
+    background: rgba(20, 20, 19, 0.03) !important;
+}
+
+.ofl-note-row:focus-visible {
+    outline: 2px solid #d97757 !important;
+    outline-offset: 2px !important;
+}
+
+.ofl-note-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ofl-note-code {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    color: #d97757;
+}
+
+.ofl-note-meta {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    color: rgba(245, 242, 235, 0.56);
+}
+
+body.light-mode .ofl-note-meta {
+    color: #78716c;
+}
+
+.ofl-note-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: 1.72rem !important;
+    font-weight: 400 !important;
+    line-height: 1.18 !important;
+    margin: 0 !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode .ofl-note-title {
+    color: #141413 !important;
+}
+
+.ofl-note-summary {
+    margin: 0;
+    font-family: var(--ofl-ed-font-sans, 'Inter', sans-serif) !important;
+    font-size: 0.96rem !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    line-height: 1.58 !important;
+    color: rgba(245, 242, 235, 0.78);
+    max-width: 740px;
+}
+
+body.light-mode .ofl-note-summary {
+    color: #4a4742;
+}
+
+.ofl-note-read {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #d97757;
+    margin-top: 2px;
+}
+
+/* Modal Sheet */
+.ofl-ed-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.ofl-ed-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ofl-ed-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 11, 10, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.ofl-ed-modal-sheet {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 740px;
+    max-height: min(90vh, 840px);
+    overflow-y: auto;
+    border-radius: 26px;
+    padding: 28px 34px;
+    background: #1c1b18;
+    color: #f5f2eb;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ofl-ed-modal.is-open .ofl-ed-modal-sheet {
+    transform: translateY(0) scale(1);
+}
+
+body.light-mode .ofl-ed-modal-sheet {
+    background: #f7f4ec;
+    color: #141413;
+    box-shadow: 0 32px 80px rgba(20, 20, 19, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ofl-ed-modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.ofl-ed-modal-kicker {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #d97757;
+}
+
+.ofl-ed-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #f5f2eb !important;
+    font-size: 1.35rem !important;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+body.light-mode .ofl-ed-modal-close {
+    background: rgba(20, 20, 19, 0.08) !important;
+    color: #141413 !important;
+}
+
+.ofl-ed-modal-title {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(1.85rem, 3.2vw, 2.35rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.12 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+.ofl-ed-modal-lead {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    opacity: 0.84;
+    margin: 0 0 18px 0;
+}
+
+.ofl-ed-modal-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.ofl-ed-metric-pill {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.73rem;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(217, 119, 87, 0.16);
+    color: #ffb26e;
+}
+
+body.light-mode .ofl-ed-metric-pill {
+    background: rgba(217, 119, 87, 0.14);
+    color: #a84b2c;
+}
+
+.ofl-ed-modal-block {
+    margin-bottom: 18px;
+}
+
+.ofl-ed-modal-block h4 {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.68;
+    margin: 0 0 8px 0;
+}
+
+.ofl-ed-modal-block p,
+.ofl-ed-modal-block li {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.ofl-ed-modal-block ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ofl-ed-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode .ofl-ed-modal-actions {
+    border-top-color: rgba(20, 20, 19, 0.1);
+}
+
+html body .ofl-ed-modal-actions .ofl-ed-btn,
+html body .ofl-ed-modal-actions button.ofl-ed-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 10px 18px !important;
+    border-radius: 999px !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+html body:not(.light-mode) .ofl-ed-modal-actions .ofl-ed-btn-primary {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+}
+
+html body.light-mode #ofl-editorial-modal .ofl-ed-modal-actions button.ofl-ed-btn-primary,
+html body.light-mode #ofl-editorial-modal .ofl-ed-modal-actions button.ofl-ed-btn-primary:hover,
+html body.light-mode #ofl-editorial-modal .ofl-ed-modal-actions button.ofl-ed-btn-primary:focus {
+    background: #141413 !important;
+    background-color: #141413 !important;
+    color: #f7f4ec !important;
+}
+
+html body:not(.light-mode) .ofl-ed-modal-actions .ofl-ed-btn-secondary {
+    background: rgba(255, 255, 255, 0.09) !important;
+    color: #f5f2eb !important;
+}
+
+html body.light-mode .ofl-ed-modal-actions .ofl-ed-btn-secondary {
+    background: rgba(20, 20, 19, 0.08) !important;
+    color: #141413 !important;
+}
+
+html body .ofl-ed-modal-actions .ofl-ed-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+/* System Card Clickable Cue inside #projects */
+#projects .ofl-system-card {
+    cursor: pointer;
+}
+
+#projects .project-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ofl-system-cue {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #141413;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#projects .ofl-system-card:hover .ofl-system-cue {
+    opacity: 1;
+    transform: translateX(2px);
+}
+
+/* ==========================================================================
+   CORE STACK EDITORIAL SPECIFICATION MATRIX (#skills .ofl-spec-matrix)
+   ========================================================================== */
+#skills .ofl-spec-matrix {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 8px 28px !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+#skills .ofl-spec-matrix::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+.ofl-spec-row {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+}
+
+.ofl-spec-row:last-child {
+    border-bottom: none;
+}
+
+body.light-mode .ofl-spec-row {
+    border-bottom-color: rgba(20, 20, 19, 0.1);
+}
+
+.ofl-spec-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ofl-spec-code {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #d97757;
+}
+
+.ofl-spec-sla {
+    font-size: 0.84rem;
+    color: rgba(245, 242, 235, 0.65);
+}
+
+body.light-mode .ofl-spec-sla {
+    color: #57534e;
+}
+
+.ofl-spec-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body:not(.light-mode) #skills .ofl-spec-tags .skill-tag {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode #skills .ofl-spec-tags .skill-tag {
+    background: rgba(20, 20, 19, 0.06) !important;
+    color: #141413 !important;
+}
+
+/* ==========================================================================
+   ANTHROPIC MULTI-COLUMN EDITORIAL COLOPHON FOOTER
+   ========================================================================== */
+footer.ofl-editorial-footer {
+    text-align: left;
+    padding: 0 0 42px 0 !important;
+    margin-top: 40px;
+}
+
+.ofl-footer-ticker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-top: 1px solid rgba(245, 242, 235, 0.12);
+    border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: rgba(245, 242, 235, 0.76);
+    margin-bottom: 42px;
+}
+
+body.light-mode .ofl-footer-ticker {
+    border-color: rgba(20, 20, 19, 0.1);
+    color: #44403c;
+}
+
+.ofl-ticker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
+    flex-shrink: 0;
+}
+
+.ofl-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 36px;
+    margin-bottom: 34px;
+}
+
+.ofl-footer-mark-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ofl-footer-name {
+    font-family: var(--ofl-ed-font-serif);
+    font-size: 1.5rem;
+    color: #f5f2eb;
+}
+
+body.light-mode .ofl-footer-name {
+    color: #141413;
+}
+
+.ofl-footer-thesis {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(245, 242, 235, 0.7) !important;
+    max-width: 340px;
+    margin: 0 !important;
+}
+
+body.light-mode .ofl-footer-thesis {
+    color: #57534e !important;
+}
+
+.ofl-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.ofl-footer-col h4 {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #d97757 !important;
+    margin: 0 0 4px 0 !important;
+}
+
+footer.ofl-editorial-footer .studio-brand-svg {
+    color: #f5f2eb !important;
+}
+
+body.light-mode footer.ofl-editorial-footer .studio-brand-svg {
+    color: #141413 !important;
+}
+
+footer.ofl-editorial-footer .studio-brand-svg path {
+    fill: none !important;
+    stroke: currentColor !important;
+}
+
+footer.ofl-editorial-footer .studio-brand-svg circle {
+    fill: currentColor !important;
+    stroke: none !important;
+}
+
+footer.ofl-editorial-footer .ofl-footer-col a {
+    display: inline-block !important;
+    padding: 2px 0 !important;
+    margin: 0 !important;
+    line-height: 1.45 !important;
+    font-size: 0.88rem !important;
+    text-decoration: none !important;
+    color: rgba(245, 242, 235, 0.82) !important;
+    transition: color 0.2s ease;
+    word-break: break-word;
+}
+
+footer.ofl-editorial-footer .ofl-footer-col a:hover {
+    color: #d97757 !important;
+}
+
+body.light-mode footer.ofl-editorial-footer .ofl-footer-col a {
+    color: #292524 !important;
+}
+
+.ofl-footer-bottom {
+    padding-top: 22px;
+    border-top: 1px solid rgba(245, 242, 235, 0.1);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.76rem;
+    color: rgba(245, 242, 235, 0.55);
+}
+
+body.light-mode .ofl-footer-bottom {
+    border-top-color: rgba(20, 20, 19, 0.1);
+    color: #78716c;
+}
+
 /* Mobile Layout */
 @media (max-width: 768px) {
     .studio-ed-switcher {
@@ -679,5 +1576,56 @@ body:not(.light-mode) #contact .audit-direct-links .contact-btn {
 
     html body .hero-content h1.editorial-hero-title {
         font-size: clamp(2.15rem, 8.6vw, 2.75rem) !important;
+    }
+
+    .ofl-spot-wrap {
+        max-width: 140px;
+    }
+
+    .ofl-principle-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 18px 0;
+    }
+
+    .ofl-bento-card {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+        gap: 24px;
+    }
+
+    html body .ofl-bento-card button.ofl-bento-tab {
+        width: auto !important;
+        padding: 6px 11px !important;
+        font-size: 0.68rem !important;
+        margin: 0 !important;
+    }
+
+    #skills .ofl-spec-matrix {
+        padding: 8px 18px !important;
+    }
+
+    .ofl-spec-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ofl-ed-modal-sheet {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    footer.ofl-editorial-footer {
+        padding-bottom: 84px !important;
+    }
+
+    .ofl-footer-ticker {
+        font-size: 0.65rem;
+        text-align: center;
+    }
+
+    .ofl-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
     }
 }
