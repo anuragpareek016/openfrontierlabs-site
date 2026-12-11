@@ -175,9 +175,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape' && modal.classList.contains('is-open')) closeEditorialModal();
     });
 
-    // 5. Inject Anthropic "Engineering Principles" section + Spot Illustration after #benchmarks
+    // 5. Inject Anthropic "Engineering Principles" section + Full Right-Side Risograph Art Plate after #benchmarks
     const benchmarksSec = document.getElementById('benchmarks');
     if (benchmarksSec && data.PRINCIPLES && data.SPOT_ART) {
+        const principlesArt = data.renderArtPlate
+            ? data.renderArtPlate(
+                'principles',
+                'Editorial ink illustration of a drafting compass over a precision balance scale',
+                'ofl-art-plate--principles'
+            )
+            : `<div class="ofl-spot-wrap">${data.SPOT_ART.principles}</div>`;
+
         const principlesSec = document.createElement('section');
         principlesSec.id = 'principles';
         principlesSec.className = 'section ofl-editorial-section';
@@ -186,19 +194,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="pinned-section-wrapper">
                     <div class="pinned-heading ofl-principles-aside">
                         <h2 class="section-title">Our <em>Principles</em></h2>
-                        <div class="ofl-spot-wrap">${data.SPOT_ART.principles}</div>
+                        <p class="ofl-pinned-sub">Four deterministic engineering rules enforced on every sprint.</p>
                     </div>
                     <div class="section-content">
-                        <div class="ofl-principles-list">
-                            ${data.PRINCIPLES.map((p) => `
-                                <div class="ofl-principle-row">
-                                    <span class="ofl-principle-num">${p.num}</span>
-                                    <div class="ofl-principle-copy">
-                                        <h3>${p.title}</h3>
-                                        <p>${p.desc}</p>
+                        <div class="ofl-editorial-split ofl-principles-split">
+                            <div class="ofl-principles-list">
+                                ${data.PRINCIPLES.map((p) => `
+                                    <div class="ofl-principle-row">
+                                        <span class="ofl-principle-num">${p.num}</span>
+                                        <div class="ofl-principle-copy">
+                                            <h3>${p.title}</h3>
+                                            <p>${p.desc}</p>
+                                        </div>
                                     </div>
-                                </div>
-                            `).join('')}
+                                `).join('')}
+                            </div>
+                            <aside class="ofl-art-pane ofl-principles-art-pane ofl-taped" aria-label="Engineering principles studio illustration">
+                                <span class="ofl-plate-kicker">PLATE 01 · DETERMINISM IN EQUILIBRIUM</span>
+                                ${principlesArt}
+                                <p class="ofl-plate-caption">Chaos &amp; unverified prompts filtered into typed schemas, PostgreSQL RLS, and testable pipelines.</p>
+                            </aside>
                         </div>
                     </div>
                 </div>
@@ -269,6 +284,14 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        const notesArt = data.renderArtPlate
+            ? data.renderArtPlate(
+                'journal',
+                'Editorial ink illustration of a technical field notebook and magnifying glass over semantic graph nodes',
+                'ofl-art-plate--journal'
+            )
+            : '';
+
         const notesSec = document.createElement('section');
         notesSec.id = 'notes';
         notesSec.className = 'section ofl-editorial-section';
@@ -277,23 +300,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="pinned-section-wrapper">
                     <div class="pinned-heading">
                         <h2 class="section-title">Field <em>Notes</em></h2>
+                        <p class="ofl-pinned-sub">Architecture teardowns documented straight from production.</p>
                     </div>
                     <div class="section-content">
-                        <div class="ofl-notes-list">
-                            ${data.FIELD_NOTES.map((n, idx) => `
-                                <article class="ofl-note-row" role="button" tabindex="0" data-note-idx="${idx}">
-                                    <div class="ofl-note-head">
-                                        <span class="ofl-note-code">${n.code}</span>
-                                        <span class="ofl-note-meta">${n.meta}</span>
-                                    </div>
-                                    <h3 class="ofl-note-title">${n.title}</h3>
-                                    <p class="ofl-note-summary">${n.summary}</p>
-                                    <span class="ofl-note-read">Read Dispatch →</span>
-                                </article>
-                            `).join('')}
-                        </div>
-                        <div style="margin-top: 22px;">
-                            <a href="research.html" class="ofl-svc-btn ofl-svc-btn--ghost">Read All 6 Technical Dispatches &amp; Tradeoffs →</a>
+                        <div class="ofl-editorial-split ofl-notes-split">
+                            <div class="ofl-notes-main">
+                                <div class="ofl-notes-list">
+                                    ${data.FIELD_NOTES.map((n, idx) => `
+                                        <article class="ofl-note-row" role="button" tabindex="0" data-note-idx="${idx}">
+                                            <div class="ofl-note-head">
+                                                <span class="ofl-note-code">${n.code}</span>
+                                                <span class="ofl-note-meta">${n.meta}</span>
+                                            </div>
+                                            <h3 class="ofl-note-title">${n.title}</h3>
+                                            <p class="ofl-note-summary">${n.summary}</p>
+                                            <span class="ofl-note-read">Read Dispatch →</span>
+                                        </article>
+                                    `).join('')}
+                                </div>
+                                <div style="margin-top: 22px;">
+                                    <a href="research.html" class="ofl-svc-btn ofl-svc-btn--ghost">Read All 6 Technical Dispatches &amp; Tradeoffs →</a>
+                                </div>
+                            </div>
+                            <aside class="ofl-art-pane ofl-notes-art-pane ofl-clipped" aria-label="Field notes research illustration">
+                                <span class="ofl-plate-kicker">PLATE 02 · EMPIRICAL FIELD ARCHIVE</span>
+                                ${notesArt}
+                                <p class="ofl-plate-caption">Coordinate parsing, stripped FastAPI retrieval indices, and calibrated edge vision measurements.</p>
+                            </aside>
                         </div>
                     </div>
                 </div>
@@ -424,17 +457,35 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // 9. Upgrade <footer> with Wispr Availability Ticker + Anthropic 3-Column Colophon
+    // 9. Upgrade <footer> with Live Semi-Globe Horizon UI + Wispr Ticker + Legal Colophon
     const anchorPrefix = document.getElementById('principles') ? '' : 'index.html';
     const footerEl = document.querySelector('footer');
     if (footerEl) {
         footerEl.classList.add('ofl-editorial-footer');
         footerEl.innerHTML = `
-            <div class="ofl-footer-ticker">
-                <span class="ofl-ticker-dot" aria-hidden="true"></span>
-                <span>OPEN FOR 48-HR SYSTEM AUDITS &amp; MVP SPRINTS · 4+ HRS DAILY US EST / UK / EU OVERLAP</span>
-            </div>
-            <div class="ofl-footer-grid container">
+            <section class="ofl-footer-globe-band" aria-label="Live global delivery coverage">
+                <div class="ofl-globe-band-inner container">
+                    <div class="ofl-globe-copy">
+                        <span class="ofl-globe-eyebrow"><span class="ofl-ticker-dot" aria-hidden="true"></span> LIVE GLOBAL DELIVERY WINDOW · ONLINE</span>
+                        <h3 class="ofl-globe-title">Built in India.<br>Overlapping live with US, UK &amp; EU teams.</h3>
+                        <p class="ofl-globe-sub">
+                            Async GitHub/Linear commits backed by 4+ daily live overlap hours across San Francisco/New York, London, and Berlin windows.
+                        </p>
+                        <div class="ofl-globe-clocks" id="ofl-live-clocks" aria-label="Live studio timezones"></div>
+                        <div class="ofl-globe-hub-pills" role="group" aria-label="Focus globe hub">
+                            <button type="button" class="ofl-globe-hub-pill is-active" data-hub-lon="75.8">IN · HQ</button>
+                            <button type="button" class="ofl-globe-hub-pill" data-hub-lon="-74.0">US · EST</button>
+                            <button type="button" class="ofl-globe-hub-pill" data-hub-lon="-0.1">UK · GMT</button>
+                            <button type="button" class="ofl-globe-hub-pill" data-hub-lon="13.4">EU · CET</button>
+                        </div>
+                        <span class="ofl-globe-caption">DRAG OR HOVER HEMISPHERE TO INSPECT LIVE HUBS</span>
+                    </div>
+                    <div class="ofl-globe-stage">
+                        <canvas id="ofl-live-globe" width="560" height="240" aria-label="Interactive live 3D delivery hemisphere"></canvas>
+                    </div>
+                </div>
+            </section>
+            <div class="ofl-footer-grid ofl-footer-grid--legal container">
                 <div class="ofl-footer-brand">
                     <div class="ofl-footer-mark-row">
                         <svg class="studio-brand-svg" viewBox="0 0 400 400" overflow="visible" aria-hidden="true">
@@ -448,19 +499,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     </p>
                 </div>
                 <div class="ofl-footer-col">
-                    <h4>Index</h4>
+                    <h4>Studio Index</h4>
+                    <a href="index.html">Home</a>
                     <a href="services.html">Services Catalog (12)</a>
                     <a href="systems.html">Shipped Systems (7)</a>
                     <a href="process.html">Sprint Workflow &amp; SLA</a>
                     <a href="research.html">Field Notes &amp; Research (6)</a>
                     <a href="about.html">About Studio &amp; Founder</a>
-                    <a href="${anchorPrefix}#principles">Our Principles</a>
-                    <a href="${anchorPrefix}#pillars">Core Pillars</a>
+                </div>
+                <div class="ofl-footer-col">
+                    <h4>Trust &amp; Legal</h4>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Engagement</a>
+                    <a href="security.html">Security &amp; NDA Posture</a>
+                    <a href="sitemap.xml">XML Sitemap</a>
+                    <a href="${anchorPrefix}#principles">Engineering Principles</a>
                     <a href="${anchorPrefix}#notes">Field Notes</a>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Direct Channels</h4>
                     <a href="mailto:anuragpareek@openfrontierlabs.tech">anuragpareek@openfrontierlabs.tech</a>
+                    <a href="//anurag.openfrontierlabs.tech" target="_blank" rel="noopener noreferrer">Anurag Portfolio ↗</a>
                     <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer">Studio LinkedIn ↗</a>
                     <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     <a href="${anchorPrefix}#contact">Book 48-Hr Audit →</a>
@@ -468,9 +527,67 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="ofl-footer-bottom container">
                 <span>&copy; 2026 OpenFrontier Labs · Built by Anurag Pareek. All rights reserved.</span>
+                <span class="ofl-footer-legal-links">
+                    <a href="privacy.html">Privacy</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="terms.html">Terms</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="security.html">Security &amp; NDA</a>
+                </span>
             </div>
         `;
+        if (window.OFLMountFooterGlobe) {
+            window.OFLMountFooterGlobe(
+                footerEl.querySelector('#ofl-live-globe'),
+                footerEl.querySelector('#ofl-live-clocks')
+            );
+        }
     }
+
+    // 9b. Tactile Masking Tape & Wire Paperclip Fasteners on Editorial Cards & Artwork Plates
+    function mountTactileFasteners() {
+        const CLIP_SVG = `
+            <svg class="ofl-clip-svg" viewBox="0 0 36 74" fill="none" aria-hidden="true">
+                <path d="M 10 18 L 10 52 C 10 61, 26 61, 26 52 L 26 14 C 26 6, 13 6, 13 14 L 13 46 C 13 51, 21 51, 21 46 L 21 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        `;
+
+        // Tag selective hero/showcase cards where tape or clip adds tactile craft without overlapping GitHub badges
+        document.querySelectorAll('#projects-container > .ofl-system-card').forEach((card, i) => {
+            if (i === 0 || i === 3) card.classList.add('ofl-clipped');
+            else if (i === 1 || i === 4) card.classList.add('ofl-taped');
+        });
+        document.querySelector('#workflow .ofl-bento-card')?.classList.add('ofl-taped');
+        document.querySelector('#founder .exec-card')?.classList.add('ofl-clipped');
+        document.querySelector('#contact .audit-card')?.classList.add('ofl-taped');
+        document.querySelector('.ofl-founder-profile-banner')?.classList.add('ofl-clipped');
+        document.querySelectorAll('.ofl-cadence-card').forEach((card, i) => {
+            if (i === 0 || i === 2) card.classList.add('ofl-taped');
+            else if (i === 1) card.classList.add('ofl-clipped');
+        });
+
+        document.querySelectorAll('.ofl-taped').forEach((el) => {
+            if (el.querySelector(':scope > .ofl-tape-strip')) return;
+            const tapeL = document.createElement('span');
+            tapeL.className = 'ofl-tape-strip ofl-tape-strip--left';
+            tapeL.setAttribute('aria-hidden', 'true');
+            const tapeR = document.createElement('span');
+            tapeR.className = 'ofl-tape-strip ofl-tape-strip--right';
+            tapeR.setAttribute('aria-hidden', 'true');
+            el.appendChild(tapeL);
+            el.appendChild(tapeR);
+        });
+
+        document.querySelectorAll('.ofl-clipped').forEach((el) => {
+            if (el.querySelector(':scope > .ofl-clip-pin')) return;
+            const clip = document.createElement('span');
+            clip.className = 'ofl-clip-pin';
+            clip.setAttribute('aria-hidden', 'true');
+            clip.innerHTML = CLIP_SVG;
+            el.appendChild(clip);
+        });
+    }
+    mountTactileFasteners();
 
     // 10. Pre-select #contact #track & brief hint when arriving via ?track=...&service=...
     const params = new URLSearchParams(window.location.search);

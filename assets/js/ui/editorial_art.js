@@ -164,10 +164,22 @@
         }
     ];
 
+    function renderArtPlate(name, altText, extraClass = '') {
+        const safeAlt = String(altText || 'OpenFrontier Labs editorial illustration').replace(/"/g, '&quot;');
+        const cls = extraClass ? ` ${extraClass}` : '';
+        return `
+            <figure class="ofl-art-plate${cls}">
+                <img src="assets/images/editorial/art-${name}-light.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light" decoding="async">
+                <img src="assets/images/editorial/art-${name}-dark.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark" decoding="async">
+            </figure>
+        `;
+    }
+
     window.OFLEditorialData = {
         SPOT_ART,
         FIELD_NOTES,
         PRINCIPLES,
-        STACK_MATRIX
+        STACK_MATRIX,
+        renderArtPlate
     };
 })();

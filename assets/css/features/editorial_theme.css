@@ -97,12 +97,108 @@ body.light-mode .fluid-grain-overlay {
     background-size: 130px 130px !important;
 }
 
-#reactive-bg-canvas {
-    opacity: 0.16 !important;
+#reactive-grid-canvas {
+    opacity: 0.94 !important;
 }
 
-body.light-mode #reactive-bg-canvas {
-    opacity: 0.12 !important;
+body.light-mode #reactive-grid-canvas {
+    opacity: 0.78 !important;
+}
+
+/* Radiant Liquid Glass + "Roshni" Cursor Smudge Boost (Crisp Text + Atmospheric Aura) */
+html body #radar-cursor-container .liquid-cursor-lens {
+    width: 72px;
+    height: 72px;
+    margin-left: -36px;
+    margin-top: -36px;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 232, 208, 0.30) 0%,
+        rgba(217, 119, 87, 0.24) 30%,
+        rgba(168, 152, 232, 0.12) 60%,
+        transparent 100%
+    ) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow:
+        0 0 42px rgba(217, 119, 87, 0.34),
+        0 0 84px rgba(168, 152, 232, 0.20) !important;
+}
+
+html body #radar-cursor-container .liquid-cursor-lens.is-action {
+    width: 84px;
+    height: 84px;
+    margin-left: -42px;
+    margin-top: -42px;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 244, 230, 0.38) 0%,
+        rgba(217, 119, 87, 0.28) 36%,
+        rgba(255, 178, 110, 0.14) 68%,
+        transparent 100%
+    ) !important;
+    box-shadow:
+        0 0 52px rgba(217, 119, 87, 0.45),
+        0 0 96px rgba(255, 178, 110, 0.26) !important;
+}
+
+html body #radar-cursor-container .liquid-cursor-lens.is-card {
+    width: 78px;
+    height: 78px;
+    margin-left: -39px;
+    margin-top: -39px;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 232, 208, 0.22) 0%,
+        rgba(217, 119, 87, 0.18) 38%,
+        transparent 100%
+    ) !important;
+}
+
+html body #radar-cursor-container .liquid-cursor-dot {
+    background: #fff7ee !important;
+    box-shadow:
+        0 0 14px 2px rgba(255, 224, 194, 0.88),
+        0 0 32px 6px rgba(217, 119, 87, 0.50) !important;
+}
+
+html body.light-mode #radar-cursor-container .liquid-cursor-lens {
+    width: 72px;
+    height: 72px;
+    margin-left: -36px;
+    margin-top: -36px;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(217, 119, 87, 0.26) 0%,
+        rgba(245, 185, 130, 0.20) 42%,
+        rgba(217, 119, 87, 0.07) 72%,
+        transparent 100%
+    ) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow:
+        0 0 34px rgba(217, 119, 87, 0.28),
+        0 0 68px rgba(245, 185, 130, 0.22) !important;
+}
+
+html body.light-mode #radar-cursor-container .liquid-cursor-lens.is-action {
+    width: 84px;
+    height: 84px;
+    margin-left: -42px;
+    margin-top: -42px;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(217, 119, 87, 0.34) 0%,
+        rgba(245, 185, 130, 0.24) 48%,
+        transparent 100%
+    ) !important;
+}
+
+html body.light-mode #radar-cursor-container .liquid-cursor-dot {
+    background: #141413 !important;
+    box-shadow:
+        0 0 14px 2px rgba(217, 119, 87, 0.55),
+        0 0 26px 5px rgba(245, 185, 130, 0.38) !important;
 }
 
 #particle-canvas {
@@ -1678,5 +1774,475 @@ body.light-mode .ofl-footer-bottom {
     .ofl-footer-grid {
         grid-template-columns: 1fr;
         gap: 22px;
+    }
+
+    .ofl-editorial-split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .ofl-globe-band-inner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 34px 18px 0;
+    }
+
+    .ofl-globe-stage {
+        height: 190px;
+    }
+
+    .ofl-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* ==========================================================================
+   PRINCIPLES & FIELD NOTES RIGHT-HAND RISOGRAPH ART PLATES
+   ========================================================================== */
+.ofl-pinned-sub {
+    margin: 4px 0 0 0;
+    font-family: var(--ofl-ed-font-sans);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: rgba(245, 242, 235, 0.56);
+    max-width: 175px;
+    text-align: right;
+}
+
+body.light-mode .ofl-pinned-sub {
+    color: #78716c;
+}
+
+.ofl-editorial-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(270px, 0.82fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.ofl-art-pane {
+    position: sticky;
+    top: 112px;
+    padding: 24px 22px 20px;
+    border-radius: 22px;
+    background: rgba(28, 27, 24, 0.72);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    background-image: radial-gradient(rgba(245, 242, 235, 0.05) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+body.light-mode .ofl-art-pane {
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 14px 36px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background-image: radial-gradient(rgba(20, 20, 19, 0.055) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+.ofl-plate-kicker {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #d97757;
+    margin-bottom: 12px;
+}
+
+body.light-mode .ofl-plate-kicker {
+    color: #c25937;
+}
+
+.ofl-art-plate {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ofl-art-img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ofl-art-pane:hover .ofl-art-img {
+    transform: translateY(-3px) scale(1.015);
+}
+
+.ofl-art-img--light {
+    display: none !important;
+}
+
+.ofl-art-img--dark {
+    display: block !important;
+}
+
+body.light-mode .ofl-art-img--light {
+    display: block !important;
+}
+
+body.light-mode .ofl-art-img--dark {
+    display: none !important;
+}
+
+.ofl-plate-caption {
+    margin: 14px 0 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(245, 242, 235, 0.14);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: rgba(245, 242, 235, 0.64);
+}
+
+body.light-mode .ofl-plate-caption {
+    border-top-color: rgba(20, 20, 19, 0.14);
+    color: #57534e;
+}
+
+/* ==========================================================================
+   TACTILE MASKING TAPE & ARCHITECTURAL WIRE PAPERCLIP FASTENERS
+   ========================================================================== */
+#projects .about-grid {
+    padding-top: 16px;
+}
+
+.ofl-taped,
+.ofl-clipped {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.ofl-tape-strip {
+    position: absolute;
+    top: -10px;
+    width: 58px;
+    height: 19px;
+    pointer-events: none;
+    z-index: 6;
+    background: linear-gradient(
+        135deg,
+        rgba(236, 224, 198, 0.72) 0%,
+        rgba(222, 206, 174, 0.62) 100%
+    );
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    clip-path: polygon(4% 0%, 96% 2%, 100% 32%, 95% 68%, 99% 100%, 2% 98%, 0% 62%, 5% 28%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.light-mode .ofl-tape-strip {
+    background: linear-gradient(
+        135deg,
+        rgba(229, 211, 176, 0.78) 0%,
+        rgba(217, 196, 158, 0.70) 100%
+    );
+    box-shadow:
+        0 2px 6px rgba(20, 20, 19, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.ofl-tape-strip--left {
+    left: 24px;
+    transform: rotate(-4.5deg);
+}
+
+.ofl-tape-strip--right {
+    right: 28px;
+    width: 48px;
+    transform: rotate(5deg);
+}
+
+/* Pastel projects cards already hold GitHub badge at top-right: keep left tape balanced at top center-left */
+#projects .ofl-taped .ofl-tape-strip--right {
+    display: none;
+}
+
+#projects .ofl-taped .ofl-tape-strip--left {
+    left: 36px;
+    width: 64px;
+    transform: rotate(-2.8deg);
+}
+
+.ofl-taped:hover .ofl-tape-strip--left {
+    transform: rotate(-6deg) translateY(-1px);
+}
+
+.ofl-taped:hover .ofl-tape-strip--right {
+    transform: rotate(6.5deg) translateY(-1px);
+}
+
+.ofl-clip-pin {
+    position: absolute;
+    top: -17px;
+    left: 26px;
+    width: 24px;
+    height: 48px;
+    pointer-events: none;
+    z-index: 7;
+    color: #e6a87c;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.34));
+    transform: rotate(-8deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.light-mode .ofl-clip-pin {
+    color: #3f3d39;
+    filter: drop-shadow(0 2px 3px rgba(20, 20, 19, 0.22));
+}
+
+#projects .ofl-clipped .ofl-clip-pin {
+    color: #141413 !important;
+    filter: drop-shadow(0 2px 3px rgba(20, 20, 19, 0.22));
+}
+
+.ofl-clipped:hover .ofl-clip-pin {
+    transform: rotate(-3deg) translateY(-2px);
+}
+
+html body .ofl-clip-pin svg,
+html body .ofl-clipped:hover .ofl-clip-pin svg,
+html body .exec-card:hover .ofl-clip-pin svg,
+html body .about-card:hover .ofl-clip-pin svg,
+html body:not(.light-mode) .about-card:hover .ofl-clip-pin svg,
+html body:not(.light-mode) .exec-card:hover .ofl-clip-pin svg,
+html body .ofl-clip-pin svg path,
+html body .ofl-clipped:hover .ofl-clip-pin svg path,
+html body .about-card:hover .ofl-clip-pin svg path,
+html body .exec-card:hover .ofl-clip-pin svg path,
+html body #projects .ofl-clip-pin svg path,
+html body #projects .about-card:hover .ofl-clip-pin svg path {
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2.3 !important;
+    color: inherit !important;
+}
+
+/* ==========================================================================
+   LIVE INTERACTIVE SEMI-GLOBE FOOTER HORIZON UI & 4-COLUMN COLOPHON
+   ========================================================================== */
+.ofl-footer-globe-band {
+    border-top: 1px solid rgba(245, 242, 235, 0.12);
+    border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(217, 119, 87, 0.04) 100%);
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+body.light-mode .ofl-footer-globe-band {
+    border-color: rgba(20, 20, 19, 0.11);
+    background: linear-gradient(180deg, rgba(20, 20, 19, 0.015) 0%, rgba(217, 119, 87, 0.06) 100%);
+}
+
+.ofl-globe-band-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 28px;
+    padding: 36px 0 0;
+}
+
+.ofl-globe-copy {
+    padding-bottom: 30px;
+}
+
+.ofl-globe-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #d97757;
+    margin-bottom: 10px;
+}
+
+.ofl-globe-title {
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-variation-settings: 'opsz' 36;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.18 !important;
+    margin: 0 0 10px 0 !important;
+    color: #f5f2eb !important;
+}
+
+body.light-mode .ofl-globe-title {
+    color: #141413 !important;
+}
+
+.ofl-globe-sub {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: rgba(245, 242, 235, 0.72);
+    max-width: 470px;
+    margin: 0 0 14px 0;
+}
+
+body.light-mode .ofl-globe-sub {
+    color: #44403c;
+}
+
+.ofl-globe-clocks {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.74rem;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(245, 242, 235, 0.86);
+    margin-bottom: 12px;
+}
+
+.ofl-globe-clocks strong {
+    color: #d97757;
+    font-weight: 600;
+}
+
+body.light-mode .ofl-globe-clocks {
+    background: rgba(20, 20, 19, 0.055);
+    color: #141413;
+}
+
+.ofl-globe-hub-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+html body button.ofl-globe-hub-pill {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+    padding: 5px 11px !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.69rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: rgba(245, 242, 235, 0.74) !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+}
+
+html body.light-mode button.ofl-globe-hub-pill {
+    background: rgba(20, 20, 19, 0.065) !important;
+    color: #44403c !important;
+}
+
+html body button.ofl-globe-hub-pill.is-active,
+html body button.ofl-globe-hub-pill:hover {
+    background: #d97757 !important;
+    color: #141413 !important;
+}
+
+.ofl-globe-stage {
+    position: relative;
+    width: 100%;
+    height: 235px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+#ofl-live-globe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+}
+
+#ofl-live-globe:active {
+    cursor: grabbing;
+}
+
+.ofl-globe-caption {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: rgba(245, 242, 235, 0.45);
+    pointer-events: none;
+}
+
+body.light-mode .ofl-globe-caption {
+    color: rgba(20, 20, 19, 0.48);
+}
+
+.ofl-footer-grid--legal {
+    grid-template-columns: 1.4fr 1fr 0.9fr 1.15fr !important;
+}
+
+.ofl-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-right: 165px;
+}
+
+.ofl-footer-legal-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ofl-footer-legal-links a {
+    color: inherit !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.ofl-footer-legal-links a:hover {
+    color: #d97757 !important;
+}
+
+@media (max-width: 1020px) {
+    .ofl-editorial-split {
+        grid-template-columns: 1fr;
+    }
+    .ofl-art-pane {
+        position: static;
+    }
+    .ofl-globe-band-inner {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding-top: 28px;
+    }
+    .ofl-globe-copy {
+        padding-bottom: 12px;
+    }
+    .ofl-footer-grid--legal {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .ofl-pinned-sub {
+        text-align: left;
+        max-width: 100%;
+    }
+    .ofl-footer-grid--legal {
+        grid-template-columns: 1fr !important;
     }
 }

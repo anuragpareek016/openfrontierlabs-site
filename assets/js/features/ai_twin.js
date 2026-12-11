@@ -71,6 +71,7 @@ function initAITwin() {
         { q: ["ai", "rag", "fastapi", "bot", "telegram", "llm"], a: "We ship containerized FastAPI &amp; RAG semantic search APIs (&lt;300ms query latency on Cloud Run) and async bots. <a href='services.html' style='color:#d97757;'>Browse All 12 Services →</a>" },
         { q: ["sql", "power bi", "tableau", "analytics", "forecast", "data"], a: "We optimize PostgreSQL queries with CTEs/RLS and deliver Power BI DAX &amp; Tableau LOD dashboards (modeled 50K+ records at +25% accuracy). <a href='research.html' style='color:#d97757;'>Read Engineering Dispatches →</a>" },
         { q: ["founder", "anurag", "portfolio", "resume", "about", "team"], a: "OpenFrontier Labs is led by <b>Anurag Pareek</b>. View studio background at <a href='about.html' style='color:#d97757;'>About Studio</a> or his portfolio at <a href='//anurag.openfrontierlabs.tech' target='_blank' rel='noopener noreferrer' style='color:#d97757;'>anurag.openfrontierlabs.tech ↗</a>." },
+        { q: ["legal", "privacy", "terms", "nda", "security", "compliance", "policy"], a: "Inspect our zero-tracker <a href='privacy.html' style='color:#d97757;'>Privacy Policy</a>, <a href='terms.html' style='color:#d97757;'>Terms of Engagement</a>, or <a href='security.html' style='color:#d97757;'>Security &amp; NDA Posture →</a>." },
         { q: ["hire", "contact", "email", "whatsapp", "book"], a: "Email <b>anuragpareek@openfrontierlabs.tech</b> or <a href='index.html#contact' style='color:#d97757;'>jump to Book Audit →</a> to submit via Email or WhatsApp." }
     ];
 

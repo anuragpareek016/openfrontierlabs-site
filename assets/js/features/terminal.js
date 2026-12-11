@@ -145,6 +145,7 @@ function initQuakeTerm() {
                         <div><b style="color:#00d2ff;">sprints</b> : Sprint Cadence &amp; SLA (process.html)</div>
                         <div><b style="color:#00d2ff;">research</b> : Field Dispatches (research.html)</div>
                         <div><b style="color:#00ff66;">about</b> : Studio Thesis &amp; Credentials (about.html)</div>
+                        <div><b style="color:#00ff66;">legal / nda</b> : Privacy, Terms &amp; Security Docs</div>
                         <div><b style="color:#00ff66;">founder</b> : Open anurag.openfrontierlabs.tech</div>
                         <div><b style="color:#2ed573;">book audit</b> : Jump to studio brief builder</div>
                         <div><b style="color:#00d2ff;">ping</b> : Check studio availability &amp; overlap</div>
@@ -180,6 +181,15 @@ function initQuakeTerm() {
             } else if (cmd === 'about') {
                 printOut(`<strong style="color:#00ff66;">Opening Studio Profile &amp; Credentials -> about.html</strong>`);
                 setTimeout(() => { window.location.href = 'about.html'; }, 300);
+            } else if (cmd === 'privacy') {
+                printOut(`<strong style="color:#00d2ff;">Opening Privacy Policy -> privacy.html</strong>`);
+                setTimeout(() => { window.location.href = 'privacy.html'; }, 300);
+            } else if (cmd === 'terms') {
+                printOut(`<strong style="color:#00d2ff;">Opening Terms of Engagement -> terms.html</strong>`);
+                setTimeout(() => { window.location.href = 'terms.html'; }, 300);
+            } else if (cmd === 'security' || cmd === 'nda' || cmd === 'legal') {
+                printOut(`<strong style="color:#00ff66;">Opening Security &amp; NDA Posture -> security.html</strong>`);
+                setTimeout(() => { window.location.href = 'security.html'; }, 300);
             } else if (cmd === 'founder' || cmd === 'portfolio') {
                 printOut(`<strong style="color:#00ff66;">Opening Founder Portfolio -> anurag.openfrontierlabs.tech</strong>`);
                 setTimeout(() => { window.location.href = '//anurag.openfrontierlabs.tech'; }, 400);

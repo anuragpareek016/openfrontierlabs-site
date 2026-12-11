@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
         targetMouseX = nx;
         targetMouseY = ny;
         hoverGlowFactor = 1.0;
-        trailEnergy = Math.min(1.0, trailEnergy + stepDist * 6.5);
+        trailEnergy = Math.min(1.0, trailEnergy + stepDist * 9.5);
     }
 
     function spawnRipple(clientX, clientY, strength = 1.0) {
@@ -423,13 +423,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     sweepBand * 0.75,
                     0.0, 1.0
                 );
-                float contourAlpha = ambientContour * mix(0.055, 0.20, torchZone);
+                float contourAlpha = ambientContour * mix(0.038, 0.24, torchZone);
 
-                // Harmonized neon-periwinkle / pink ribbon tint matched to fluid mesh zones
-                vec3 periwinkleTone = vec3(0.42, 0.62, 1.00);
-                vec3 violetTone     = vec3(0.60, 0.35, 1.00);
-                vec3 pinkTone       = vec3(1.00, 0.38, 0.78);
-                vec3 contourHue = mix(mix(violetTone, periwinkleTone, uv.y), pinkTone, smoothstep(0.28, 0.78, uv.x));
+                // Harmonized warm terracotta / amethyst-ivory ribbon tint matched to editorial canvas
+                vec3 terracottaTone = vec3(0.90, 0.48, 0.35);
+                vec3 periwinkleTone = vec3(0.56, 0.68, 1.00);
+                vec3 violetTone     = vec3(0.68, 0.48, 0.98);
+                vec3 amberTone      = vec3(0.98, 0.74, 0.48);
+                vec3 contourHue = mix(mix(violetTone, periwinkleTone, uv.y), terracottaTone, smoothstep(0.28, 0.78, uv.x));
                 if (u_snake > 0.5) contourHue = vec3(0.15, 0.95, 0.55);
                 contourHue = mix(contourHue, u_moodColor, u_moodMix * 0.75);
 
@@ -455,18 +456,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 float eclipseRing = 0.0;
                 float orbMoodGlow = 0.0;
 
-                // Soft cursor lens + comet ribbon glow
-                float cursorLens = exp(-mDist * mDist * 10.5) * (0.12 + min(0.18, velMag * 1.8)) * (0.30 + 0.70 * u_pointerActive);
-                float cometGlow = cometMask * 0.22;
+                // Radiant multi-octave cursor light smudge ("roshni") + comet wake
+                float pointerPresence = 0.55 + 0.45 * u_pointerActive;
+                float broadRoshni = exp(-mDist * mDist * 3.6) * (0.30 + min(0.26, velMag * 1.8));
+                float coreRoshni  = exp(-mDist * mDist * 14.5) * (0.44 + min(0.32, velMag * 2.4));
+                float cursorLens  = (broadRoshni + coreRoshni) * pointerPresence;
+                float cometGlow   = cometMask * 0.54;
 
                 // Combine transparent optical effects in premultiplied RGBA
                 vec3 effectRgb = vec3(0.0);
                 float effectA = 0.0;
 
-                vec3 lensCol = mix(periwinkleTone, pinkTone, smoothstep(0.3, 0.8, u_mouse.x));
+                vec3 darkLensCol = mix(terracottaTone, mix(periwinkleTone, amberTone, 0.45), smoothstep(0.2, 0.85, u_mouse.x));
+                darkLensCol = mix(darkLensCol, vec3(1.0, 0.92, 0.84), clamp(coreRoshni * 0.85, 0.0, 0.72));
+                vec3 lightLensCol = mix(vec3(0.92, 0.47, 0.31), vec3(0.98, 0.70, 0.40), smoothstep(0.15, 0.85, u_mouse.y));
+                vec3 lensCol = mix(darkLensCol, lightLensCol, u_light);
                 lensCol = mix(lensCol, u_moodColor, u_moodMix * 0.75);
 
-                float softGlowA = clamp(cursorLens + cometGlow + hoverPlate + specBeam + rippleGlow + sweepBand * 0.22 + orbMoodGlow + u_pulse * 0.08, 0.0, 0.52);
+                float lightAtten = mix(1.0, 0.52, u_light);
+                float softGlowA = clamp((cursorLens + cometGlow + hoverPlate + specBeam + rippleGlow * 1.25 + sweepBand * 0.26 + orbMoodGlow + u_pulse * 0.10) * lightAtten, 0.0, 0.86);
                 effectRgb += lensCol * softGlowA;
                 effectA = max(effectA, softGlowA);
 
@@ -583,13 +591,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 trail[i][0] += (trail[i - 1][0] - trail[i][0]) * segK;
                 trail[i][1] += (trail[i - 1][1] - trail[i][1]) * segK;
             }
-            trailEnergy *= Math.exp(-dt * 2.4);
+            trailEnergy *= Math.exp(-dt * 1.45);
 
             smoothVelX += (rawVelX - smoothVelX) * mouseK;
             smoothVelY += (rawVelY - smoothVelY) * mouseK;
             rawVelX *= velDecay;
             rawVelY *= velDecay;
-            hoverGlowFactor *= Math.exp(-dt * 0.65);
+            hoverGlowFactor *= Math.exp(-dt * 0.28);
 
             for (let i = 0; i < 4; i++) {
                 hoverRectCurrent[i] += (hoverRectTarget[i] - hoverRectCurrent[i]) * boxK;

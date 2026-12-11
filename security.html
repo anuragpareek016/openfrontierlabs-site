@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ec">
+    <title>Security, NDA &amp; AI Data Governance | OpenFrontier Labs</title>
+
+    <meta name="description" content="How OpenFrontier Labs secures client codebases, financial documents, PostgreSQL Row-Level Security boundaries, and AI inference isolation.">
+    <link rel="canonical" href="https://openfrontierlabs.tech/security.html" />
+    <link rel="icon" type="image/png" href="assets/images/openfrontier-mark.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+    <style>
+        body { background-color: #f7f4ec !important; color: #141413 !important; }
+    </style>
+
+    <link rel="stylesheet" href="assets/css/core/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/features/intense_pack.css?v=2">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://openfrontierlabs.tech/security.html">
+    <meta property="og:title" content="Security, NDA &amp; AI Governance | OpenFrontier Labs">
+    <meta property="og:description" content="Engine-level PostgreSQL RLS, zero model training on client financial records, least-privilege repo access, and responsible disclosure.">
+    <meta property="og:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
+
+    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=30">
+    <link rel="stylesheet" href="assets/css/features/identity.css?v=5">
+    <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=13">
+    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=13">
+    <link rel="stylesheet" href="assets/css/features/editorial_pages.css?v=12">
+</head>
+
+<body>
+    <script>
+        (function () {
+            var pref = localStorage.getItem('studio-theme-preference') || 'light';
+            if (pref === 'light') document.body.classList.add('light-mode');
+            else document.body.classList.remove('light-mode');
+        })();
+    </script>
+
+    <div class="background-glow"></div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <a class="logo studio-brand-pill" href="index.html" aria-label="OpenFrontier Labs Home">
+                <svg id="ofl-nav-mark" class="studio-brand-svg" viewBox="0 0 400 400" overflow="visible" aria-hidden="true">
+                    <g id="ofl-nav-rotor" transform="rotate(0 68 200)">
+                        <path d="M 75.42 257.40 A 150 150 0 1 0 75.42 142.60" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="butt"></path>
+                    </g>
+                    <circle cx="68" cy="200" r="45" fill="currentColor"></circle>
+                </svg>
+                <span>OFL<span class="logo-dot">.</span></span>
+            </a>
+            <div id="welcome-card" class="glass">
+                <span class="welcome-text"></span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="systems.html">Systems</a></li>
+            <li><a href="process.html">Sprints</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#contact">Book Audit</a></li>
+        </ul>
+        <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </button>
+    </nav>
+
+    <main>
+        <header class="ofl-subhero">
+            <div class="container">
+                <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> TRUST, SECURITY &amp; AI GOVERNANCE · STUDIO CONTROLS</span>
+                <div class="ofl-subhero-grid">
+                    <div>
+                        <h1 class="ofl-subhero-title">
+                            Security &amp; NDA Posture
+                        </h1>
+                        <p class="ofl-subhero-lead">
+                            Financial documents, multi-tenant SQL stores, and proprietary AI architectures demand engineering-grade boundaries — not marketing promises. Here are the concrete security controls OpenFrontier Labs applies on every engagement.
+                        </p>
+                    </div>
+                    <div class="ofl-subhero-aside">
+                        <figure class="ofl-art-plate ofl-subhero-art">
+                            <img src="assets/images/editorial/art-vault-light.png" alt="Geometric vault key and archival ledgers illustration" class="ofl-art-img ofl-art-img--light" loading="lazy" decoding="async">
+                            <img src="assets/images/editorial/art-vault-dark.png" alt="Geometric vault key and archival ledgers illustration" class="ofl-art-img ofl-art-img--dark" loading="lazy" decoding="async">
+                        </figure>
+                        <a href="index.html?track=48-Hr%20System%20Audit&amp;service=Security%20%26%20RLS%20Audit#contact" class="ofl-svc-btn ofl-svc-btn--primary">Request Security Audit →</a>
+                        <a href="privacy.html" class="ofl-svc-btn ofl-svc-btn--ghost">Privacy Policy</a>
+                    </div>
+                </div>
+
+                <div class="ofl-subhero-metrics">
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">DB-Level RLS</span>
+                        <span class="ofl-stat-label">Tenant Isolation Invariant</span>
+                    </div>
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">0 Training</span>
+                        <span class="ofl-stat-label">No Client Data in AI Training</span>
+                    </div>
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">Least Priv</span>
+                        <span class="ofl-stat-label">Scoped Repo &amp; Env Keys</span>
+                    </div>
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">&lt;24h Ack</span>
+                        <span class="ofl-stat-label">Vulnerability Disclosure</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="ofl-fit-section" id="security-controls">
+            <div class="container">
+                <div class="pinned-section-wrapper">
+                    <div class="pinned-heading">
+                        <h2 class="section-title">Control Matrix</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="ofl-fit-card ofl-legal-card ofl-clipped">
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">01 · Mutual NDA &amp; Access Hygiene</div>
+                                    <span class="ofl-fit-entry">Before Repo / Data Access</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>Mutual non-disclosure agreements are executed prior to reviewing private Git repositories, financial sample PDFs, or cloud logs. Access tokens and database credentials remain isolated to ephemeral <code>.env</code> fixtures and are revoked promptly when the sprint completes.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">02 · Engine-Enforced PostgreSQL RLS</div>
+                                    <span class="ofl-fit-entry">Zero Cross-Tenant Leaks</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>Every multi-tenant backend built by OpenFrontier Labs enforces isolation via PostgreSQL <code>ENABLE ROW LEVEL SECURITY</code> policies bound to authenticated session claims (<code>app.current_tenant_id</code>), verified directly through multi-tenant Pytest isolation fixtures.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">03 · Zero Training on Client Data</div>
+                                    <span class="ofl-fit-entry">Local &amp; API Boundaries</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>Proprietary prompts, bank statements, invoice tables, and domain schemas are never uploaded to public consumer chat tools that retain inputs for training. Deterministic parsing runs via vectorized Python/Pandas pipelines or client-scoped cloud endpoints under enterprise zero-retention terms.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">04 · Automated Verification &amp; Audit Trails</div>
+                                    <span class="ofl-fit-entry">Pre-Merge Release Gate</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>Financial pipelines run explicit assertion gates (such as <code>Debits == Credits</code> ledger checks and typed Pydantic schemas), while MCP/AI tool calls log structured audit traces with human approval hooks for destructive mutations.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">05 · Coordinated Vulnerability Disclosure</div>
+                                    <span class="ofl-fit-entry">anuragpareek@openfrontierlabs.tech</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>If you spot a security concern on any OpenFrontier Labs domain or public repository, please email <a href="mailto:anuragpareek@openfrontierlabs.tech?subject=Security%20Disclosure" class="ofl-inline-link">anuragpareek@openfrontierlabs.tech</a> with reproduction steps. We acknowledge reports within 24 hours and remediate confirmed issues rapidly.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" aria-label="Architecture and security audit call to action">
+            <div class="ofl-cta-band">
+                <div>
+                    <span class="ofl-practice-code">MULTI-TENANT &amp; AI SECURITY REVIEW</span>
+                    <h2>Need PostgreSQL RLS or AI tool guardrails audited?</h2>
+                    <p>
+                        Book a focused 48-hour architecture teardown covering tenant isolation, API rate limits, deterministic schema checks, and sanitized production logs.
+                    </p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <a href="index.html?track=48-Hr%20System%20Audit&amp;service=RLS%20%26%20AI%20Security%20Audit#contact" class="ofl-svc-btn ofl-svc-btn--primary">Book Security Audit →</a>
+                    <a href="terms.html" class="ofl-svc-btn ofl-svc-btn--ghost">Terms of Engagement</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="#" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <p>&copy; 2026 OpenFrontier Labs · Built by Anurag Pareek. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/ui/studio_badges.js?v=4" defer></script>
+    <script src="assets/js/core/script.js?v=10" defer></script>
+    <script src="assets/js/core/logo_effect.js?v=2" defer></script>
+    <script src="assets/js/core/particles.js?v=8" defer></script>
+    <script src="assets/js/features/sound_haptics.js?v=2" defer></script>
+    <script src="assets/js/features/terminal.js?v=4" defer></script>
+    <script src="assets/js/ui/editorial_art.js?v=3" defer></script>
+    <script src="assets/js/ui/footer_globe.js?v=1" defer></script>
+    <script src="assets/js/ui/studio_editorial.js?v=10" defer></script>
+    <script src="assets/js/features/ai_twin.js?v=5" defer></script>
+    <script src="assets/js/ui/reactive_grid.js?v=23" defer></script>
+    <script src="assets/js/ui/cyber_ui.js?v=3" defer></script>
+    <script src="assets/js/ui/radar_cursor.js?v=6" defer></script>
+</body>
+
+</html>

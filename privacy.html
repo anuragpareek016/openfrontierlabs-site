@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ec">
+    <title>Privacy Policy | OpenFrontier Labs</title>
+
+    <meta name="description" content="Privacy Policy and client data handling practices at OpenFrontier Labs. Zero ad trackers, transparent local preferences, and strict client dataset isolation.">
+    <link rel="canonical" href="https://openfrontierlabs.tech/privacy.html" />
+    <link rel="icon" type="image/png" href="assets/images/openfrontier-mark.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+    <style>
+        body { background-color: #f7f4ec !important; color: #141413 !important; }
+    </style>
+
+    <link rel="stylesheet" href="assets/css/core/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/features/intense_pack.css?v=2">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://openfrontierlabs.tech/privacy.html">
+    <meta property="og:title" content="Privacy Policy | OpenFrontier Labs">
+    <meta property="og:description" content="How OpenFrontier Labs handles website inquiries, browser preferences, and client engineering data.">
+    <meta property="og:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
+
+    <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=30">
+    <link rel="stylesheet" href="assets/css/features/identity.css?v=5">
+    <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=13">
+    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=13">
+    <link rel="stylesheet" href="assets/css/features/editorial_pages.css?v=12">
+</head>
+
+<body>
+    <script>
+        (function () {
+            var pref = localStorage.getItem('studio-theme-preference') || 'light';
+            if (pref === 'light') document.body.classList.add('light-mode');
+            else document.body.classList.remove('light-mode');
+        })();
+    </script>
+
+    <div class="background-glow"></div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <a class="logo studio-brand-pill" href="index.html" aria-label="OpenFrontier Labs Home">
+                <svg id="ofl-nav-mark" class="studio-brand-svg" viewBox="0 0 400 400" overflow="visible" aria-hidden="true">
+                    <g id="ofl-nav-rotor" transform="rotate(0 68 200)">
+                        <path d="M 75.42 257.40 A 150 150 0 1 0 75.42 142.60" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="butt"></path>
+                    </g>
+                    <circle cx="68" cy="200" r="45" fill="currentColor"></circle>
+                </svg>
+                <span>OFL<span class="logo-dot">.</span></span>
+            </a>
+            <div id="welcome-card" class="glass">
+                <span class="welcome-text"></span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="systems.html">Systems</a></li>
+            <li><a href="process.html">Sprints</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#contact">Book Audit</a></li>
+        </ul>
+        <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </button>
+    </nav>
+
+    <main>
+        <header class="ofl-subhero">
+            <div class="container">
+                <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> LEGAL &amp; DATA PRIVACY · EFFECTIVE DECEMBER 2026</span>
+                <div class="ofl-subhero-grid">
+                    <div>
+                        <h1 class="ofl-subhero-title">
+                            Privacy Policy
+                        </h1>
+                        <p class="ofl-subhero-lead">
+                            OpenFrontier Labs collects the minimum possible data required to discuss engineering audits and deliver scoped software. This website runs statically with zero advertising trackers, zero behavioral profiling scripts, and zero hidden CRM databases.
+                        </p>
+                    </div>
+                    <div class="ofl-subhero-aside">
+                        <a href="security.html" class="ofl-svc-btn ofl-svc-btn--primary">Security &amp; NDA Posture →</a>
+                        <a href="terms.html" class="ofl-svc-btn ofl-svc-btn--ghost">Terms of Engagement</a>
+                    </div>
+                </div>
+
+                <div class="ofl-subhero-metrics">
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">Zero Ads</span>
+                        <span class="ofl-stat-label">No Retargeting Pixels</span>
+                    </div>
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">Local Only</span>
+                        <span class="ofl-stat-label">Theme &amp; Audio Keys</span>
+                    </div>
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">Direct Send</span>
+                        <span class="ofl-stat-label">Email or WhatsApp Brief</span>
+                    </div>
+                    <div class="ofl-stat-cell">
+                        <span class="ofl-stat-val">Mutual NDA</span>
+                        <span class="ofl-stat-label">Client Repo Isolation</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="ofl-fit-section" id="privacy-clauses">
+            <div class="container">
+                <div class="pinned-section-wrapper">
+                    <div class="pinned-heading">
+                        <h2 class="section-title">Data Practices</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="ofl-fit-card ofl-legal-card ofl-taped">
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">01 · Inquiry &amp; Brief Submissions</div>
+                                    <span class="ofl-fit-entry">Email / WhatsApp Direct Dispatch</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>When you fill out the "Book Audit" form on this website and click "Send via Email" or "Send via WhatsApp", the form does not upload your message to a hidden third-party marketing database. Instead, your browser composes a direct <code>mailto:</code> draft to <strong>anuragpareek@openfrontierlabs.tech</strong> or an explicit WhatsApp message initiated by you.</p>
+                                    <p>Information you voluntarily share (your name, work email, project bottleneck, or technical files) is used strictly to evaluate your system audit, provide estimates, execute mutual NDAs, and communicate during engineering sprints.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">02 · Browser Storage &amp; Static Assets</div>
+                                    <span class="ofl-fit-entry">No Advertising Cookies</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>This static website stores only functional UI state inside your browser's localStorage (specifically <code>studio-theme-preference</code> for Cream vs. Obsidian appearance and subtle audio/HUD preferences). You can clear this state anytime via browser site settings.</p>
+                                    <p>Public fonts, icons, and static pages are served via GitHub Pages and Google Fonts / Cloudflare CDNJS. Standard edge server request logs (IP address, user-agent, timestamp) are governed by GitHub Pages infrastructure policies for security and uptime.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">03 · Interactive Studio Concierge &amp; CLI</div>
+                                    <span class="ofl-fit-entry">100% Client-Side Rule Engine</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>Both the interactive terminal (<code>CLI (~)</code>) and studio chat concierge operate locally inside your browser using deterministic studio documentation. Queries typed into those helpers remain in your active tab memory and are never logged or transmitted to external LLM endpoints.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">04 · Client Project Data &amp; AI Payloads</div>
+                                    <span class="ofl-fit-entry">Production Engagement Boundary</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>During active client engagements (such as financial PDF parsers, SQL analytics pipelines, or RAG APIs), OpenFrontier Labs works with anonymized fixtures wherever possible and provisions multi-tenant separation via PostgreSQL Row-Level Security (RLS). We never use client proprietary codebases, statements, or database schemas to train external foundation models.</p>
+                                </div>
+                            </div>
+
+                            <div class="ofl-fit-row ofl-legal-row">
+                                <div>
+                                    <div class="ofl-fit-tier">05 · Your Rights &amp; Data Deletion</div>
+                                    <span class="ofl-fit-entry">Direct Founder Contact</span>
+                                </div>
+                                <div class="ofl-legal-body">
+                                    <p>You may request access to, correction of, or permanent deletion of any project correspondence, architectural Looms, or shared audit documents at any time by writing directly to <a href="mailto:anuragpareek@openfrontierlabs.tech" class="ofl-inline-link">anuragpareek@openfrontierlabs.tech</a>. Deletion requests are processed promptly upon verification.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" aria-label="Legal navigation and contact">
+            <div class="ofl-cta-band">
+                <div>
+                    <span class="ofl-practice-code">QUESTIONS OR MUTUAL NDA REQUESTS</span>
+                    <h2>Need a signed NDA before sharing system samples?</h2>
+                    <p>
+                        Send an email directly to Anurag Pareek and we will execute your standard mutual NDA (or provide our clean 2-page studio mutual NDA) before reviewing repositories or sample PDFs.
+                    </p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <a href="mailto:anuragpareek@openfrontierlabs.tech?subject=Privacy%20%2F%20NDA%20Inquiry" class="ofl-svc-btn ofl-svc-btn--primary">Email Studio Desk →</a>
+                    <a href="security.html" class="ofl-svc-btn ofl-svc-btn--ghost">Security &amp; NDA</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="#" class="secure-contact" data-contact="YW51cmFncGFyZWVrQG9wZW5mcm9udGllcmxhYnMudGVjaA==" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <p>&copy; 2026 OpenFrontier Labs · Built by Anurag Pareek. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/ui/studio_badges.js?v=4" defer></script>
+    <script src="assets/js/core/script.js?v=10" defer></script>
+    <script src="assets/js/core/logo_effect.js?v=2" defer></script>
+    <script src="assets/js/core/particles.js?v=8" defer></script>
+    <script src="assets/js/features/sound_haptics.js?v=2" defer></script>
+    <script src="assets/js/features/terminal.js?v=4" defer></script>
+    <script src="assets/js/ui/editorial_art.js?v=3" defer></script>
+    <script src="assets/js/ui/footer_globe.js?v=1" defer></script>
+    <script src="assets/js/ui/studio_editorial.js?v=10" defer></script>
+    <script src="assets/js/features/ai_twin.js?v=5" defer></script>
+    <script src="assets/js/ui/reactive_grid.js?v=23" defer></script>
+    <script src="assets/js/ui/cyber_ui.js?v=3" defer></script>
+    <script src="assets/js/ui/radar_cursor.js?v=6" defer></script>
+</body>
+
+</html>

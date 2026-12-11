@@ -1205,3 +1205,66 @@ html body button#hud-audio-toggle.hud-audio-pill {
     right: 96px !important;
     bottom: 30px !important;
 }
+
+/* Subhero Editorial Artwork Corner & Legal Document Sheets */
+.ofl-subhero-art {
+    width: 100%;
+    max-width: 240px;
+    margin-bottom: 6px;
+}
+
+.ofl-legal-card {
+    padding: 8px 30px;
+}
+
+.ofl-legal-row {
+    grid-template-columns: 230px minmax(0, 1fr) !important;
+    align-items: start;
+}
+
+.ofl-legal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ofl-legal-body p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: rgba(245, 242, 235, 0.84);
+}
+
+body.light-mode .ofl-legal-body p {
+    color: #292524;
+}
+
+.ofl-legal-body code {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.82rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffb26e;
+}
+
+body.light-mode .ofl-legal-body code {
+    background: rgba(20, 20, 19, 0.065);
+    color: #a84b2c;
+}
+
+a.ofl-inline-link {
+    color: #d97757 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+    .ofl-legal-row {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+    .ofl-subhero-aside .ofl-subhero-art {
+        max-width: 190px;
+    }
+}
