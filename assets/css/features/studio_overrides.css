@@ -6,12 +6,154 @@
     gap: 10px;
 }
 
-.studio-brand-orb {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: none;
+.studio-brand-svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+    flex-shrink: 0;
+    color: #ffffff;
+    overflow: visible;
+    filter: drop-shadow(0 0 8px rgba(122, 229, 255, 0.28));
+}
+
+body.light-mode .studio-brand-svg {
+    color: #0f172a;
+    filter: none;
+}
+
+/* Transparent floating OpenFrontier Labs emblem + Pivot Circle controls */
+#hero-profile-container,
+body.light-mode #hero-profile-container {
+    --ofl-pivot-accent: #7ae5ff;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+#hero-profile-container::before {
+    display: none !important;
+}
+
+.ofl-hero-mark {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    color: #ffffff !important;
+    transform: translateZ(30px);
+    filter: drop-shadow(0 0 22px rgba(122, 229, 255, 0.24)) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.34));
+    transition: filter 0.35s ease;
+    user-select: none;
+}
+
+#ofl-arc-main {
+    stroke: #ffffff !important;
+}
+
+#ofl-pivot-core {
+    fill: #ffffff !important;
+}
+
+html body.light-mode #hero-profile-container .ofl-hero-mark {
+    color: #0f172a !important;
+    filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.16));
+}
+
+html body.light-mode #ofl-arc-main {
+    stroke: #0f172a !important;
+}
+
+html body.light-mode #ofl-pivot-core {
+    fill: #0f172a !important;
+}
+
+.ofl-arc-trail {
+    opacity: 0;
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.ofl-arc-hit {
+    cursor: pointer;
+}
+
+.ofl-pivot-btn {
+    cursor: pointer;
+    outline: none;
+}
+
+.ofl-pivot-aura {
+    opacity: 0.22;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    pointer-events: none;
+}
+
+.ofl-pivot-guide {
+    stroke: var(--ofl-pivot-accent, #7ae5ff);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    transform-origin: 68px 200px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.ofl-pivot-charge-ring {
+    stroke: var(--ofl-pivot-accent, #7ae5ff);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    opacity: 0;
+    transform: rotate(-90deg);
+    transform-origin: 68px 200px;
+    pointer-events: none;
+}
+
+.ofl-pivot-core {
+    transition: filter 0.25s ease;
+}
+
+.ofl-pivot-btn:hover .ofl-pivot-aura,
+.ofl-pivot-btn:focus-visible .ofl-pivot-aura,
+.ofl-pivot-btn.is-nudged .ofl-pivot-aura,
+#hero-profile-container.is-pivot-charging .ofl-pivot-aura {
+    opacity: 0.92;
+    transform: scale(1.18);
+}
+
+.ofl-pivot-btn:hover .ofl-pivot-guide,
+.ofl-pivot-btn:focus-visible .ofl-pivot-guide,
+.ofl-pivot-btn.is-nudged .ofl-pivot-guide {
+    opacity: 0.72;
+    animation: ofl-guide-orbit 9s linear infinite;
+}
+
+.ofl-pivot-btn:hover .ofl-pivot-core,
+.ofl-pivot-btn:focus-visible .ofl-pivot-core,
+#hero-profile-container.is-pivot-charging .ofl-pivot-core {
+    filter: drop-shadow(0 0 18px var(--ofl-pivot-accent, #7ae5ff));
+}
+
+body.light-mode .ofl-pivot-aura {
+    opacity: 0.14;
+}
+
+body.light-mode .ofl-pivot-btn:hover .ofl-pivot-core,
+body.light-mode #hero-profile-container.is-pivot-charging .ofl-pivot-core {
+    filter: drop-shadow(0 0 14px rgba(2, 132, 199, 0.5));
+}
+
+@keyframes ofl-guide-orbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .hero {
@@ -509,14 +651,34 @@ body.light-mode #contact .audit-direct-links .contact-btn:hover {
     align-self: flex-start;
 }
 
-body.light-mode .studio-brand-orb,
-body.light-mode #hero-profile-container .profile-img {
-    background-color: #0b0e0d !important;
-}
+/* Compact mobile adjustments for floating mark & audit form */
 
 @media (max-width: 768px) {
     .hero {
         padding-top: 105px !important;
+    }
+
+    .hero-visual {
+        width: 100% !important;
+        overflow: visible !important;
+        display: flex !important;
+        justify-content: center !important;
+        transform: none !important;
+    }
+
+    .floating-wrapper {
+        width: 100% !important;
+        margin-left: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        overflow: visible !important;
+    }
+
+    #hero-profile-container {
+        width: 164px !important;
+        height: 164px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
     .hamburger {
