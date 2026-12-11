@@ -11,7 +11,7 @@
     height: 32px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: none;
 }
 
 .hero {
@@ -99,7 +99,7 @@
     height: 96px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid rgba(0, 255, 102, 0.45);
+    border: none;
     flex-shrink: 0;
 }
 
