@@ -1562,6 +1562,11 @@ body.light-mode #skills .ofl-spec-tags .skill-tag {
     color: #141413 !important;
 }
 
+html body section#contact.section,
+html body section.container:last-of-type {
+    padding-bottom: 36px !important;
+}
+
 /* ==========================================================================
    ANTHROPIC MULTI-COLUMN EDITORIAL COLOPHON FOOTER
    ========================================================================== */
@@ -1569,8 +1574,9 @@ footer.ofl-editorial-footer {
     position: relative;
     overflow: hidden;
     text-align: left;
-    padding: 0 0 38px 0 !important;
-    margin-top: 40px;
+    padding: 0 0 26px 0 !important;
+    margin-top: 8px !important;
+    gap: 0 !important;
 }
 
 .ofl-footer-ticker {
@@ -1578,14 +1584,14 @@ footer.ofl-editorial-footer {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 12px 20px;
+    padding: 10px 20px;
     border-top: 1px solid rgba(245, 242, 235, 0.12);
     border-bottom: 1px solid rgba(245, 242, 235, 0.12);
     font-family: var(--ofl-ed-font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.1em;
     color: rgba(245, 242, 235, 0.76);
-    margin-bottom: 42px;
+    margin-bottom: 24px;
 }
 
 body.light-mode .ofl-footer-ticker {
@@ -1604,8 +1610,8 @@ body.light-mode .ofl-footer-ticker {
 .ofl-footer-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1.2fr;
-    gap: 36px;
-    margin-bottom: 34px;
+    gap: 32px;
+    margin-bottom: 10px;
 }
 
 .ofl-footer-mark-row {
@@ -1722,7 +1728,7 @@ body.light-mode footer.ofl-editorial-footer .ofl-footer-col a:hover {
 }
 
 .ofl-footer-bottom {
-    padding-top: 22px;
+    padding-top: 14px;
     border-top: 1px solid rgba(245, 242, 235, 0.1);
     font-family: var(--ofl-ed-font-mono);
     font-size: 0.76rem;
@@ -1812,15 +1818,15 @@ body.light-mode .ofl-footer-bottom {
     }
 
     .ofl-footer-horizon-stage {
-        padding-top: 28px;
+        padding-top: 10px;
     }
 
     .ofl-horizon-svg-wrap {
-        height: 76px;
+        height: 36px;
     }
 
     .ofl-footer-wordmark-row {
-        padding: 10px 0 18px;
+        padding: 4px 0 12px;
     }
 
     .ofl-footer-bottom {
@@ -2068,15 +2074,20 @@ html body #projects .about-card:hover .ofl-clip-pin svg path {
 .ofl-footer-horizon-stage {
     position: relative;
     width: 100%;
-    padding-top: 34px;
-    margin-top: 12px;
+    padding-top: 12px;
+    margin-top: 4px;
     overflow: hidden;
+    background: radial-gradient(62% 95% at 50% 62%, rgba(217, 119, 87, 0.11) 0%, rgba(217, 119, 87, 0.03) 48%, transparent 78%);
+}
+
+body.light-mode .ofl-footer-horizon-stage {
+    background: radial-gradient(62% 95% at 50% 62%, rgba(217, 119, 87, 0.10) 0%, rgba(217, 119, 87, 0.025) 48%, transparent 78%);
 }
 
 .ofl-horizon-svg-wrap {
     position: relative;
     width: 100%;
-    height: 126px;
+    height: 54px;
     overflow: visible;
     pointer-events: none;
 }
@@ -2087,15 +2098,6 @@ html body #projects .about-card:hover .ofl-clip-pin svg path {
     display: block;
     overflow: visible;
     fill: none !important;
-}
-
-.ofl-horizon-glow {
-    opacity: 0.72;
-    transition: opacity 0.35s ease;
-}
-
-footer.ofl-editorial-footer:hover .ofl-horizon-glow {
-    opacity: 0.96;
 }
 
 .ofl-horizon-arc-main {
@@ -2137,7 +2139,7 @@ body.light-mode .ofl-orbit-subdot {
 
 .ofl-footer-wordmark-row {
     position: relative;
-    padding: 4px 0 26px;
+    padding: 0 0 14px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -2152,13 +2154,13 @@ body.light-mode .ofl-orbit-subdot {
     max-width: 100%;
     font-family: var(--ofl-ed-font-sans);
     font-variation-settings: 'opsz' 40;
-    font-size: clamp(1.56rem, 7.25vw, 6.8rem);
+    font-size: clamp(1.56rem, 7.25vw, 6.4rem);
     font-weight: 700;
     letter-spacing: -0.042em;
     line-height: 0.94;
     user-select: none;
     cursor: default;
-    padding: 12px 4px 2px;
+    padding: 6px 4px 2px;
 }
 
 .ofl-wm-ch {

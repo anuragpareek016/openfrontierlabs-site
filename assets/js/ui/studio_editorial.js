@@ -516,20 +516,12 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="ofl-footer-horizon-stage">
                 <div class="ofl-horizon-svg-wrap" aria-hidden="true">
-                    <svg class="ofl-horizon-svg" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice">
-                        <defs>
-                            <radialGradient id="oflHorizonGlow" cx="50%" cy="100%" r="65%">
-                                <stop offset="0%" stop-color="#d97757" stop-opacity="0.22"></stop>
-                                <stop offset="55%" stop-color="#d97757" stop-opacity="0.06"></stop>
-                                <stop offset="100%" stop-color="#d97757" stop-opacity="0"></stop>
-                            </radialGradient>
-                        </defs>
-                        <path class="ofl-horizon-glow" d="M -40 128 Q 720 -18 1480 128 L 1480 132 L -40 132 Z" fill="url(#oflHorizonGlow)"></path>
-                        <path id="ofl-horizon-orbit-path" class="ofl-horizon-arc-main" d="M -40 122 Q 720 -14 1480 122"></path>
-                        <path id="ofl-horizon-inner-path" class="ofl-horizon-arc-inner" d="M 40 128 Q 720 6 1400 128"></path>
-                        <circle id="ofl-orbit-halo" class="ofl-orbit-beacon-halo" cx="720" cy="54" r="11"></circle>
-                        <circle id="ofl-orbit-dot" class="ofl-orbit-beacon-core" cx="720" cy="54" r="3.6"></circle>
-                        <circle id="ofl-orbit-subdot" class="ofl-orbit-subdot" cx="420" cy="70" r="2.2"></circle>
+                    <svg class="ofl-horizon-svg" viewBox="0 0 1440 60" preserveAspectRatio="xMidYMax slice">
+                        <path id="ofl-horizon-orbit-path" class="ofl-horizon-arc-main" d="M -30 56 Q 720 4 1470 56"></path>
+                        <path id="ofl-horizon-inner-path" class="ofl-horizon-arc-inner" d="M 40 60 Q 720 14 1400 60"></path>
+                        <circle id="ofl-orbit-halo" class="ofl-orbit-beacon-halo" cx="720" cy="30" r="10"></circle>
+                        <circle id="ofl-orbit-dot" class="ofl-orbit-beacon-core" cx="720" cy="30" r="3.4"></circle>
+                        <circle id="ofl-orbit-subdot" class="ofl-orbit-subdot" cx="420" cy="36" r="2.2"></circle>
                     </svg>
                 </div>
                 <div class="ofl-footer-wordmark-row container">
