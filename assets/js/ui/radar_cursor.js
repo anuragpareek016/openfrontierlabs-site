@@ -140,12 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
         isPressed = true;
         lensEl.classList.add('is-pressed');
         coreEl.classList.add('is-pressed');
-
-        // Soft diffused glass click ripple at cursor without solid borders
-        const ripple = document.createElement('div');
-        ripple.className = 'liquid-cursor-ripple';
-        coreEl.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 420);
     }, { passive: true });
 
     document.addEventListener('mouseup', () => {

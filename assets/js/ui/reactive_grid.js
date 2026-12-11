@@ -198,7 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('pointerdown', (e) => {
         pushPointer(e.clientX, e.clientY);
-        spawnRipple(e.clientX, e.clientY, 1.0);
     }, { passive: true });
 
     document.addEventListener('mouseover', (e) => {
@@ -229,14 +228,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     document.addEventListener('click', (e) => {
-        if (e.target.closest('.ide-run-btn, .preset-btn, #hero-cli-trigger, .hero-brand-link, #theme-toggle-btn')) {
-            triggerSweep();
-        }
         const audioBtn = e.target.closest('.hud-audio-pill');
         if (audioBtn) {
             setTimeout(() => {
                 audioActive = audioBtn.classList.contains('enabled') ? 1.0 : 0.0;
-                triggerSweep();
             }, 40);
         }
     }, { passive: true });
