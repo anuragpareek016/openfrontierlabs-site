@@ -1,26 +1,31 @@
 /* ==========================================================================
    OPENFRONTIER LABS — ANTHROPIC × WISPR EDITORIAL STUDIO THEME
-   Pairs warm alabaster paper (#f7f4ec) & matte obsidian (#151412) pacing
+   Pairs warm alabaster paper (#f4f4f1) & matte obsidian (#151412) pacing
    with tactile film grain, Instrument Serif + italic typography,
    terracotta/pastel accents, Wispr navbar mode pill & matte showcase deck.
    ========================================================================== */
 
 :root {
-    --ofl-ed-cream: #f7f4ec;
-    --ofl-ed-cream-card: rgba(255, 255, 255, 0.74);
-    --ofl-ed-cream-sand: #ede9df;
-    --ofl-ed-ink: #141413;
-    --ofl-ed-muted: #57534e;
-    --ofl-ed-terracotta: #d97757;
-    --ofl-ed-obsidian: #151412;
-    --ofl-ed-obsidian-card: rgba(31, 30, 27, 0.88);
-    --ofl-ed-obsidian-ink: #f5f2eb;
-    --ofl-ed-font-serif: 'Instrument Serif', 'Newsreader', Georgia, serif;
-    --ofl-ed-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --ofl-ed-font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+    --ofl-ed-cream: #f4f4f1;
+    --ofl-ed-cream-card: rgba(255, 255, 255, 0.84);
+    --ofl-ed-cream-sand: #eaeae4;
+    --ofl-ed-ink: #141412;
+    --ofl-ed-muted: #555550;
+    --ofl-ed-terracotta: #737ff8;
+    --ofl-ed-accent-strong: #4853cc;
+    --ofl-ed-obsidian: #141412;
+    --ofl-ed-obsidian-card: linear-gradient(160deg, rgba(44, 44, 40, 0.82) 0%, rgba(25, 25, 23, 0.92) 100%);
+    --ofl-ed-obsidian-ink: #f3f3ef;
+    --ofl-ed-font-serif: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, sans-serif;
+    --ofl-ed-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ofl-ed-font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* Base typography & matte canvas */
+body.light-mode {
+    --ofl-ed-terracotta: #4853cc;
+}
+
+/* Base typography & matte OpenFrontier Obsidian / Chalk canvas */
 html body {
     font-family: var(--ofl-ed-font-sans) !important;
     background: var(--ofl-ed-obsidian) !important;
@@ -32,52 +37,51 @@ html body.light-mode {
     color: var(--ofl-ed-ink) !important;
 }
 
-/* Calm atmospheric backdrop replacing loud neon gradients */
+/* Clean Obsidian & Chalk canvas (zero circular fog smudge behind Hero emblem) */
 .fluid-mesh-backdrop {
-    background: #151412 !important;
+    background: #141412 !important;
 }
 
 body.light-mode .fluid-mesh-backdrop {
-    background: #f7f4ec !important;
+    background: #f4f4f1 !important;
 }
 
 .fluid-ribbon {
-    filter: blur(110px) !important;
-    opacity: 0.22 !important;
+    filter: blur(130px) !important;
+    opacity: 0.14 !important;
 }
 
 .fluid-ribbon.periwinkle-left {
-    background: radial-gradient(circle, rgba(217, 119, 87, 0.34) 0%, transparent 72%) !important;
+    background: radial-gradient(circle, rgba(98, 110, 240, 0.28) 0%, transparent 72%) !important;
 }
 
 .fluid-ribbon.violet-bottom-left {
-    background: radial-gradient(circle, rgba(168, 152, 232, 0.26) 0%, transparent 72%) !important;
+    background: radial-gradient(circle, rgba(60, 168, 244, 0.2) 0%, transparent 72%) !important;
 }
 
 .fluid-ribbon.magenta-right,
 .fluid-ribbon.neon-pink-right {
-    background: radial-gradient(circle, rgba(217, 119, 87, 0.28) 0%, rgba(180, 140, 110, 0.14) 55%, transparent 78%) !important;
+    display: none !important;
 }
 
 .fluid-ribbon.navy-anchor-top,
 .fluid-ribbon.navy-anchor-bottom {
-    background: radial-gradient(circle, rgba(22, 21, 19, 0.8) 0%, transparent 72%) !important;
+    background: radial-gradient(circle, rgba(20, 20, 18, 0.9) 0%, transparent 72%) !important;
 }
 
 body.light-mode .fluid-ribbon.periwinkle-left {
-    background: radial-gradient(circle, rgba(224, 196, 174, 0.55) 0%, transparent 72%) !important;
-    opacity: 0.45 !important;
+    background: radial-gradient(circle, rgba(98, 110, 240, 0.18) 0%, transparent 72%) !important;
+    opacity: 0.35 !important;
 }
 
 body.light-mode .fluid-ribbon.magenta-right,
 body.light-mode .fluid-ribbon.neon-pink-right {
-    background: radial-gradient(circle, rgba(217, 119, 87, 0.22) 0%, transparent 74%) !important;
-    opacity: 0.42 !important;
+    display: none !important;
 }
 
 body.light-mode .fluid-ribbon.navy-anchor-top,
 body.light-mode .fluid-ribbon.navy-anchor-bottom {
-    background: radial-gradient(circle, rgba(247, 244, 236, 0.9) 0%, transparent 75%) !important;
+    background: radial-gradient(circle, rgba(244, 244, 241, 0.95) 0%, transparent 75%) !important;
 }
 
 /* Tactile fine film grain & quiet WebGL contours */
@@ -204,12 +208,12 @@ body.light-mode .studio-ed-tab.is-active {
 
 html body .hero-content h1.editorial-hero-title {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(2.9rem, 5.2vw, 4.55rem) !important;
-    font-weight: 400 !important;
+    font-size: clamp(3.15rem, 5.6vw, 4.95rem) !important;
+    font-weight: 700 !important;
     font-style: normal !important;
     text-transform: none !important;
-    line-height: 1.03 !important;
-    letter-spacing: -0.02em !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.036em !important;
     margin: 0 !important;
     color: var(--ofl-ed-obsidian-ink) !important;
     text-shadow: none !important;
@@ -222,10 +226,14 @@ html body.light-mode .hero-content h1.editorial-hero-title {
 html body .hero-content h1.editorial-hero-title em,
 html body .section-title em {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-style: italic !important;
-    font-weight: 400 !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
     text-transform: none !important;
     color: var(--ofl-ed-terracotta) !important;
+}
+
+html body .section-title em {
+    padding-left: 0.08em;
 }
 
 .subtitle .highlight,
@@ -303,7 +311,7 @@ html body:not(.light-mode) .cta-buttons button#hero-cli-trigger {
 
 html body.light-mode .cta-buttons .btn.primary {
     background: #141413 !important;
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
 }
 
 html body.light-mode .cta-buttons .btn.secondary,
@@ -316,10 +324,10 @@ html body.light-mode .cta-buttons button#hero-cli-trigger {
 .section-title,
 .pinned-heading h2 {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
-    font-weight: 400 !important;
-    letter-spacing: -0.02em !important;
-    line-height: 1.08 !important;
+    font-size: clamp(2rem, 3.2vw, 2.65rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.05 !important;
     color: var(--ofl-ed-obsidian-ink) !important;
 }
 
@@ -383,7 +391,7 @@ body:not(.light-mode) .btn.primary {
 
 body.light-mode .btn.primary {
     background: #141413 !important;
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
     border-radius: 999px !important;
 }
 
@@ -403,44 +411,38 @@ body.light-mode #pillars .timeline::before {
 }
 
 body.light-mode #pillars .timeline-dot-connector {
-    background: #d97757 !important;
-    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.2) !important;
+    background: var(--ofl-ed-terracotta) !important;
+    box-shadow: 0 0 0 4px rgba(85, 97, 219, 0.22) !important;
 }
 
 #pillars .timeline-item:hover .timeline-dot-connector {
-    background: #d97757 !important;
+    background: var(--ofl-ed-terracotta) !important;
 }
 
-/* Interactive Pivot Logo Theme Harmony */
+/* Interactive Pivot Logo Theme Harmony (Self-glow governed cleanly in studio_overrides.css) */
 #hero-profile-container,
 body.light-mode #hero-profile-container {
-    --ofl-pivot-accent: #d97757;
-}
-
-.ofl-hero-mark {
-    color: #f5f2eb !important;
-    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.28)) !important;
+    --ofl-pivot-accent: #626ef0;
 }
 
 #ofl-arc-main {
-    stroke: #f5f2eb !important;
+    stroke: #f8f8f5 !important;
 }
 
 #ofl-pivot-core {
-    fill: #f5f2eb !important;
+    fill: #f8f8f5 !important;
 }
 
 html body.light-mode #hero-profile-container .ofl-hero-mark {
-    color: #141413 !important;
-    filter: drop-shadow(0 8px 18px rgba(20, 20, 19, 0.1)) !important;
+    color: #141412 !important;
 }
 
 html body.light-mode #ofl-arc-main {
-    stroke: #141413 !important;
+    stroke: #141412 !important;
 }
 
 html body.light-mode #ofl-pivot-core {
-    fill: #141413 !important;
+    fill: #141412 !important;
 }
 
 /* ==========================================================================
@@ -465,7 +467,7 @@ html body section.section {
 
 #projects .section-title,
 #projects .pinned-heading h2 {
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
 }
 
 #projects .pinned-heading::after {
@@ -592,7 +594,7 @@ html body #projects .about-card .project-corner-repo svg {
 body.light-mode #contact .audit-card,
 body:not(.light-mode) #contact .audit-card {
     background: linear-gradient(145deg, #1b1817 0%, #241d1a 55%, #161513 100%) !important;
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
     border-radius: 28px !important;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
@@ -610,13 +612,13 @@ body:not(.light-mode) #contact .audit-card .audit-email-addr {
 
 body.light-mode #contact .audit-eyebrow,
 body:not(.light-mode) #contact .audit-eyebrow {
-    color: #ffb26e !important;
+    color: #8b96ff !important;
 }
 
 body.light-mode #contact .audit-email-pill,
 body:not(.light-mode) #contact .audit-email-pill {
     background: rgba(255, 255, 255, 0.08) !important;
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
 }
 
 body.light-mode #contact .audit-copy-btn,
@@ -656,8 +658,22 @@ body.light-mode #contact .audit-card .btn.secondary,
 body.light-mode #contact .audit-direct-links .contact-btn,
 body:not(.light-mode) #contact .audit-card .btn.secondary,
 body:not(.light-mode) #contact .audit-direct-links .contact-btn {
-    background: rgba(255, 255, 255, 0.1) !important;
-    color: #f7f4ec !important;
+    background: rgba(255, 255, 255, 0.11) !important;
+    color: #f4f4f1 !important;
+}
+
+html body.light-mode #contact .audit-card .btn.secondary i,
+html body:not(.light-mode) #contact .audit-card .btn.secondary i,
+html body.light-mode #contact .audit-card .contact-btn i,
+html body:not(.light-mode) #contact .audit-card .contact-btn i {
+    color: #f4f4f1 !important;
+    fill: #f4f4f1 !important;
+}
+
+html body.light-mode #contact .audit-card .btn.primary i,
+html body:not(.light-mode) #contact .audit-card .btn.primary i {
+    color: #141412 !important;
+    fill: #141412 !important;
 }
 
 /* ==========================================================================
@@ -667,7 +683,7 @@ body:not(.light-mode) #contact .audit-direct-links .contact-btn {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #d97757;
+    background: var(--ofl-ed-terracotta);
     display: inline-block;
     margin-right: 4px;
 }
@@ -710,7 +726,7 @@ body.light-mode .ide-hero-card .preset-btn {
 
 body.light-mode .ide-hero-card .preset-btn.active {
     background: #141413 !important;
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
 }
 
 body:not(.light-mode) .ide-hero-card .preset-btn.active {
@@ -764,7 +780,7 @@ body:not(.light-mode) .ide-hero-card .preset-btn.active {
 
 .ofl-s-terracotta,
 .ofl-s-terracotta-fill {
-    fill: #d97757;
+    fill: var(--ofl-ed-terracotta);
 }
 
 .ofl-s-mint {
@@ -794,7 +810,7 @@ body.light-mode .ofl-s-oat {
 }
 
 body.light-mode .ofl-s-oat-stroke {
-    stroke: #f7f4ec;
+    stroke: #f4f4f1;
 }
 
 .ofl-principles-list {
@@ -827,7 +843,7 @@ body.light-mode .ofl-principle-row:last-child {
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: #d97757;
+    color: var(--ofl-ed-terracotta);
     padding-top: 5px;
 }
 
@@ -871,7 +887,7 @@ body.light-mode .ofl-principle-copy p {
 }
 
 body.light-mode .ofl-bento-card {
-    background: #ede9df;
+    background: #eaeae4;
     box-shadow: 0 14px 36px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
@@ -881,7 +897,7 @@ body.light-mode .ofl-bento-card {
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.12em;
-    color: #d97757;
+    color: var(--ofl-ed-terracotta);
     margin-bottom: 10px;
 }
 
@@ -900,8 +916,8 @@ body.light-mode .ofl-bento-title {
 
 .ofl-bento-title em {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-style: italic !important;
-    color: #d97757 !important;
+    font-style: normal !important;
+    color: var(--ofl-ed-terracotta) !important;
 }
 
 .ofl-bento-copy {
@@ -965,7 +981,7 @@ html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab:hover {
 html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab.is-active,
 html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab.is-active:hover,
 html body:not(.light-mode) .ofl-bento-card button.ofl-bento-tab.is-active:focus {
-    background: #d97757 !important;
+    background: var(--ofl-ed-terracotta) !important;
     color: #141413 !important;
     font-weight: 600 !important;
 }
@@ -974,7 +990,7 @@ html body.light-mode .ofl-bento-card button.ofl-bento-tab.is-active,
 html body.light-mode .ofl-bento-card button.ofl-bento-tab.is-active:hover,
 html body.light-mode .ofl-bento-card button.ofl-bento-tab.is-active:focus {
     background: #141413 !important;
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
     font-weight: 600 !important;
 }
 
@@ -1034,7 +1050,7 @@ body.light-mode .ofl-note-row:hover {
 }
 
 .ofl-note-row:focus-visible {
-    outline: 2px solid #d97757 !important;
+    outline: 2px solid var(--ofl-ed-terracotta) !important;
     outline-offset: 2px !important;
 }
 
@@ -1051,7 +1067,7 @@ body.light-mode .ofl-note-row:hover {
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.11em;
-    color: #d97757;
+    color: var(--ofl-ed-terracotta);
 }
 
 .ofl-note-meta {
@@ -1097,7 +1113,7 @@ body.light-mode .ofl-note-summary {
     font-family: var(--ofl-ed-font-mono);
     font-size: 0.74rem;
     font-weight: 600;
-    color: #d97757;
+    color: var(--ofl-ed-terracotta);
     margin-top: 2px;
 }
 
@@ -1149,7 +1165,7 @@ body.light-mode .ofl-note-summary {
 }
 
 body.light-mode .ofl-ed-modal-sheet {
-    background: #f7f4ec;
+    background: #f4f4f1;
     color: #141413;
     box-shadow: 0 32px 80px rgba(20, 20, 19, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
@@ -1166,7 +1182,7 @@ body.light-mode .ofl-ed-modal-sheet {
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.12em;
-    color: #d97757;
+    color: var(--ofl-ed-terracotta);
 }
 
 .ofl-ed-modal-close {
@@ -1215,13 +1231,13 @@ body.light-mode .ofl-ed-modal-close {
     font-weight: 500;
     padding: 6px 11px;
     border-radius: 999px;
-    background: rgba(217, 119, 87, 0.16);
-    color: #ffb26e;
+    background: rgba(98, 110, 240, 0.16);
+    color: #9ea6ff;
 }
 
 body.light-mode .ofl-ed-metric-pill {
-    background: rgba(217, 119, 87, 0.14);
-    color: #a84b2c;
+    background: rgba(98, 110, 240, 0.14);
+    color: #3e48b8;
 }
 
 .ofl-ed-modal-block {
@@ -1298,7 +1314,7 @@ html body.light-mode #ofl-editorial-modal .ofl-ed-modal-actions button.ofl-ed-bt
 html body.light-mode #ofl-editorial-modal .ofl-ed-modal-actions button.ofl-ed-btn-primary:focus {
     background: #141413 !important;
     background-color: #141413 !important;
-    color: #f7f4ec !important;
+    color: #f4f4f1 !important;
 }
 
 html body:not(.light-mode) .ofl-ed-modal-actions .ofl-ed-btn-secondary {
@@ -1389,7 +1405,7 @@ body.light-mode .ofl-spec-row {
     font-size: 0.73rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: #d97757;
+    color: var(--ofl-ed-terracotta);
 }
 
 .ofl-spec-sla {
@@ -1502,7 +1518,7 @@ body.light-mode .ofl-footer-thesis {
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #d97757 !important;
+    color: var(--ofl-ed-terracotta) !important;
     margin: 0 0 4px 0 !important;
 }
 
@@ -1537,7 +1553,7 @@ footer.ofl-editorial-footer .ofl-footer-col a {
 }
 
 footer.ofl-editorial-footer .ofl-footer-col a:hover {
-    color: #d97757 !important;
+    color: var(--ofl-ed-terracotta) !important;
 }
 
 body.light-mode footer.ofl-editorial-footer .ofl-footer-col a {
@@ -1628,4 +1644,211 @@ body.light-mode .ofl-footer-bottom {
         grid-template-columns: 1fr;
         gap: 22px;
     }
+
+    .ofl-burn-controls {
+        grid-template-columns: 1fr !important;
+    }
+
+    .ofl-burn-readout {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+}
+
+/* ==========================================================================
+   OPENFRONTIER SIGNATURE HERO "SILENT BURN" CALCULATOR (#ide-hero-sandbox)
+   Vinayak Studio borderless obsidian dark glass & concave sunken KPI well.
+   ========================================================================== */
+@media (min-width: 769px) {
+    .hero {
+        padding-top: 102px !important;
+    }
+    .hero-text {
+        font-size: 1rem !important;
+        max-width: 560px;
+        margin: 8px 0 12px !important;
+    }
+    .hero .cta-buttons {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+    .hero .cta-buttons .btn {
+        padding: 11px 18px !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+    }
+}
+
+#ide-hero-sandbox.ofl-burn-card {
+    max-width: 610px !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(44, 44, 40, 0.86) 0%, rgba(25, 25, 23, 0.94) 100%) !important;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    margin: 8px 0 14px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+body.light-mode #ide-hero-sandbox.ofl-burn-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 16px 38px rgba(20, 20, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+#ide-hero-sandbox.ofl-burn-card::after,
+#ide-hero-sandbox.ofl-burn-card:hover::after {
+    display: none !important;
+}
+
+.ofl-burn-body {
+    padding: 16px 18px 18px;
+}
+
+.ofl-burn-controls {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.ofl-burn-label {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8b8b84;
+    margin-bottom: 7px;
+}
+
+body.light-mode .ofl-burn-label {
+    color: #555550;
+}
+
+.ofl-burn-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+html body #ide-hero-sandbox button.ofl-burn-pill,
+html body.light-mode #ide-hero-sandbox button.ofl-burn-pill {
+    border: none !important;
+    outline: none !important;
+    border-radius: 9px !important;
+    padding: 6px 10px !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.69rem !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: rgba(243, 243, 239, 0.8) !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: auto !important;
+    text-transform: none !important;
+    transition: background 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease !important;
+}
+
+html body.light-mode #ide-hero-sandbox button.ofl-burn-pill {
+    background: rgba(20, 20, 18, 0.065) !important;
+    color: #292524 !important;
+}
+
+html body #ide-hero-sandbox button.ofl-burn-pill.is-active,
+html body.light-mode #ide-hero-sandbox button.ofl-burn-pill.is-active {
+    background: linear-gradient(145deg, #626ef0 0%, #4853cc 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(85, 97, 219, 0.36) !important;
+}
+
+.ofl-burn-readout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: rgba(17, 17, 15, 0.72);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+body.light-mode .ofl-burn-readout {
+    background: #eeeee8;
+    box-shadow: inset 0 2px 6px rgba(20, 20, 18, 0.07);
+}
+
+.ofl-burn-cost-val {
+    display: block;
+    font-family: var(--ofl-ed-font-serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: #f8f8f5;
+}
+
+body.light-mode .ofl-burn-cost-val {
+    color: #141412;
+}
+
+.ofl-burn-cost-sub {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.69rem;
+    color: #7b86ff;
+    margin-top: 3px;
+}
+
+body.light-mode .ofl-burn-cost-sub {
+    color: #4853cc;
+}
+
+.ofl-burn-fix-badge {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #29d17d;
+    white-space: nowrap;
+}
+
+body.light-mode .ofl-burn-fix-badge {
+    color: #15803d;
+}
+
+.ofl-burn-guarantee {
+    margin: 10px 0 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #8b8b84;
+}
+
+body.light-mode .ofl-burn-guarantee {
+    color: #555550;
+}
+
+html body:not(.light-mode) #hero-primary-audit-cta {
+    background: linear-gradient(180deg, #f8f8f5 0%, #e4e4de 100%) !important;
+    color: #151513 !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36) !important;
+}
+
+html body.light-mode #hero-primary-audit-cta {
+    background: linear-gradient(145deg, #626ef0 0%, #4853cc 100%) !important;
+    color: #ffffff !important;
+}
+
+/* Studio-wide compact high-contrast switcher pill ([Chalk | Obsidian]) */
+.studio-ed-tab.is-active {
+    background: linear-gradient(145deg, #626ef0 0%, #4853cc 100%) !important;
+    color: #ffffff !important;
+}
+
+body.light-mode .studio-ed-tab.is-active {
+    background: #141412 !important;
+    color: #f8f8f5 !important;
 }

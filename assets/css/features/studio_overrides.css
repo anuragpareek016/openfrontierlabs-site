@@ -42,32 +42,55 @@ body.light-mode #hero-profile-container {
     height: 100%;
     display: block;
     overflow: visible;
-    color: #ffffff !important;
+    color: #f8f8f5 !important;
     transform: translateZ(30px);
-    filter: drop-shadow(0 0 22px rgba(122, 229, 255, 0.24)) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.34));
-    transition: filter 0.35s ease;
+    filter: none !important;
+    transition: transform 0.35s var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
     user-select: none;
 }
 
+#ofl-arc-main,
+#ofl-pivot-core {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.72)) drop-shadow(0 0 14px var(--ofl-pivot-accent, #626ef0)) !important;
+    transition: filter 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#hero-profile-container:hover #ofl-arc-main,
+#hero-profile-container:hover #ofl-pivot-core,
+#hero-profile-container.is-pivot-charging #ofl-arc-main,
+#hero-profile-container.is-pivot-charging #ofl-pivot-core {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.92)) drop-shadow(0 0 24px var(--ofl-pivot-accent, #626ef0)) !important;
+}
+
 #ofl-arc-main {
-    stroke: #ffffff !important;
+    stroke: #f8f8f5 !important;
 }
 
 #ofl-pivot-core {
-    fill: #ffffff !important;
+    fill: #f8f8f5 !important;
 }
 
 html body.light-mode #hero-profile-container .ofl-hero-mark {
-    color: #0f172a !important;
-    filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.16));
+    color: #141412 !important;
+    filter: none !important;
+}
+
+html body.light-mode #ofl-arc-main,
+html body.light-mode #ofl-pivot-core {
+    filter: drop-shadow(0 0 5px rgba(85, 97, 219, 0.45)) drop-shadow(0 4px 12px rgba(20, 20, 18, 0.14)) !important;
+}
+
+html body.light-mode #hero-profile-container:hover #ofl-arc-main,
+html body.light-mode #hero-profile-container:hover #ofl-pivot-core {
+    filter: drop-shadow(0 0 10px rgba(85, 97, 219, 0.68)) drop-shadow(0 4px 14px rgba(20, 20, 18, 0.2)) !important;
 }
 
 html body.light-mode #ofl-arc-main {
-    stroke: #0f172a !important;
+    stroke: #141412 !important;
 }
 
 html body.light-mode #ofl-pivot-core {
-    fill: #0f172a !important;
+    fill: #141412 !important;
 }
 
 .ofl-arc-trail {
@@ -86,15 +109,12 @@ html body.light-mode #ofl-pivot-core {
 }
 
 .ofl-pivot-aura {
-    opacity: 0.22;
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: opacity 0.28s ease, transform 0.28s ease;
-    pointer-events: none;
+    display: none !important;
+    opacity: 0 !important;
 }
 
 .ofl-pivot-guide {
-    stroke: var(--ofl-pivot-accent, #7ae5ff);
+    stroke: var(--ofl-pivot-accent, #626ef0);
     stroke-width: 1.8;
     stroke-dasharray: 5 5;
     opacity: 0;

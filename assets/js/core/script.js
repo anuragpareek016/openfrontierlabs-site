@@ -244,9 +244,9 @@ window.addEventListener('scroll', () => {
     }
 }, { passive: true });
 
-// Theme Eclipse Toggle (Editorial Cream Default for OpenFrontier Studio)
+// Theme Eclipse Toggle (Obsidian Studio Default for OpenFrontier Labs)
 (function () {
-    const savedTheme = localStorage.getItem('studio-theme-preference') || 'light';
+    const savedTheme = localStorage.getItem('studio-theme-preference') || 'dark';
     if (savedTheme === 'light') document.body.classList.add('light-mode');
     else document.body.classList.remove('light-mode');
 })();

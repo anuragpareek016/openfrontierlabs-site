@@ -7,7 +7,7 @@
 
 (function () {
     const KEY = 'studio-theme-preference';
-    const saved = localStorage.getItem(KEY) || 'light';
+    const saved = localStorage.getItem(KEY) || 'dark';
     if (saved === 'light') {
         document.body.classList.add('light-mode');
     } else {
@@ -25,9 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const editorialHeader = document.createElement('div');
         editorialHeader.className = 'editorial-hero-header';
         editorialHeader.innerHTML = `
-            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> OPENFRONTIER LABS · AI &amp; DATA STUDIO</span>
+            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> OPENFRONTIER LABS · APPLIED AI &amp; DATA STUDIO</span>
             <h1 class="editorial-hero-title">
-                Deterministic systems,<br><em>engineered to scale.</em>
+                Manual Work Ends<br><em>In 7 Days.</em>
             </h1>
         `;
         identityEl.parentNode.replaceChild(editorialHeader, identityEl);
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         switcher.setAttribute('role', 'group');
         switcher.setAttribute('aria-label', 'Color theme switcher');
         switcher.innerHTML = `
-            <button type="button" class="studio-ed-tab" data-mode="light">Cream</button>
+            <button type="button" class="studio-ed-tab" data-mode="light">Chalk</button>
             <button type="button" class="studio-ed-tab" data-mode="dark">Obsidian</button>
         `;
         logoContainer.appendChild(switcher);
