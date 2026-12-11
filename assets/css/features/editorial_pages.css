@@ -15,6 +15,29 @@ html body.light-mode .navbar .nav-links li a.is-current-page {
     background: rgba(20, 20, 19, 0.08) !important;
 }
 
+/* Keep 6-link frosted navbar single-line across standard & compact desktop viewports */
+html body .navbar .nav-links a {
+    white-space: nowrap !important;
+    padding: 7px 12px !important;
+}
+
+@media (max-width: 1180px) and (min-width: 769px) {
+    html body .navbar {
+        gap: 1.25rem !important;
+        padding: 10px 20px !important;
+    }
+    html body .navbar .nav-links a {
+        font-size: 0.78rem !important;
+        padding: 6px 10px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links.active li:nth-child(6) {
+        transition-delay: 0.6s;
+    }
+}
+
 /* Universal Centered Editorial Canvas Rail across Subpages & Footer */
 main > header > .container,
 main > section > .container,
@@ -857,6 +880,8 @@ html body a.ofl-case-service-ref {
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    min-height: 0 !important;
+    padding: 3px 0 !important;
     transition: color 0.18s ease;
 }
 
@@ -1004,4 +1029,77 @@ body.light-mode .ofl-faq-body {
     .ofl-cadence-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ==========================================================================
+   RESEARCH & FIELD NOTES PAGE EXTENSIONS (research.html)
+   ========================================================================== */
+.ofl-dispatch-snippet {
+    margin: 0 0 14px 0;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(16, 15, 13, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow-x: auto;
+}
+
+body.light-mode .ofl-dispatch-snippet {
+    background: rgba(20, 20, 19, 0.055);
+    box-shadow: inset 0 1px 0 rgba(20, 20, 19, 0.04);
+}
+
+.ofl-dispatch-snippet-label {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #d97757;
+    margin-bottom: 5px;
+}
+
+body.light-mode .ofl-dispatch-snippet-label {
+    color: #c25937;
+}
+
+.ofl-dispatch-snippet pre {
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #f5f2eb;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+body.light-mode .ofl-dispatch-snippet pre {
+    color: #1c1917;
+}
+
+.ofl-dispatch-refs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+.ofl-invariant-code {
+    margin-top: 14px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(12, 11, 10, 0.72);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.74rem;
+    line-height: 1.48;
+    color: #e7e5e4;
+    overflow-x: auto;
+    word-break: break-word;
+}
+
+body.light-mode .ofl-invariant-code {
+    background: rgba(20, 20, 19, 0.06);
+    color: #141413;
 }

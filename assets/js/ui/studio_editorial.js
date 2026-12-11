@@ -292,6 +292,9 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </article>
                             `).join('')}
                         </div>
+                        <div style="margin-top: 22px;">
+                            <a href="research.html" class="ofl-svc-btn ofl-svc-btn--ghost">Read All 6 Technical Dispatches &amp; Tradeoffs →</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -449,6 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="services.html">Services Catalog (12)</a>
                     <a href="systems.html">Shipped Systems (7)</a>
                     <a href="process.html">Sprint Workflow &amp; SLA</a>
+                    <a href="research.html">Field Notes &amp; Research (6)</a>
                     <a href="${anchorPrefix}#principles">Our Principles</a>
                     <a href="${anchorPrefix}#pillars">Core Pillars</a>
                     <a href="${anchorPrefix}#notes">Field Notes</a>
