@@ -114,6 +114,11 @@
     align-self: flex-start;
 }
 
+body.light-mode .studio-brand-orb,
+body.light-mode #hero-profile-container .profile-img {
+    background-color: #0b0e0d !important;
+}
+
 @media (max-width: 768px) {
     .hero {
         padding-top: 105px !important;
