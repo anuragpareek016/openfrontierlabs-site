@@ -156,6 +156,269 @@ body.light-mode #hero-profile-container.is-pivot-charging .ofl-pivot-core {
     }
 }
 
+/* ==========================================================================
+   WISPR-INSPIRED EDITORIAL DUOTONE VECTOR BADGES
+   High-specificity rules protect custom pastel/ink fills from cyber_theme
+   monochrome SVG overrides across resting and hover card states.
+   ========================================================================== */
+.ofl-badge-wrap {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 14px;
+    line-height: 0;
+}
+
+#benchmarks svg.ofl-duotone-badge,
+#engagements svg.ofl-duotone-badge,
+#pillars .exec-icon svg.ofl-duotone-badge {
+    width: 82px !important;
+    height: 54px !important;
+    display: block !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18)) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease !important;
+    fill: none !important;
+}
+
+#pillars .exec-icon svg.ofl-duotone-badge--pillar {
+    width: 72px !important;
+    height: 48px !important;
+}
+
+#pillars .exec-role-group {
+    gap: 18px !important;
+}
+
+#benchmarks .about-card:hover svg.ofl-duotone-badge,
+#engagements .about-card:hover svg.ofl-duotone-badge,
+#pillars .exec-card:hover .exec-icon svg.ofl-duotone-badge {
+    transform: scale(1.07) translateY(-1px) !important;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28)) !important;
+    fill: none !important;
+}
+
+/* Ink strokes & surfaces */
+svg.ofl-duotone-badge .ofl-d-ink,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-ink,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-ink {
+    stroke: #ffffff !important;
+    fill: none !important;
+    stroke-width: 2.3 !important;
+}
+
+svg.ofl-duotone-badge .ofl-d-surface,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-surface,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-surface {
+    fill: rgba(11, 15, 42, 0.48) !important;
+    stroke: #ffffff !important;
+}
+
+svg.ofl-duotone-badge .ofl-d-ink-fill,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-ink-fill,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-fill {
+    fill: #ffffff !important;
+    stroke: none !important;
+}
+
+svg.ofl-duotone-badge .ofl-d-ink-stroke,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
+    stroke: #ffffff !important;
+    stroke-width: 2.2 !important;
+}
+
+/* Multi-Pastel Editorial Fills */
+svg.ofl-duotone-badge .ofl-d-apricot,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-apricot,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-apricot {
+    fill: #ffb26e !important;
+}
+
+svg.ofl-duotone-badge .ofl-d-cyan,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-cyan,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-cyan {
+    fill: #7ce6ff !important;
+}
+
+svg.ofl-duotone-badge .ofl-d-mint,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-mint,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-mint {
+    fill: #69f2ad !important;
+}
+
+svg.ofl-duotone-badge .ofl-d-lavender,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-lavender,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-lavender {
+    fill: #bfa8ff !important;
+}
+
+/* Crisp deep obsidian ink details drawn on top of pastel pills */
+svg.ofl-duotone-badge .ofl-d-pill-ink,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-pill-ink,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-pill-ink {
+    stroke: #0b0e1d !important;
+    fill: none !important;
+    stroke-width: 2.3 !important;
+}
+
+svg.ofl-duotone-badge .ofl-d-pill-fill,
+.about-card:hover svg.ofl-duotone-badge .ofl-d-pill-fill,
+.exec-card:hover svg.ofl-duotone-badge .ofl-d-pill-fill {
+    fill: #0b0e1d !important;
+    stroke: none !important;
+}
+
+/* Light Mode Adaptive Ink & Surface Contrast */
+html body.light-mode svg.ofl-duotone-badge,
+html body.light-mode .about-card:hover svg.ofl-duotone-badge,
+html body.light-mode .exec-card:hover svg.ofl-duotone-badge {
+    filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.11)) !important;
+}
+
+html body.light-mode svg.ofl-duotone-badge .ofl-d-ink,
+html body.light-mode .about-card:hover svg.ofl-duotone-badge .ofl-d-ink,
+html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink {
+    stroke: #0f172a !important;
+}
+
+html body.light-mode svg.ofl-duotone-badge .ofl-d-surface,
+html body.light-mode .about-card:hover svg.ofl-duotone-badge .ofl-d-surface,
+html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-surface {
+    fill: rgba(255, 255, 255, 0.88) !important;
+    stroke: #0f172a !important;
+}
+
+html body.light-mode svg.ofl-duotone-badge .ofl-d-ink-fill,
+html body.light-mode .about-card:hover svg.ofl-duotone-badge .ofl-d-ink-fill,
+html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-fill {
+    fill: #0f172a !important;
+}
+
+html body.light-mode svg.ofl-duotone-badge .ofl-d-ink-stroke,
+html body.light-mode .about-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke,
+html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
+    stroke: #0f172a !important;
+}
+
+/* Bespoke Micro-Motion on Parent Card Hover */
+.ofl-d-orbit {
+    transform-origin: 42px 28px;
+}
+
+.exec-card:hover .ofl-d-orbit,
+.about-card:hover .ofl-d-orbit {
+    animation: ofl-badge-orbit 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ofl-d-bars line {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.about-card:hover .ofl-bar-1,
+.exec-card:hover .ofl-bar-1 {
+    animation: ofl-bar-pulse 0.75s ease-in-out infinite alternate;
+}
+
+.about-card:hover .ofl-bar-2,
+.exec-card:hover .ofl-bar-2 {
+    animation: ofl-bar-pulse 0.75s ease-in-out 0.14s infinite alternate;
+}
+
+.about-card:hover .ofl-bar-3,
+.exec-card:hover .ofl-bar-3 {
+    animation: ofl-bar-pulse 0.75s ease-in-out 0.28s infinite alternate;
+}
+
+.about-card:hover .ofl-bar-4,
+.exec-card:hover .ofl-bar-4 {
+    animation: ofl-bar-pulse 0.75s ease-in-out 0.42s infinite alternate;
+}
+
+.ofl-d-hop,
+.ofl-d-glide,
+.ofl-d-tick,
+.ofl-d-lens,
+.ofl-d-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-card:hover .ofl-hop-1,
+.exec-card:hover .ofl-hop-1 {
+    animation: ofl-tile-hop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-card:hover .ofl-hop-2,
+.exec-card:hover .ofl-hop-2 {
+    animation: ofl-tile-hop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.about-card:hover .ofl-hop-3,
+.exec-card:hover .ofl-hop-3 {
+    animation: ofl-tile-hop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.about-card:hover .ofl-d-glide,
+.exec-card:hover .ofl-d-glide {
+    transform: translateX(3px);
+}
+
+.about-card:hover .ofl-d-tick,
+.exec-card:hover .ofl-d-tick {
+    animation: ofl-badge-tick 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-card:hover .ofl-d-lens,
+.exec-card:hover .ofl-d-lens {
+    transform: scale(1.08) rotate(-6deg);
+}
+
+.about-card:hover .ofl-d-spark,
+.exec-card:hover .ofl-d-spark {
+    animation: ofl-spark-pulse 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes ofl-badge-orbit {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes ofl-bar-pulse {
+    0% { transform: scaleY(0.76); }
+    100% { transform: scaleY(1.22); }
+}
+
+@keyframes ofl-tile-hop {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-5px); }
+}
+
+@keyframes ofl-badge-tick {
+    0% { transform: rotate(0deg); }
+    35% { transform: rotate(-9deg); }
+    75% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes ofl-spark-pulse {
+    0% { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1.24) rotate(14deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-card:hover .ofl-duotone-badge *,
+    .exec-card:hover .ofl-duotone-badge * {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
 .hero {
     padding-top: 155px !important;
 }

@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="neon-trace"></div>
                     <div class="exec-card-header">
                         <div class="exec-role-group">
-                            <div class="exec-icon"><i class="${exp.icon || 'fa-solid fa-terminal'}"></i></div>
+                            <div class="exec-icon">${(window.OFLBadges && exp.badge) ? window.OFLBadges.getHTML(exp.badge, 'ofl-duotone-badge--pillar') : `<i class="${exp.icon || 'fa-solid fa-terminal'}"></i>`}</div>
                             <div>
                                 <span class="exec-badge">${escapeHTML(exp.role)}</span>
                                 <h3 class="exec-company">${escapeHTML(exp.company)}</h3>
