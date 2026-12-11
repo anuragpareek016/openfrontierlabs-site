@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const RING_CX = 214;
     const RING_CY = 200;
     const CHARGE_CIRCUMFERENCE = 2 * Math.PI * 52; // r=52 -> ~326.73
-    const ACCENTS = ['#626ef0', '#3ca8f4', '#29d17d', '#8b5cf6'];
+    const ACCENTS = ['#7ae5ff', '#00ff66', '#9d7bff', '#ff5cc8'];
 
     const reducedMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(step);
     }
 
-    function triggerBubbleShockwave(strength = 1, accentColor = '#626ef0') {
+    function triggerBubbleShockwave(strength = 1, accentColor = '#7ae5ff') {
         if (reducedMotion) return;
         const containerRect = heroContainer.getBoundingClientRect();
         const cx = containerRect.left + containerRect.width * 0.5;

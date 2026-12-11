@@ -7,7 +7,7 @@
 
 (function () {
     const KEY = 'studio-theme-preference';
-    const saved = localStorage.getItem(KEY) || 'dark';
+    const saved = localStorage.getItem(KEY) || 'light';
     if (saved === 'light') {
         document.body.classList.add('light-mode');
     } else {
@@ -25,20 +25,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const editorialHeader = document.createElement('div');
         editorialHeader.className = 'editorial-hero-header';
         editorialHeader.innerHTML = `
-            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> OPENFRONTIER LABS · APPLIED AI &amp; DATA STUDIO</span>
+            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> OPENFRONTIER LABS · AI &amp; DATA STUDIO</span>
             <h1 class="editorial-hero-title">
-                Manual Work Ends<br><em>In 7 Days.</em>
+                Deterministic systems,<br><em>engineered to scale.</em>
             </h1>
         `;
         identityEl.parentNode.replaceChild(editorialHeader, identityEl);
     }
 
-    // 2. Apply punchy pattern-interrupt titles to sections
+    // 2. Apply editorial serif + italic rhythm to existing section headings
     const sectionTitles = {
-        '#benchmarks .section-title': 'Proof, <em>Not Claims</em>',
-        '#pillars .section-title': 'How We <em>Fix It</em>',
+        '#benchmarks .section-title': 'Verified <em>Impact</em>',
+        '#pillars .section-title': 'Core <em>Pillars</em>',
         '#projects .section-title': 'Shipped <em>Systems</em>',
-        '#engagements .section-title': 'Start <em>Risk-Free</em>',
+        '#engagements .section-title': 'Engagement <em>Tiers</em>',
         '#skills .section-title': 'Core <em>Stack</em>',
         '#founder .section-title': 'Engineering <em>Lead</em>',
         '#contact .section-title': 'Book <em>Audit</em>'
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         switcher.setAttribute('role', 'group');
         switcher.setAttribute('aria-label', 'Color theme switcher');
         switcher.innerHTML = `
-            <button type="button" class="studio-ed-tab" data-mode="light">Chalk</button>
+            <button type="button" class="studio-ed-tab" data-mode="light">Cream</button>
             <button type="button" class="studio-ed-tab" data-mode="dark">Obsidian</button>
         `;
         logoContainer.appendChild(switcher);
@@ -207,145 +207,65 @@ document.addEventListener('DOMContentLoaded', () => {
         benchmarksSec.parentNode.insertBefore(principlesSec, benchmarksSec.nextSibling);
     }
 
-    // 6. Inject Interactive "Before <-> After X-Ray Drag Slider" + "Field Notes" after #pillars
+    // 6. Inject Interactive "Before -> Pipeline -> After" Bento + "Field Notes" section after #pillars
     const pillarsSec = document.getElementById('pillars');
     if (pillarsSec && data.FIELD_NOTES && data.SPOT_ART) {
         const workflowSec = document.createElement('section');
         workflowSec.id = 'workflow';
         workflowSec.className = 'section ofl-editorial-section';
-        const xrayCases = {
-            fintura: {
-                kicker: 'DRAG TO X-RAY · FINTURA ENGINE',
-                title: 'Chaos in. <em>45ms ledger out.</em>',
-                beforeTag: 'BEFORE · FRAGILE OCR',
-                beforeStat: '11.4s / page · Sign flips',
-                beforeLines: [
-                    '• Vision LLM hallucinated -$420.50 debit as +$420.50',
-                    '• Unindexed regex breaks on 3rd bank PDF format',
-                    '• App-level WHERE org_id = ? risk of tenant bleed'
-                ],
-                afterTag: 'AFTER · OPENFRONTIER',
-                afterStat: '45ms P95 · 400x faster',
-                afterLines: [
-                    '• Vectorized Pandas column coordinates + clean OCR fallback',
-                    '• assert round(debits, 2) == round(credits, 2)',
-                    '• PostgreSQL RLS tenant isolation enforced inside DB'
-                ]
+        const bentoSteps = {
+            before: {
+                kicker: '01 · MANUAL INPUT',
+                title: 'Scattered statements & brittle wrappers',
+                copy: 'Teams lose 10+ hours every week manually reconciling PDF tables, waiting on slow SQL views, or patching fragile prompt chains.',
+                svg: data.SPOT_ART.bento.before
             },
-            sql: {
-                kicker: 'DRAG TO X-RAY · VINAYAK 50K+ ROWS',
-                title: 'From Friday CSVs <em>to live KPI telemetry.</em>',
-                beforeTag: 'BEFORE · SEQ SCAN & SHEETS',
-                beforeStat: '1,840 ms · Manual merges',
-                beforeLines: [
-                    '• Seq Scan over 50,400 unindexed dispatch rows',
-                    '• Manual VLOOKUP across 6 regional sheets every week',
-                    '• Route fuel projections off by ±25%'
-                ],
-                afterTag: 'AFTER · OPENFRONTIER',
-                afterStat: '18 ms CTE · +25% accuracy',
-                afterLines: [
-                    '• Indexed PostgreSQL materialized CTE star schema',
-                    '• Statsmodels ARIMA/SARIMA forecast (-15% fuel est.)',
-                    '• Zero-refresh Power BI DAX & Tableau LOD scorecards'
-                ]
+            pipeline: {
+                kicker: '02 · VECTORIZED ENGINE',
+                title: 'Deterministic Python + Postgres RLS core',
+                copy: 'OpenFrontier slots cleanly behind your existing API or database — vectorized Pandas extraction, semantic retrieval, and engine-level RLS.',
+                svg: data.SPOT_ART.bento.pipeline
+            },
+            after: {
+                kicker: '03 · VERIFIED OUTPUT',
+                title: '45ms structured APIs & crisp BI telemetry',
+                copy: 'Validated QBO/JSON feeds, sub-300ms vector queries, and Power BI DAX scorecards backed by Pytest invariants.',
+                svg: data.SPOT_ART.bento.after
             }
         };
 
-        let activeXray = 'fintura';
-        let xrayPos = 50;
-
         workflowSec.innerHTML = `
             <div class="container">
-                <div class="ofl-bento-card ofl-xray-card">
-                    <div class="ofl-xray-header">
-                        <div>
-                            <span class="ofl-bento-kicker" id="ofl-xray-kicker">${xrayCases.fintura.kicker}</span>
-                            <h2 class="ofl-bento-title" id="ofl-xray-title">${xrayCases.fintura.title}</h2>
-                        </div>
-                        <div class="ofl-bento-tabs" role="tablist" aria-label="Choose X-Ray benchmark">
-                            <button type="button" class="ofl-bento-tab is-active" data-xray="fintura">Fintura · PDF</button>
-                            <button type="button" class="ofl-bento-tab" data-xray="sql">Vinayak · 50K SQL</button>
+                <div class="ofl-bento-card">
+                    <div class="ofl-bento-left">
+                        <span class="ofl-bento-kicker" id="ofl-bento-kicker">${bentoSteps.before.kicker}</span>
+                        <h2 class="ofl-bento-title">Fits your workflow.<br><em>Upgrades the engine.</em></h2>
+                        <p class="ofl-bento-copy" id="ofl-bento-copy">${bentoSteps.before.copy}</p>
+                        <div class="ofl-bento-tabs" role="tablist" aria-label="Pipeline architecture stages">
+                            <button type="button" class="ofl-bento-tab is-active" data-step="before">01 Manual Input</button>
+                            <button type="button" class="ofl-bento-tab" data-step="pipeline">02 Vector Pipeline</button>
+                            <button type="button" class="ofl-bento-tab" data-step="after">03 Verified Output</button>
                         </div>
                     </div>
-                    <div class="ofl-xray-stage" id="ofl-xray-stage" style="--xray-pos: 50%; --before-vis: 0.87; --after-vis: 0.90;">
-                        <div class="ofl-xray-curtain" aria-hidden="true"></div>
-                        <div class="ofl-xray-grid">
-                            <div class="ofl-xray-layer ofl-xray-layer--before" aria-label="Before state">
-                                <div class="ofl-xray-layer-top">
-                                    <span class="ofl-xray-pill ofl-xray-pill--before">${xrayCases.fintura.beforeTag}</span>
-                                    <span class="ofl-xray-stat ofl-xray-stat--before">${xrayCases.fintura.beforeStat}</span>
-                                </div>
-                                <ul class="ofl-xray-list">${xrayCases.fintura.beforeLines.map((l) => `<li>${l}</li>`).join('')}</ul>
-                            </div>
-                            <div class="ofl-xray-layer ofl-xray-layer--after" aria-label="Shipped state">
-                                <div class="ofl-xray-layer-top">
-                                    <span class="ofl-xray-pill ofl-xray-pill--after">${xrayCases.fintura.afterTag}</span>
-                                    <span class="ofl-xray-stat">${xrayCases.fintura.afterStat}</span>
-                                </div>
-                                <ul class="ofl-xray-list">${xrayCases.fintura.afterLines.map((l) => `<li>${l}</li>`).join('')}</ul>
-                            </div>
-                        </div>
-                        <div class="ofl-xray-track" aria-hidden="true"></div>
-                        <div class="ofl-xray-divider" aria-hidden="true">
-                            <span class="ofl-xray-handle">↔ X-RAY</span>
-                        </div>
-                        <input type="range" id="ofl-xray-range" class="ofl-xray-range" min="14" max="86" value="50" aria-label="Slide to compare before and after engineering output">
-                    </div>
+                    <div class="ofl-bento-visual" id="ofl-bento-visual">${bentoSteps.before.svg}</div>
                 </div>
             </div>
         `;
         pillarsSec.parentNode.insertBefore(workflowSec, pillarsSec.nextSibling);
 
-        function updateXrayContent(key) {
-            const c = xrayCases[key];
-            if (!c) return;
-            activeXray = key;
-            const kickerEl = workflowSec.querySelector('#ofl-xray-kicker');
-            const titleEl = workflowSec.querySelector('#ofl-xray-title');
-            const afterEl = workflowSec.querySelector('.ofl-xray-layer--after');
-            const beforeEl = workflowSec.querySelector('.ofl-xray-layer--before');
-            if (kickerEl) kickerEl.textContent = c.kicker;
-            if (titleEl) titleEl.innerHTML = c.title;
-            if (afterEl) {
-                afterEl.innerHTML = `
-                    <div class="ofl-xray-layer-top">
-                        <span class="ofl-xray-pill ofl-xray-pill--after">${c.afterTag}</span>
-                        <span class="ofl-xray-stat">${c.afterStat}</span>
-                    </div>
-                    <ul class="ofl-xray-list">${c.afterLines.map((l) => `<li>${l}</li>`).join('')}</ul>
-                `;
-            }
-            if (beforeEl) {
-                beforeEl.innerHTML = `
-                    <div class="ofl-xray-layer-top">
-                        <span class="ofl-xray-pill ofl-xray-pill--before">${c.beforeTag}</span>
-                        <span class="ofl-xray-stat ofl-xray-stat--before">${c.beforeStat}</span>
-                    </div>
-                    <ul class="ofl-xray-list">${c.beforeLines.map((l) => `<li>${l}</li>`).join('')}</ul>
-                `;
-            }
-        }
-
-        const xrayRange = workflowSec.querySelector('#ofl-xray-range');
-        const xrayStage = workflowSec.querySelector('#ofl-xray-stage');
-        if (xrayRange && xrayStage) {
-            const setPos = (v) => {
-                xrayPos = Math.max(14, Math.min(86, Number(v) || 50));
-                const beforeVis = Math.max(0.45, Math.min(1, 0.56 + (xrayPos - 14) / 115));
-                const afterVis = Math.max(0.45, Math.min(1, 0.56 + (86 - xrayPos) / 115));
-                xrayStage.style.setProperty('--xray-pos', `${xrayPos}%`);
-                xrayStage.style.setProperty('--before-vis', beforeVis.toFixed(2));
-                xrayStage.style.setProperty('--after-vis', afterVis.toFixed(2));
-            };
-            xrayRange.addEventListener('input', (e) => setPos(e.target.value));
-        }
-
-        workflowSec.querySelectorAll('.ofl-bento-tab').forEach((tab) => {
+        const tabs = workflowSec.querySelectorAll('.ofl-bento-tab');
+        const bKicker = workflowSec.querySelector('#ofl-bento-kicker');
+        const bCopy = workflowSec.querySelector('#ofl-bento-copy');
+        const bVis = workflowSec.querySelector('#ofl-bento-visual');
+        tabs.forEach((tab) => {
             tab.addEventListener('click', () => {
-                workflowSec.querySelectorAll('.ofl-bento-tab').forEach((t) => t.classList.remove('is-active'));
+                tabs.forEach((t) => t.classList.remove('is-active'));
                 tab.classList.add('is-active');
-                updateXrayContent(tab.dataset.xray);
+                const step = bentoSteps[tab.dataset.step];
+                if (!step) return;
+                bKicker.textContent = step.kicker;
+                bCopy.textContent = step.copy;
+                bVis.innerHTML = step.svg;
             });
         });
 
@@ -571,125 +491,6 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'instant', block: 'start' });
             }, 80);
-        }
-    }
-
-    // 11. Inject 2-Click Custom Scope Configurator (Endowment Effect) + Risk-Reversal Guarantee inside #contact
-    const auditCard = document.querySelector('#contact .audit-card');
-    const auditForm = document.getElementById('whatsapp-form');
-    if (auditCard && auditForm && !document.getElementById('ofl-scope-builder')) {
-        const tracks = {
-            pdf: {
-                label: 'PDFs / Invoices',
-                trackOption: 'AI Automation / FastAPI Sprint',
-                artifact: 'Vectorized Pandas extractor + double-entry invariant + Postgres RLS'
-            },
-            ai: {
-                label: 'Slow AI / RAG',
-                trackOption: 'AI Automation / FastAPI Sprint',
-                artifact: 'Sub-300ms FastAPI retrieval API + LLM token cut (50–80%) + Pytest evals'
-            },
-            sql: {
-                label: 'SQL / Power BI',
-                trackOption: 'Power BI / SQL Analytics Suite',
-                artifact: 'Indexed SQL CTE star schema + ARIMA model + Power BI DAX dashboard'
-            },
-            cv: {
-                label: 'Edge CV / App',
-                trackOption: 'Edge CV / Full-Stack Build',
-                artifact: 'Quantized YOLOv8 ONNX pipeline + Flutter/Compose offline-first build'
-            }
-        };
-
-        const paces = {
-            audit: {
-                label: '48-Hr Audit ($30/hr)',
-                deliverable: 'Teardown scorecard, schema/SQL fix plan & 60s Loom inside 48h'
-            },
-            sprint: {
-                label: '3–7 Day Sprint',
-                deliverable: 'Containerized FastAPI/SQL repo + Pytest suite delivered in 3–7 days'
-            },
-            full: {
-                label: 'Full Production',
-                deliverable: 'Milestone RLS DB, API & UI client + CI/CD with 4+ hr live overlap'
-            }
-        };
-
-        let selTrack = 'pdf';
-        let selPace = 'audit';
-
-        const builder = document.createElement('div');
-        builder.id = 'ofl-scope-builder';
-        builder.className = 'ofl-scope-builder';
-        auditCard.insertBefore(builder, auditForm);
-
-        const msgEl = document.getElementById('message');
-        if (msgEl) {
-            msgEl.addEventListener('input', () => {
-                msgEl.dataset.userTyped = '1';
-            });
-        }
-
-        function renderScopeBuilder(shouldSyncInputs) {
-            const t = tracks[selTrack];
-            const p = paces[selPace];
-            builder.innerHTML = `
-                <div class="ofl-scope-grid">
-                    <div>
-                        <span class="ofl-scope-label">1 · What are we fixing?</span>
-                        <div class="ofl-scope-pills">
-                            ${Object.entries(tracks).map(([k, v]) => `
-                                <button type="button" class="ofl-scope-pill${k === selTrack ? ' is-active' : ''}" data-scope-track="${k}">${v.label}</button>
-                            `).join('')}
-                        </div>
-                    </div>
-                    <div>
-                        <span class="ofl-scope-label">2 · Pick starting pace</span>
-                        <div class="ofl-scope-pills">
-                            ${Object.entries(paces).map(([k, v]) => `
-                                <button type="button" class="ofl-scope-pill${k === selPace ? ' is-active' : ''}" data-scope-pace="${k}">${v.label}</button>
-                            `).join('')}
-                        </div>
-                    </div>
-                </div>
-                <div class="ofl-scope-preview">
-                    <span class="ofl-scope-preview-tag">YOUR CUSTOM SCOPE · READY TO SEND</span>
-                    <p class="ofl-scope-preview-text"><strong>${p.label}</strong> for <strong>${t.label}</strong> — ${t.artifact} · <em>${p.deliverable}.</em></p>
-                </div>
-            `;
-
-            if (shouldSyncInputs) {
-                const trackEl = document.getElementById('track');
-                if (trackEl && selPace === 'audit') {
-                    trackEl.value = '48-Hr System Audit';
-                } else if (trackEl) {
-                    trackEl.value = t.trackOption;
-                }
-                if (msgEl && !msgEl.dataset.userTyped && !paramService) {
-                    msgEl.value = `Custom Scope: ${p.label} focused on ${t.label} (${t.artifact}).`;
-                }
-            }
-        }
-
-        renderScopeBuilder(false);
-
-        builder.addEventListener('click', (e) => {
-            const tb = e.target.closest('[data-scope-track]');
-            const pb = e.target.closest('[data-scope-pace]');
-            if (!tb && !pb) return;
-            if (tb && tracks[tb.dataset.scopeTrack]) selTrack = tb.dataset.scopeTrack;
-            if (pb && paces[pb.dataset.scopePace]) selPace = pb.dataset.scopePace;
-            renderScopeBuilder(true);
-            if (window.CyberSound) window.CyberSound.playBlip();
-        });
-
-        const footerBar = auditForm.querySelector('.audit-footer-bar');
-        if (footerBar && !auditForm.querySelector('.ofl-risk-guarantee')) {
-            const guarantee = document.createElement('p');
-            guarantee.className = 'ofl-risk-guarantee';
-            guarantee.innerHTML = '<span>✓ Zero-risk audit guarantee:</span> Keep the SQL/architecture spec &amp; 60-sec Loom plan even if you don’t hire us for the build.';
-            footerBar.parentNode.insertBefore(guarantee, footerBar.nextSibling);
         }
     }
 });

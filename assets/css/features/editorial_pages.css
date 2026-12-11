@@ -57,21 +57,21 @@ section.container > .ofl-cta-band {
 .ofl-subhero-title {
     font-family: var(--ofl-ed-font-serif) !important;
     font-size: clamp(2.65rem, 5.2vw, 4.35rem) !important;
-    font-weight: 700 !important;
-    line-height: 1.01 !important;
-    letter-spacing: -0.032em !important;
+    font-weight: 400 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.024em !important;
     margin: 0 0 18px 0 !important;
-    color: #f3f3ef !important;
+    color: #f5f2eb !important;
 }
 
 body.light-mode .ofl-subhero-title {
-    color: #141412 !important;
+    color: #141413 !important;
 }
 
 .ofl-subhero-title em {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-style: normal !important;
-    color: var(--ofl-ed-terracotta) !important;
+    font-style: italic !important;
+    color: #d97757 !important;
 }
 
 .ofl-subhero-lead {
@@ -145,7 +145,7 @@ body.light-mode .ofl-stat-label {
 }
 
 body.light-mode .ofl-matcher-box {
-    background: #eaeae4;
+    background: #ede9df;
     box-shadow: 0 10px 28px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
@@ -163,7 +163,7 @@ body.light-mode .ofl-matcher-box {
     font-size: 0.73rem;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: var(--ofl-ed-terracotta);
+    color: #d97757;
 }
 
 .ofl-matcher-note {
@@ -207,14 +207,14 @@ html body.light-mode button.ofl-scenario-pill {
 
 html body button.ofl-scenario-pill:hover,
 html body button.ofl-scenario-pill.is-active {
-    background: var(--ofl-ed-terracotta) !important;
+    background: #d97757 !important;
     color: #141413 !important;
 }
 
 html body.light-mode button.ofl-scenario-pill:hover,
 html body.light-mode button.ofl-scenario-pill.is-active {
     background: #141413 !important;
-    color: #f4f4f1 !important;
+    color: #f7f4ec !important;
 }
 
 /* Filter Pill Rail */
@@ -276,7 +276,7 @@ html body button.ofl-filter-pill:hover {
 html body.light-mode button.ofl-filter-pill.is-active,
 html body.light-mode button.ofl-filter-pill:hover {
     background: #141413 !important;
-    color: #f4f4f1 !important;
+    color: #f7f4ec !important;
 }
 
 .ofl-filter-count {
@@ -317,7 +317,7 @@ body.light-mode .ofl-filter-count {
 }
 
 body.light-mode .ofl-practice-band--sand {
-    background: #eaeae4;
+    background: #ede9df;
     box-shadow: 0 14px 36px rgba(20, 20, 19, 0.05);
 }
 
@@ -336,21 +336,20 @@ html body.light-mode .ofl-practice-code {
     font-size: 0.73rem;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: #7b86ff !important;
+    color: #d97757 !important;
     margin-bottom: 8px;
 }
 
 html body.light-mode .ofl-practice-band:not(.ofl-practice-band--ink) .ofl-practice-code {
-    color: #4853cc !important;
+    color: #c25937 !important;
 }
 
 html body .ofl-practice-title,
 html body.light-mode .ofl-practice-band--ink .ofl-practice-title {
     font-family: var(--ofl-ed-font-serif) !important;
     font-size: clamp(1.95rem, 3.4vw, 2.75rem) !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.028em !important;
-    line-height: 1.06 !important;
+    font-weight: 400 !important;
+    line-height: 1.08 !important;
     margin: 0 !important;
     color: #f5f2eb !important;
 }
@@ -361,8 +360,8 @@ html body.light-mode .ofl-practice-band:not(.ofl-practice-band--ink) .ofl-practi
 
 .ofl-practice-title em {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-style: normal !important;
-    color: var(--ofl-ed-terracotta) !important;
+    font-style: italic !important;
+    color: #d97757 !important;
 }
 
 html body .ofl-practice-sub,
@@ -411,12 +410,12 @@ body.light-mode .ofl-service-card {
 }
 
 body.light-mode .ofl-practice-band--ink .ofl-service-card {
-    background: #f4f4f1;
+    background: #f7f4ec;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
 .ofl-service-card.is-highlighted {
-    outline: 2px solid var(--ofl-ed-terracotta);
+    outline: 2px solid #d97757;
     outline-offset: 2px;
 }
 
@@ -439,7 +438,7 @@ body.light-mode .ofl-practice-band--ink .ofl-service-card {
     font-size: 0.69rem;
     font-weight: 600;
     letter-spacing: 0.09em;
-    color: var(--ofl-ed-terracotta);
+    color: #d97757;
 }
 
 .ofl-service-sla {
@@ -501,7 +500,7 @@ body.light-mode .ofl-service-flow {
 }
 
 .ofl-flow-arrow {
-    color: var(--ofl-ed-terracotta);
+    color: #d97757;
     font-weight: 700;
 }
 
@@ -531,7 +530,7 @@ body.light-mode .ofl-service-deliverables li {
     content: '✓';
     position: absolute;
     left: 0;
-    color: var(--ofl-ed-terracotta);
+    color: #d97757;
     font-weight: 700;
 }
 
@@ -628,7 +627,7 @@ html body.light-mode .ofl-cta-band a.ofl-svc-btn--primary {
 
 html body.light-mode a.ofl-svc-btn--primary {
     background: #141413 !important;
-    color: #f4f4f1 !important;
+    color: #f7f4ec !important;
 }
 
 html body .ofl-svc-btn:hover {
@@ -686,7 +685,7 @@ body.light-mode .ofl-fit-tier {
 .ofl-fit-entry {
     font-family: var(--ofl-ed-font-mono);
     font-size: 0.71rem;
-    color: var(--ofl-ed-terracotta);
+    color: #d97757;
 }
 
 .ofl-fit-cell-label {
@@ -742,8 +741,8 @@ html body.light-mode .ofl-cta-band h2 {
 
 .ofl-cta-band h2 em {
     font-family: var(--ofl-ed-font-serif) !important;
-    font-style: normal !important;
-    color: #7b86ff !important;
+    font-style: italic !important;
+    color: #d97757 !important;
 }
 
 html body .ofl-cta-band p,
@@ -835,13 +834,13 @@ html body.light-mode .ofl-cta-band p {
     font-weight: 600;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(98, 110, 240, 0.16);
-    color: #9ea6ff;
+    background: rgba(217, 119, 87, 0.16);
+    color: #ffb26e;
 }
 
 body.light-mode .ofl-case-metric {
-    background: rgba(98, 110, 240, 0.14);
-    color: #3e48b8;
+    background: rgba(217, 119, 87, 0.14);
+    color: #a84b2c;
 }
 
 .ofl-case-arch {
@@ -868,7 +867,7 @@ html body.light-mode a.ofl-case-service-ref {
 
 html body a.ofl-case-repo-link:hover,
 html body a.ofl-case-service-ref:hover {
-    color: var(--ofl-ed-terracotta) !important;
+    color: #d97757 !important;
 }
 
 .ofl-bench-row {
@@ -890,7 +889,7 @@ html body a.ofl-case-service-ref:hover {
 }
 
 body.light-mode .ofl-cadence-card {
-    background: #f4f4f1;
+    background: #f7f4ec;
     box-shadow: 0 10px 26px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -900,12 +899,12 @@ body.light-mode .ofl-cadence-card {
     font-size: 0.71rem;
     font-weight: 600;
     letter-spacing: 0.09em;
-    color: var(--ofl-ed-terracotta) !important;
+    color: #d97757 !important;
     margin-bottom: 8px;
 }
 
 body.light-mode .ofl-cadence-step {
-    color: #3e48b8 !important;
+    color: #c25937 !important;
 }
 
 .ofl-cadence-title {
@@ -981,7 +980,7 @@ html body.light-mode .ofl-faq-summary span {
     font-size: 1.15rem;
     font-weight: 600;
     flex-shrink: 0;
-    color: var(--ofl-ed-terracotta) !important;
+    color: #d97757 !important;
     transition: transform 0.2s ease;
 }
 

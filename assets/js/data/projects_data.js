@@ -1,40 +1,40 @@
 const projectsData = [
     {
-        "title": "Fintura — Financial PDF & RLS",
-        "desc": "400x faster bank statement parsing into QBO/CSV/JSON at 45ms latency with strict PostgreSQL Row-Level Security.",
+        "title": "Fintura - Financial PDF & RLS Platform",
+        "desc": "Vectorized Python/FastAPI bank statement extraction into QBO, CSV & JSON delivering 400x throughput and 45ms API latency with strict PostgreSQL Row-Level Security.",
         "stack": ["Python", "FastAPI", "Postgres RLS", "Docker"],
         "repo": "https://github.com/anuragpareek016/fintura",
         "demo": "https://fintura-eight.vercel.app"
     },
     {
-        "title": "Gita AI API — Semantic RAG",
-        "desc": "Stateless Dockerized vector search microservice running under 300ms latency at 99.9% uptime on Cloud Run.",
+        "title": "Gita AI API - Semantic RAG Engine",
+        "desc": "Dockerized vector search & Retrieval-Augmented Generation microservice on Google Cloud Run replacing keyword search with Cosine Similarity & KNN (<300ms latency, 99.9% uptime).",
         "stack": ["Python", "RAG", "Vector DB", "Cloud Run"],
         "repo": "https://github.com/anuragpareek016/gita-ai-api"
     },
     {
-        "title": "Logistics Vision AI — Edge CV",
-        "desc": "Offline Flutter DDD + YOLOv8/ONNX warehouse carton counter cutting manual audit error variance by 40%.",
+        "title": "Logistics Vision AI - Edge Computer Vision",
+        "desc": "Local-first Flutter DDD + YOLOv8/ONNX warehouse carton counting platform with calibrated IoU (0.70) and confidence (0.27), reducing manual audit errors by 40%.",
         "stack": ["Flutter", "YOLOv8", "ONNX", "FastAPI"],
         "repo": "https://github.com/anuragpareek016/Logistics-Vision-AI",
         "demo": "https://logistics-vision-ai.vercel.app"
     },
     {
-        "title": "FlipBook Reader — 3D GPU Engine",
-        "desc": "Cross-platform macOS & Windows native PDF reader with spring-damped page curls and zero-lag viewport caching.",
+        "title": "FlipBook Reader - Native 3D PDF Engine",
+        "desc": "Local macOS & Windows 3D GPU PDF reader featuring spring-damped page-curl physics, dynamic fold shadows, and zero-latency rendering engineered by OpenFrontier Labs.",
         "stack": ["macOS", "Windows", "GPU Curl", "PDF Engine"],
         "repo": "https://github.com/anuragpareek016/flipbook-reader",
         "demo": "https://github.com/anuragpareek016/flipbook-reader-windows"
     },
     {
-        "title": "Mac-SOC — Endpoint Telemetry",
-        "desc": "Lightweight macOS security monitor with sub-50ms process polling, LaunchAgent audits, and pf quarantine locks.",
+        "title": "Mac-SOC - Endpoint Telemetry Utility",
+        "desc": "macOS endpoint security desktop utility engineered for sub-50ms process monitoring, persistence verification, and automated network quarantine defense.",
         "stack": ["macOS", "Python", "Telemetry", "pf Firewall"],
         "repo": "https://github.com/anuragpareek016/Mac-SOC"
     },
     {
-        "title": "Telegram AI Bot — Async Agent",
-        "desc": "Non-blocking aiogram + Gemini assistant with clean command routers, session memory, and per-user rate limits.",
+        "title": "Telegram AI Bot - Async Agentic Assistant",
+        "desc": "High-concurrency asynchronous Telegram bot powered by aiogram and Gemini with clean session routing and automated workflow commands.",
         "stack": ["Python", "aiogram", "Gemini", "AsyncIO"],
         "repo": "https://github.com/anuragpareek016/telegram-ai-bot"
     }

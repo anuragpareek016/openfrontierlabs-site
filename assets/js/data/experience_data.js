@@ -1,38 +1,38 @@
 const experienceData = [
     {
-        role: "AI & RAG",
-        company: "Sub-300ms AI Backends & Ops Bots",
+        role: "01 // AI AUTOMATION, FASTAPI & RAG",
+        company: "Deterministic AI Backends & Agents",
         year: "<300ms Latency",
-        tags: ["FastAPI", "RAG / Vector DB", "GCP Cloud Run", "aiogram"],
+        tags: ["FastAPI", "RAG / Vector DB", "GCP Cloud Run", "aiogram", "Docker", "Pytest"],
         badge: "pillar-ai",
         icon: "fa-solid fa-robot",
-        desc: "Lean FastAPI vector search and async Telegram/WhatsApp bots replacing slow wrapper chains — backed by Pytest evals."
+        desc: "Production semantic vector & Cosine/KNN RAG microservices (<300ms query latency, 99.9% uptime) plus async Telegram (aiogram + Gemini) and WhatsApp automation bots with rate limiting and Pytest suites."
     },
     {
-        role: "PDF & FINTECH",
+        role: "02 // FINANCIAL PDF INTELLIGENCE & RLS",
         company: "Multi-Bank Document Extraction",
-        year: "400x Speedup",
-        tags: ["Pandas", "Postgres RLS", "QBO / JSON", "45ms API"],
+        year: "400x Throughput",
+        tags: ["Pandas Vectorized", "PostgreSQL RLS", "QBO / CSV / JSON", "45ms API", "OCR Fallback"],
         badge: "pillar-pdf",
         icon: "fa-solid fa-file-invoice-dollar",
-        desc: "Vectorized Pandas parsing turning complex bank statements into double-entry verified QBO/CSV/JSON under Postgres RLS."
+        desc: "High-speed vectorized Pandas parsing turning messy multi-page bank statements and vendor PDFs into validated QBO, CSV, and JSON schemas - secured with engine-enforced PostgreSQL Row-Level Security."
     },
     {
-        role: "SQL & BI",
-        company: "Forecasting & Power BI Scorecards",
-        year: "50K+ Records",
-        tags: ["Power BI DAX", "Tableau LOD", "PostgreSQL CTEs", "ARIMA"],
+        role: "03 // DATA ANALYTICS & EXECUTIVE BI",
+        company: "Forecasting, SQL Tuning & Dashboards",
+        year: "50,000+ Records",
+        tags: ["Power BI DAX", "Tableau LOD", "PostgreSQL CTEs", "Statsmodels ARIMA", "SMOTE"],
         badge: "pillar-bi",
         icon: "fa-solid fa-chart-line",
-        desc: "ARIMA time-series forecasting (+25% accuracy, -15% fuel cost), query tuning, and zero-manual-refresh executive dashboards."
+        desc: "Time-series forecasting (ARIMA/SARIMA) and SQL route optimization (+25% fleet accuracy, -15% projected fuel cost) paired with Power BI DAX, Tableau LOD scorecards, and EXPLAIN ANALYZE query tuning."
     },
     {
-        role: "EDGE VISION",
-        company: "Offline YOLO & Native Utilities",
+        role: "04 // EDGE VISION & DESKTOP / ERP TOOLING",
+        company: "Offline YOLO & Workflow Automation",
         year: "-40% Errors",
-        tags: ["Flutter DDD", "YOLOv8 ONNX", "React", "macOS"],
+        tags: ["Flutter DDD", "YOLOv8 / ONNX", "React + Vite", "macOS Security", "Office/ERP"],
         badge: "pillar-edge",
         icon: "fa-solid fa-microchip",
-        desc: "On-device warehouse carton vision (no Wi-Fi lag), native GPU 3D desktop apps, and macOS endpoint security utilities."
+        desc: "Offline-first Flutter (Riverpod DDD) + quantized YOLO/ONNX warehouse inspection (-40% counting variance), native 3D GPU desktop utilities, Word/Excel/PDF/GST pipelines, and macOS EndpointSecurity monitoring."
     }
 ];
