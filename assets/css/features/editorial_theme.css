@@ -213,22 +213,367 @@ html body.light-mode #radar-cursor-container .liquid-cursor-dot {
     display: none !important;
 }
 
-/* Frosted Navbar + Wispr-style Dual Mode Pill */
+/* ==========================================================================
+   LIQUID CONCAVE NOTCH FLOATING NAVBAR (DESKTOP & MOBILE DRAWER)
+   ========================================================================== */
 .navbar {
     z-index: 9995 !important;
-    background: rgba(24, 23, 21, 0.78) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
     border: none !important;
 }
 
-body.light-mode .navbar {
-    background: rgba(255, 255, 255, 0.82) !important;
-    box-shadow: 0 8px 26px rgba(20, 20, 19, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+.navbar:not(.ofl-notch-ready) {
+    background: rgba(12, 12, 11, 0.92) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28) !important;
 }
 
-.studio-ed-switcher {
+body.light-mode .navbar:not(.ofl-notch-ready) {
+    background: #ffffff !important;
+    box-shadow: 0 8px 26px rgba(20, 20, 19, 0.09) !important;
+}
+
+@media (min-width: 851px) {
+    html body .navbar.ofl-notch-ready {
+        top: 12px !important;
+        height: 84px !important;
+        padding: 22px 24px 0 24px !important;
+        gap: 20px !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        align-items: flex-end !important;
+    }
+
+    html body .navbar.ofl-notch-ready.hidden {
+        opacity: 0 !important;
+        transform: translate(-50%, -26px) !important;
+    }
+
+    .ofl-nav-notch-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 84px;
+        pointer-events: none;
+        z-index: 0;
+        overflow: visible;
+        filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.38));
+    }
+
+    body.light-mode .ofl-nav-notch-svg {
+        filter: drop-shadow(0 5px 14px rgba(20, 20, 19, 0.065));
+    }
+
+    .ofl-nav-notch-path {
+        fill: #0b0b0a !important;
+        stroke: none !important;
+    }
+
+    body.light-mode .ofl-nav-notch-path {
+        fill: #ffffff !important;
+    }
+
+    .ofl-nav-orb {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 4;
+        background: #0b0b0a;
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        will-change: transform;
+        transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    body.light-mode .ofl-nav-orb {
+        background: #ffffff;
+        color: #141413;
+        box-shadow: 0 2px 8px rgba(20, 20, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .ofl-nav-orb svg {
+        width: 19px !important;
+        height: 19px !important;
+        stroke: currentColor !important;
+        fill: none !important;
+        display: block;
+    }
+
+    html body .navbar.ofl-notch-ready .logo-container {
+        position: relative;
+        z-index: 2;
+        height: 62px;
+        display: flex;
+        align-items: center;
+    }
+
+    html body .navbar.ofl-notch-ready .logo {
+        margin-right: 4px !important;
+        height: auto !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links {
+        position: relative;
+        z-index: 2;
+        height: 62px !important;
+        display: flex !important;
+        align-items: stretch !important;
+        gap: 4px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links li {
+        height: 62px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
+        height: 62px !important;
+        min-width: 62px;
+        padding: 7px 9px 10px !important;
+        border-radius: 14px !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 4px !important;
+        color: rgba(255, 255, 255, 0.45) !important;
+        text-decoration: none !important;
+        transition: color 0.2s ease !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
+        color: rgba(20, 20, 19, 0.46) !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links a::before,
+    html body .navbar.ofl-notch-ready .nav-links a::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    .ofl-nav-icon {
+        width: 17px;
+        height: 17px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ofl-nav-icon svg {
+        width: 100% !important;
+        height: 100% !important;
+        stroke: currentColor !important;
+        fill: none !important;
+        display: block;
+    }
+
+    .ofl-nav-label {
+        font-family: var(--ofl-ed-font-sans) !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        letter-spacing: -0.01em !important;
+        line-height: 1.1 !important;
+        white-space: nowrap;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched .ofl-nav-icon {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.62);
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched,
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched .ofl-nav-label {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched,
+    html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item.is-notched .ofl-nav-label {
+        color: #141413 !important;
+        font-weight: 700 !important;
+    }
+}
+
+@media (max-width: 850px) {
+    .ofl-nav-notch-svg,
+    .ofl-nav-orb,
+    html body #theme-toggle-btn,
+    html body .theme-toggle-btn {
+        display: none !important;
+    }
+
+    html body .navbar.ofl-notch-ready {
+        background: #0b0b0a !important;
+        border-radius: 22px !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42) !important;
+        padding: 10px 18px !important;
+        overflow: visible !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready {
+        background: #ffffff !important;
+        box-shadow: 0 10px 26px rgba(20, 20, 19, 0.1) !important;
+    }
+
+    html body .navbar .hamburger,
+    html body.light-mode .navbar .hamburger,
+    html body:not(.light-mode) .navbar .hamburger {
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin-right: 0 !important;
+        padding: 4px !important;
+        width: 34px !important;
+        height: 34px !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0 !important;
+    }
+
+    html body .navbar .hamburger .line {
+        width: 20px !important;
+        height: 2px !important;
+        margin: 2.5px 0 !important;
+        border-radius: 2px !important;
+        background-color: #f5f2eb !important;
+        box-shadow: none !important;
+    }
+
+    html body.light-mode .navbar .hamburger .line {
+        background-color: #141413 !important;
+    }
+
+    html body .navbar .hamburger.active .line:nth-child(1) {
+        transform: translateY(7px) rotate(45deg) !important;
+    }
+
+    html body .navbar .hamburger.active .line:nth-child(2) {
+        opacity: 0 !important;
+    }
+
+    html body .navbar .hamburger.active .line:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg) !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links:not(.active) {
+        display: none !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links.active {
+        display: flex !important;
+        position: absolute !important;
+        top: calc(100% + 10px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: calc(100dvh - 104px) !important;
+        overflow-y: auto !important;
+        padding: 12px !important;
+        margin: 0 !important;
+        border-radius: 22px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 4px !important;
+        background: #0b0b0a !important;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        z-index: 9996 !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .nav-links.active {
+        background: #ffffff !important;
+        box-shadow: 0 20px 44px rgba(20, 20, 19, 0.14) !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links.active li {
+        opacity: 1 !important;
+        transform: none !important;
+        width: 100% !important;
+        display: block !important;
+        transition: none !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        padding: 11px 16px !important;
+        min-height: 44px !important;
+        border-radius: 14px !important;
+        font-size: 0.96rem !important;
+        font-weight: 500 !important;
+        color: rgba(245, 242, 235, 0.78) !important;
+        text-decoration: none !important;
+        background: transparent !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item::before,
+    html body .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item.is-notched,
+    html body .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item.is-current-page {
+        background: rgba(245, 242, 235, 0.1) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item {
+        color: rgba(20, 20, 19, 0.74) !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item.is-notched,
+    html body.light-mode .navbar.ofl-notch-ready .nav-links.active li a.ofl-nav-item.is-current-page {
+        background: rgba(20, 20, 19, 0.06) !important;
+        color: #141413 !important;
+        font-weight: 700 !important;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item .ofl-nav-icon {
+        width: 18px;
+        height: 18px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item .ofl-nav-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+    }
+}
+
+html body .navbar .studio-ed-switcher {
     display: inline-flex;
     align-items: center;
     padding: 3px;
@@ -238,37 +583,58 @@ body.light-mode .navbar {
     gap: 2px;
 }
 
-body.light-mode .studio-ed-switcher {
+html body.light-mode .navbar .studio-ed-switcher {
     background: rgba(20, 20, 19, 0.06);
 }
 
-.studio-ed-tab {
+html body .navbar .studio-ed-switcher button.studio-ed-tab,
+html body .navbar .studio-ed-switcher button.studio-ed-tab:hover {
     border: none !important;
     background: transparent !important;
-    color: rgba(245, 242, 235, 0.65) !important;
+    background-color: transparent !important;
+    color: rgba(245, 242, 235, 0.52) !important;
     font-family: var(--ofl-ed-font-sans) !important;
-    font-size: 0.73rem !important;
+    font-size: 0.72rem !important;
     font-weight: 500 !important;
-    padding: 5px 11px !important;
+    padding: 5px 10px !important;
     border-radius: 999px !important;
     cursor: pointer;
     box-shadow: none !important;
     transition: background 0.22s ease, color 0.22s ease !important;
 }
 
-body.light-mode .studio-ed-tab {
-    color: rgba(20, 20, 19, 0.62) !important;
+html body.light-mode .navbar .studio-ed-switcher button.studio-ed-tab,
+html body.light-mode .navbar .studio-ed-switcher button.studio-ed-tab:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: rgba(20, 20, 19, 0.52) !important;
+    box-shadow: none !important;
 }
 
-.studio-ed-tab.is-active {
-    background: rgba(255, 255, 255, 0.16) !important;
+html body .navbar .studio-ed-switcher button.studio-ed-tab.is-active,
+html body .navbar .studio-ed-switcher button.studio-ed-tab.is-active:hover {
+    background: #f5f2eb !important;
+    background-color: #f5f2eb !important;
+    color: #0b0b0a !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+}
+
+html body.light-mode .navbar .studio-ed-switcher button.studio-ed-tab.is-active,
+html body.light-mode .navbar .studio-ed-switcher button.studio-ed-tab.is-active:hover {
+    background: #141413 !important;
+    background-color: #141413 !important;
     color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(20, 20, 19, 0.16) !important;
 }
 
-body.light-mode .studio-ed-tab.is-active {
-    background: #ffffff !important;
-    color: #141413 !important;
-    box-shadow: 0 2px 6px rgba(20, 20, 19, 0.08) !important;
+@media (max-width: 480px) {
+    html body .navbar .studio-ed-switcher button.studio-ed-tab,
+    html body .navbar .studio-ed-switcher button.studio-ed-tab:hover {
+        font-size: 0.65rem !important;
+        padding: 4px 8px !important;
+    }
 }
 
 html body .navbar .logo,
@@ -279,8 +645,8 @@ html body .nav-links a {
     letter-spacing: -0.01em !important;
 }
 
-html body .navbar .nav-links li a,
-html body .nav-links a {
+html body .navbar:not(.ofl-notch-ready) .nav-links li a,
+html body .navbar:not(.ofl-notch-ready) .nav-links a {
     font-size: 0.875rem !important;
     font-weight: 500 !important;
 }
@@ -365,8 +731,8 @@ body.light-mode .hero-text {
 
 /* Explicit Obsidian Dark Mode ink & button & IDE spec card styling */
 html body:not(.light-mode) .navbar .logo,
-html body:not(.light-mode) .navbar .nav-links li a,
-html body:not(.light-mode) .nav-links a,
+html body:not(.light-mode) .navbar:not(.ofl-notch-ready) .nav-links li a,
+html body:not(.light-mode) .nav-links a:not(.ofl-nav-item),
 html body:not(.light-mode) .idea-bubble i,
 html body:not(.light-mode) .hero-brand-link,
 html body:not(.light-mode) .btn.secondary,
@@ -375,8 +741,8 @@ html body:not(.light-mode) footer p {
     color: #f5f2eb !important;
 }
 
-html body:not(.light-mode) .navbar .nav-links li a.active,
-html body:not(.light-mode) .nav-links a.active {
+html body:not(.light-mode) .navbar:not(.ofl-notch-ready) .nav-links li a.active,
+html body:not(.light-mode) .nav-links a.active:not(.ofl-nav-item) {
     background: rgba(255, 255, 255, 0.14) !important;
     color: #ffffff !important;
 }

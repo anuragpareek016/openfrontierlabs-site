@@ -4,34 +4,45 @@
    practice bands, technical architecture flows, and filterable catalog UI.
    ========================================================================== */
 
-/* Active link marker across standalone pages */
-html body .navbar .nav-links li a.is-current-page {
+/* Active link marker across standalone pages (legacy fallback before notch navbar mounts) */
+html body .navbar:not(.ofl-notch-ready) .nav-links li a.is-current-page {
     color: #f5f2eb !important;
     background: rgba(255, 255, 255, 0.1) !important;
 }
 
-html body.light-mode .navbar .nav-links li a.is-current-page {
+html body.light-mode .navbar:not(.ofl-notch-ready) .nav-links li a.is-current-page {
     color: #141413 !important;
     background: rgba(20, 20, 19, 0.08) !important;
 }
 
-/* Keep 7-link frosted navbar single-line across desktop & compact laptop viewports */
+/* Keep 7-link navbar single-line across desktop & compact laptop viewports */
 html body .navbar .nav-links a {
     white-space: nowrap !important;
+}
+
+html body .navbar:not(.ofl-notch-ready) .nav-links a {
     padding: 7px 11px !important;
 }
 
 @media (max-width: 1260px) and (min-width: 851px) {
-    html body .navbar {
+    html body .navbar:not(.ofl-notch-ready) {
         gap: 1rem !important;
         padding: 9px 18px !important;
     }
-    html body .navbar .nav-links {
+    html body .navbar:not(.ofl-notch-ready) .nav-links {
         gap: 0.25rem !important;
     }
-    html body .navbar .nav-links a {
+    html body .navbar:not(.ofl-notch-ready) .nav-links a {
         font-size: 0.78rem !important;
         padding: 6px 8px !important;
+    }
+    html body .navbar.ofl-notch-ready {
+        gap: 14px !important;
+        padding: 22px 18px 0 18px !important;
+    }
+    html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
+        min-width: 54px !important;
+        padding: 7px 6px 10px !important;
     }
 }
 
