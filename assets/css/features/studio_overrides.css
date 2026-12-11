@@ -201,6 +201,14 @@ body.light-mode #hero-profile-container.is-pivot-charging .ofl-pivot-core {
     fill: none !important;
 }
 
+/* Neutralize cyber_theme's global .about-card:hover svg path { transform: scale(1.08) } so individual paths stay locked in vector alignment */
+html body .about-card:hover svg.ofl-duotone-badge path:not(.ofl-d-spark),
+html body .exec-card:hover .exec-icon svg.ofl-duotone-badge path:not(.ofl-d-spark),
+html body .about-card:hover svg.ofl-duotone-badge polyline,
+html body .exec-card:hover .exec-icon svg.ofl-duotone-badge polyline {
+    transform: none !important;
+}
+
 /* Ink strokes & surfaces */
 svg.ofl-duotone-badge .ofl-d-ink,
 .about-card:hover svg.ofl-duotone-badge .ofl-d-ink,
@@ -343,6 +351,7 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
 .ofl-d-glide,
 .ofl-d-tick,
 .ofl-d-lens,
+.ofl-d-check,
 .ofl-d-spark {
     transform-box: fill-box;
     transform-origin: center;
@@ -366,7 +375,7 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
 
 .about-card:hover .ofl-d-glide,
 .exec-card:hover .ofl-d-glide {
-    transform: translateX(3px);
+    transform: translateX(2.5px) translateY(-0.5px);
 }
 
 .about-card:hover .ofl-d-tick,
@@ -379,9 +388,14 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
     transform: scale(1.08) rotate(-6deg);
 }
 
+.about-card:hover .ofl-d-check,
+.exec-card:hover .ofl-d-check {
+    animation: ofl-check-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .about-card:hover .ofl-d-spark,
 .exec-card:hover .ofl-d-spark {
-    animation: ofl-spark-pulse 0.85s ease-in-out infinite alternate;
+    animation: ofl-spark-pulse 0.85s ease-in-out infinite alternate !important;
 }
 
 @keyframes ofl-badge-orbit {
@@ -408,7 +422,13 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
 
 @keyframes ofl-spark-pulse {
     0% { transform: scale(1) rotate(0deg); }
-    100% { transform: scale(1.24) rotate(14deg); }
+    100% { transform: scale(1.22) rotate(12deg); }
+}
+
+@keyframes ofl-check-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.16); }
+    100% { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
