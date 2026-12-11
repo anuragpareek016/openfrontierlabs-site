@@ -639,6 +639,25 @@ body:not(.light-mode) #contact .audit-brief-wrap {
     color: #ffffff !important;
 }
 
+html body.light-mode #contact .audit-card input,
+html body.light-mode #contact .audit-card input:focus,
+html body.light-mode #contact .audit-card select,
+html body.light-mode #contact .audit-card textarea,
+html body.light-mode #contact .audit-card textarea:focus,
+html body #contact .audit-card textarea {
+    color: #ffffff !important;
+}
+
+html body.light-mode #contact .audit-card #name:hover,
+html body.light-mode #contact .audit-card #email:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+html body.light-mode #contact .audit-card #message:hover,
+html body.light-mode #contact .audit-card #message:focus {
+    background: transparent !important;
+}
+
 body.light-mode #contact #name::placeholder,
 body.light-mode #contact #email::placeholder,
 body.light-mode #contact .audit-brief-wrap textarea::placeholder,
@@ -1851,4 +1870,395 @@ html body.light-mode #hero-primary-audit-cta {
 body.light-mode .studio-ed-tab.is-active {
     background: #141412 !important;
     color: #f8f8f5 !important;
+}
+
+/* ==========================================================================
+   PHASE 2: OVERSIZED KPI NUMERALS, INTERACTIVE X-RAY SLIDER & SCOPE BUILDER
+   ========================================================================== */
+.ofl-kpi-card {
+    padding: 24px 26px !important;
+}
+
+.ofl-kpi-num,
+html body.light-mode .ofl-kpi-card h3.ofl-kpi-num {
+    font-family: var(--ofl-ed-font-serif) !important;
+    font-size: clamp(2.35rem, 3.6vw, 3.15rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1 !important;
+    margin: 12px 0 4px 0 !important;
+    font-variant-numeric: tabular-nums;
+    color: #f8f8f5 !important;
+}
+
+html body.light-mode .ofl-kpi-card h3.ofl-kpi-num {
+    color: #141412 !important;
+}
+
+.ofl-metric-sub,
+html body.light-mode .ofl-kpi-card .ofl-metric-sub {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #737ff8 !important;
+    margin-bottom: 8px;
+}
+
+html body.light-mode .ofl-kpi-card .ofl-metric-sub {
+    color: #4853cc !important;
+}
+
+/* Interactive Before <-> After X-Ray Slider Card (#workflow) */
+.ofl-xray-card {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    padding: 32px 34px !important;
+}
+
+.ofl-xray-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.ofl-xray-stage {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #1b1817;
+    color: #e4ded8;
+    padding-bottom: 44px;
+    user-select: none;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+body.light-mode .ofl-xray-stage {
+    background: #e6e4de;
+    color: #292524;
+    box-shadow: inset 0 1px 4px rgba(20, 20, 18, 0.08);
+}
+
+.ofl-xray-curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--xray-pos, 50%);
+    right: 0;
+    background: linear-gradient(155deg, rgba(44, 52, 92, 0.94) 0%, #14161e 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.light-mode .ofl-xray-curtain {
+    background: linear-gradient(155deg, #f3f5ff 0%, #e4e8fb 100%);
+}
+
+.ofl-xray-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    padding: 24px 26px 14px;
+}
+
+.ofl-xray-layer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+    transition: opacity 0.14s ease;
+}
+
+.ofl-xray-layer--before {
+    opacity: var(--before-vis, 0.87);
+}
+
+.ofl-xray-layer--after {
+    color: #f3f3ef;
+    opacity: var(--after-vis, 0.90);
+}
+
+body.light-mode .ofl-xray-layer--after {
+    color: #141412;
+}
+
+.ofl-xray-layer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ofl-xray-pill {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.ofl-xray-pill--before {
+    background: rgba(235, 103, 82, 0.22);
+    color: #ff9a8a !important;
+}
+
+body.light-mode .ofl-xray-pill--before {
+    background: rgba(220, 38, 38, 0.12);
+    color: #991b1b !important;
+}
+
+.ofl-xray-pill--after {
+    background: rgba(41, 209, 125, 0.2);
+    color: #69f2ad !important;
+}
+
+body.light-mode .ofl-xray-pill--after {
+    background: rgba(22, 163, 74, 0.14);
+    color: #15803d !important;
+}
+
+.ofl-xray-stat {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #9ea6ff !important;
+}
+
+body.light-mode .ofl-xray-stat {
+    color: #3e48b8 !important;
+}
+
+.ofl-xray-stat--before {
+    color: #e8a89d !important;
+}
+
+body.light-mode .ofl-xray-stat--before {
+    color: #9a3412 !important;
+}
+
+.ofl-xray-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.ofl-xray-track {
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    bottom: 22px;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(98, 110, 240, 0.28);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ofl-xray-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--xray-pos, 50%);
+    width: 2px;
+    background: linear-gradient(180deg, rgba(115, 127, 248, 0.18) 0%, #737ff8 85%);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ofl-xray-handle {
+    position: absolute;
+    top: auto;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #626ef0;
+    color: #ffffff !important;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+
+.ofl-xray-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+}
+
+/* 2-Click Custom Scope Configurator & Risk Reversal (#contact) */
+.ofl-scope-builder {
+    margin-bottom: 22px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.ofl-scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.ofl-scope-label,
+html body.light-mode #contact .audit-card .ofl-scope-label {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #9ea6ff !important;
+    margin-bottom: 8px;
+}
+
+.ofl-scope-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+html body #contact .audit-card button.ofl-scope-pill,
+html body.light-mode #contact .audit-card button.ofl-scope-pill {
+    border: none !important;
+    outline: none !important;
+    border-radius: 9px !important;
+    padding: 7px 11px !important;
+    margin: 0 !important;
+    width: auto !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.71rem !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    color: rgba(248, 248, 245, 0.86) !important;
+    box-shadow: none !important;
+    transition: background 0.18s ease, color 0.18s ease !important;
+}
+
+html body #contact .audit-card button.ofl-scope-pill:hover,
+html body.light-mode #contact .audit-card button.ofl-scope-pill:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+}
+
+html body #contact .audit-card button.ofl-scope-pill.is-active,
+html body.light-mode #contact .audit-card button.ofl-scope-pill.is-active {
+    background: linear-gradient(145deg, #626ef0 0%, #4853cc 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(85, 97, 219, 0.4) !important;
+}
+
+.ofl-scope-preview {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(14, 14, 12, 0.68);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.ofl-scope-preview-tag,
+html body.light-mode #contact .audit-card .ofl-scope-preview-tag {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #29d17d !important;
+    margin-bottom: 4px;
+}
+
+.ofl-scope-preview-text,
+html body.light-mode #contact .audit-card .ofl-scope-preview-text {
+    margin: 0 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.5 !important;
+    color: rgba(248, 248, 245, 0.9) !important;
+}
+
+.ofl-scope-preview-text strong,
+.ofl-scope-preview-text em {
+    color: #ffffff !important;
+    font-style: normal;
+}
+
+.ofl-risk-guarantee,
+html body.light-mode #contact .audit-card .ofl-risk-guarantee {
+    margin: 14px 0 0 0 !important;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem !important;
+    line-height: 1.5;
+    color: rgba(248, 248, 245, 0.72) !important;
+}
+
+.ofl-risk-guarantee span,
+html body.light-mode #contact .audit-card .ofl-risk-guarantee span {
+    color: #29d17d !important;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .ofl-xray-card {
+        padding: 22px 18px !important;
+    }
+    .ofl-xray-curtain {
+        display: none;
+    }
+    .ofl-xray-divider {
+        background: none;
+    }
+    .ofl-xray-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 16px 16px 12px;
+    }
+    .ofl-xray-layer--before,
+    .ofl-xray-layer--after {
+        padding: 16px;
+        border-radius: 14px;
+    }
+    .ofl-xray-layer--before {
+        background: rgba(235, 103, 82, 0.08);
+    }
+    body.light-mode .ofl-xray-layer--before {
+        background: rgba(220, 38, 38, 0.06);
+    }
+    .ofl-xray-layer--after {
+        background: linear-gradient(155deg, rgba(44, 52, 92, 0.65) 0%, rgba(22, 24, 34, 0.92) 100%);
+    }
+    body.light-mode .ofl-xray-layer--after {
+        background: linear-gradient(155deg, #f3f5ff 0%, #e4e8fb 100%);
+    }
+    .ofl-xray-track {
+        left: 16px;
+        right: 16px;
+    }
+    .ofl-scope-grid {
+        grid-template-columns: 1fr;
+    }
 }
