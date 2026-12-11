@@ -457,34 +457,16 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // 9. Upgrade <footer> with Live Semi-Globe Horizon UI + Wispr Ticker + Legal Colophon
+    // 9. Upgrade <footer> with Slim Availability Ticker + 4-Column Legal Colophon
     const anchorPrefix = document.getElementById('principles') ? '' : 'index.html';
     const footerEl = document.querySelector('footer');
     if (footerEl) {
         footerEl.classList.add('ofl-editorial-footer');
         footerEl.innerHTML = `
-            <section class="ofl-footer-globe-band" aria-label="Live global delivery coverage">
-                <div class="ofl-globe-band-inner container">
-                    <div class="ofl-globe-copy">
-                        <span class="ofl-globe-eyebrow"><span class="ofl-ticker-dot" aria-hidden="true"></span> LIVE GLOBAL DELIVERY WINDOW · ONLINE</span>
-                        <h3 class="ofl-globe-title">Built in India.<br>Overlapping live with US, UK &amp; EU teams.</h3>
-                        <p class="ofl-globe-sub">
-                            Async GitHub/Linear commits backed by 4+ daily live overlap hours across San Francisco/New York, London, and Berlin windows.
-                        </p>
-                        <div class="ofl-globe-clocks" id="ofl-live-clocks" aria-label="Live studio timezones"></div>
-                        <div class="ofl-globe-hub-pills" role="group" aria-label="Focus globe hub">
-                            <button type="button" class="ofl-globe-hub-pill is-active" data-hub-lon="75.8">IN · HQ</button>
-                            <button type="button" class="ofl-globe-hub-pill" data-hub-lon="-74.0">US · EST</button>
-                            <button type="button" class="ofl-globe-hub-pill" data-hub-lon="-0.1">UK · GMT</button>
-                            <button type="button" class="ofl-globe-hub-pill" data-hub-lon="13.4">EU · CET</button>
-                        </div>
-                        <span class="ofl-globe-caption">DRAG OR HOVER HEMISPHERE TO INSPECT LIVE HUBS</span>
-                    </div>
-                    <div class="ofl-globe-stage">
-                        <canvas id="ofl-live-globe" width="560" height="240" aria-label="Interactive live 3D delivery hemisphere"></canvas>
-                    </div>
-                </div>
-            </section>
+            <div class="ofl-footer-ticker">
+                <span class="ofl-ticker-dot" aria-hidden="true"></span>
+                <span>OPEN FOR 48-HR SYSTEM AUDITS &amp; MVP SPRINTS · 4+ HRS DAILY US EST / UK / EU OVERLAP</span>
+            </div>
             <div class="ofl-footer-grid ofl-footer-grid--legal container">
                 <div class="ofl-footer-brand">
                     <div class="ofl-footer-mark-row">
@@ -536,12 +518,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </span>
             </div>
         `;
-        if (window.OFLMountFooterGlobe) {
-            window.OFLMountFooterGlobe(
-                footerEl.querySelector('#ofl-live-globe'),
-                footerEl.querySelector('#ofl-live-clocks')
-            );
-        }
     }
 
     // 9b. Tactile Masking Tape & Wire Paperclip Fasteners on Editorial Cards & Artwork Plates
