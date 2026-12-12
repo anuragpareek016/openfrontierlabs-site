@@ -194,10 +194,10 @@ body.light-mode #hero-profile-container.is-pivot-charging .ofl-pivot-core {
     gap: 18px !important;
 }
 
-#benchmarks .about-card:hover svg.ofl-duotone-badge,
-#engagements .about-card:hover svg.ofl-duotone-badge,
-#pillars .exec-card:hover .exec-icon svg.ofl-duotone-badge,
-.ofl-service-card:hover svg.ofl-duotone-badge {
+#benchmarks .about-card.ofl-card-float svg.ofl-duotone-badge,
+#engagements .about-card.ofl-card-float svg.ofl-duotone-badge,
+#pillars .exec-card.ofl-card-float .exec-icon svg.ofl-duotone-badge,
+.ofl-service-card.ofl-card-float svg.ofl-duotone-badge {
     transform: scale(1.07) translateY(-1px) !important;
     filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28)) !important;
     fill: none !important;
@@ -205,11 +205,17 @@ body.light-mode #hero-profile-container.is-pivot-charging .ofl-pivot-core {
 
 /* Neutralize cyber_theme's global .about-card:hover svg path { transform: scale(1.08) } so individual paths stay locked in vector alignment */
 html body .about-card:hover svg.ofl-duotone-badge path,
+html body .about-card.ofl-card-float svg.ofl-duotone-badge path,
 html body .exec-card:hover .exec-icon svg.ofl-duotone-badge path,
+html body .exec-card.ofl-card-float .exec-icon svg.ofl-duotone-badge path,
 html body .ofl-service-card:hover svg.ofl-duotone-badge path,
+html body .ofl-service-card.ofl-card-float svg.ofl-duotone-badge path,
 html body .about-card:hover svg.ofl-duotone-badge polyline,
+html body .about-card.ofl-card-float svg.ofl-duotone-badge polyline,
 html body .exec-card:hover .exec-icon svg.ofl-duotone-badge polyline,
-html body .ofl-service-card:hover svg.ofl-duotone-badge polyline {
+html body .exec-card.ofl-card-float .exec-icon svg.ofl-duotone-badge polyline,
+html body .ofl-service-card:hover svg.ofl-duotone-badge polyline,
+html body .ofl-service-card.ofl-card-float svg.ofl-duotone-badge polyline {
     transform: none !important;
 }
 
@@ -339,9 +345,9 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
     transform-origin: 42px 28px;
 }
 
-.exec-card:hover .ofl-d-orbit,
-.about-card:hover .ofl-d-orbit,
-.ofl-service-card:hover .ofl-d-orbit {
+.exec-card.ofl-card-float .ofl-d-orbit,
+.about-card.ofl-card-float .ofl-d-orbit,
+.ofl-service-card.ofl-card-float .ofl-d-orbit {
     animation: ofl-badge-orbit 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -350,27 +356,27 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
     transform-origin: center;
 }
 
-.about-card:hover .ofl-bar-1,
-.exec-card:hover .ofl-bar-1,
-.ofl-service-card:hover .ofl-bar-1 {
+.about-card.ofl-card-float .ofl-bar-1,
+.exec-card.ofl-card-float .ofl-bar-1,
+.ofl-service-card.ofl-card-float .ofl-bar-1 {
     animation: ofl-bar-pulse 0.75s ease-in-out infinite alternate;
 }
 
-.about-card:hover .ofl-bar-2,
-.exec-card:hover .ofl-bar-2,
-.ofl-service-card:hover .ofl-bar-2 {
+.about-card.ofl-card-float .ofl-bar-2,
+.exec-card.ofl-card-float .ofl-bar-2,
+.ofl-service-card.ofl-card-float .ofl-bar-2 {
     animation: ofl-bar-pulse 0.75s ease-in-out 0.14s infinite alternate;
 }
 
-.about-card:hover .ofl-bar-3,
-.exec-card:hover .ofl-bar-3,
-.ofl-service-card:hover .ofl-bar-3 {
+.about-card.ofl-card-float .ofl-bar-3,
+.exec-card.ofl-card-float .ofl-bar-3,
+.ofl-service-card.ofl-card-float .ofl-bar-3 {
     animation: ofl-bar-pulse 0.75s ease-in-out 0.28s infinite alternate;
 }
 
-.about-card:hover .ofl-bar-4,
-.exec-card:hover .ofl-bar-4,
-.ofl-service-card:hover .ofl-bar-4 {
+.about-card.ofl-card-float .ofl-bar-4,
+.exec-card.ofl-card-float .ofl-bar-4,
+.ofl-service-card.ofl-card-float .ofl-bar-4 {
     animation: ofl-bar-pulse 0.75s ease-in-out 0.42s infinite alternate;
 }
 
@@ -390,78 +396,78 @@ html body.light-mode .exec-card:hover svg.ofl-duotone-badge .ofl-d-ink-stroke {
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-card:hover .ofl-hop-1,
-.exec-card:hover .ofl-hop-1,
-.ofl-service-card:hover .ofl-hop-1 {
+.about-card.ofl-card-float .ofl-hop-1,
+.exec-card.ofl-card-float .ofl-hop-1,
+.ofl-service-card.ofl-card-float .ofl-hop-1 {
     animation: ofl-tile-hop 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-card:hover .ofl-hop-2,
-.exec-card:hover .ofl-hop-2,
-.ofl-service-card:hover .ofl-hop-2 {
+.about-card.ofl-card-float .ofl-hop-2,
+.exec-card.ofl-card-float .ofl-hop-2,
+.ofl-service-card.ofl-card-float .ofl-hop-2 {
     animation: ofl-tile-hop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.09s;
 }
 
-.about-card:hover .ofl-hop-3,
-.exec-card:hover .ofl-hop-3,
-.ofl-service-card:hover .ofl-hop-3 {
+.about-card.ofl-card-float .ofl-hop-3,
+.exec-card.ofl-card-float .ofl-hop-3,
+.ofl-service-card.ofl-card-float .ofl-hop-3 {
     animation: ofl-tile-hop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
 }
 
-.about-card:hover .ofl-d-arc-lift,
-.exec-card:hover .ofl-d-arc-lift,
-.ofl-service-card:hover .ofl-d-arc-lift {
+.about-card.ofl-card-float .ofl-d-arc-lift,
+.exec-card.ofl-card-float .ofl-d-arc-lift,
+.ofl-service-card.ofl-card-float .ofl-d-arc-lift {
     transform: translateY(-1.5px);
 }
 
-.about-card:hover .ofl-d-float,
-.exec-card:hover .ofl-d-float,
-.ofl-service-card:hover .ofl-d-float {
+.about-card.ofl-card-float .ofl-d-float,
+.exec-card.ofl-card-float .ofl-d-float,
+.ofl-service-card.ofl-card-float .ofl-d-float {
     transform: translateY(-2px);
 }
 
-.about-card:hover .ofl-d-glide,
-.exec-card:hover .ofl-d-glide,
-.ofl-service-card:hover .ofl-d-glide {
+.about-card.ofl-card-float .ofl-d-glide,
+.exec-card.ofl-card-float .ofl-d-glide,
+.ofl-service-card.ofl-card-float .ofl-d-glide {
     transform: translateX(2.5px);
 }
 
-.about-card:hover .ofl-d-tick,
-.exec-card:hover .ofl-d-tick,
-.ofl-service-card:hover .ofl-d-tick {
+.about-card.ofl-card-float .ofl-d-tick,
+.exec-card.ofl-card-float .ofl-d-tick,
+.ofl-service-card.ofl-card-float .ofl-d-tick {
     animation: ofl-badge-tick 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-card:hover .ofl-d-lens,
-.exec-card:hover .ofl-d-lens,
-.ofl-service-card:hover .ofl-d-lens {
+.about-card.ofl-card-float .ofl-d-lens,
+.exec-card.ofl-card-float .ofl-d-lens,
+.ofl-service-card.ofl-card-float .ofl-d-lens {
     transform: scale(1.06) rotate(-5deg);
 }
 
-.about-card:hover .ofl-d-focus,
-.exec-card:hover .ofl-d-focus,
-.ofl-service-card:hover .ofl-d-focus {
+.about-card.ofl-card-float .ofl-d-focus,
+.exec-card.ofl-card-float .ofl-d-focus,
+.ofl-service-card.ofl-card-float .ofl-d-focus {
     transform: scale(1.04);
 }
 
-.about-card:hover .ofl-d-pupil,
-.exec-card:hover .ofl-d-pupil,
-.ofl-service-card:hover .ofl-d-pupil {
+.about-card.ofl-card-float .ofl-d-pupil,
+.exec-card.ofl-card-float .ofl-d-pupil,
+.ofl-service-card.ofl-card-float .ofl-d-pupil {
     transform: scale(1.18);
 }
 
-.about-card:hover .ofl-d-bolt,
-.exec-card:hover .ofl-d-bolt,
-.ofl-service-card:hover .ofl-d-bolt,
-.about-card:hover .ofl-d-check,
-.exec-card:hover .ofl-d-check,
-.ofl-service-card:hover .ofl-d-check {
+.about-card.ofl-card-float .ofl-d-bolt,
+.exec-card.ofl-card-float .ofl-d-bolt,
+.ofl-service-card.ofl-card-float .ofl-d-bolt,
+.about-card.ofl-card-float .ofl-d-check,
+.exec-card.ofl-card-float .ofl-d-check,
+.ofl-service-card.ofl-card-float .ofl-d-check {
     animation: ofl-check-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-card:hover .ofl-d-spark,
-.exec-card:hover .ofl-d-spark,
-.ofl-service-card:hover .ofl-d-spark {
+.about-card.ofl-card-float .ofl-d-spark,
+.exec-card.ofl-card-float .ofl-d-spark,
+.ofl-service-card.ofl-card-float .ofl-d-spark {
     animation: ofl-spark-pulse 0.8s ease-in-out infinite alternate !important;
 }
 

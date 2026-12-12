@@ -462,9 +462,9 @@ html body.light-mode .ofl-practice-band:not(.ofl-practice-band--ink) .ofl-practi
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
-.ofl-service-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+.ofl-service-card.ofl-card-float {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 body.light-mode .ofl-service-card {
@@ -696,7 +696,6 @@ html body.light-mode a.ofl-svc-btn--primary {
 }
 
 html body .ofl-svc-btn:hover {
-    transform: translateY(-1px);
     opacity: 0.92;
 }
 
@@ -1222,15 +1221,15 @@ body.light-mode .ofl-founder-profile-banner {
         height: 120px;
     }
     html body button#hud-audio-toggle.hud-audio-pill {
-        right: 86px !important;
-        bottom: 22px !important;
+        right: 20px !important;
+        bottom: 20px !important;
     }
 }
 
-/* Prevent HUD Audio toggle from overlapping AI Twin concierge button */
+/* Position HUD Audio toggle cleanly at bottom-right corner */
 html body button#hud-audio-toggle.hud-audio-pill {
-    right: 96px !important;
-    bottom: 30px !important;
+    right: 28px !important;
+    bottom: 28px !important;
 }
 
 /* Subhero Floating Editorial Artwork & Legal Document Sheets */

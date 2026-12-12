@@ -368,33 +368,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    const projectGrid = document.getElementById('projects-container');
-    const projectsBand = document.getElementById('projects');
-    const reducedMotion = window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (projectGrid && projectsBand && !reducedMotion) {
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-            if (ticking || window.innerWidth < 900) return;
-            ticking = true;
-            requestAnimationFrame(() => {
-                const rect = projectsBand.getBoundingClientRect();
-                const vh = window.innerHeight || 900;
-                if (rect.bottom > 0 && rect.top < vh) {
-                    const progress = ((vh - rect.top) / (vh + rect.height)) - 0.5;
-                    cards.forEach((card, idx) => {
-                        const row = Math.floor(idx / 2);
-                        const dir = row % 2 === 0 ? -1 : 1;
-                        const shiftX = (progress * 12 * dir).toFixed(1);
-                        card.style.setProperty('--ed-glide', `${shiftX}px`);
-                        if (!card.matches(':hover')) {
-                            card.style.transform = `translateX(${shiftX}px)`;
-                        }
-                    });
-                }
-                ticking = false;
-            });
-        }, { passive: true });
+    // Cards stay centered without competing horizontal scroll transforms against hover float
+    if (cards.length) {
+        cards.forEach((card) => {
+            card.style.removeProperty('--ed-glide');
+            card.style.removeProperty('transform');
+        });
     }
 
     // 8. Upgrade #skills-container into Anthropic Editorial Specification Matrix
@@ -998,4 +977,78 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 80);
         }
     }
+
+    // 11. Spatial Hysteresis Card Float Controller (prevents boundary vibration on fixed cursor)
+    function mountCardFloatHysteresis() {
+        const isCoarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        if (isCoarse) return;
+
+        const FLOAT_SELECTOR = [
+            '#benchmarks .about-card',
+            '#engagements .about-card',
+            '#projects-container > .ofl-system-card',
+            '#pillars .timeline-content',
+            '.ofl-service-card',
+            '.ofl-cadence-card',
+            '#founder .exec-card'
+        ].join(', ');
+
+        let activeCard = null;
+        let restRect = null;
+        let lastX = -9999;
+        let lastY = -9999;
+
+        function lockFloat(card) {
+            if (!card || card === activeCard) return;
+            if (activeCard) activeCard.classList.remove('ofl-card-float');
+            const raw = card.getBoundingClientRect();
+            restRect = { left: raw.left, top: raw.top, right: raw.right, bottom: raw.bottom };
+            activeCard = card;
+            activeCard.classList.add('ofl-card-float');
+        }
+
+        function releaseFloat() {
+            if (activeCard) activeCard.classList.remove('ofl-card-float');
+            activeCard = null;
+            restRect = null;
+        }
+
+        function withinHysteresis(card, x, y) {
+            const curr = card.getBoundingClientRect();
+            const l = Math.min(curr.left, restRect ? restRect.left : curr.left) - 6;
+            const r = Math.max(curr.right, restRect ? restRect.right : curr.right) + 6;
+            const t = Math.min(curr.top, restRect ? restRect.top : curr.top) - 6;
+            const b = Math.max(curr.bottom, restRect ? restRect.bottom : curr.bottom) + 12;
+            return x >= l && x <= r && y >= t && y <= b;
+        }
+
+        document.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            lastX = e.clientX;
+            lastY = e.clientY;
+
+            const hit = e.target && e.target.closest ? e.target.closest(FLOAT_SELECTOR) : null;
+            if (hit && hit !== activeCard) {
+                lockFloat(hit);
+                return;
+            }
+            if (activeCard && !withinHysteresis(activeCard, lastX, lastY)) {
+                releaseFloat();
+                if (hit) lockFloat(hit);
+            }
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+            if (!activeCard) return;
+            const curr = activeCard.getBoundingClientRect();
+            restRect = { left: curr.left, top: curr.top, right: curr.right, bottom: curr.bottom + 6 };
+            if (lastX < curr.left - 6 || lastX > curr.right + 6 || lastY < curr.top - 6 || lastY > curr.bottom + 12) {
+                releaseFloat();
+            }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', releaseFloat, { passive: true });
+        window.addEventListener('blur', releaseFloat, { passive: true });
+    }
+    mountCardFloatHysteresis();
 });

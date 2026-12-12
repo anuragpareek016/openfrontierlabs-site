@@ -1066,7 +1066,13 @@ html body:not(.light-mode) #projects .about-card::after {
 html body #projects .about-card:hover,
 html body.light-mode #projects .about-card:hover,
 html body:not(.light-mode) #projects .about-card:hover {
-    transform: translateY(-5px) rotate(-0.4deg) !important;
+    transform: none !important;
+}
+
+html body #projects .about-card.ofl-card-float,
+html body.light-mode #projects .about-card.ofl-card-float,
+html body:not(.light-mode) #projects .about-card.ofl-card-float {
+    transform: translateY(-5px) rotate(-0.35deg) !important;
     box-shadow: 0 28px 54px rgba(0, 0, 0, 0.45) !important;
 }
 
@@ -3028,7 +3034,7 @@ body.light-mode .ofl-wm-ch {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-right: 165px;
+    padding-right: 84px;
 }
 
 .ofl-footer-legal-links {
@@ -3129,3 +3135,154 @@ html body.light-mode .ofl-footer-legal-links a {
 body.light-mode .ofl-arc-ch {
     fill: rgba(20, 20, 19, 0.88);
 }
+
+/* ==========================================================================
+   ZERO-JITTER HOVER SYSTEM: STATIONARY TAGS + HYSTERESIS FLOATING CARDS
+   Eliminates boundary oscillation when cursor is stationary near card/tag edges.
+   ========================================================================== */
+
+/* 1. Keep ALL Tags, Chips, Pills & Buttons physically anchored (never shrink/shift hit-box on hover) */
+html body .skill-tag,
+html body .tag,
+html body .exec-tag,
+html body .ofl-stack-chip,
+html body .ofl-case-metric,
+html body .ofl-ed-metric-pill,
+html body .btn,
+html body .ofl-svc-btn,
+html body .ofl-filter-pill,
+html body .ofl-scenario-pill,
+html body .ofl-bento-tab {
+    transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease !important;
+}
+
+html body .skill-tag:hover,
+html body .tag:hover,
+html body .exec-tag:hover,
+html body .ofl-stack-chip:hover,
+html body .ofl-case-metric:hover,
+html body .ofl-ed-metric-pill:hover,
+html body .btn:hover,
+html body .btn.primary:hover,
+html body .btn.secondary:hover,
+html body .ofl-svc-btn:hover,
+html body .ofl-filter-pill:hover,
+html body .ofl-scenario-pill:hover,
+html body .ofl-bento-tab:hover,
+html body .contact-btn:hover,
+html body .audit-copy-btn:hover,
+html body .ofl-ed-btn:hover,
+html body button#hud-audio-toggle.hud-audio-pill:hover,
+html body #projects-container .about-card .project-corner-repo:hover,
+html body footer a:hover {
+    transform: none !important;
+}
+
+.skill-tag::before,
+.skill-tag::after {
+    pointer-events: none !important;
+}
+
+/* 2. Disable raw CSS :hover displacement & edge-flickering trace on hysteresis-managed cards */
+html body .about-card:not(.ofl-card-float):hover,
+html body.light-mode .about-card:not(.ofl-card-float):hover,
+html body:not(.light-mode) .about-card:not(.ofl-card-float):hover,
+html body .timeline-content:not(.ofl-card-float):hover,
+html body.light-mode .timeline-content:not(.ofl-card-float):hover,
+html body:not(.light-mode) .timeline-content:not(.ofl-card-float):hover,
+html body .exec-card:not(.ofl-card-float):hover,
+html body.light-mode .exec-card:not(.ofl-card-float):hover,
+html body:not(.light-mode) .exec-card:not(.ofl-card-float):hover,
+html body .ofl-service-card:not(.ofl-card-float):hover,
+html body .ofl-cadence-card:not(.ofl-card-float):hover {
+    transform: none !important;
+}
+
+html body .about-card:not(.ofl-card-float):hover::after,
+html body.light-mode .about-card:not(.ofl-card-float):hover::after,
+html body .exec-card:not(.ofl-card-float):hover::after,
+html body.light-mode .exec-card:not(.ofl-card-float):hover::after,
+html body .timeline-content:not(.ofl-card-float):hover .neon-trace,
+html body.light-mode .timeline-content:not(.ofl-card-float):hover .neon-trace {
+    --trace-angle: 0deg !important;
+    opacity: 0 !important;
+}
+
+/* 3. Smooth Hysteresis-Locked Card Float (.ofl-card-float) */
+html body .about-card,
+html body .timeline-content,
+html body .exec-card,
+html body .ofl-service-card,
+html body .ofl-cadence-card {
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, background-color 0.25s ease !important;
+    will-change: transform;
+}
+
+html body .about-card.ofl-card-float,
+html body.light-mode .about-card.ofl-card-float,
+html body:not(.light-mode) .about-card.ofl-card-float,
+html body .exec-card.ofl-card-float,
+html body.light-mode .exec-card.ofl-card-float,
+html body:not(.light-mode) .exec-card.ofl-card-float,
+html body .ofl-service-card.ofl-card-float,
+html body.light-mode .ofl-service-card.ofl-card-float,
+html body:not(.light-mode) .ofl-service-card.ofl-card-float,
+html body .ofl-cadence-card.ofl-card-float {
+    transform: translateY(-5px) !important;
+}
+
+html body .timeline-content.ofl-card-float,
+html body.light-mode .timeline-content.ofl-card-float,
+html body:not(.light-mode) .timeline-content.ofl-card-float {
+    transform: translateY(-4px) scale(1.012) !important;
+    z-index: 10;
+}
+
+html body:not(.light-mode) .about-card.ofl-card-float,
+html body:not(.light-mode) .exec-card.ofl-card-float,
+html body:not(.light-mode) .ofl-service-card.ofl-card-float,
+html body:not(.light-mode) .ofl-cadence-card.ofl-card-float {
+    background: rgba(39, 37, 34, 0.94) !important;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html body.light-mode .about-card.ofl-card-float,
+html body.light-mode .exec-card.ofl-card-float,
+html body.light-mode .ofl-service-card.ofl-card-float,
+html body.light-mode .ofl-cadence-card.ofl-card-float {
+    background: rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 20px 42px rgba(20, 20, 19, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+html body.light-mode .ofl-practice-band--ink .ofl-service-card.ofl-card-float {
+    background: #ffffff !important;
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.36) !important;
+}
+
+html body .about-card.ofl-card-float::after,
+html body .exec-card.ofl-card-float::after,
+html body .timeline-content.ofl-card-float .neon-trace {
+    --trace-angle: 360deg !important;
+    opacity: 1 !important;
+}
+
+html body.light-mode .about-card.ofl-card-float::after,
+html body.light-mode .exec-card.ofl-card-float::after,
+html body.light-mode .timeline-content.ofl-card-float .neon-trace {
+    border-color: #000000 !important;
+    border-style: dashed !important;
+    --trace-angle: 360deg !important;
+    opacity: 1 !important;
+}
+
+/* Fastener subtle response synced strictly with stable .ofl-card-float */
+.ofl-card-float.ofl-taped .ofl-tape-strip--left { transform: rotate(-6deg) translateY(-1px); }
+.ofl-card-float.ofl-taped .ofl-tape-strip--right { transform: rotate(6.5deg) translateY(-1px); }
+.ofl-card-float.ofl-clipped .ofl-clip-pin { transform: rotate(-3deg) translateY(-2px); }
+.ofl-card-float.ofl-binder-clipped .ofl-binder-pin { transform: rotate(2deg) translateY(-2px); }
+.ofl-card-float.ofl-stapled .ofl-staple-pin { transform: rotate(-28deg) scale(1.06); }
+.ofl-card-float.ofl-sealed .ofl-seal-pin { transform: rotate(6deg) scale(1.08); }
+.ofl-card-float.ofl-nailed .ofl-nail-pin--left { transform: rotate(-6deg) translateY(-1px); }
+.ofl-card-float.ofl-nailed .ofl-nail-pin--right { transform: rotate(6deg) translateY(-1px); }
+.ofl-card-float.ofl-nailed .ofl-nail-pin--center { transform: translateX(-50%) scale(1.06) translateY(-1px); }
+.ofl-card-float.ofl-tack-pinned .ofl-tack-pin { transform: translateX(-50%) scale(1.1) translateY(-1px); }

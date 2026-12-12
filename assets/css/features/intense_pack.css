@@ -240,32 +240,12 @@
     100% { transform: translateX(-100%); }
 }
 
-/* --- 4. Grill My AI Twin Recruiter Bot --- */
-.ai-twin-sidecar {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    z-index: 99999;
-}
-
-.ai-twin-fab {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #6c5ce7, #ff007a);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    color: #fff;
-    font-size: clamp(1.3rem, 3.5vw, 1.6rem);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 10px 30px rgba(255, 0, 122, 0.5);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.ai-twin-fab:hover {
-    transform: scale(1.15) rotate(5deg);
+/* AI Twin sidecar disabled cleanly */
+.ai-twin-sidecar,
+#ai-twin-sidecar,
+#ai-twin-fab {
+    display: none !important;
+    pointer-events: none !important;
 }
 
 .ai-twin-window {
