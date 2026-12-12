@@ -1061,6 +1061,7 @@ body.light-mode .ofl-practice-band--ink .pinned-heading .section-title::after {
 html body #projects .about-card,
 html body.light-mode #projects .about-card,
 html body:not(.light-mode) #projects .about-card {
+    --ofl-inner-radius: 15px 4px 15px 7px;
     border-radius: 24px 10px 24px 14px !important;
     padding: 26px 28px !important;
     color: #141413 !important;
@@ -1072,7 +1073,27 @@ html body:not(.light-mode) #projects .about-card {
 html body #projects .about-card::after,
 html body.light-mode #projects .about-card::after,
 html body:not(.light-mode) #projects .about-card::after {
-    display: none !important;
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 9px !important;
+    top: 9px !important;
+    right: 9px !important;
+    bottom: 9px !important;
+    left: 9px !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 15px 4px 15px 7px !important;
+    border: 1px solid rgba(20, 20, 19, 0.24) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+    opacity: 0 !important;
+    transform: scale(0.992) !important;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 html body #projects .about-card:hover,
@@ -1086,6 +1107,17 @@ html body.light-mode #projects .about-card.ofl-card-float,
 html body:not(.light-mode) #projects .about-card.ofl-card-float {
     transform: translateY(-5px) rotate(-0.35deg) !important;
     box-shadow: 0 28px 54px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body #projects .about-card.ofl-card-float::after,
+html body #projects .about-card.ofl-card-float:hover::after,
+html body.light-mode #projects .about-card.ofl-card-float::after,
+html body.light-mode #projects .about-card.ofl-card-float:hover::after,
+html body:not(.light-mode) #projects .about-card.ofl-card-float::after,
+html body:not(.light-mode) #projects .about-card.ofl-card-float:hover::after {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    border-color: rgba(20, 20, 19, 0.24) !important;
 }
 
 html body #projects .about-card.wispr-apricot,
@@ -1289,6 +1321,34 @@ html body.light-mode #contact .ofl-track-trigger:focus,
 html body.light-mode #contact .audit-select-wrap.is-open .ofl-track-trigger {
     background: rgba(255, 255, 255, 0.115) !important;
     box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html body #contact .audit-card:hover i,
+html body #contact .audit-card:hover svg,
+html body.light-mode #contact .audit-card:hover i,
+html body.light-mode #contact .audit-card:hover svg {
+    filter: none !important;
+    transform: none !important;
+}
+
+html body #contact .audit-card:hover .audit-email-pill i,
+html body.light-mode #contact .audit-card:hover .audit-email-pill i {
+    color: #e6956c !important;
+}
+
+html body #contact .audit-card:hover .btn.secondary i,
+html body.light-mode #contact .audit-card:hover .btn.secondary i {
+    color: #4ade80 !important;
+}
+
+html body #contact .audit-card:hover .audit-direct-links .contact-btn i,
+html body.light-mode #contact .audit-card:hover .audit-direct-links .contact-btn i {
+    color: rgba(247, 244, 236, 0.88) !important;
+}
+
+html body #contact .audit-card:hover .audit-direct-links .contact-btn:hover i,
+html body.light-mode #contact .audit-card:hover .audit-direct-links .contact-btn:hover i {
+    color: #ffb26e !important;
 }
 
 html body #contact .btn.primary,
@@ -2703,7 +2763,7 @@ body.light-mode .ofl-art-img--dark {
     width: 58px;
     height: 19px;
     pointer-events: none;
-    z-index: 6;
+    z-index: 12;
     background: linear-gradient(
         135deg,
         rgba(236, 224, 198, 0.72) 0%,
@@ -2777,7 +2837,7 @@ body.light-mode .ofl-tape-strip {
     width: 18px;
     height: 22px;
     pointer-events: none;
-    z-index: 8;
+    z-index: 14;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2904,11 +2964,11 @@ body.light-mode .ofl-nail-pin::after {
     width: 24px;
     height: 48px;
     pointer-events: none;
-    z-index: 7;
+    z-index: 14;
     color: #e6a87c;
     filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.34));
     transform: rotate(-8deg);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
 body.light-mode .ofl-clip-pin {
@@ -2928,19 +2988,28 @@ body.light-mode .ofl-clip-pin {
 
 html body .ofl-clip-pin svg,
 html body .ofl-clipped:hover .ofl-clip-pin svg,
+html body .ofl-card-float.ofl-clipped .ofl-clip-pin svg,
 html body .exec-card:hover .ofl-clip-pin svg,
 html body .about-card:hover .ofl-clip-pin svg,
+html body .ofl-service-card:hover .ofl-clip-pin svg,
+html body .ofl-cadence-card:hover .ofl-clip-pin svg,
+html body .ofl-fit-card:hover .ofl-clip-pin svg,
 html body:not(.light-mode) .about-card:hover .ofl-clip-pin svg,
 html body:not(.light-mode) .exec-card:hover .ofl-clip-pin svg,
 html body .ofl-clip-pin svg path,
 html body .ofl-clipped:hover .ofl-clip-pin svg path,
+html body .ofl-card-float.ofl-clipped .ofl-clip-pin svg path,
 html body .about-card:hover .ofl-clip-pin svg path,
 html body .exec-card:hover .ofl-clip-pin svg path,
+html body .ofl-service-card:hover .ofl-clip-pin svg path,
+html body .ofl-cadence-card:hover .ofl-clip-pin svg path,
+html body .ofl-fit-card:hover .ofl-clip-pin svg path,
 html body #projects .ofl-clip-pin svg path,
 html body #projects .about-card:hover .ofl-clip-pin svg path {
     width: 100% !important;
     height: 100% !important;
     transform: none !important;
+    filter: none !important;
     fill: none !important;
     stroke: currentColor !important;
     stroke-width: 2.3 !important;
@@ -2967,11 +3036,11 @@ html body #projects .about-card:hover .ofl-clip-pin svg path {
     width: 28px;
     height: 30px;
     pointer-events: none;
-    z-index: 8;
+    z-index: 14;
     color: #d4895c;
     filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.42));
     transform: rotate(-3deg);
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
 body.light-mode .ofl-binder-pin {
@@ -2990,12 +3059,22 @@ body.light-mode .ofl-binder-pin {
 
 html body .ofl-binder-pin svg,
 html body .ofl-binder-clipped:hover .ofl-binder-pin svg,
+html body .ofl-card-float.ofl-binder-clipped .ofl-binder-pin svg,
 html body .about-card:hover .ofl-binder-pin svg,
+html body .exec-card:hover .ofl-binder-pin svg,
+html body .ofl-service-card:hover .ofl-binder-pin svg,
+html body .ofl-fit-card:hover .ofl-binder-pin svg,
+html body .ofl-founder-profile-banner:hover .ofl-binder-pin svg,
+html body #contact .audit-card:hover .ofl-binder-pin svg,
 html body.light-mode .about-card .ofl-binder-pin svg,
-html body.light-mode .about-card:hover .ofl-binder-pin svg {
+html body.light-mode .about-card:hover .ofl-binder-pin svg,
+html body.light-mode .ofl-fit-card:hover .ofl-binder-pin svg,
+html body.light-mode .ofl-founder-profile-banner:hover .ofl-binder-pin svg,
+html body.light-mode #contact .audit-card:hover .ofl-binder-pin svg {
     width: 100% !important;
     height: 100% !important;
     transform: none !important;
+    filter: none !important;
     fill: none !important;
     color: inherit !important;
     opacity: 1 !important;
@@ -3003,8 +3082,14 @@ html body.light-mode .about-card:hover .ofl-binder-pin svg {
 
 html body .ofl-binder-pin svg path,
 html body .ofl-binder-clipped:hover .ofl-binder-pin svg path,
-html body .about-card:hover .ofl-binder-pin svg path {
+html body .ofl-card-float.ofl-binder-clipped .ofl-binder-pin svg path,
+html body .about-card:hover .ofl-binder-pin svg path,
+html body .ofl-service-card:hover .ofl-binder-pin svg path,
+html body .ofl-fit-card:hover .ofl-binder-pin svg path,
+html body .ofl-founder-profile-banner:hover .ofl-binder-pin svg path,
+html body #contact .audit-card:hover .ofl-binder-pin svg path {
     transform: none !important;
+    filter: none !important;
     fill: none !important;
     stroke: #e6a87c !important;
     stroke-width: 2.1 !important;
@@ -3012,38 +3097,59 @@ html body .about-card:hover .ofl-binder-pin svg path {
 
 html body.light-mode .ofl-binder-pin svg path,
 html body.light-mode .ofl-binder-clipped:hover .ofl-binder-pin svg path,
-html body.light-mode .about-card:hover .ofl-binder-pin svg path {
+html body.light-mode .ofl-card-float.ofl-binder-clipped .ofl-binder-pin svg path,
+html body.light-mode .about-card:hover .ofl-binder-pin svg path,
+html body.light-mode .ofl-service-card:hover .ofl-binder-pin svg path,
+html body.light-mode .ofl-fit-card:hover .ofl-binder-pin svg path,
+html body.light-mode .ofl-founder-profile-banner:hover .ofl-binder-pin svg path {
     stroke: #4a4741 !important;
 }
 
 html body .ofl-practice-band--ink .ofl-binder-pin svg path,
 html body #projects .ofl-binder-pin svg path,
-html body #contact .audit-card .ofl-binder-pin svg path {
+html body #contact .audit-card .ofl-binder-pin svg path,
+html body.light-mode #contact .audit-card:hover .ofl-binder-pin svg path {
     stroke: #df9b6c !important;
 }
 
 html body .ofl-binder-pin svg rect,
 html body .ofl-binder-clipped:hover .ofl-binder-pin svg rect,
-html body .about-card:hover .ofl-binder-pin svg rect {
+html body .ofl-card-float.ofl-binder-clipped .ofl-binder-pin svg rect,
+html body .about-card:hover .ofl-binder-pin svg rect,
+html body .ofl-service-card:hover .ofl-binder-pin svg rect,
+html body .ofl-fit-card:hover .ofl-binder-pin svg rect,
+html body .ofl-founder-profile-banner:hover .ofl-binder-pin svg rect,
+html body #contact .audit-card:hover .ofl-binder-pin svg rect {
     transform: none !important;
+    filter: none !important;
     fill: #d4895c !important;
     stroke: none !important;
 }
 
 html body.light-mode .ofl-binder-pin svg rect,
 html body.light-mode .ofl-binder-clipped:hover .ofl-binder-pin svg rect,
-html body.light-mode .about-card:hover .ofl-binder-pin svg rect {
+html body.light-mode .ofl-card-float.ofl-binder-clipped .ofl-binder-pin svg rect,
+html body.light-mode .about-card:hover .ofl-binder-pin svg rect,
+html body.light-mode .ofl-service-card:hover .ofl-binder-pin svg rect,
+html body.light-mode .ofl-fit-card:hover .ofl-binder-pin svg rect,
+html body.light-mode .ofl-founder-profile-banner:hover .ofl-binder-pin svg rect {
     fill: #2c2a27 !important;
 }
 
 html body .ofl-practice-band--ink .ofl-binder-pin svg rect,
 html body #projects .ofl-binder-pin svg rect,
-html body #contact .audit-card .ofl-binder-pin svg rect {
+html body #contact .audit-card .ofl-binder-pin svg rect,
+html body.light-mode #contact .audit-card:hover .ofl-binder-pin svg rect {
     fill: #d4895c !important;
 }
 
 html body .ofl-binder-pin svg line,
-html body .about-card:hover .ofl-binder-pin svg line {
+html body .ofl-binder-clipped:hover .ofl-binder-pin svg line,
+html body .ofl-card-float.ofl-binder-clipped .ofl-binder-pin svg line,
+html body .about-card:hover .ofl-binder-pin svg line,
+html body #contact .audit-card:hover .ofl-binder-pin svg line {
+    transform: none !important;
+    filter: none !important;
     fill: none !important;
     stroke: rgba(255, 248, 232, 0.55) !important;
 }
@@ -3056,7 +3162,7 @@ html body .about-card:hover .ofl-binder-pin svg line {
     width: 26px;
     height: 10px;
     pointer-events: none;
-    z-index: 8;
+    z-index: 14;
     transform: rotate(-34deg);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -3102,10 +3208,10 @@ body.light-mode .ofl-staple-pin::before {
     width: 28px;
     height: 28px;
     pointer-events: none;
-    z-index: 8;
+    z-index: 14;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.42));
     transform: rotate(-8deg);
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
 body.light-mode .ofl-seal-pin {
@@ -3118,32 +3224,52 @@ body.light-mode .ofl-seal-pin {
 
 html body .ofl-seal-pin svg,
 html body .ofl-sealed:hover .ofl-seal-pin svg,
+html body .ofl-card-float.ofl-sealed .ofl-seal-pin svg,
+html body .exec-card:hover .ofl-seal-pin svg,
 html body .about-card:hover .ofl-seal-pin svg,
-html body.light-mode .about-card:hover .ofl-seal-pin svg {
+html body .ofl-service-card:hover .ofl-seal-pin svg,
+html body .ofl-cadence-card:hover .ofl-seal-pin svg,
+html body.light-mode .about-card:hover .ofl-seal-pin svg,
+html body.light-mode .exec-card:hover .ofl-seal-pin svg {
     width: 100% !important;
     height: 100% !important;
     transform: none !important;
+    filter: none !important;
     fill: none !important;
     opacity: 1 !important;
 }
 
 html body .ofl-seal-pin svg path,
 html body .ofl-sealed:hover .ofl-seal-pin svg path,
+html body .ofl-card-float.ofl-sealed .ofl-seal-pin svg path,
+html body .exec-card:hover .ofl-seal-pin svg path,
 html body .about-card:hover .ofl-seal-pin svg path,
-html body.light-mode .about-card:hover .ofl-seal-pin svg path {
+html body .ofl-service-card:hover .ofl-seal-pin svg path,
+html body .ofl-cadence-card:hover .ofl-seal-pin svg path,
+html body.light-mode .about-card:hover .ofl-seal-pin svg path,
+html body.light-mode .exec-card:hover .ofl-seal-pin svg path {
     transform: none !important;
+    filter: none !important;
     fill: #c96544 !important;
     stroke: none !important;
 }
 
 html body .ofl-seal-pin svg circle:first-of-type,
+html body .ofl-card-float.ofl-sealed .ofl-seal-pin svg circle:first-of-type,
+html body .exec-card:hover .ofl-seal-pin svg circle:first-of-type,
 html body .about-card:hover .ofl-seal-pin svg circle:first-of-type {
+    transform: none !important;
+    filter: none !important;
     fill: none !important;
     stroke: rgba(255, 244, 228, 0.8) !important;
 }
 
 html body .ofl-seal-pin svg circle:last-of-type,
+html body .ofl-card-float.ofl-sealed .ofl-seal-pin svg circle:last-of-type,
+html body .exec-card:hover .ofl-seal-pin svg circle:last-of-type,
 html body .about-card:hover .ofl-seal-pin svg circle:last-of-type {
+    transform: none !important;
+    filter: none !important;
     fill: rgba(255, 244, 228, 0.88) !important;
     stroke: none !important;
 }
@@ -3157,7 +3283,7 @@ html body .about-card:hover .ofl-seal-pin svg circle:last-of-type {
     height: 18px;
     transform: translateX(-50%);
     pointer-events: none;
-    z-index: 8;
+    z-index: 14;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -3509,21 +3635,162 @@ html body.light-mode .about-card:not(.ofl-card-float):hover::after,
 html body .exec-card:not(.ofl-card-float):hover::after,
 html body.light-mode .exec-card:not(.ofl-card-float):hover::after,
 html body .timeline-content:not(.ofl-card-float):hover .neon-trace,
-html body.light-mode .timeline-content:not(.ofl-card-float):hover .neon-trace {
+html body.light-mode .timeline-content:not(.ofl-card-float):hover .neon-trace,
+html body #pillars .timeline-content:not(.ofl-card-float):hover::after,
+html body.light-mode #pillars .timeline-content:not(.ofl-card-float):hover::after {
     --trace-angle: 0deg !important;
     opacity: 0 !important;
 }
 
-/* 3. Smooth Hysteresis-Locked Card Float (.ofl-card-float) */
+/* Neutralize leftover cyber outer dashed traces on non-editorial panels & modals */
+html body .modal-content::after,
+html body.light-mode .modal-content::after,
+html body #ide-hero-sandbox.ide-hero-card::after,
+html body.light-mode #ide-hero-sandbox.ide-hero-card::after,
+html body #quake-terminal.quake-terminal-hud::after,
+html body.light-mode #quake-terminal.quake-terminal-hud::after,
+html body #welcome-card::after,
+html body.light-mode #welcome-card::after,
+html body #skills .ofl-spec-matrix::after,
+html body.light-mode #skills .ofl-spec-matrix::after,
+html body .glass:not(.about-card):not(.exec-card):not(.timeline-content):not(.audit-card)::after,
+html body.light-mode .glass:not(.about-card):not(.exec-card):not(.timeline-content):not(.audit-card)::after,
+html body .card:not(.about-card):not(.exec-card)::after,
+html body.light-mode .card:not(.about-card):not(.exec-card)::after,
+html body .project-card::after,
+html body.light-mode .project-card::after,
+html body .certificate-card::after,
+html body.light-mode .certificate-card::after,
+html body .cert-card::after,
+html body.light-mode .cert-card::after,
+html body .game-card::after,
+html body.light-mode .game-card::after,
+html body .article-card::after,
+html body.light-mode .article-card::after,
+html body .resume-card::after,
+html body.light-mode .resume-card::after,
+html body .terminal-card::after,
+html body.light-mode .terminal-card::after,
+html body .dsa-container::after,
+html body.light-mode .dsa-container::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* 3. Option 1 + 2 Combo: Tactile Paper Lift + Shadow + Archival Inner Margin Hairline (Inset inside card; NEVER overlaps perimeter fasteners) */
 html body .about-card,
 html body .timeline-content,
 html body .exec-card,
 html body .ofl-service-card,
-html body .ofl-cadence-card {
+html body .ofl-cadence-card,
+html body .ofl-fit-card,
+html body .ofl-bento-card,
+html body .ofl-founder-profile-banner {
+    --ofl-inner-radius: 7px;
+    position: relative !important;
     transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, background-color 0.25s ease !important;
     will-change: transform;
 }
 
+html body #contact .audit-card,
+html body .ofl-bento-card {
+    --ofl-inner-radius: 19px;
+}
+
+html body .ofl-fit-card {
+    --ofl-inner-radius: 15px;
+}
+
+html body .ofl-service-card,
+html body .ofl-founder-profile-banner {
+    --ofl-inner-radius: 13px;
+}
+
+html body .ofl-cadence-card {
+    --ofl-inner-radius: 11px;
+}
+
+html body #pillars .timeline-content::before,
+html body.light-mode #pillars .timeline-content::before {
+    display: none !important;
+}
+
+/* Inner Margin Hairline Base (Replaces outer 2px dashed neon trace completely) */
+html body .about-card::after,
+html body.light-mode .about-card::after,
+html body .exec-card::after,
+html body.light-mode .exec-card::after,
+html body #pillars .timeline-content::after,
+html body.light-mode #pillars .timeline-content::after,
+html body .ofl-service-card::after,
+html body.light-mode .ofl-service-card::after,
+html body .ofl-cadence-card::after,
+html body.light-mode .ofl-cadence-card::after,
+html body .ofl-fit-card::after,
+html body.light-mode .ofl-fit-card::after,
+html body .ofl-bento-card::after,
+html body.light-mode .ofl-bento-card::after,
+html body .ofl-founder-profile-banner::after,
+html body.light-mode .ofl-founder-profile-banner::after,
+html body #contact .audit-card::after,
+html body.light-mode #contact .audit-card::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 9px !important;
+    top: 9px !important;
+    right: 9px !important;
+    bottom: 9px !important;
+    left: 9px !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: var(--ofl-inner-radius, 7px) !important;
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: rgba(245, 242, 235, 0.22) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+    --trace-angle: 360deg !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+    opacity: 0 !important;
+    transform: scale(0.992) !important;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease !important;
+}
+
+/* Light-mode specimen cards use crisp warm charcoal ink hairline inside light paper */
+html body.light-mode .about-card::after,
+html body.light-mode .about-card:hover::after,
+html body.light-mode .exec-card::after,
+html body.light-mode .exec-card:hover::after,
+html body.light-mode #pillars .timeline-content::after,
+html body.light-mode #pillars .timeline-content:hover::after,
+html body.light-mode .ofl-service-card::after,
+html body.light-mode .ofl-service-card:hover::after,
+html body.light-mode .ofl-cadence-card::after,
+html body.light-mode .ofl-cadence-card:hover::after,
+html body.light-mode .ofl-fit-card::after,
+html body.light-mode .ofl-fit-card:hover::after,
+html body.light-mode .ofl-bento-card::after,
+html body.light-mode .ofl-bento-card:hover::after,
+html body.light-mode .ofl-founder-profile-banner::after,
+html body.light-mode .ofl-founder-profile-banner:hover::after,
+html body.light-mode .ofl-practice-band--ink .ofl-service-card::after,
+html body.light-mode .ofl-practice-band--ink .ofl-service-card:hover::after {
+    border-color: rgba(20, 20, 19, 0.16) !important;
+}
+
+/* Dark Contact Audit Card always keeps warm cream inner hairline in both modes */
+html body #contact .audit-card::after,
+html body #contact .audit-card:hover::after,
+html body.light-mode #contact .audit-card::after,
+html body.light-mode #contact .audit-card:hover::after {
+    border-color: rgba(245, 242, 235, 0.20) !important;
+}
+
+/* Card Physical Float Lift (Hysteresis Locked) */
 html body .about-card.ofl-card-float,
 html body.light-mode .about-card.ofl-card-float,
 html body:not(.light-mode) .about-card.ofl-card-float,
@@ -3533,7 +3800,9 @@ html body:not(.light-mode) .exec-card.ofl-card-float,
 html body .ofl-service-card.ofl-card-float,
 html body.light-mode .ofl-service-card.ofl-card-float,
 html body:not(.light-mode) .ofl-service-card.ofl-card-float,
-html body .ofl-cadence-card.ofl-card-float {
+html body .ofl-cadence-card.ofl-card-float,
+html body.light-mode .ofl-cadence-card.ofl-card-float,
+html body:not(.light-mode) .ofl-cadence-card.ofl-card-float {
     transform: translateY(-5px) !important;
 }
 
@@ -3546,49 +3815,158 @@ html body:not(.light-mode) .timeline-content.ofl-card-float {
 
 html body:not(.light-mode) .about-card.ofl-card-float,
 html body:not(.light-mode) .exec-card.ofl-card-float,
+html body:not(.light-mode) .timeline-content.ofl-card-float,
 html body:not(.light-mode) .ofl-service-card.ofl-card-float,
 html body:not(.light-mode) .ofl-cadence-card.ofl-card-float {
     background: rgba(39, 37, 34, 0.94) !important;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.11) !important;
 }
 
 html body.light-mode .about-card.ofl-card-float,
 html body.light-mode .exec-card.ofl-card-float,
+html body.light-mode .timeline-content.ofl-card-float,
 html body.light-mode .ofl-service-card.ofl-card-float,
 html body.light-mode .ofl-cadence-card.ofl-card-float {
-    background: rgba(255, 255, 255, 0.94) !important;
-    box-shadow: 0 20px 42px rgba(20, 20, 19, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 22px 44px rgba(20, 20, 19, 0.13), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
 
 html body.light-mode .ofl-practice-band--ink .ofl-service-card.ofl-card-float {
     background: #ffffff !important;
-    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.36) !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.36) !important;
 }
 
+/* Grounded Panels Hover Elevation + Inner Frame (No Y-jump while interacting) */
+html body #contact .audit-card:hover,
+html body.light-mode #contact .audit-card:hover,
+html body .ofl-bento-card:hover,
+html body.light-mode .ofl-bento-card:hover,
+html body .ofl-fit-card:hover,
+html body.light-mode .ofl-fit-card:hover,
+html body .ofl-founder-profile-banner:hover,
+html body.light-mode .ofl-founder-profile-banner:hover {
+    transform: none !important;
+}
+
+html body #contact .audit-card:hover,
+html body.light-mode #contact .audit-card:hover {
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html body:not(.light-mode) .ofl-fit-card:hover,
+html body:not(.light-mode) .ofl-bento-card:hover,
+html body:not(.light-mode) .ofl-founder-profile-banner:hover {
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+}
+
+html body.light-mode .ofl-fit-card:hover,
+html body.light-mode .ofl-bento-card:hover,
+html body.light-mode .ofl-founder-profile-banner:hover {
+    box-shadow: 0 18px 40px rgba(20, 20, 19, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+/* Activate Inner Margin Hairline Frame on Float / Grounded Hover (Both Themes) */
 html body .about-card.ofl-card-float::after,
+html body .about-card.ofl-card-float:hover::after,
 html body .exec-card.ofl-card-float::after,
-html body .timeline-content.ofl-card-float .neon-trace {
-    --trace-angle: 360deg !important;
+html body .exec-card.ofl-card-float:hover::after,
+html body #pillars .timeline-content.ofl-card-float::after,
+html body #pillars .timeline-content.ofl-card-float:hover::after,
+html body .ofl-service-card.ofl-card-float::after,
+html body .ofl-service-card.ofl-card-float:hover::after,
+html body .ofl-cadence-card.ofl-card-float::after,
+html body .ofl-cadence-card.ofl-card-float:hover::after,
+html body .ofl-fit-card:hover::after,
+html body .ofl-bento-card:hover::after,
+html body .ofl-founder-profile-banner:hover::after,
+html body #contact .audit-card:hover::after {
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: rgba(245, 242, 235, 0.22) !important;
     opacity: 1 !important;
+    transform: scale(1) !important;
 }
 
 html body.light-mode .about-card.ofl-card-float::after,
+html body.light-mode .about-card.ofl-card-float:hover::after,
 html body.light-mode .exec-card.ofl-card-float::after,
-html body.light-mode .timeline-content.ofl-card-float .neon-trace {
-    border-color: #000000 !important;
-    border-style: dashed !important;
-    --trace-angle: 360deg !important;
+html body.light-mode .exec-card.ofl-card-float:hover::after,
+html body.light-mode #pillars .timeline-content.ofl-card-float::after,
+html body.light-mode #pillars .timeline-content.ofl-card-float:hover::after,
+html body.light-mode .ofl-service-card.ofl-card-float::after,
+html body.light-mode .ofl-service-card.ofl-card-float:hover::after,
+html body.light-mode .ofl-cadence-card.ofl-card-float::after,
+html body.light-mode .ofl-cadence-card.ofl-card-float:hover::after,
+html body.light-mode .ofl-fit-card:hover::after,
+html body.light-mode .ofl-bento-card:hover::after,
+html body.light-mode .ofl-founder-profile-banner:hover::after {
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: rgba(20, 20, 19, 0.16) !important;
     opacity: 1 !important;
+    transform: scale(1) !important;
 }
 
-/* Fastener subtle response synced strictly with stable .ofl-card-float */
-.ofl-card-float.ofl-taped .ofl-tape-strip--left { transform: rotate(-6deg) translateY(-1px); }
-.ofl-card-float.ofl-taped .ofl-tape-strip--right { transform: rotate(6.5deg) translateY(-1px); }
-.ofl-card-float.ofl-clipped .ofl-clip-pin { transform: rotate(-3deg) translateY(-2px); }
-.ofl-card-float.ofl-binder-clipped .ofl-binder-pin { transform: rotate(2deg) translateY(-2px); }
-.ofl-card-float.ofl-stapled .ofl-staple-pin { transform: rotate(-28deg) scale(1.06); }
-.ofl-card-float.ofl-sealed .ofl-seal-pin { transform: rotate(6deg) scale(1.08); }
-.ofl-card-float.ofl-nailed .ofl-nail-pin--left { transform: rotate(-6deg) translateY(-1px); }
-.ofl-card-float.ofl-nailed .ofl-nail-pin--right { transform: rotate(6deg) translateY(-1px); }
-.ofl-card-float.ofl-nailed .ofl-nail-pin--center { transform: translateX(-50%) scale(1.06) translateY(-1px); }
-.ofl-card-float.ofl-tack-pinned .ofl-tack-pin { transform: translateX(-50%) scale(1.1) translateY(-1px); }
+html body.light-mode #contact .audit-card:hover::after {
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: rgba(245, 242, 235, 0.20) !important;
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+
+/* Suppress raw CSS :hover fastener shifts on hysteresis-managed showcase cards to eliminate edge jitter */
+.about-card:not(.ofl-card-float):hover .ofl-tape-strip--left { transform: rotate(-4.5deg); }
+.about-card:not(.ofl-card-float):hover .ofl-tape-strip--right { transform: rotate(5deg); }
+#projects .ofl-taped:not(.ofl-card-float):hover .ofl-tape-strip--left { transform: rotate(-2.8deg); }
+.about-card:not(.ofl-card-float):hover .ofl-clip-pin,
+.exec-card:not(.ofl-card-float):hover .ofl-clip-pin,
+.timeline-content:not(.ofl-card-float):hover .ofl-clip-pin,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-clip-pin { transform: rotate(-8deg); }
+.about-card:not(.ofl-card-float):hover .ofl-binder-pin,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-binder-pin { transform: rotate(-3deg); }
+.about-card:not(.ofl-card-float):hover .ofl-staple-pin,
+.timeline-content:not(.ofl-card-float):hover .ofl-staple-pin,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-staple-pin,
+.ofl-cadence-card:not(.ofl-card-float):hover .ofl-staple-pin { transform: rotate(-34deg); }
+.about-card:not(.ofl-card-float):hover .ofl-seal-pin,
+.exec-card:not(.ofl-card-float):hover .ofl-seal-pin,
+.timeline-content:not(.ofl-card-float):hover .ofl-seal-pin,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-seal-pin,
+.ofl-cadence-card:not(.ofl-card-float):hover .ofl-seal-pin { transform: rotate(-8deg); }
+.about-card:not(.ofl-card-float):hover .ofl-nail-pin--left,
+.about-card:not(.ofl-card-float):hover .ofl-nail-pin--right,
+.timeline-content:not(.ofl-card-float):hover .ofl-nail-pin--left,
+.timeline-content:not(.ofl-card-float):hover .ofl-nail-pin--right,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-nail-pin--left,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-nail-pin--right { transform: none; }
+.about-card:not(.ofl-card-float):hover .ofl-nail-pin--center,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-nail-pin--center { transform: translateX(-50%); }
+.about-card:not(.ofl-card-float):hover .ofl-tack-pin,
+.ofl-service-card:not(.ofl-card-float):hover .ofl-tack-pin,
+.ofl-cadence-card:not(.ofl-card-float):hover .ofl-tack-pin { transform: translateX(-50%); }
+
+/* Fastener crisp micro-reaction synced with .ofl-card-float + grounded panel :hover */
+.ofl-card-float.ofl-taped .ofl-tape-strip--left,
+.ofl-fit-card.ofl-taped:hover .ofl-tape-strip--left { transform: rotate(-6deg) translateY(-1.5px); }
+.ofl-card-float.ofl-taped .ofl-tape-strip--right,
+.ofl-fit-card.ofl-taped:hover .ofl-tape-strip--right { transform: rotate(6.5deg) translateY(-1.5px); }
+.ofl-card-float.ofl-clipped .ofl-clip-pin,
+.ofl-fit-card.ofl-clipped:hover .ofl-clip-pin { transform: rotate(-2.5deg) translateY(-2.5px); filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.42)); }
+.ofl-card-float.ofl-binder-clipped .ofl-binder-pin,
+.ofl-fit-card.ofl-binder-clipped:hover .ofl-binder-pin,
+.ofl-founder-profile-banner.ofl-binder-clipped:hover .ofl-binder-pin,
+#contact .audit-card:hover .ofl-binder-pin { transform: rotate(2.5deg) translateY(-2px); filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.48)); }
+.ofl-card-float.ofl-stapled .ofl-staple-pin,
+.ofl-fit-card.ofl-stapled:hover .ofl-staple-pin,
+.ofl-bento-card.ofl-stapled:hover .ofl-staple-pin { transform: rotate(-28deg) scale(1.07); }
+.ofl-card-float.ofl-sealed .ofl-seal-pin,
+.ofl-fit-card.ofl-sealed:hover .ofl-seal-pin { transform: rotate(6deg) scale(1.08); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.48)); }
+.ofl-card-float.ofl-nailed .ofl-nail-pin--left,
+.ofl-fit-card.ofl-nailed:hover .ofl-nail-pin--left { transform: rotate(-6deg) translateY(-1px); }
+.ofl-card-float.ofl-nailed .ofl-nail-pin--right,
+.ofl-fit-card.ofl-nailed:hover .ofl-nail-pin--right { transform: rotate(6deg) translateY(-1px); }
+.ofl-card-float.ofl-nailed .ofl-nail-pin--center,
+.ofl-fit-card.ofl-nailed:hover .ofl-nail-pin--center { transform: translateX(-50%) scale(1.08) translateY(-1px); }
+.ofl-card-float.ofl-tack-pinned .ofl-tack-pin,
+.ofl-fit-card.ofl-tack-pinned:hover .ofl-tack-pin { transform: translateX(-50%) scale(1.1) translateY(-1.5px); }
