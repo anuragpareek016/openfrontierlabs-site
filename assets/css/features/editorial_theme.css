@@ -2454,6 +2454,12 @@ body.light-mode .ofl-tape-strip {
     transform: rotate(6.5deg) translateY(-1px);
 }
 
+#welcome-card {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
 /* Studio Architectural Nails / Push-Tack Rivets (.ofl-nailed) */
 .ofl-nailed {
     position: relative !important;
@@ -2520,17 +2526,13 @@ body.light-mode .ofl-tape-strip {
         inset -1px -1px 2px rgba(40, 22, 10, 0.55);
 }
 
-/* Light-mode, pastel & cream surfaces use crisp forged bronze/gunmetal tack heads */
-body.light-mode .ofl-nail-pin::before,
-#projects .ofl-nailed .ofl-nail-pin::before,
-body.light-mode .ofl-practice-band--ink .ofl-service-card.ofl-nailed .ofl-nail-pin::before {
+/* Light-mode paper surfaces use forged bronze/gunmetal tack heads, while dark showcase/ink bands use warm copper-brass brown */
+body.light-mode .ofl-nail-pin::before {
     background: linear-gradient(90deg, #757069 0%, #3a3733 60%, #161513 100%);
     box-shadow: 1.5px 2.5px 3.5px rgba(20, 20, 19, 0.28);
 }
 
-body.light-mode .ofl-nail-pin::after,
-#projects .ofl-nailed .ofl-nail-pin::after,
-body.light-mode .ofl-practice-band--ink .ofl-service-card.ofl-nailed .ofl-nail-pin::after {
+body.light-mode .ofl-nail-pin::after {
     background: radial-gradient(
         circle at 32% 30%,
         #aca59b 0%,
@@ -2542,6 +2544,27 @@ body.light-mode .ofl-practice-band--ink .ofl-service-card.ofl-nailed .ofl-nail-p
         0 2px 5px rgba(20, 20, 19, 0.36),
         inset 1px 1px 1.5px rgba(255, 255, 255, 0.65),
         inset -1px -1px 2px rgba(0, 0, 0, 0.45);
+}
+
+#projects .ofl-nailed .ofl-nail-pin::before,
+.ofl-practice-band--ink .ofl-service-card.ofl-nailed .ofl-nail-pin::before {
+    background: linear-gradient(90deg, #e0b384 0%, #8f5c36 58%, #4e321c 100%);
+    box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.45);
+}
+
+#projects .ofl-nailed .ofl-nail-pin::after,
+.ofl-practice-band--ink .ofl-service-card.ofl-nailed .ofl-nail-pin::after {
+    background: radial-gradient(
+        circle at 32% 30%,
+        #f7dfc0 0%,
+        #cf9a66 44%,
+        #845834 84%,
+        #4e321c 100%
+    );
+    box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.55),
+        inset 1px 1px 1.5px rgba(255, 248, 232, 0.72),
+        inset -1px -1px 2px rgba(40, 22, 10, 0.55);
 }
 
 /* Avoid top-right corner clash on badge/repo cards with single nail/clip spacing */
@@ -2588,9 +2611,10 @@ body.light-mode .ofl-clip-pin {
     filter: drop-shadow(0 2px 3px rgba(20, 20, 19, 0.22));
 }
 
-#projects .ofl-clipped .ofl-clip-pin {
-    color: #141413 !important;
-    filter: drop-shadow(0 2px 3px rgba(20, 20, 19, 0.22));
+#projects .ofl-clipped .ofl-clip-pin,
+.ofl-practice-band--ink .ofl-service-card.ofl-clipped .ofl-clip-pin {
+    color: #d4895c !important;
+    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.65)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.42));
 }
 
 .ofl-clipped:hover .ofl-clip-pin {
