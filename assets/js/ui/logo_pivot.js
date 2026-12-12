@@ -1,91 +1,131 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — INTERACTIVE PIVOT EMBLEM ENGINE
-   Revolves the orbital ring strictly around the left circle dot (68, 200)
-   with spring physics, press-and-hold charge, momentum stacking, ripples,
-   magnetic hinge hover, and orbit bubble shockwaves.
+   OPENFRONTIER LABS — ORBITAL MAGNETIC REPULSION ENGINE
+   Keeps the outer circular ring fixed on center (214, 200) while the solid
+   circular orb continuously orbits 360° along the track, dynamically parting
+   a negative-space magnetic repulsion gap around its live position.
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initOrbitalEmblem() {
     const heroContainer = document.getElementById('hero-profile-container');
     const heroSvg = document.getElementById('ofl-hero-mark');
     const rotor = document.getElementById('ofl-ring-rotor');
+    const mainArc = document.getElementById('ofl-arc-main');
     const trailArc = document.getElementById('ofl-arc-trail');
+    const hitArc = document.getElementById('ofl-arc-hit');
     const pivotBtn = document.getElementById('ofl-pivot-btn');
     const pivotPin = document.getElementById('ofl-pivot-pin');
+    const pivotHit = document.getElementById('ofl-pivot-hit');
     const chargeRing = document.getElementById('ofl-pivot-charge-ring');
     const rippleLayer = document.getElementById('ofl-ripple-layer');
-    const arcHit = document.getElementById('ofl-arc-hit');
+
+    const navSvg = document.getElementById('ofl-nav-mark');
     const navRotor = document.getElementById('ofl-nav-rotor');
+    const navOrb = navSvg ? navSvg.querySelector('circle') : null;
     const navPill = document.querySelector('.studio-brand-pill');
 
-    if (!heroContainer || !heroSvg || !rotor || !pivotBtn) return;
+    if (!heroSvg && !navSvg) return;
 
-    const PIVOT_X = 68;
-    const PIVOT_Y = 200;
     const RING_CX = 214;
     const RING_CY = 200;
-    const CHARGE_CIRCUMFERENCE = 2 * Math.PI * 52; // r=52 -> ~326.73
-    const ACCENTS = ['#7ae5ff', '#00ff66', '#9d7bff', '#ff5cc8'];
+    const RING_R = 150;
+    const ORB_R = 146; // Passes cleanly through (68, 200) at 180° (Math.PI)
+    const INITIAL_ORB_X = 68;
+    const INITIAL_ORB_Y = 200;
+
+    const BASE_GAP_DEG = 22.5;
+    const BASE_OMEGA_DEG = 26; // Calm ~13.8s clockwise orbit per full 360° lap
+    const ACCENTS = ['#d97757', '#7ae5ff', '#9d7bff', '#c25937'];
 
     const reducedMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let theta = 0;
-    let targetAngle = 0;
-    let velocity = 0;
-    let navTheta = 0;
-    let navTarget = 0;
-    let navVel = 0;
-
-    let isCharging = false;
-    let chargeStart = 0;
-    let charge = 0;
-    let activePointerId = null;
-
-    let magTargetX = 0;
-    let magTargetY = 0;
-    let magX = 0;
-    let magY = 0;
-
+    let orbitDeg = 0; // 0° offset corresponds to initial 180° (9 o'clock: 68, 200)
+    let boostOmega = 0;
+    let cursorGravityBoost = 0;
+    let gapExtraDeg = 0;
+    let navOrbitDeg = 0;
     let accentIdx = 0;
-    let rafId = null;
-    let lastTime = 0;
 
-    if (chargeRing) {
-        chargeRing.style.strokeDasharray = `${CHARGE_CIRCUMFERENCE.toFixed(2)}`;
-        chargeRing.style.strokeDashoffset = `${CHARGE_CIRCUMFERENCE.toFixed(2)}`;
-    }
+    if (rotor) rotor.setAttribute('transform', `rotate(0 ${RING_CX} ${RING_CY})`);
+    if (navRotor) navRotor.setAttribute('transform', `rotate(0 ${RING_CX} ${RING_CY})`);
+    if (chargeRing) chargeRing.style.opacity = '0';
 
     function currentAccent() {
         return ACCENTS[accentIdx % ACCENTS.length];
     }
 
-    function applyAccentTint(color) {
-        heroContainer.style.setProperty('--ofl-pivot-accent', color);
+    function computeOrbXY(degOffset) {
+        const rad = Math.PI + (degOffset * Math.PI) / 180;
+        return [
+            RING_CX + ORB_R * Math.cos(rad),
+            RING_CY + ORB_R * Math.sin(rad),
+            rad
+        ];
     }
 
-    applyAccentTint(ACCENTS[0]);
+    function buildRepulsionArcPath(rad, gapDeg) {
+        const gapRad = (gapDeg * Math.PI) / 180;
+        const aStart = rad - gapRad;
+        const aEnd = rad + gapRad;
+        const sx = RING_CX + RING_R * Math.cos(aStart);
+        const sy = RING_CY + RING_R * Math.sin(aStart);
+        const ex = RING_CX + RING_R * Math.cos(aEnd);
+        const ey = RING_CY + RING_R * Math.sin(aEnd);
+        return `M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${RING_R} ${RING_R} 0 1 0 ${ex.toFixed(2)} ${ey.toFixed(2)}`;
+    }
 
-    function playChime(idx) {
-        try {
-            if (window.CyberSound && typeof window.CyberSound.playSymbolSound === 'function') {
-                window.CyberSound.playSymbolSound(idx % 9);
-            }
-        } catch (_) {
-            // Audio optional
+    function renderHeroGeometry() {
+        if (!heroSvg) return;
+        const [ox, oy, rad] = computeOrbXY(orbitDeg);
+        const gapDeg = BASE_GAP_DEG + gapExtraDeg;
+        const pathD = buildRepulsionArcPath(rad, gapDeg);
+
+        if (mainArc) mainArc.setAttribute('d', pathD);
+        if (hitArc) hitArc.setAttribute('d', pathD);
+        if (trailArc) {
+            trailArc.setAttribute('d', pathD);
+            const trailNorm = Math.min(0.85, Math.abs(boostOmega) / 260);
+            trailArc.style.opacity = trailNorm.toFixed(3);
+        }
+
+        const dx = ox - INITIAL_ORB_X;
+        const dy = oy - INITIAL_ORB_Y;
+        if (pivotPin) {
+            pivotPin.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+        }
+        if (pivotHit) {
+            pivotHit.setAttribute('cx', ox.toFixed(2));
+            pivotHit.setAttribute('cy', oy.toFixed(2));
+        }
+        if (rotor) {
+            // Keep rotor anchored cleanly on static ring center (zero swing rotation)
+            rotor.setAttribute('transform', `rotate(0 ${RING_CX} ${RING_CY})`);
         }
     }
 
-    function spawnRipple(accentColor, maxRadius = 235, strokeW = 4.5, duration = 780) {
-        if (!rippleLayer) return;
+    function renderNavGeometry() {
+        if (!navSvg) return;
+        const [ox, oy] = computeOrbXY(navOrbitDeg);
+        if (navRotor) {
+            navRotor.setAttribute('transform', `rotate(${navOrbitDeg.toFixed(2)} ${RING_CX} ${RING_CY})`);
+        }
+        if (navOrb) {
+            navOrb.setAttribute('cx', ox.toFixed(2));
+            navOrb.setAttribute('cy', oy.toFixed(2));
+        }
+    }
+
+    function spawnRippleFromOrb(accentColor, maxRadius = 210, strokeW = 4, duration = 740) {
+        if (!rippleLayer || reducedMotion) return;
+        const [ox, oy] = computeOrbXY(orbitDeg);
         const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', String(PIVOT_X));
-        circle.setAttribute('cy', String(PIVOT_Y));
+        circle.setAttribute('cx', ox.toFixed(2));
+        circle.setAttribute('cy', oy.toFixed(2));
         circle.setAttribute('r', '43');
         circle.setAttribute('fill', 'none');
         circle.setAttribute('stroke', accentColor);
         circle.setAttribute('stroke-width', String(strokeW));
-        circle.setAttribute('opacity', '0.88');
+        circle.setAttribute('opacity', '0.82');
         rippleLayer.appendChild(circle);
 
         const start = performance.now();
@@ -94,306 +134,139 @@ document.addEventListener('DOMContentLoaded', () => {
             const eased = 1 - Math.pow(1 - p, 3);
             const r = 43 + (maxRadius - 43) * eased;
             circle.setAttribute('r', r.toFixed(1));
-            circle.setAttribute('opacity', (0.88 * (1 - p)).toFixed(3));
-            circle.setAttribute('stroke-width', Math.max(0.8, strokeW * (1 - p * 0.72)).toFixed(2));
-            if (p < 1) {
-                requestAnimationFrame(step);
-            } else {
-                circle.remove();
-            }
+            circle.setAttribute('opacity', (0.82 * (1 - p)).toFixed(3));
+            circle.setAttribute('stroke-width', Math.max(0.7, strokeW * (1 - p * 0.72)).toFixed(2));
+            if (p < 1) requestAnimationFrame(step);
+            else circle.remove();
         }
         requestAnimationFrame(step);
     }
 
-    function triggerBubbleShockwave(strength = 1, accentColor = '#7ae5ff') {
-        if (reducedMotion) return;
-        const containerRect = heroContainer.getBoundingClientRect();
-        const cx = containerRect.left + containerRect.width * 0.5;
-        const cy = containerRect.top + containerRect.height * 0.5;
-
-        document.querySelectorAll('#hero-profile-container .idea-bubble').forEach((bubble, idx) => {
-            const icon = bubble.querySelector('i');
-            if (!icon || bubble.classList.contains('dragging')) return;
-            const r = bubble.getBoundingClientRect();
-            const bx = r.left + r.width * 0.5;
-            const by = r.top + r.height * 0.5;
-            const dx = bx - cx;
-            const dy = by - cy;
-            const len = Math.hypot(dx, dy) || 1;
-            const push = (14 + strength * 8) / len;
-            const ox = (dx * push).toFixed(1);
-            const oy = (dy * push).toFixed(1);
-
-            icon.animate(
-                [
-                    { transform: 'translate(0px, 0px) scale(1)', filter: 'drop-shadow(0 0 0 transparent)' },
-                    {
-                        transform: `translate(${ox}px, ${oy}px) scale(${1.18 + strength * 0.08})`,
-                        filter: `drop-shadow(0 0 12px ${accentColor})`
-                    },
-                    { transform: 'translate(0px, 0px) scale(1)', filter: 'drop-shadow(0 0 0 transparent)' }
-                ],
-                {
-                    duration: 640,
-                    delay: idx * 28,
-                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
-                }
-            );
-        });
-    }
-
-    function pulseDotHint() {
-        pivotBtn.classList.add('is-nudged');
-        setTimeout(() => pivotBtn.classList.remove('is-nudged'), 520);
-    }
-
-    function triggerPivotSpin(turns = 1, velocityBoost = 980, fromCharge = 0) {
+    function triggerOrbitalSurge(strength = 1) {
         accentIdx = (accentIdx + 1) % ACCENTS.length;
         const accent = currentAccent();
-        applyAccentTint(accent);
+        if (heroContainer) heroContainer.style.setProperty('--ofl-pivot-accent', accent);
 
-        if (reducedMotion) {
-            spawnRipple(accent, 190, 3.5, 650);
-            playChime(accentIdx);
-            return;
-        }
+        boostOmega = Math.min(340, boostOmega + 175 * strength);
+        gapExtraDeg = Math.min(5.5, gapExtraDeg + 3.2 * strength);
+        spawnRippleFromOrb(accent, 210 + strength * 40, 4, 720);
 
-        targetAngle = Math.round(targetAngle / 360) * 360 + turns * 360;
-        velocity = Math.min(3600, Math.max(velocity + velocityBoost * 0.65, velocityBoost));
-
-        navTarget = Math.round(navTarget / 360) * 360 + 360;
-        navVel = Math.min(2400, navVel + 880);
-
-        spawnRipple(accent, 230 + fromCharge * 65, 4.5 + fromCharge * 2, 760);
-        if (fromCharge >= 0.45) {
-            setTimeout(() => spawnRipple('#ffffff', 180, 3, 620), 95);
-        }
-        triggerBubbleShockwave(1 + fromCharge * 0.8, accent);
         if (typeof window.OFLPulseArcWordmark === 'function') {
             window.OFLPulseArcWordmark(accent);
         }
-        playChime(accentIdx);
-        ensureLoop();
-    }
 
-    function triggerRingKnock() {
-        const accent = currentAccent();
-        if (!reducedMotion) {
-            velocity += 430;
-            ensureLoop();
-        }
-        pulseDotHint();
-        spawnRipple(accent, 130, 3, 520);
-        playChime(accentIdx + 2);
-    }
-
-    function ensureLoop() {
-        if (rafId !== null) return;
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(tick);
-    }
-
-    function tick(now) {
-        const dt = Math.min(0.032, Math.max(0.001, (now - lastTime) / 1000));
-        lastTime = now;
-
-        // 1. Charge wind-up while pivot circle is held
-        if (isCharging) {
-            charge = Math.min(1, (now - chargeStart) / 680);
-            const windTarget = Math.round(targetAngle / 360) * 360 - charge * 36;
-            const jitter = charge > 0.25 ? Math.sin(now * 0.045) * charge * 1.4 : 0;
-            theta += (windTarget + jitter - theta) * Math.min(1, dt * 14);
-            velocity = 0;
-
-            heroContainer.classList.add('is-pivot-charging');
-            heroContainer.style.setProperty('--ofl-charge', charge.toFixed(3));
-            if (chargeRing) {
-                chargeRing.style.strokeDashoffset = `${(CHARGE_CIRCUMFERENCE * (1 - charge)).toFixed(2)}`;
-                chargeRing.style.opacity = `${Math.min(1, 0.25 + charge * 0.75).toFixed(2)}`;
-            }
-            if (pivotPin) {
-                const s = 1 + charge * 0.14;
-                pivotPin.setAttribute(
-                    'transform',
-                    `translate(${magX.toFixed(2)} ${magY.toFixed(2)}) translate(${PIVOT_X} ${PIVOT_Y}) scale(${s.toFixed(3)}) translate(${-PIVOT_X} ${-PIVOT_Y})`
+        if (!reducedMotion && heroContainer) {
+            const icons = document.querySelectorAll('#hero-profile-container .idea-bubble i');
+            icons.forEach((icon, idx) => {
+                icon.animate(
+                    [
+                        { transform: 'scale(1)' },
+                        { transform: 'scale(1.14)' },
+                        { transform: 'scale(1)' }
+                    ],
+                    { duration: 520, delay: idx * 24, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
                 );
-            }
-        } else {
-            // Reset charge visual smoothly
-            if (charge > 0) {
-                charge = Math.max(0, charge - dt * 5);
-                heroContainer.style.setProperty('--ofl-charge', charge.toFixed(3));
-                if (chargeRing) {
-                    chargeRing.style.strokeDashoffset = `${(CHARGE_CIRCUMFERENCE * (1 - charge)).toFixed(2)}`;
-                    chargeRing.style.opacity = `${(charge * 0.85).toFixed(2)}`;
-                }
-            } else {
-                heroContainer.classList.remove('is-pivot-charging');
-                if (chargeRing) chargeRing.style.opacity = '0';
-            }
-
-            // Damped underdamped spring physics for snappy overshoot + crisp magnetic lock
-            const stiffness = 74;
-            const damping = 10.2;
-            const disp = targetAngle - theta;
-            const accel = disp * stiffness - velocity * damping;
-            velocity += accel * dt;
-            theta += velocity * dt;
+            });
         }
 
-        // Navbar mini mark spring
-        const navDisp = navTarget - navTheta;
-        const navAccel = navDisp * 82 - navVel * 12;
-        navVel += navAccel * dt;
-        navTheta += navVel * dt;
-
-        // Magnetic pivot dot smooth lerp
-        magX += (magTargetX - magX) * Math.min(1, dt * 14);
-        magY += (magTargetY - magY) * Math.min(1, dt * 14);
-
-        // Apply SVG pivot transforms strictly around (PIVOT_X, PIVOT_Y) = (68, 200)
-        rotor.setAttribute('transform', `rotate(${theta.toFixed(3)} ${PIVOT_X} ${PIVOT_Y})`);
-        if (navRotor) {
-            navRotor.setAttribute('transform', `rotate(${navTheta.toFixed(3)} ${PIVOT_X} ${PIVOT_Y})`);
-        }
-        if (pivotPin && !isCharging) {
-            pivotPin.setAttribute('transform', `translate(${magX.toFixed(2)} ${magY.toFixed(2)})`);
-        }
-
-        // Velocity spectral trail opacity + glow
-        if (trailArc) {
-            const speedNorm = Math.min(1, Math.abs(velocity) / 720);
-            trailArc.style.opacity = speedNorm.toFixed(3);
-            trailArc.setAttribute('stroke-width', (24 + speedNorm * 13).toFixed(1));
-        }
-
-        const heroSettled = !isCharging &&
-            Math.abs(targetAngle - theta) < 0.08 &&
-            Math.abs(velocity) < 0.6 &&
-            charge <= 0;
-        const navSettled = Math.abs(navTarget - navTheta) < 0.1 && Math.abs(navVel) < 0.8;
-        const magSettled = Math.abs(magTargetX - magX) < 0.05 && Math.abs(magTargetY - magY) < 0.05;
-
-        if (heroSettled && navSettled && magSettled) {
-            theta = 0;
-            targetAngle = 0;
-            velocity = 0;
-            navTheta = 0;
-            navTarget = 0;
-            navVel = 0;
-            magX = magTargetX;
-            magY = magTargetY;
-            rotor.setAttribute('transform', `rotate(0 ${PIVOT_X} ${PIVOT_Y})`);
-            if (navRotor) navRotor.setAttribute('transform', `rotate(0 ${PIVOT_X} ${PIVOT_Y})`);
-            if (trailArc) trailArc.style.opacity = '0';
-            if (pivotPin) pivotPin.setAttribute('transform', `translate(${magX.toFixed(2)} ${magY.toFixed(2)})`);
-            rafId = null;
-            return;
-        }
-
-        rafId = requestAnimationFrame(tick);
-    }
-
-    // Pivot dot pointer lifecycle (Click + Charge-and-Release)
-    pivotBtn.addEventListener('pointerdown', (e) => {
-        if (e.button !== undefined && e.button !== 0) return;
-        e.stopPropagation();
-        activePointerId = e.pointerId;
         try {
-            pivotBtn.setPointerCapture(e.pointerId);
+            if (window.CyberSound && typeof window.CyberSound.playSymbolSound === 'function') {
+                window.CyberSound.playSymbolSound(accentIdx % 9);
+            }
         } catch (_) {}
-        isCharging = true;
-        chargeStart = performance.now();
-        charge = 0;
-        ensureLoop();
-    });
-
-    function finishCharge(e, cancelled = false) {
-        if (!isCharging) return;
-        if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
-        isCharging = false;
-        activePointerId = null;
-        if (cancelled) {
-            ensureLoop();
-            return;
-        }
-        const heldMs = performance.now() - chargeStart;
-        const chargeLevel = Math.min(1, heldMs / 680);
-        if (heldMs < 185) {
-            triggerPivotSpin(1, 980, 0);
-        } else {
-            const turns = chargeLevel > 0.65 ? 3 : 2;
-            const speed = 1350 + chargeLevel * 1450;
-            triggerPivotSpin(turns, speed, chargeLevel);
-        }
     }
 
-    pivotBtn.addEventListener('pointerup', (e) => {
-        e.stopPropagation();
-        finishCharge(e, false);
-    });
-    pivotBtn.addEventListener('pointercancel', (e) => finishCharge(e, true));
-
-    // Keyboard accessibility on pivot circle (Enter / Space)
-    pivotBtn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            triggerPivotSpin(1, 980, 0);
-        }
-    });
-
-    // Clicking the outer ring arc nudges/rocks it around the left pivot dot to reveal the hinge mechanic
-    if (arcHit) {
-        arcHit.addEventListener('click', (e) => {
+    if (pivotBtn) {
+        pivotBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            triggerRingKnock();
+            triggerOrbitalSurge(1);
+        });
+        pivotBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerOrbitalSurge(1);
+            }
         });
     }
 
-    // Subtle magnetic hinge follow when hovering near the left circle dot
-    heroContainer.addEventListener('mousemove', (e) => {
-        const rect = heroSvg.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const svgX = ((e.clientX - rect.left) / rect.width) * 400;
-        const svgY = ((e.clientY - rect.top) / rect.height) * 400;
-        const dx = svgX - PIVOT_X;
-        const dy = svgY - PIVOT_Y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 185) {
-            const pull = (1 - dist / 185) * 3.8;
-            magTargetX = (dx / (dist || 1)) * pull;
-            magTargetY = (dy / (dist || 1)) * pull;
-        } else {
-            magTargetX = 0;
-            magTargetY = 0;
-        }
-        ensureLoop();
-    });
+    if (hitArc) {
+        hitArc.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerOrbitalSurge(0.7);
+        });
+    }
 
-    heroContainer.addEventListener('mouseleave', () => {
-        magTargetX = 0;
-        magTargetY = 0;
-        ensureLoop();
-    });
+    // Smooth cursor proximity energy gently widens the magnetic repulsion gap & eases orbit pace
+    if (heroContainer && heroSvg) {
+        heroContainer.addEventListener('mousemove', (e) => {
+            const rect = heroSvg.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const svgX = ((e.clientX - rect.left) / rect.width) * 400;
+            const svgY = ((e.clientY - rect.top) / rect.height) * 400;
+            const [ox, oy] = computeOrbXY(orbitDeg);
+            const dist = Math.hypot(svgX - ox, svgY - oy);
+            if (dist < 175) {
+                const closeness = 1 - dist / 175;
+                cursorGravityBoost = closeness * 42;
+                gapExtraDeg = Math.max(gapExtraDeg, closeness * 3.4);
+            } else {
+                cursorGravityBoost = 0;
+            }
+        }, { passive: true });
 
-    // Sync navbar emblem mini-spin on click
-    if (navPill && navRotor) {
+        heroContainer.addEventListener('mouseleave', () => {
+            cursorGravityBoost = 0;
+        });
+    }
+
+    if (navPill) {
         navPill.addEventListener('click', () => {
-            if (reducedMotion) return;
-            navTarget = Math.round(navTarget / 360) * 360 + 360;
-            navVel = Math.min(2400, navVel + 920);
-            ensureLoop();
+            boostOmega = Math.min(320, boostOmega + 150);
         });
     }
 
-    // Keep reactive_grid centered closely around optical emblem center (RING_CX/CY)
-    if (typeof window.__oflPivotDebug === 'undefined') {
-        window.__oflPivotDebug = () => ({
-            theta: Number(theta.toFixed(2)),
-            targetAngle,
-            velocity: Number(velocity.toFixed(1)),
-            pivot: [PIVOT_X, PIVOT_Y],
-            ringCenter: [RING_CX, RING_CY]
-        });
+    renderHeroGeometry();
+    renderNavGeometry();
+
+    if (!reducedMotion) {
+        let lastTime = performance.now();
+        function animateOrbit(now) {
+            const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+            lastTime = now;
+
+            const omega = BASE_OMEGA_DEG + boostOmega + cursorGravityBoost;
+            orbitDeg = (orbitDeg + omega * dt) % 360;
+            navOrbitDeg = (navOrbitDeg + (BASE_OMEGA_DEG * 0.85 + boostOmega * 0.55) * dt) % 360;
+
+            boostOmega *= Math.exp(-dt * 2.8);
+            if (boostOmega < 0.2) boostOmega = 0;
+
+            const targetGapExtra = cursorGravityBoost > 0 ? (cursorGravityBoost / 42) * 3.4 : 0;
+            gapExtraDeg += (targetGapExtra - gapExtraDeg) * Math.min(1, dt * 6);
+
+            renderHeroGeometry();
+            renderNavGeometry();
+            requestAnimationFrame(animateOrbit);
+        }
+        requestAnimationFrame(animateOrbit);
     }
-});
+
+    window.__oflPivotDebug = () => {
+        const [ox, oy] = computeOrbXY(orbitDeg);
+        return {
+            mode: 'orbital-magnetic-repulsion',
+            orbitDeg: Number(orbitDeg.toFixed(2)),
+            navOrbitDeg: Number(navOrbitDeg.toFixed(2)),
+            orb: [Number(ox.toFixed(2)), Number(oy.toFixed(2))],
+            ringCenter: [RING_CX, RING_CY],
+            ringRadius: RING_R,
+            gapDeg: Number((BASE_GAP_DEG + gapExtraDeg).toFixed(2))
+        };
+    };
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOrbitalEmblem);
+} else {
+    initOrbitalEmblem();
+}
