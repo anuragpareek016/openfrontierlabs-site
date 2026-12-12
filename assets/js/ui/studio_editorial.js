@@ -659,7 +659,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const WORD = 'OPENFRONTIER LABS';
         const RING_CX = 214;
         const RING_CY = 200;
-        const R_ARC = 228;
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         let arcGroup = heroSvg.querySelector('#ofl-hero-arc-wordmark');
@@ -676,6 +675,12 @@ document.addEventListener('DOMContentLoaded', () => {
         let letterEntries = [];
 
         function layoutArcWordmark() {
+            const isCompactMobile = window.innerWidth <= 768;
+            // Match exact concentric orbit circle of the 9 right-side icons (R=308 around 214,200) on desktop
+            const rArc = isCompactMobile ? 242 : 308;
+            // Span ~138 deg (+111 deg bottom-left -> +249 deg top-left) to leave balanced ~28 deg air gap to top/bottom icons
+            const targetSpanRad = isCompactMobile ? (102 * Math.PI / 180) : (138 * Math.PI / 180);
+
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');
             probe.setAttribute('x', '0');
@@ -696,8 +701,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 let fallbackCursor = 0;
                 for (let i = 0; i < WORD.length; i++) {
                     if (WORD[i] === ' ') {
-                        centers.push({ ch: ' ', mid: fallbackCursor + 5.5 });
-                        fallbackCursor += 11;
+                        centers.push({ ch: ' ', mid: fallbackCursor + 12 });
+                        fallbackCursor += 24;
                         continue;
                     }
                     try {
@@ -706,12 +711,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         centers.push({ ch: WORD[i], mid });
                         fallbackCursor = ext.x + ext.width;
                     } catch (_) {
-                        centers.push({ ch: WORD[i], mid: fallbackCursor + 9 });
-                        fallbackCursor += 18;
+                        centers.push({ ch: WORD[i], mid: fallbackCursor + 14 });
+                        fallbackCursor += 28;
                     }
                 }
             } else {
-                const step = 18;
+                const step = 28;
                 totalWidth = WORD.length * step;
                 for (let i = 0; i < WORD.length; i++) {
                     centers.push({ ch: WORD[i], mid: i * step + step * 0.5 });
@@ -722,12 +727,14 @@ document.addEventListener('DOMContentLoaded', () => {
             arcGroup.innerHTML = '';
             letterEntries = [];
 
+            const safeTotal = Math.max(1, totalWidth);
             centers.forEach((item, idx) => {
                 if (item.ch === ' ') return;
-                const arcOffset = item.mid - totalWidth * 0.5;
-                const angle = Math.PI + (arcOffset / R_ARC);
-                const x = RING_CX + R_ARC * Math.cos(angle);
-                const y = RING_CY + R_ARC * Math.sin(angle);
+                // Map normalized glyph center across the full target angular span so OPENFRONTIER LABS + 9 icons form one 360-deg circle
+                const norm = (item.mid / safeTotal) - 0.5;
+                const angle = Math.PI + norm * targetSpanRad;
+                const x = RING_CX + rArc * Math.cos(angle);
+                const y = RING_CY + rArc * Math.sin(angle);
                 const deg = (angle * 180) / Math.PI + 90;
 
                 const anchor = document.createElementNS(SVG_NS, 'g');
@@ -742,6 +749,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 txt.setAttribute('x', '0');
                 txt.setAttribute('y', '0');
                 txt.setAttribute('text-anchor', 'middle');
+                txt.setAttribute('dominant-baseline', 'central');
                 txt.textContent = item.ch;
 
                 motion.appendChild(txt);
@@ -762,6 +770,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(layoutArcWordmark);
         }
+        window.addEventListener('resize', layoutArcWordmark, { passive: true });
 
         if (!reduced) {
             const hoverZone = heroContainer.closest('.hero-visual') || heroContainer;

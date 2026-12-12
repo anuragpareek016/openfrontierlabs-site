@@ -2728,11 +2728,18 @@ html body.light-mode .ofl-footer-legal-links a {
 .ofl-arc-ch {
     font-family: var(--ofl-ed-font-sans);
     font-variation-settings: 'opsz' 40;
-    font-size: 29px;
+    font-size: 40px;
     font-weight: 700;
-    letter-spacing: -0.035em;
-    fill: rgba(245, 242, 235, 0.88);
+    letter-spacing: 0.08em;
+    fill: rgba(245, 242, 235, 0.90);
     transition: fill 0.18s ease, filter 0.18s ease;
+}
+
+@media (max-width: 768px) {
+    .ofl-arc-ch {
+        font-size: 31px;
+        letter-spacing: 0.02em;
+    }
 }
 
 body.light-mode .ofl-arc-ch {
