@@ -2454,6 +2454,121 @@ body.light-mode .ofl-tape-strip {
     transform: rotate(6.5deg) translateY(-1px);
 }
 
+/* Studio Architectural Nails / Push-Tack Rivets (.ofl-nailed) */
+.ofl-nailed {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.ofl-nail-pin {
+    position: absolute;
+    top: -8px;
+    width: 18px;
+    height: 22px;
+    pointer-events: none;
+    z-index: 8;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ofl-nail-pin--left {
+    left: 26px;
+}
+
+.ofl-nail-pin--right {
+    right: 26px;
+}
+
+.ofl-nail-pin--center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Angled steel pin shank piercing diagonally behind nail head */
+.ofl-nail-pin::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 9px;
+    width: 2.2px;
+    height: 11px;
+    border-radius: 0 0 2px 2px;
+    background: linear-gradient(90deg, #b8b3aa 0%, #5c574f 58%, #26231f 100%);
+    box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.36);
+    transform: rotate(-14deg);
+    transform-origin: top center;
+}
+
+/* Brushed metallic domed nail head (champagne brass on dark obsidian canvas) */
+.ofl-nail-pin::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 32% 30%,
+        #f7dfc0 0%,
+        #cf9a66 44%,
+        #845834 84%,
+        #4e321c 100%
+    );
+    box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.50),
+        inset 1px 1px 1.5px rgba(255, 248, 232, 0.72),
+        inset -1px -1px 2px rgba(40, 22, 10, 0.55);
+}
+
+/* Light-mode, pastel & cream surfaces use crisp forged bronze/gunmetal tack heads */
+body.light-mode .ofl-nail-pin::before,
+#projects .ofl-nailed .ofl-nail-pin::before,
+body.light-mode .ofl-practice-band--ink .ofl-service-card.ofl-nailed .ofl-nail-pin::before {
+    background: linear-gradient(90deg, #757069 0%, #3a3733 60%, #161513 100%);
+    box-shadow: 1.5px 2.5px 3.5px rgba(20, 20, 19, 0.28);
+}
+
+body.light-mode .ofl-nail-pin::after,
+#projects .ofl-nailed .ofl-nail-pin::after,
+body.light-mode .ofl-practice-band--ink .ofl-service-card.ofl-nailed .ofl-nail-pin::after {
+    background: radial-gradient(
+        circle at 32% 30%,
+        #aca59b 0%,
+        #5e5850 45%,
+        #2b2825 84%,
+        #141413 100%
+    );
+    box-shadow:
+        0 2px 5px rgba(20, 20, 19, 0.36),
+        inset 1px 1px 1.5px rgba(255, 255, 255, 0.65),
+        inset -1px -1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Avoid top-right corner clash on badge/repo cards with single nail/clip spacing */
+#projects .ofl-taped .ofl-tape-strip--right,
+.ofl-service-card.ofl-taped .ofl-tape-strip--right,
+.timeline-content.ofl-taped .ofl-tape-strip--right {
+    display: none;
+}
+
+.ofl-service-card.ofl-taped .ofl-tape-strip--left,
+.timeline-content.ofl-taped .ofl-tape-strip--left {
+    left: 34px;
+    width: 60px;
+}
+
+.ofl-nailed:hover .ofl-nail-pin--left {
+    transform: rotate(-6deg) translateY(-1px);
+}
+
+.ofl-nailed:hover .ofl-nail-pin--right {
+    transform: rotate(6deg) translateY(-1px);
+}
+
+.ofl-nailed:hover .ofl-nail-pin--center {
+    transform: translateX(-50%) scale(1.06) translateY(-1px);
+}
+
 .ofl-clip-pin {
     position: absolute;
     top: -17px;

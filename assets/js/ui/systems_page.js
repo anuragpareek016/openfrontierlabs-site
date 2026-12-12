@@ -135,6 +135,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 </section>
             `;
         }
+        if (typeof window.OFLMountFasteners === 'function') {
+            window.OFLMountFasteners();
+        }
     }
 
     renderSystems();

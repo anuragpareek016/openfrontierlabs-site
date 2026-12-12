@@ -145,6 +145,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (filterCount) {
             filterCount.textContent = `Showing ${totalShown} engineered service${totalShown === 1 ? '' : 's'}`;
         }
+        if (typeof window.OFLMountFasteners === 'function') {
+            window.OFLMountFasteners();
+        }
     }
 
     function applyFilter(practiceId, shouldScroll) {

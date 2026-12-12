@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 9b. Tactile Masking Tape & Wire Paperclip Fasteners on Editorial Cards & Artwork Plates
+    // 9b. Tactile Masking Tape, Wire Paperclip & Studio Nail Fasteners across ALL Cards & Plates
     function mountTactileFasteners() {
         const CLIP_SVG = `
             <svg class="ofl-clip-svg" viewBox="0 0 36 74" fill="none" aria-hidden="true">
@@ -612,18 +612,63 @@ document.addEventListener('DOMContentLoaded', () => {
             </svg>
         `;
 
-        // Tag selective hero/showcase cards where tape or clip adds tactile craft without overlapping GitHub badges
-        document.querySelectorAll('#projects-container > .ofl-system-card').forEach((card, i) => {
-            if (i === 0 || i === 3) card.classList.add('ofl-clipped');
-            else if (i === 1 || i === 4) card.classList.add('ofl-taped');
+        const tagFastener = (el, kind, single = false) => {
+            if (!el) return;
+            if (el.classList.contains('ofl-taped') || el.classList.contains('ofl-clipped') || el.classList.contains('ofl-nailed')) {
+                return;
+            }
+            el.classList.add(kind);
+            if (single && kind === 'ofl-nailed') el.classList.add('ofl-nailed--single');
+        };
+
+        // Home Hero Sandbox + Core Ledger Panels
+        tagFastener(document.querySelector('#ide-hero-sandbox, .ide-hero-card'), 'ofl-nailed');
+        tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-nailed');
+        tagFastener(document.querySelector('#workflow .ofl-bento-card'), 'ofl-taped');
+        tagFastener(document.querySelector('#founder .exec-card'), 'ofl-clipped');
+        tagFastener(document.querySelector('#contact .audit-card'), 'ofl-taped');
+        tagFastener(document.querySelector('.ofl-founder-profile-banner'), 'ofl-clipped');
+
+        // Home Benchmarks (4 cards): Nail -> Tape -> Clip -> Nail
+        document.querySelectorAll('#benchmarks .about-card').forEach((card, i) => {
+            const k = i === 1 ? 'ofl-taped' : i === 2 ? 'ofl-clipped' : 'ofl-nailed';
+            tagFastener(card, k);
         });
-        document.querySelector('#workflow .ofl-bento-card')?.classList.add('ofl-taped');
-        document.querySelector('#founder .exec-card')?.classList.add('ofl-clipped');
-        document.querySelector('#contact .audit-card')?.classList.add('ofl-taped');
-        document.querySelector('.ofl-founder-profile-banner')?.classList.add('ofl-clipped');
+
+        // Home Core Pillars timeline cards
+        document.querySelectorAll('#pillars .timeline-content').forEach((card, i) => {
+            tagFastener(card, i % 2 === 1 ? 'ofl-taped' : 'ofl-nailed');
+        });
+
+        // Home Shipped Systems (6 cards): Clip / Tape / Single Center-Left Nail
+        document.querySelectorAll('#projects-container > .ofl-system-card').forEach((card, i) => {
+            if (i === 0 || i === 3) tagFastener(card, 'ofl-clipped');
+            else if (i === 1 || i === 4) tagFastener(card, 'ofl-taped');
+            else tagFastener(card, 'ofl-nailed', true);
+        });
+
+        // Home Engagement Tiers (3 cards): Tape -> Nail -> Clip
+        document.querySelectorAll('#engagements .about-card').forEach((card, i) => {
+            const cycle = ['ofl-taped', 'ofl-nailed', 'ofl-clipped'];
+            tagFastener(card, cycle[i % cycle.length]);
+        });
+
+        // Process & Research Cadence / Invariant Cards
         document.querySelectorAll('.ofl-cadence-card').forEach((card, i) => {
-            if (i === 0 || i === 2) card.classList.add('ofl-taped');
-            else if (i === 1) card.classList.add('ofl-clipped');
+            if (i === 0 || i === 2) tagFastener(card, 'ofl-taped');
+            else if (i === 1) tagFastener(card, 'ofl-clipped');
+            else tagFastener(card, 'ofl-nailed');
+        });
+
+        // Multi-page Service, System Case, Dispatch & About Track Cards (cycle Nail / Tape / Clip per grid)
+        document.querySelectorAll('.ofl-service-card').forEach((card, i) => {
+            const kind = i % 3 === 0 ? 'ofl-nailed' : i % 3 === 1 ? 'ofl-taped' : 'ofl-clipped';
+            tagFastener(card, kind, true);
+        });
+
+        // Any Fit / Benchmark / Tradeoff / Collated Matrix Card without tape or clip gets pinned with studio nails
+        document.querySelectorAll('.ofl-fit-card').forEach((card) => {
+            tagFastener(card, 'ofl-nailed');
         });
 
         document.querySelectorAll('.ofl-taped').forEach((el) => {
@@ -646,8 +691,29 @@ document.addEventListener('DOMContentLoaded', () => {
             clip.innerHTML = CLIP_SVG;
             el.appendChild(clip);
         });
+
+        document.querySelectorAll('.ofl-nailed').forEach((el) => {
+            if (el.querySelector(':scope > .ofl-nail-pin')) return;
+            if (el.classList.contains('ofl-nailed--single')) {
+                const pin = document.createElement('span');
+                pin.className = 'ofl-nail-pin ofl-nail-pin--center';
+                pin.setAttribute('aria-hidden', 'true');
+                el.appendChild(pin);
+            } else {
+                const pinL = document.createElement('span');
+                pinL.className = 'ofl-nail-pin ofl-nail-pin--left';
+                pinL.setAttribute('aria-hidden', 'true');
+                const pinR = document.createElement('span');
+                pinR.className = 'ofl-nail-pin ofl-nail-pin--right';
+                pinR.setAttribute('aria-hidden', 'true');
+                el.appendChild(pinL);
+                el.appendChild(pinR);
+            }
+        });
     }
+    window.OFLMountFasteners = mountTactileFasteners;
     mountTactileFasteners();
+    setTimeout(mountTactileFasteners, 60);
 
     // 9c. Hero Orbital Emblem Left-Arc Wordmark ("OPENFRONTIER LABS" mirrored opposite 9 icons)
     function mountHeroArcWordmark() {
