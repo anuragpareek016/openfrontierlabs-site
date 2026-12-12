@@ -111,7 +111,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 const sel = document.getElementById('track');
-                if (sel && cfg.track) sel.value = cfg.track;
+                if (sel && cfg.track) {
+                    sel.value = cfg.track;
+                    if (typeof window.OFLSyncTrackDropdown === 'function') {
+                        window.OFLSyncTrackDropdown();
+                    }
+                }
                 const contact = document.getElementById('contact');
                 if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
@@ -977,6 +982,115 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 80);
         }
     }
+
+    // 10b. Bespoke Custom Studio Dropdown UI for Engagement Track (#track)
+    function mountEngagementTrackDropdown() {
+        const selectEl = document.getElementById('track');
+        const wrap = selectEl ? selectEl.closest('.audit-select-wrap') : null;
+        if (!selectEl || !wrap || wrap.querySelector('.ofl-track-trigger')) return;
+
+        const SUBTITLES = {
+            '48-Hr System Audit': 'Architecture teardown & Loom plan · From $30/hr',
+            'AI Automation / FastAPI Sprint': 'Production RAG, FastAPI & vectorized PDFs · 3–7 Days',
+            'Power BI / SQL Analytics Suite': 'DAX, Tableau & PostgreSQL RLS tuning',
+            'Edge CV / Full-Stack Build': 'Offline YOLOv8, Flutter/React & Cloud Run deploy'
+        };
+
+        selectEl.classList.add('studio-select--enhanced');
+        selectEl.setAttribute('tabindex', '-1');
+        selectEl.setAttribute('aria-hidden', 'true');
+        const legacyChevron = wrap.querySelector('.audit-select-chevron');
+        if (legacyChevron) legacyChevron.style.display = 'none';
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.id = 'ofl-track-trigger';
+        trigger.className = 'ofl-track-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.innerHTML = `
+            <span class="ofl-track-trigger-left">
+                <span class="ofl-track-dot" aria-hidden="true"></span>
+                <span class="ofl-track-current"></span>
+            </span>
+            <i class="fa-solid fa-chevron-down ofl-track-chevron" aria-hidden="true"></i>
+        `;
+
+        const menu = document.createElement('div');
+        menu.className = 'ofl-track-menu';
+        menu.setAttribute('role', 'listbox');
+        menu.setAttribute('aria-labelledby', 'ofl-track-trigger');
+
+        function rebuildOptions() {
+            const opts = Array.from(selectEl.options);
+            menu.innerHTML = opts.map((opt) => {
+                const sub = SUBTITLES[opt.value] || 'Custom scoped engineering delivery';
+                const selected = opt.value === selectEl.value;
+                return `
+                    <button type="button" class="ofl-track-option${selected ? ' is-selected' : ''}" role="option" aria-selected="${selected}" data-val="${opt.value.replace(/"/g, '&quot;')}">
+                        <span class="ofl-track-opt-copy">
+                            <span class="ofl-track-opt-title">${opt.textContent}</span>
+                            <span class="ofl-track-opt-sub">${sub}</span>
+                        </span>
+                        <span class="ofl-track-opt-check" aria-hidden="true">✓</span>
+                    </button>
+                `;
+            }).join('');
+
+            const activeOpt = opts.find((o) => o.value === selectEl.value) || opts[0];
+            const curEl = trigger.querySelector('.ofl-track-current');
+            if (curEl && activeOpt) curEl.textContent = activeOpt.textContent;
+        }
+
+        function setOpen(open) {
+            wrap.classList.toggle('is-open', open);
+            trigger.setAttribute('aria-expanded', String(open));
+        }
+
+        rebuildOptions();
+        wrap.appendChild(trigger);
+        wrap.appendChild(menu);
+
+        window.OFLSyncTrackDropdown = rebuildOptions;
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setOpen(!wrap.classList.contains('is-open'));
+        });
+
+        menu.addEventListener('click', (e) => {
+            const optBtn = e.target.closest('.ofl-track-option');
+            if (!optBtn) return;
+            selectEl.value = optBtn.dataset.val;
+            selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+            rebuildOptions();
+            setOpen(false);
+            trigger.focus();
+        });
+
+        selectEl.addEventListener('change', rebuildOptions);
+
+        trigger.addEventListener('keydown', (e) => {
+            const opts = Array.from(selectEl.options);
+            const idx = Math.max(0, opts.findIndex((o) => o.value === selectEl.value));
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                const next = e.key === 'ArrowDown'
+                    ? (idx + 1) % opts.length
+                    : (idx - 1 + opts.length) % opts.length;
+                selectEl.value = opts[next].value;
+                rebuildOptions();
+                setOpen(true);
+            } else if (e.key === 'Escape') {
+                setOpen(false);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!wrap.contains(e.target)) setOpen(false);
+        });
+    }
+    mountEngagementTrackDropdown();
 
     // 11. Spatial Hysteresis Card Float Controller (prevents boundary vibration on fixed cursor)
     function mountCardFloatHysteresis() {
