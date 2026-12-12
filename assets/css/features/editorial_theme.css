@@ -2691,9 +2691,50 @@ html body.light-mode .ofl-footer-legal-links a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ofl-wm-ch {
+    .ofl-wm-ch,
+    .ofl-arc-ch-motion {
         transform: none !important;
         opacity: 1 !important;
         transition: none !important;
     }
+}
+
+/* Hero Orbital Left-Arc Display Wordmark (mirrors Footer Wordmark Style) */
+.ofl-hero-arc-wordmark {
+    pointer-events: none;
+    user-select: none;
+}
+
+.ofl-arc-ch-motion {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease;
+    transition-delay: calc(var(--i, 0) * 18ms);
+    will-change: transform, opacity;
+}
+
+.ofl-hero-arc-wordmark.is-revealed .ofl-arc-ch-motion {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.ofl-hero-arc-wordmark.is-interactive .ofl-arc-ch-motion {
+    transition-delay: 0ms !important;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ofl-arc-ch {
+    font-family: var(--ofl-ed-font-sans);
+    font-variation-settings: 'opsz' 40;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    fill: rgba(245, 242, 235, 0.88);
+    transition: fill 0.18s ease, filter 0.18s ease;
+}
+
+body.light-mode .ofl-arc-ch {
+    fill: rgba(20, 20, 19, 0.88);
 }

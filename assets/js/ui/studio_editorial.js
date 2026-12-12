@@ -649,6 +649,185 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     mountTactileFasteners();
 
+    // 9c. Hero Orbital Emblem Left-Arc Wordmark ("OPENFRONTIER LABS" mirrored opposite 9 icons)
+    function mountHeroArcWordmark() {
+        const heroContainer = document.getElementById('hero-profile-container');
+        const heroSvg = document.getElementById('ofl-hero-mark');
+        if (!heroContainer || !heroSvg) return;
+
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const WORD = 'OPENFRONTIER LABS';
+        const RING_CX = 214;
+        const RING_CY = 200;
+        const R_ARC = 228;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let arcGroup = heroSvg.querySelector('#ofl-hero-arc-wordmark');
+        if (!arcGroup) {
+            arcGroup = document.createElementNS(SVG_NS, 'g');
+            arcGroup.id = 'ofl-hero-arc-wordmark';
+            arcGroup.setAttribute('class', 'ofl-hero-arc-wordmark');
+            arcGroup.setAttribute('aria-hidden', 'true');
+            const pivotBtn = heroSvg.querySelector('#ofl-pivot-btn');
+            if (pivotBtn) heroSvg.insertBefore(arcGroup, pivotBtn);
+            else heroSvg.appendChild(arcGroup);
+        }
+
+        let letterEntries = [];
+
+        function layoutArcWordmark() {
+            const probe = document.createElementNS(SVG_NS, 'text');
+            probe.setAttribute('class', 'ofl-arc-ch');
+            probe.setAttribute('x', '0');
+            probe.setAttribute('y', '-900');
+            probe.setAttribute('opacity', '0');
+            probe.textContent = WORD;
+            heroSvg.appendChild(probe);
+
+            const centers = [];
+            let totalWidth = 0;
+            try {
+                totalWidth = probe.getComputedTextLength() || 0;
+            } catch (_) {
+                totalWidth = 0;
+            }
+
+            if (totalWidth > 10) {
+                let fallbackCursor = 0;
+                for (let i = 0; i < WORD.length; i++) {
+                    if (WORD[i] === ' ') {
+                        centers.push({ ch: ' ', mid: fallbackCursor + 5.5 });
+                        fallbackCursor += 11;
+                        continue;
+                    }
+                    try {
+                        const ext = probe.getExtentOfChar(i);
+                        const mid = ext.x + ext.width * 0.5;
+                        centers.push({ ch: WORD[i], mid });
+                        fallbackCursor = ext.x + ext.width;
+                    } catch (_) {
+                        centers.push({ ch: WORD[i], mid: fallbackCursor + 9 });
+                        fallbackCursor += 18;
+                    }
+                }
+            } else {
+                const step = 18;
+                totalWidth = WORD.length * step;
+                for (let i = 0; i < WORD.length; i++) {
+                    centers.push({ ch: WORD[i], mid: i * step + step * 0.5 });
+                }
+            }
+            probe.remove();
+
+            arcGroup.innerHTML = '';
+            letterEntries = [];
+
+            centers.forEach((item, idx) => {
+                if (item.ch === ' ') return;
+                const arcOffset = item.mid - totalWidth * 0.5;
+                const angle = Math.PI + (arcOffset / R_ARC);
+                const x = RING_CX + R_ARC * Math.cos(angle);
+                const y = RING_CY + R_ARC * Math.sin(angle);
+                const deg = (angle * 180) / Math.PI + 90;
+
+                const anchor = document.createElementNS(SVG_NS, 'g');
+                anchor.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+
+                const motion = document.createElementNS(SVG_NS, 'g');
+                motion.setAttribute('class', 'ofl-arc-ch-motion');
+                motion.style.setProperty('--i', String(idx));
+
+                const txt = document.createElementNS(SVG_NS, 'text');
+                txt.setAttribute('class', 'ofl-arc-ch');
+                txt.setAttribute('x', '0');
+                txt.setAttribute('y', '0');
+                txt.setAttribute('text-anchor', 'middle');
+                txt.textContent = item.ch;
+
+                motion.appendChild(txt);
+                anchor.appendChild(motion);
+                arcGroup.appendChild(anchor);
+                letterEntries.push({ motion, txt, idx });
+            });
+
+            arcGroup.classList.add('is-revealed');
+            if (reduced) {
+                arcGroup.classList.add('is-interactive');
+            } else {
+                setTimeout(() => arcGroup.classList.add('is-interactive'), 520);
+            }
+        }
+
+        layoutArcWordmark();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(layoutArcWordmark);
+        }
+
+        if (!reduced) {
+            const hoverZone = heroContainer.closest('.hero-visual') || heroContainer;
+            hoverZone.addEventListener('pointermove', (e) => {
+                arcGroup.classList.add('is-revealed', 'is-interactive');
+                const isLight = document.body.classList.contains('light-mode');
+                const px = e.clientX;
+                const py = e.clientY;
+                letterEntries.forEach(({ motion, txt }) => {
+                    const r = txt.getBoundingClientRect();
+                    if (!r.width && !r.height) return;
+                    const dist = Math.hypot(px - (r.left + r.width * 0.5), py - (r.top + r.height * 0.5));
+                    const influence = Math.exp(-(dist * dist) / (72 * 72));
+                    if (influence > 0.04) {
+                        const lift = (-9 * influence).toFixed(2);
+                        const scl = (1 + 0.075 * influence).toFixed(3);
+                        motion.style.transform = `translateY(${lift}px) scale(${scl})`;
+                    } else {
+                        motion.style.transform = '';
+                    }
+                    if (influence > 0.28) {
+                        txt.style.fill = isLight ? '#c25937' : '#d97757';
+                        txt.style.filter = isLight
+                            ? `drop-shadow(0 4px 10px rgba(194, 89, 55, ${(influence * 0.25).toFixed(2)}))`
+                            : `drop-shadow(0 4px 12px rgba(217, 119, 87, ${(influence * 0.42).toFixed(2)}))`;
+                    } else {
+                        txt.style.fill = '';
+                        txt.style.filter = '';
+                    }
+                });
+            }, { passive: true });
+
+            hoverZone.addEventListener('pointerleave', () => {
+                letterEntries.forEach(({ motion, txt }) => {
+                    motion.style.transform = '';
+                    txt.style.fill = '';
+                    txt.style.filter = '';
+                });
+            });
+        }
+
+        window.OFLPulseArcWordmark = (accentColor) => {
+            if (reduced || !letterEntries.length) return;
+            const col = accentColor || (document.body.classList.contains('light-mode') ? '#c25937' : '#d97757');
+            letterEntries.forEach(({ motion, txt }, idx) => {
+                motion.animate(
+                    [
+                        { transform: 'translateY(0px) scale(1)' },
+                        { transform: 'translateY(-7px) scale(1.06)' },
+                        { transform: 'translateY(0px) scale(1)' }
+                    ],
+                    { duration: 520, delay: idx * 20, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                );
+                txt.animate(
+                    [
+                        { filter: 'none' },
+                        { filter: `drop-shadow(0 0 8px ${col})` },
+                        { filter: 'none' }
+                    ],
+                    { duration: 520, delay: idx * 20, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                );
+            });
+        };
+    }
+    mountHeroArcWordmark();
+
     // 10. Pre-select #contact #track & brief hint when arriving via ?track=...&service=...
     const params = new URLSearchParams(window.location.search);
     const paramTrack = params.get('track');

@@ -169,6 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => spawnRipple('#ffffff', 180, 3, 620), 95);
         }
         triggerBubbleShockwave(1 + fromCharge * 0.8, accent);
+        if (typeof window.OFLPulseArcWordmark === 'function') {
+            window.OFLPulseArcWordmark(accent);
+        }
         playChime(accentIdx);
         ensureLoop();
     }
