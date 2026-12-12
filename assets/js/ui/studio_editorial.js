@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // 9. Upgrade <footer> with Slim Ticker, 4-Column Legal Colophon & Curved Orbital Horizon + Kinetic Wordmark
+    // 9. Upgrade <footer> with 4-Column Legal Colophon & Curved Orbital Horizon + Kinetic Wordmark
     const anchorPrefix = document.getElementById('principles') ? '' : 'index.html';
     const footerEl = document.querySelector('footer');
     if (footerEl) {
@@ -412,10 +412,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         footerEl.classList.add('ofl-editorial-footer');
         footerEl.innerHTML = `
-            <div class="ofl-footer-ticker">
-                <span class="ofl-ticker-dot" aria-hidden="true"></span>
-                <span>OPEN FOR 48-HR SYSTEM AUDITS &amp; MVP SPRINTS · 4+ HRS DAILY US EST / UK / EU OVERLAP</span>
-            </div>
             <div class="ofl-footer-grid ofl-footer-grid--legal container">
                 <div class="ofl-footer-brand">
                     <div class="ofl-footer-mark-row">
@@ -889,18 +885,45 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', layoutArcWordmark, { passive: true });
 
         if (!reduced) {
-            const hoverZone = heroContainer.closest('.hero-visual') || heroContainer;
-            hoverZone.addEventListener('pointermove', (e) => {
-                arcGroup.classList.add('is-revealed', 'is-interactive');
-                const isLight = document.body.classList.contains('light-mode');
+            let hasArcHover = false;
+
+            function resetArcLetters() {
+                if (!hasArcHover) return;
+                hasArcHover = false;
+                letterEntries.forEach(({ motion, txt }) => {
+                    motion.style.transform = '';
+                    txt.style.fill = '';
+                    txt.style.filter = '';
+                });
+            }
+
+            // Track on document with an orbital-perimeter gate because the R=308 arc (OP / LABS)
+            // extends vertically above and below .hero-visual's 350px layout box.
+            document.addEventListener('pointermove', (e) => {
+                if (e.pointerType === 'touch' || !letterEntries.length) return;
+                const svgRect = heroSvg.getBoundingClientRect();
+                if (!svgRect.width || !svgRect.height) return;
+                const scale = svgRect.width / 400;
+                const cx = svgRect.left + RING_CX * scale;
+                const cy = svgRect.top + RING_CY * scale;
+                const rArcPx = (window.innerWidth <= 768 ? 242 : 308) * scale;
                 const px = e.clientX;
                 const py = e.clientY;
+                if (Math.hypot(px - cx, py - cy) > rArcPx + 180) {
+                    resetArcLetters();
+                    return;
+                }
+
+                arcGroup.classList.add('is-revealed', 'is-interactive');
+                const isLight = document.body.classList.contains('light-mode');
+                let anyActive = false;
                 letterEntries.forEach(({ motion, txt }) => {
                     const r = txt.getBoundingClientRect();
                     if (!r.width && !r.height) return;
                     const dist = Math.hypot(px - (r.left + r.width * 0.5), py - (r.top + r.height * 0.5));
                     const influence = Math.exp(-(dist * dist) / (72 * 72));
                     if (influence > 0.04) {
+                        anyActive = true;
                         const lift = (-9 * influence).toFixed(2);
                         const scl = (1 + 0.075 * influence).toFixed(3);
                         motion.style.transform = `translateY(${lift}px) scale(${scl})`;
@@ -908,6 +931,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         motion.style.transform = '';
                     }
                     if (influence > 0.28) {
+                        anyActive = true;
                         txt.style.fill = isLight ? '#c25937' : '#d97757';
                         txt.style.filter = isLight
                             ? `drop-shadow(0 4px 10px rgba(194, 89, 55, ${(influence * 0.25).toFixed(2)}))`
@@ -917,15 +941,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         txt.style.filter = '';
                     }
                 });
+                hasArcHover = anyActive;
             }, { passive: true });
 
-            hoverZone.addEventListener('pointerleave', () => {
-                letterEntries.forEach(({ motion, txt }) => {
-                    motion.style.transform = '';
-                    txt.style.fill = '';
-                    txt.style.filter = '';
-                });
-            });
+            document.addEventListener('pointerleave', resetArcLetters, { passive: true });
+            window.addEventListener('blur', resetArcLetters, { passive: true });
         }
 
         window.OFLPulseArcWordmark = (accentColor) => {
