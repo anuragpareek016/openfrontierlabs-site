@@ -621,8 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (single && kind === 'ofl-nailed') el.classList.add('ofl-nailed--single');
         };
 
-        // Home Hero Sandbox + Core Ledger Panels
-        tagFastener(document.querySelector('#ide-hero-sandbox, .ide-hero-card'), 'ofl-nailed');
+        // Core Ledger Panels
         tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-nailed');
         tagFastener(document.querySelector('#workflow .ofl-bento-card'), 'ofl-taped');
         tagFastener(document.querySelector('#founder .exec-card'), 'ofl-clipped');
