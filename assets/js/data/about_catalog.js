@@ -8,7 +8,7 @@
     const STUDIO_THESIS = [
         {
             id: 'direct-engineering',
-            badge: 'tier-audit',
+            badge: 'abt-direct-commit',
             code: '01 · ZERO AGENCY BLOAT',
             title: 'Direct Lead-Engineer Accountability',
             summary: 'From the first 48-hour architecture teardown to production GitHub PRs, your work is built and reviewed directly by Systems & AI Engineer Anurag Pareek.',
@@ -21,7 +21,7 @@
         },
         {
             id: 'determinism-first',
-            badge: 'pillar-pdf',
+            badge: 'abt-determinism',
             code: '02 · DETERMINISTIC CORE',
             title: 'Strict Engine Boundaries Ahead of Prompt Glue',
             summary: 'LLMs reason on unstructured intent; deterministic code, vectorized Pandas tables, Pydantic schemas, and PostgreSQL RLS enforce financial accuracy.',
@@ -34,7 +34,7 @@
         },
         {
             id: 'global-overlap',
-            badge: 'pillar-edge',
+            badge: 'abt-overlap-globe',
             code: '03 · GLOBAL TIMEZONE SYNC',
             title: '4+ Hours Daily US EST, UK & EU Live Overlap',
             summary: 'Predictable sprint execution with dedicated engineering blocks synchronized to Western startup and operations hours — zero overnight Slack delays.',

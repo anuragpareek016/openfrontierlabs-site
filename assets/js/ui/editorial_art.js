@@ -21,45 +21,59 @@
         `,
         bento: {
             before: `
-                <svg class="ofl-bento-svg" viewBox="0 0 320 190" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect class="ofl-s-oat" x="28" y="34" width="110" height="122" rx="14" transform="rotate(-6 83 95)"></rect>
-                    <rect class="ofl-s-ink ofl-s-card" x="34" y="40" width="104" height="114" rx="12" transform="rotate(-6 86 97)"></rect>
-                    <line class="ofl-s-ink" x1="50" y1="68" x2="112" y2="62"></line>
-                    <line class="ofl-s-ink" x1="52" y1="86" x2="104" y2="81"></line>
-                    <line class="ofl-s-ink" x1="54" y1="104" x2="96" y2="100"></line>
-                    <rect class="ofl-s-terracotta ofl-s-ink-stroke" x="148" y="48" width="136" height="92" rx="14" transform="rotate(4 216 94)"></rect>
-                    <path class="ofl-s-ink" d="M 168 78 L 258 84 M 166 98 L 238 103 M 165 118 L 220 122"></path>
-                    <circle class="ofl-s-ink-fill" cx="256" cy="58" r="10"></circle>
-                    <path class="ofl-s-oat-stroke" d="M 252 58 L 260 58 M 256 54 L 256 62"></path>
+                <svg class="ofl-bento-svg" viewBox="0 0 360 215" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle class="ofl-s-oat" cx="256" cy="72" r="46"></circle>
+                    <rect class="ofl-s-oat" x="30" y="38" width="118" height="132" rx="14" transform="rotate(-7 89 104)"></rect>
+                    <rect class="ofl-s-ink ofl-s-card" x="38" y="46" width="114" height="126" rx="12" transform="rotate(-7 95 109)"></rect>
+                    <line class="ofl-s-ink" x1="54" y1="74" x2="124" y2="66"></line>
+                    <line class="ofl-s-ink" x1="56" y1="94" x2="114" y2="87"></line>
+                    <line class="ofl-s-ink" x1="58" y1="114" x2="128" y2="106"></line>
+                    <path class="ofl-s-ink" d="M 60 136 Q 82 126, 98 136 T 130 131" opacity="0.65"></path>
+                    <rect class="ofl-s-terracotta ofl-s-ink-stroke" x="166" y="56" width="152" height="104" rx="16" transform="rotate(4 242 108)"></rect>
+                    <path class="ofl-s-dark-ink" d="M 188 86 L 284 93 M 186 108 L 262 114 M 184 130 L 240 134"></path>
+                    <circle class="ofl-s-ink-fill" cx="290" cy="68" r="12"></circle>
+                    <path class="ofl-s-oat-stroke" d="M 285 68 L 295 68 M 290 63 L 290 73"></path>
+                    <circle class="ofl-s-ink" cx="152" cy="176" r="5"></circle>
+                    <path class="ofl-s-ink" stroke-dasharray="4 5" d="M 158 176 Q 210 186, 258 166"></path>
                 </svg>
             `,
             pipeline: `
-                <svg class="ofl-bento-svg" viewBox="0 0 320 190" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect class="ofl-s-ink ofl-s-card" x="22" y="64" width="66" height="62" rx="12"></rect>
-                    <line class="ofl-s-ink" x1="36" y1="86" x2="74" y2="86"></line>
-                    <line class="ofl-s-ink" x1="36" y1="100" x2="64" y2="100"></line>
-                    <path class="ofl-s-ink" d="M 94 95 L 116.5 95"></path>
-                    <polyline class="ofl-s-ink" points="112,89 119,95 112,101"></polyline>
-                    <rect class="ofl-s-terracotta ofl-s-ink-stroke" x="124" y="48" width="76" height="94" rx="16"></rect>
-                    <line class="ofl-s-dark-ink" x1="142" y1="78" x2="142" y2="112"></line>
-                    <line class="ofl-s-dark-ink" x1="155" y1="68" x2="155" y2="122"></line>
-                    <line class="ofl-s-dark-ink" x1="168" y1="74" x2="168" y2="116"></line>
-                    <line class="ofl-s-dark-ink" x1="181" y1="84" x2="181" y2="106"></line>
-                    <path class="ofl-s-ink" d="M 206 95 L 228.5 95"></path>
-                    <polyline class="ofl-s-ink" points="224,89 231,95 224,101"></polyline>
-                    <rect class="ofl-s-oat ofl-s-ink-stroke" x="236" y="60" width="66" height="70" rx="12"></rect>
-                    <polyline class="ofl-s-ink" points="254,96 264,106 284,84"></polyline>
+                <svg class="ofl-bento-svg" viewBox="0 0 360 215" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle class="ofl-s-oat" cx="180" cy="108" r="70"></circle>
+                    <rect class="ofl-s-ink ofl-s-card" x="18" y="68" width="76" height="78" rx="14"></rect>
+                    <line class="ofl-s-ink" x1="34" y1="92" x2="78" y2="92"></line>
+                    <line class="ofl-s-ink" x1="34" y1="108" x2="70" y2="108"></line>
+                    <line class="ofl-s-ink" x1="34" y1="124" x2="62" y2="124"></line>
+                    <path class="ofl-s-ink" d="M 100 107 L 128 107"></path>
+                    <polyline class="ofl-s-ink" points="122,100 130,107 122,114"></polyline>
+                    <rect class="ofl-s-terracotta ofl-s-ink-stroke" x="136" y="46" width="88" height="122" rx="18"></rect>
+                    <line class="ofl-s-dark-ink" x1="156" y1="84" x2="156" y2="128"></line>
+                    <line class="ofl-s-dark-ink" x1="172" y1="70" x2="172" y2="142"></line>
+                    <line class="ofl-s-dark-ink" x1="188" y1="78" x2="188" y2="134"></line>
+                    <line class="ofl-s-dark-ink" x1="204" y1="92" x2="204" y2="120"></line>
+                    <path class="ofl-s-ink" d="M 230 107 L 258 107"></path>
+                    <polyline class="ofl-s-ink" points="252,100 260,107 252,114"></polyline>
+                    <rect class="ofl-s-mint ofl-s-ink-stroke" x="266" y="64" width="76" height="86" rx="14"></rect>
+                    <polyline class="ofl-s-dark-ink" points="286,108 298,120 322,94"></polyline>
+                    <circle class="ofl-s-ink" cx="180" cy="24" r="4"></circle>
+                    <path class="ofl-s-ink" stroke-dasharray="4 5" d="M 56 64 Q 112 24, 174 24 Q 248 24, 304 60"></path>
                 </svg>
             `,
             after: `
-                <svg class="ofl-bento-svg" viewBox="0 0 320 190" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect class="ofl-s-ink ofl-s-card" x="30" y="34" width="204" height="122" rx="16"></rect>
-                    <line class="ofl-s-ink" x1="52" y1="64" x2="128" y2="64"></line>
-                    <polyline class="ofl-s-ink" points="54,126 92,98 134,112 198,66"></polyline>
-                    <circle class="ofl-s-terracotta-fill" cx="198" cy="66" r="5"></circle>
-                    <rect class="ofl-s-mint ofl-s-ink-stroke" x="198" y="86" width="94" height="68" rx="16"></rect>
-                    <line class="ofl-s-dark-ink" x1="218" y1="112" x2="270" y2="112"></line>
-                    <line class="ofl-s-dark-ink" x1="218" y1="128" x2="254" y2="128"></line>
+                <svg class="ofl-bento-svg" viewBox="0 0 360 215" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle class="ofl-s-terracotta" cx="96" cy="64" r="34" opacity="0.22"></circle>
+                    <rect class="ofl-s-ink ofl-s-card" x="28" y="34" width="234" height="142" rx="18"></rect>
+                    <line class="ofl-s-ink" x1="54" y1="68" x2="148" y2="68"></line>
+                    <line class="ofl-s-ink" x1="54" y1="84" x2="112" y2="84" opacity="0.55"></line>
+                    <path class="ofl-s-ink" stroke-dasharray="3 5" d="M 54 146 L 236 146" opacity="0.35"></path>
+                    <polyline class="ofl-s-ink" points="56,144 104,108 154,126 228,70"></polyline>
+                    <circle class="ofl-s-ink-fill" cx="104" cy="108" r="4"></circle>
+                    <circle class="ofl-s-ink-fill" cx="154" cy="126" r="4"></circle>
+                    <circle class="ofl-s-terracotta-fill" cx="228" cy="70" r="6"></circle>
+                    <rect class="ofl-s-mint ofl-s-ink-stroke" x="218" y="96" width="114" height="82" rx="16"></rect>
+                    <line class="ofl-s-dark-ink" x1="242" y1="126" x2="306" y2="126"></line>
+                    <line class="ofl-s-dark-ink" x1="242" y1="146" x2="288" y2="146"></line>
+                    <polyline class="ofl-s-dark-ink" points="292,146 298,152 310,138"></polyline>
                 </svg>
             `
         }
