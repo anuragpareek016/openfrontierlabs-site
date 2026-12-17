@@ -1020,7 +1020,7 @@ document.addEventListener('DOMContentLoaded', () => {
         selectEl.setAttribute('tabindex', '-1');
         selectEl.setAttribute('aria-hidden', 'true');
         const legacyChevron = wrap.querySelector('.audit-select-chevron');
-        if (legacyChevron) legacyChevron.style.display = 'none';
+        if (legacyChevron) legacyChevron.remove();
 
         const trigger = document.createElement('button');
         trigger.type = 'button';

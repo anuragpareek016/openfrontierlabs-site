@@ -1439,9 +1439,12 @@ html body.light-mode #contact .audit-direct-links .contact-btn:hover i {
     z-index: 25;
 }
 
-#contact .studio-select--enhanced {
+#contact .studio-select--enhanced,
+#contact .audit-select-chevron {
     position: absolute !important;
+    display: none !important;
     opacity: 0 !important;
+    visibility: hidden !important;
     pointer-events: none !important;
     width: 1px !important;
     height: 1px !important;
@@ -1499,17 +1502,26 @@ html body.light-mode #contact .ofl-track-trigger .ofl-track-current {
 }
 
 html body #contact .ofl-track-chevron,
-html body.light-mode #contact .ofl-track-chevron {
+html body.light-mode #contact .ofl-track-chevron,
+html body #contact .ofl-track-trigger:hover .ofl-track-chevron,
+html body.light-mode #contact .ofl-track-trigger:hover .ofl-track-chevron {
     color: rgba(245, 242, 235, 0.72) !important;
     font-size: 0.78rem !important;
     flex-shrink: 0;
+    background: transparent !important;
+    text-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease !important;
 }
 
 html body #contact .audit-select-wrap.is-open .ofl-track-chevron,
-html body.light-mode #contact .audit-select-wrap.is-open .ofl-track-chevron {
-    transform: rotate(180deg);
+html body #contact .audit-select-wrap.is-open .ofl-track-trigger:hover .ofl-track-chevron,
+html body.light-mode #contact .audit-select-wrap.is-open .ofl-track-chevron,
+html body.light-mode #contact .audit-select-wrap.is-open .ofl-track-trigger:hover .ofl-track-chevron {
+    transform: rotate(180deg) !important;
     color: #e6956c !important;
+    text-shadow: none !important;
 }
 
 .ofl-track-menu {
