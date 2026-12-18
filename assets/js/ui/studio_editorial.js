@@ -784,7 +784,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
         const WORD = 'OPENFRONTIER LABS';
-        const RING_CX = 214;
+        const RING_CX = 200;
         const RING_CY = 200;
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -803,10 +803,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function layoutArcWordmark() {
             const isCompactMobile = window.innerWidth <= 768;
-            // Match exact concentric orbit circle of the 9 right-side icons (R=308 around 214,200) on desktop
-            const rArc = isCompactMobile ? 242 : 308;
-            // Span ~138 deg (+111 deg bottom-left -> +249 deg top-left) to leave balanced ~28 deg air gap to top/bottom icons
-            const targetSpanRad = isCompactMobile ? (102 * Math.PI / 180) : (138 * Math.PI / 180);
+            // Match exact concentric orbit circle of the 9 right-side icons (R=324 in 400x400 SVG == 283.5px around 175,175)
+            const rArc = isCompactMobile ? 242 : 324;
+            // Span 124 deg (+118 deg bottom-left -> +242 deg top-left) so top 'S' and bottom 'O' share an equal ~38 deg gap to icons
+            const targetSpanRad = isCompactMobile ? (98 * Math.PI / 180) : (124 * Math.PI / 180);
 
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');
