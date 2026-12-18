@@ -202,19 +202,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 kicker: '01 · MANUAL & FRAGILE INPUT',
                 title: 'Manual PDFs & brittle prompt chains',
                 copy: 'Teams burn engineering and ops hours cleaning malformed CSVs, fighting slow SQL reports, or debugging fragile LLM wrappers.',
-                svg: data.renderArtPlate ? data.renderArtPlate('services', 'Copperplate engraving of Jacquard loom input cards and geometric wireframe', 'ofl-bento-plate') : data.SPOT_ART.bento.before
+                svg: data.SPOT_ART.bento.before
             },
             pipeline: {
                 kicker: '02 · DETERMINISTIC CORE',
                 title: 'Python + PostgreSQL RLS enforcement',
                 copy: 'LLMs reason on unstructured input; deterministic Pandas slicing, Cosine/KNN search, and engine-level PostgreSQL RLS enforce math and security.',
-                svg: data.renderArtPlate ? data.renderArtPlate('compass', 'Copperplate engraving of brass architectural dividers and golden ratio planes', 'ofl-bento-plate') : data.SPOT_ART.bento.pipeline
+                svg: data.SPOT_ART.bento.pipeline
             },
             after: {
                 kicker: '03 · VERIFIED OUTPUT',
                 title: 'Tested FastAPI endpoints & BI scorecards',
                 copy: 'Balance-checked QBO/JSON feeds, grounded RAG citations, and Power BI DAX scorecards backed by Pytest invariants.',
-                svg: data.renderArtPlate ? data.renderArtPlate('vault', 'Copperplate engraving of triple-gimbal gyroscope equilibrium', 'ofl-bento-plate') : data.SPOT_ART.bento.after
+                svg: data.SPOT_ART.bento.after
             }
         };
 
@@ -1246,30 +1246,4 @@ document.addEventListener('DOMContentLoaded', () => {
     window.OFLUpgradeNumberedTags = upgradeNumberedTags;
     upgradeNumberedTags();
     setTimeout(() => upgradeNumberedTags(), 180);
-
-    // Mount subtle, uncluttered copperplate spot artworks inside sticky left columns across long sections
-    function mountStickySectionArt() {
-        if (!data.renderArtPlate) return;
-        const placements = [
-            { selector: '#pillars .pinned-heading',           art: 'astrolabe', alt: 'Copperplate armillary astrolabe engraving' },
-            { selector: '#projects .pinned-heading',          art: 'compass',   alt: 'Copperplate brass divider compass over geometric planes' },
-            { selector: '#skills .pinned-heading',            art: 'pendulum',  alt: 'Copperplate Foucault pendulum and harmonic ellipse trace' },
-            { selector: '#contact .pinned-heading',           art: 'neural',    alt: 'Copperplate dendritic neural canopy over terracotta disc' },
-            { selector: '#fit-checklist .pinned-heading',     art: 'pendulum',  alt: 'Copperplate Foucault pendulum equilibrium diagram' },
-            { selector: '#pricing-comparison .pinned-heading', art: 'compass',  alt: 'Copperplate architectural compass illustration' },
-            { selector: '#benchmarks .pinned-heading',        art: 'astrolabe', alt: 'Copperplate armillary astrolabe illustration' },
-            { selector: '#career-timeline .pinned-heading',   art: 'compass',   alt: 'Copperplate brass divider compass illustration' },
-            { selector: '#invariants .pinned-heading',        art: 'neural',    alt: 'Copperplate dendritic neural graph illustration' }
-        ];
-        placements.forEach(({ selector, art, alt }) => {
-            const heading = document.querySelector(selector);
-            if (!heading || heading.querySelector('.ofl-pinned-spot-art')) return;
-            const slot = document.createElement('div');
-            slot.className = 'ofl-pinned-spot-art';
-            slot.setAttribute('aria-hidden', 'true');
-            slot.innerHTML = data.renderArtPlate(art, alt, 'ofl-pinned-art-figure');
-            heading.appendChild(slot);
-        });
-    }
-    mountStickySectionArt();
 });
