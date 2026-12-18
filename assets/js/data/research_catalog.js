@@ -1,6 +1,6 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — ENGINEERING FIELD NOTES CATALOG
-   Dated, citable engineering notes — each linked cleanly to its standalone
+   OPENFRONTIER LABS · ENGINEERING FIELD NOTES CATALOG
+   Dated, citable engineering notes, each linked cleanly to its standalone
    static dispatch URL (notes/<slug>.html) plus indexed in sitemap.xml.
    ========================================================================== */
 
@@ -55,13 +55,13 @@
             readTime: '4 min read',
             url: 'notes/anti-wrapper-rag-latency.html',
             title: 'The Anti-Wrapper Checklist: Cutting Unnecessary Agent Hops',
-            summary: 'Profiling where latency actually comes from in semantic search APIs — separating fast local Cosine/KNN lookup (<30ms) from external embedding HTTP overhead (500–1200ms).',
+            summary: 'Profiling where latency actually comes from in semantic search APIs, separating fast local Cosine/KNN lookup (<30ms) from external embedding HTTP overhead (500–1200ms).',
             metrics: ['<30ms Vector Math', '500–1200ms External Embed E2E', 'No Chain Bloat'],
             flow: ['Typed Query Schema', 'Cosine / KNN Matrix', 'Cited Pydantic Output'],
             snippetLabel: 'DIRECT VECTOR RETRIEVAL · GITA AI',
             snippet: 'scores = emb_matrix @ normalize(query_vec)\ntop_k = np.argpartition(scores, -k)[-k:]',
             citation: 'Source: anuragpareek016/gita-ai-api (README latency analysis & AST tests)',
-            bottleneck: 'Chained agent wrappers pile redundant prompt retries onto trivial filtering work while inflating cold starts and token spend — even before the outbound embedding call completes.',
+            bottleneck: 'Chained agent wrappers pile redundant prompt retries onto trivial filtering work while inflating cold starts and token spend, even before the outbound embedding call completes.',
             architecture: [
                 'Strip multi-hop wrapper abstractions out of read paths: handle query validation and JSON serialization purely in typed FastAPI Pydantic models.',
                 'Account honestly for network bounds: local Cosine Similarity/KNN scoring completes in <30ms, while calling external embed APIs holds total latency around 500–1200ms unless local models (MiniLM) are bundled.',
@@ -85,7 +85,7 @@
             readTime: '4 min read',
             url: 'notes/postgres-engine-rls.html',
             title: 'Defense-in-Depth Multi-Tenancy with PostgreSQL Row-Level Security',
-            summary: 'Why relying on ORM `.filter(org_id=...)` invites cross-tenant bugs — and how pushing isolation into Postgres RLS policies eliminates the failure mode.',
+            summary: 'Why relying on ORM `.filter(org_id=...)` invites cross-tenant bugs, and how pushing isolation into Postgres RLS policies eliminates the failure mode.',
             metrics: ['FORCE RLS Policy', 'JWT Session Scoped', 'Cross-Tenant Pytest'],
             flow: ['Verified JWT Claim', 'SET LOCAL app.tenant_id', 'Postgres Policy Enforced'],
             snippetLabel: 'POSTGRESQL ENGINE POLICY',

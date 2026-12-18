@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — WORKFLOW, FIT CALL, SPRINTS & DELIVERY SLA CATALOG
+   OPENFRONTIER LABS · WORKFLOW, FIT CALL, SPRINTS & DELIVERY SLA CATALOG
    Unified Offer Model ("just call"):
      1. Free 20-Min Technical Fit Call
      2. 3–7 Day Fixed-Scope Sprint (From $750–$1,800)
@@ -92,7 +92,7 @@
         {
             item: 'Best Fit · Enquire If You Are',
             spec: 'Operations, FinTech, Logistics or SaaS Teams',
-            detail: 'US, UK, EU, or Indian teams with $750–$6,000 fixed project budget replacing brittle LLM chains, slow PDF copy-paste, unindexed SQL reports, or multi-tenant leak risks — and wanting direct access to the engineer writing the code.',
+            detail: 'US, UK, EU, or Indian teams with $750–$6,000 fixed project budget replacing brittle LLM chains, slow PDF copy-paste, unindexed SQL reports, or multi-tenant leak risks, and wanting direct access to the engineer writing the code.',
             guarantee: 'Fastest velocity when sample data (redacted PDFs/CSVs) is ready'
         },
         {
@@ -156,19 +156,19 @@
     const PROCESS_FAQS = [
         {
             q: 'Do you charge for the initial discovery call?',
-            a: 'No. The 20-minute technical fit call is completely free. You describe your workflow bottleneck, and within 48 hours you receive an honest recommendation and a fixed-price Sprint scope — or a plain referral if another off-the-shelf tool fits better.'
+            a: 'No. The 20-minute technical fit call is completely free. You describe your workflow bottleneck, and within 48 hours you receive an honest recommendation and a fixed-price Sprint scope, or a plain referral if another off-the-shelf tool fits better.'
         },
         {
             q: 'What are your typical project prices and payment terms?',
             a: 'Most single-system 3–7 day sprints range between $750 and $1,800 fixed scope (50% at SOW kickoff, 50% after verified Pytest and PR handover). Multi-milestone production builds (2–4 weeks, such as full multi-tenant RLS backends or Edge CV clients) typically run $2,500–$6,000 across defined milestones.'
         },
         {
-            q: 'You criticize LLM wrappers — why do you still build AI agents?',
+            q: 'You criticize LLM wrappers, why do you still build AI agents?',
             a: 'Because teams often use prompts for work that should be deterministic SQL or Python. Our rule is consistent everywhere: LLMs handle unstructured language and judgment; deterministic Python, strict Pydantic schemas, and PostgreSQL constraints handle math, security, and state.'
         },
         {
             q: 'Who actually writes the code during my sprint?',
-            a: 'The OpenFrontier Labs engineering team designs, writes, tests, and commits the code directly to your Git repository — zero layered account managers or hidden outsourcing.'
+            a: 'The OpenFrontier Labs engineering team designs, writes, tests, and commits the code directly to your Git repository, zero layered account managers or hidden outsourcing.'
         },
         {
             q: 'How fast can we start after a call?',

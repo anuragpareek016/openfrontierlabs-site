@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LIVE STUDIO TELEMETRY & VS CODE SANDBOX — OPENFRONTIER LABS
+   LIVE STUDIO TELEMETRY & VS CODE SANDBOX, OPENFRONTIER LABS
    ========================================================================== */
 
 function initIDESandbox() {

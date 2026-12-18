@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — SERVICES CATALOG PAGE CONTROLLER
+   OPENFRONTIER LABS · SERVICES CATALOG PAGE CONTROLLER
    Spotlights 5 Core Flagship Services + 7 Also-Available capabilities,
    plain-English outcome lines above technical details, and Fit Call booking.
    ========================================================================== */

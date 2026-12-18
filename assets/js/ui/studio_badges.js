@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — EDITORIAL DUOTONE VECTOR BADGE SYSTEM
+   OPENFRONTIER LABS · EDITORIAL DUOTONE VECTOR BADGE SYSTEM
    11 custom Wispr-inspired ink + multi-pastel emblems across Verified Impact,
    Core Pillars, and Engagement Tiers with adaptive Dark/Light ink contrast,
    clean SVG paint order, and synchronized card-hover micro-animations.

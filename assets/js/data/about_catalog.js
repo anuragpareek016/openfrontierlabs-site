@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — ABOUT STUDIO, TEAM & CAPABILITIES CATALOG
+   OPENFRONTIER LABS · ABOUT STUDIO, TEAM & CAPABILITIES CATALOG
    Single Source of Truth:
    Studio: OpenFrontier Labs Engineering & AI Studio
    Base: Guwahati, Assam, India · 4+ hrs Eastern Time / UK / EU live overlap
@@ -39,7 +39,7 @@
             badge: 'abt-overlap-globe',
             code: '03 · EASTERN TIME & EU OVERLAP',
             title: '4+ Hours Daily US Eastern, UK & EU Live Overlap',
-            summary: 'Predictable sprint execution from Guwahati, India synchronized with Western morning/afternoon workdays — zero overnight Slack delays.',
+            summary: 'Predictable sprint execution from Guwahati, India synchronized with Western morning/afternoon workdays, zero overnight Slack delays.',
             points: [
                 'Free 20-min fit call -> fixed-scope sprints from $750 (50% / 50%)',
                 '100% client source IP ownership delivered cleanly via Docker & Git'
@@ -102,7 +102,7 @@
         {
             title: 'Engine-Enforced PostgreSQL RLS',
             issuer: 'Security Standard · Multi-Tenant Isolation',
-            detail: 'Row-Level Security policies enforced directly inside PostgreSQL with Pytest cross-tenant isolation suites — never relying solely on app-layer filters.',
+            detail: 'Row-Level Security policies enforced directly inside PostgreSQL with Pytest cross-tenant isolation suites, never relying solely on app-layer filters.',
             linkLabel: 'Read Field Note ↗',
             href: 'notes/postgres-engine-rls.html'
         },

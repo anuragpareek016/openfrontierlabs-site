@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — ORBITAL MAGNETIC REPULSION ENGINE
+   OPENFRONTIER LABS · ORBITAL MAGNETIC REPULSION ENGINE
    Keeps the outer circular ring fixed on center (214, 200) while the solid
    circular orb continuously orbits 360° along the track, dynamically parting
    a negative-space magnetic repulsion gap around its live position.

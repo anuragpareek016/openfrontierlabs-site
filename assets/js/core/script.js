@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `DTSTAMP:${fmtIcs(new Date())}`,
             `DTSTART:${fmtIcs(nextDay)}`,
             `DTEND:${fmtIcs(endTime)}`,
-            `SUMMARY:OpenFrontier Labs — 20-Min Technical Fit Call (${track})`,
+            `SUMMARY:OpenFrontier Labs, 20-Min Technical Fit Call (${track})`,
             `DESCRIPTION:Ref ${code}\\nWith: OpenFrontier Labs Engineering Team (anuragpareek@openfrontierlabs.tech)\\nTrack: ${track}`,
             'LOCATION:Google Meet / Video Call (Link confirmed via email reply)',
             'END:VEVENT',

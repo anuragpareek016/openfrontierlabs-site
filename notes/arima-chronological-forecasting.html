@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f7f4ec">
-    <title>Preventing Temporal Leakage in 50K+ Row ARIMA Freight Forecasts | Field Note 05 — OpenFrontier Labs</title>
+    <title>Preventing Temporal Leakage in 50K+ Row ARIMA Freight Forecasts | Field Note 05 · OpenFrontier Labs</title>
     <meta name="description" content="Retrospective engineering notes from our Vinayak Logistics summer internship: strict chronological splits, indexed SQL route CTEs, and honest separation of analytical projections.">
     <link rel="canonical" href="https://openfrontierlabs.tech/notes/arima-chronological-forecasting.html" />
     <link rel="icon" type="image/png" href="../assets/images/openfrontier-mark.png">
@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="../assets/css/core/cyber_theme.css?v=30">
     <link rel="stylesheet" href="../assets/css/features/identity.css?v=5">
     <link rel="stylesheet" href="../assets/css/features/studio_overrides.css?v=16">
-    <link rel="stylesheet" href="../assets/css/features/editorial_theme.css?v=39">
+    <link rel="stylesheet" href="../assets/css/features/editorial_theme.css?v=40">
     <link rel="stylesheet" href="../assets/css/features/editorial_pages.css?v=18">
 </head>
 
@@ -100,7 +100,7 @@
 
                     <h2>1. Why Random K-Fold Lies About Freight Accuracy</h2>
                     <p>
-                        When historical freight dispatches contain strong seasonal festival surges and corridor bottlenecks, shuffling rows before splitting validation sets lets the model peek at next-day demand spikes — inflating backtest R² while degrading real dispatch plans.
+                        When historical freight dispatches contain strong seasonal festival surges and corridor bottlenecks, shuffling rows before splitting validation sets lets the model peek at next-day demand spikes, inflating backtest R² while degrading real dispatch plans.
                     </p>
 
                     <h2>2. Chronological Cutoffs + SQL Corridor Views</h2>

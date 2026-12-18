@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f7f4ec">
-    <title>The Anti-Wrapper Checklist: Cutting Unnecessary Agent Hops | Field Note 02 — OpenFrontier Labs</title>
+    <title>The Anti-Wrapper Checklist: Cutting Unnecessary Agent Hops | Field Note 02 · OpenFrontier Labs</title>
     <meta name="description" content="Profiling real RAG latency behind Gita AI API: separating <30ms local Cosine/KNN vector math from 500–1200ms external embedding HTTP overhead and removing wrapper chain bloat.">
     <link rel="canonical" href="https://openfrontierlabs.tech/notes/anti-wrapper-rag-latency.html" />
     <link rel="icon" type="image/png" href="../assets/images/openfrontier-mark.png">
@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="../assets/css/core/cyber_theme.css?v=30">
     <link rel="stylesheet" href="../assets/css/features/identity.css?v=5">
     <link rel="stylesheet" href="../assets/css/features/studio_overrides.css?v=16">
-    <link rel="stylesheet" href="../assets/css/features/editorial_theme.css?v=39">
+    <link rel="stylesheet" href="../assets/css/features/editorial_theme.css?v=40">
     <link rel="stylesheet" href="../assets/css/features/editorial_pages.css?v=18">
 </head>
 
@@ -112,7 +112,7 @@
                         <span class="ofl-dispatch-snippet-label">DIRECT NUMPY VECTOR INDEX · GITA AI API</span>
                         <pre><code>scores = emb_matrix @ normalize(query_vec)
 top_k = np.argpartition(scores, -k)[-k:]
-# Deterministic Pydantic schema serialization — zero wrapper hops</code></pre>
+# Deterministic Pydantic schema serialization, zero wrapper hops</code></pre>
                     </div>
 
                     <h2>3. Practical Anti-Wrapper Rules</h2>

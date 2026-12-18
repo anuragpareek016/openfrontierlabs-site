@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DROPDOWN QUAKE HACKER TERMINAL HUD — OPENFRONTIER LABS
+   DROPDOWN QUAKE HACKER TERMINAL HUD, OPENFRONTIER LABS
    Triggered by pressing `~` (backtick) or clicking CLI button
    ========================================================================== */
 

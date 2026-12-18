@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — EDITORIAL STUDIO CONTROLLER (ANTHROPIC × WISPR)
+   OPENFRONTIER LABS · EDITORIAL STUDIO CONTROLLER (ANTHROPIC × WISPR)
    Orchestrates Serif + Italic hero & section typography, [Cream | Obsidian]
    navbar switcher, Principles Manifesto, Interactive Workflow Bento, Field
    Notes & System Card Reading Modal, Spec Matrix, and Editorial Colophon Footer.
@@ -639,7 +639,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (single && kind === 'ofl-nailed') el.classList.add('ofl-nailed--single');
         };
 
-        // Core Ledger Panels — distinct hardware on each standalone panel
+        // Core Ledger Panels · distinct hardware on each standalone panel
         tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-nailed');
         tagFastener(document.querySelector('#workflow .ofl-bento-card'), 'ofl-stapled');
         tagFastener(document.querySelector('#founder .exec-card'), 'ofl-sealed');
@@ -995,7 +995,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const trackSelect = document.getElementById('track');
     if (trackSelect && (paramTrack || paramService)) {
         if (paramService) {
-            const optVal = `${paramTrack || 'Custom Scope'} — ${paramService}`;
+            const optVal = `${paramTrack || 'Custom Scope'}, ${paramService}`;
             const opt = document.createElement('option');
             opt.value = optVal;
             opt.textContent = `${paramService} (${paramTrack || 'Scoped Build'})`;

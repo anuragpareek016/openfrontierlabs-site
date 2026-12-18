@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PREMIUM CYBER IDENTITY AUTHENTICATION — OPENFRONTIER LABS
+   PREMIUM CYBER IDENTITY AUTHENTICATION, OPENFRONTIER LABS
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {

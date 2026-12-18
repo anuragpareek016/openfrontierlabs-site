@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — ANTHROPIC EDITORIAL SPOT ART & FIELD NOTES DATA
+   OPENFRONTIER LABS · ANTHROPIC EDITORIAL SPOT ART & FIELD NOTES DATA
    Home page data aligned identically with systems_catalog, research_catalog,
    services_catalog, and about_catalog ("Single Source of Truth").
    ========================================================================== */
@@ -142,7 +142,7 @@
         {
             num: '02',
             title: 'Tenant isolation inside the database engine',
-            desc: 'Multi-tenant security belongs in PostgreSQL FORCE ROW LEVEL SECURITY policies — never just an API filter that one missed query can bypass.'
+            desc: 'Multi-tenant security belongs in PostgreSQL FORCE ROW LEVEL SECURITY policies, never just an API filter that one missed query can bypass.'
         },
         {
             num: '03',
@@ -152,7 +152,7 @@
         {
             num: '04',
             title: 'Founder-led sprints with 4+ hrs Eastern Time overlap',
-            desc: 'Start with a free 20-minute fit call, then build directly with Founder & Lead Engineer Anurag Pareek — reply within 24 hours, technical plan in 48 hours.'
+            desc: 'Start with a free 20-minute fit call, then build directly with our engineering team. Reply within 24 hours, technical plan in 48 hours.'
         }
     ];
 

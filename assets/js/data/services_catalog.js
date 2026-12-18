@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — MODULAR SERVICES CATALOG (5 CORE + 7 ALSO AVAILABLE)
+   OPENFRONTIER LABS · MODULAR SERVICES CATALOG (5 CORE + 7 ALSO AVAILABLE)
    Zero internal strategy labels; every capability leads with a plain-English
    client outcome sentence, honest baselines, and unified "Fit Call -> Sprint" pricing.
    ========================================================================== */
@@ -87,7 +87,7 @@
             badge: 'svc-rag-search',
             title: 'Semantic Search & Grounded RAG APIs',
             outcome: 'Your team gets cited answers from manuals, specs, and catalogs on the first query instead of digging through folders or chasing AI hallucinations.',
-            tagline: 'Lean FastAPI vector retrieval with Pydantic source citations and automated Pytest recall checks — built without heavy framework bloat.',
+            tagline: 'Lean FastAPI vector retrieval with Pydantic source citations and automated Pytest recall checks, built without heavy framework bloat.',
             sla: 'Cited JSON · No Wrapper Bloat',
             timeline: '5–7 Day Sprint',
             entryTier: '$750–$1,800 · Fixed Sprint',
@@ -117,7 +117,7 @@
             code: 'CORE 02 · FLAGSHIP TRACK',
             badge: 'svc-pdf-ledger',
             title: 'Vectorized Bank Statement & Invoice Engines',
-            outcome: 'Your finance team stops fixing broken CSV exports and negative-sign typos by hand — statements parse cleanly into balance-checked accounting rows.',
+            outcome: 'Your finance team stops fixing broken CSV exports and negative-sign typos by hand, statements parse cleanly into balance-checked accounting rows.',
             tagline: 'Deterministic X/Y coordinate parsing with Pandas vectorization and selective OCR fallback into QBO, CSV, and JSON.',
             sla: '400x Parse Speedup (vs .iterrows)',
             timeline: '4–7 Day Sprint',
@@ -185,7 +185,7 @@
             timeline: '4–7 Day Sprint',
             entryTier: '$750–$1,800 · Fixed Sprint',
             bottleneck: 'Spreadsheets break past tens of thousands of rows, static averages miss seasonality, and unindexed analytical views stall Power BI refreshes.',
-            architecture: 'Materialized PostgreSQL CTE views with strict chronological train/test splits (zero look-ahead leakage) feeding live DAX measures or Tableau LOD scorecards — pattern proved on 50,000+ logistics records (+25% allocation accuracy; Aug 2025 internship).',
+            architecture: 'Materialized PostgreSQL CTE views with strict chronological train/test splits (zero look-ahead leakage) feeding live DAX measures or Tableau LOD scorecards, proved on 50,000+ logistics records (+25% allocation accuracy).',
             flow: ['Operational DB / CSVs', 'Indexed SQL CTE + ARIMA', 'Automated Power BI / Tableau'],
             deliverables: [
                 'Clean PostgreSQL views / star schema SQL',

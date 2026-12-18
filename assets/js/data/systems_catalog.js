@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — SHIPPED SYSTEMS & CASE STUDIES CATALOG
+   OPENFRONTIER LABS · SHIPPED SYSTEMS & CASE STUDIES CATALOG
    Strictly ordered 01..07, explicitly classified (Studio Product / Personal
    Build / Internship), verified baselines + methods + dates, accurate repo
    tags, and ZERO fake live login walls or portfolio-homepage mislinks.
@@ -24,7 +24,7 @@
             code: 'CASE 01 · STUDIO PRODUCT · FINTECH & DOCUMENT ENGINE',
             kindLabel: 'Studio Product',
             badge: 'sys-fintura',
-            title: 'Fintura — Financial PDF & RLS Platform',
+            title: 'Fintura · Financial PDF & RLS Platform',
             tagline: 'Vectorized Python/FastAPI bank statement extraction delivering 400x parsing speedup over row-by-row .iterrows() (~45ms local parser API latency) with PostgreSQL RLS.',
             metrics: [
                 '400x Parse Speedup (vs .iterrows, Jun 2026)',
@@ -56,7 +56,7 @@
             code: 'CASE 02 · PERSONAL R&D PROTOTYPE · EDGE VISION',
             kindLabel: 'Personal R&D Prototype',
             badge: 'sys-logistics-cv',
-            title: 'Logistics Vision AI (SmartLoad) — Edge Carton Auditor',
+            title: 'Logistics Vision AI (SmartLoad) · Edge Carton Auditor',
             tagline: 'Offline-first Flutter DDD mobile prototype running quantized YOLOv8/ONNX inference at calibrated IoU 0.70 / conf 0.27 (-40% counting variance in lab dataset benchmarks).',
             metrics: [
                 '-40% Lab Variance (vs Uncalibrated)',
@@ -88,7 +88,7 @@
             code: 'CASE 03 · PERSONAL BUILD · EDUCATIONAL RAG API',
             kindLabel: 'Personal Build',
             badge: 'sys-gita-rag',
-            title: 'Gita AI API — Semantic RAG Microservice',
+            title: 'Gita AI API · Semantic RAG Microservice',
             tagline: 'Personal educational REST API built with Python/FastAPI using Cosine Similarity & KNN vector embeddings in Docker (local vector math <30ms; ~500–1200ms e2e with external embed API).',
             metrics: [
                 '<30ms Local Vector Lookup',
@@ -155,7 +155,7 @@
             code: 'CASE 05 · STUDIO PRODUCT · NATIVE DESKTOP READER',
             kindLabel: 'Studio Build',
             badge: 'sys-flipbook-3d',
-            title: 'FlipBook Reader — Native 3D PDF Engine',
+            title: 'FlipBook Reader · Native 3D PDF Engine',
             tagline: 'Local offline macOS & Windows 3D GPU PDF viewer rendering spring-damped 60fps page-curl physics, dynamic fold shadows, and pre-rendered spread caching.',
             metrics: [
                 '60fps Spring Page-Curl',
@@ -191,7 +191,7 @@
             code: 'CASE 06 · PERSONAL TOOL · MACOS ENDPOINT UTILITY',
             kindLabel: 'Personal Build',
             badge: 'sys-mac-soc',
-            title: 'Mac-SOC — Endpoint Telemetry Utility',
+            title: 'Mac-SOC · Endpoint Telemetry Utility',
             tagline: 'macOS security workstation desktop utility built in Electron, Node.js, C/EndpointSecurity helpers, and pf packet filtering for LaunchAgent & TCC inspection.',
             metrics: [
                 'Electron + Node.js + C Helper',
@@ -223,7 +223,7 @@
             code: 'CASE 07 · PERSONAL BUILD · UN-ARCHIVED ASYNC BOT',
             kindLabel: 'Personal Build',
             badge: 'sys-telegram-bot',
-            title: 'Telegram AI Bot — Async Agentic Assistant',
+            title: 'Telegram AI Bot · Async Agentic Assistant',
             tagline: 'Asynchronous Python Telegram bot powered by aiogram 2.x, Google Gemini API, persistent SQLite3 conversation history (`db_init.py`), and Pytest handler mocks.',
             metrics: [
                 'aiogram 2.x + AsyncIO',

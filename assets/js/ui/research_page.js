@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — ENGINEERING FIELD NOTES CONTROLLER (research.html)
+   OPENFRONTIER LABS · ENGINEERING FIELD NOTES CONTROLLER (research.html)
    Renders dated, cited technical dispatches, standalone note links, modal
    inspection, tradeoff ledger, and deterministic verification invariants.
    ========================================================================== */

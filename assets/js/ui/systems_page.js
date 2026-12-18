@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — SHIPPED SYSTEMS & CASE STUDIES PAGE CONTROLLER
+   OPENFRONTIER LABS · SHIPPED SYSTEMS & CASE STUDIES PAGE CONTROLLER
    Sequential CASE 01..07 ordering (never 01, 03, 02), explicit provenance
    badges (Studio Product / Personal Build / Internship Work), baseline notes,
    and repo/dossier links without misleading login-walled "Live" claims.

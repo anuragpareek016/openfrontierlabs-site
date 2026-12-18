@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — LIQUID CONCAVE NOTCH FLOATING NAVBAR CONTROLLER
+   OPENFRONTIER LABS · LIQUID CONCAVE NOTCH FLOATING NAVBAR CONTROLLER
    Mounts architectural icon+label navigation items, a true transparent
    cubic-Bezier SVG concave pocket backdrop, elevated floating active orb,
    spring hover tracking, and cross-page navigation continuity.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — ABOUT & LEADERSHIP PAGE CONTROLLER (about.html)
+   OPENFRONTIER LABS · ABOUT & LEADERSHIP PAGE CONTROLLER (about.html)
    Hydrates Studio Thesis cards, Career Experience timeline with honest
    overlap framing, Verified Credentials with direct links, and Operating Spec.
    ========================================================================== */

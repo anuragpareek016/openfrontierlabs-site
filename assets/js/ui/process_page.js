@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — WORKFLOW & SPRINT SLA PAGE CONTROLLER
+   OPENFRONTIER LABS · WORKFLOW & SPRINT SLA PAGE CONTROLLER
    Renders 3 engagement cards (Free 20-Min Fit Call, 3-7 Day Sprint, 2-4 Wk Build),
    Best Fit / Not a Fit block, Sprint Cadence, Delivery SLA, and FAQs.
    ========================================================================== */
