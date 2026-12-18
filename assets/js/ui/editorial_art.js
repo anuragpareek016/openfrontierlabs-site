@@ -147,11 +147,11 @@
         {
             num: '03',
             title: 'Measurable baselines and honest labels everywhere',
-            desc: 'Every benchmark states what it was compared against, how it was measured, and whether a project is a studio build, personal prototype, or internship work.'
+            desc: 'Every benchmark states what it was compared against, how it was measured, and whether a project is a client delivery, R&D prototype, or internal benchmark.'
         },
         {
             num: '04',
-            title: 'Founder-led sprints with 4+ hrs Eastern Time overlap',
+            title: 'Team-led sprints with 4+ hrs Eastern Time overlap',
             desc: 'Start with a free 20-minute fit call, then build directly with our engineering team. Reply within 24 hours, technical plan in 48 hours.'
         }
     ];

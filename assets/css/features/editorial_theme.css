@@ -4422,3 +4422,34 @@ html body .ofl-note-read {
     text-transform: uppercase !important;
     opacity: 0.72 !important;
 }
+
+/* Sticky Left-Column Copperplate Spot Artworks & Bento Artwork Scaling */
+.ofl-pinned-spot-art {
+    width: 100%;
+    max-width: 204px;
+    margin-top: 34px;
+    align-self: flex-end;
+    pointer-events: none;
+    opacity: 0.94;
+}
+
+.ofl-pinned-spot-art .ofl-art-img {
+    max-width: 204px;
+    max-height: 204px;
+}
+
+.ofl-bento-visual .ofl-art-plate.ofl-bento-plate {
+    width: 100%;
+    max-width: 300px;
+}
+
+.ofl-bento-visual .ofl-bento-plate .ofl-art-img {
+    max-width: 280px;
+    max-height: 260px;
+}
+
+@media (max-width: 960px) {
+    .ofl-pinned-spot-art {
+        display: none !important;
+    }
+}
