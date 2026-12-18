@@ -78,6 +78,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Render Core Engineering Pillars on glowing timeline
+    const formatSplitBadge = (rawRole) => {
+        const text = String(rawRole || '').trim();
+        const sepIdx = text.indexOf('//');
+        if (sepIdx > 0) {
+            const idx = text.slice(0, sepIdx).trim();
+            const lbl = text.slice(sepIdx + 2).trim();
+            return `<span class="exec-badge ofl-split-tag"><span class="ofl-split-idx">${escapeHTML(idx)}</span><span class="ofl-split-lbl">${escapeHTML(lbl)}</span></span>`;
+        }
+        return `<span class="exec-badge">${escapeHTML(text)}</span>`;
+    };
+
     const experienceContainer = document.getElementById('experience-container');
     if (experienceContainer && typeof experienceData !== 'undefined') {
         experienceContainer.innerHTML = '';
@@ -92,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="exec-role-group">
                             <div class="exec-icon">${(window.OFLBadges && exp.badge) ? window.OFLBadges.getHTML(exp.badge, 'ofl-duotone-badge--pillar') : `<i class="${exp.icon || 'fa-solid fa-terminal'}"></i>`}</div>
                             <div>
-                                <span class="exec-badge">${escapeHTML(exp.role)}</span>
+                                ${formatSplitBadge(exp.role)}
                                 <h3 class="exec-company">${escapeHTML(exp.company)}</h3>
                             </div>
                         </div>

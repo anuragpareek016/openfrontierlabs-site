@@ -4315,3 +4315,51 @@ html body.light-mode #contact .audit-card .ofl-intake-confirmation .ofl-svc-btn-
     background: rgba(255, 255, 255, 0.24) !important;
     color: #ffffff !important;
 }
+
+/* ==========================================================================
+   OPTION D: SPLIT TERRACOTTA INDEX CHIP (.exec-badge.ofl-split-tag)
+   ========================================================================== */
+html body .exec-badge.ofl-split-tag,
+html body.light-mode .exec-badge.ofl-split-tag {
+    display: inline-flex !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    margin-bottom: 8px !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    font-family: var(--ofl-ed-font-mono, "JetBrains Mono", monospace) !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+}
+
+html body .exec-badge.ofl-split-tag .ofl-split-idx,
+html body.light-mode .exec-badge.ofl-split-tag .ofl-split-idx {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px 9px !important;
+    background: #d97757 !important;
+    color: #ffffff !important;
+}
+
+html body .exec-badge.ofl-split-tag .ofl-split-lbl {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 5px 12px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f3efe6 !important;
+}
+
+html body.light-mode .exec-badge.ofl-split-tag .ofl-split-lbl {
+    background: rgba(20, 20, 19, 0.07) !important;
+    color: #181715 !important;
+}
