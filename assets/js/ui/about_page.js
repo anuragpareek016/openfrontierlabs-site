@@ -1,7 +1,7 @@
 /* ==========================================================================
    OPENFRONTIER LABS — ABOUT & LEADERSHIP PAGE CONTROLLER (about.html)
-   Hydrates Studio Thesis cards, Career Experience timeline, Education &
-   Credentials grid, and Operating Standard specification rows.
+   Hydrates Studio Thesis cards, Career Experience timeline with honest
+   overlap framing, Verified Credentials with direct links, and Operating Spec.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const { STUDIO_THESIS, CAREER_TRACK, CREDENTIALS, COLLABORATION_SPEC } = data;
 
-    // 1. Render 3 Studio Thesis Cards
     const thesisRoot = document.getElementById('ofl-about-thesis');
     if (thesisRoot && STUDIO_THESIS) {
         thesisRoot.innerHTML = STUDIO_THESIS.map((item) => {
@@ -38,7 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }).join('');
     }
 
-    // 2. Render Verified Experience Timeline Ledger
     const careerRoot = document.getElementById('ofl-about-career');
     if (careerRoot && CAREER_TRACK) {
         careerRoot.innerHTML = CAREER_TRACK.map((c) => `
@@ -48,21 +46,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="ofl-fit-entry">${c.role} · ${c.period}</span>
                 </div>
                 <div>
-                    <span class="ofl-fit-cell-label">Verified Outcome</span>
+                    <span class="ofl-fit-cell-label">Measured Outcome</span>
                     <div class="ofl-fit-text"><strong>${c.metric}</strong></div>
                     <div class="ofl-fit-stack">
                         ${(c.tags || []).map((t) => `<span class="ofl-stack-chip">#${t}</span>`).join('')}
                     </div>
                 </div>
                 <div>
-                    <span class="ofl-fit-cell-label">Engineering Execution</span>
+                    <span class="ofl-fit-cell-label">Execution Scope</span>
                     <div class="ofl-fit-text">${c.detail}</div>
                 </div>
             </div>
         `).join('');
     }
 
-    // 3. Render Certifications & Education Grid
     const credsRoot = document.getElementById('ofl-about-credentials');
     if (credsRoot && CREDENTIALS) {
         credsRoot.innerHTML = CREDENTIALS.map((cred) => `
@@ -70,11 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="ofl-cadence-step">${cred.issuer}</span>
                 <h3 class="ofl-cadence-title">${cred.title}</h3>
                 <p class="ofl-cadence-desc">${cred.detail}</p>
+                ${cred.href ? `<p style="margin:12px 0 0;"><a href="${cred.href}" target="_blank" rel="noopener noreferrer" class="ofl-case-service-ref">${cred.linkLabel || 'Verify ↗'}</a></p>` : ''}
             </article>
         `).join('');
     }
 
-    // 4. Render Collaboration & Delivery Spec Table
     const collabRoot = document.getElementById('ofl-about-collab');
     if (collabRoot && COLLABORATION_SPEC) {
         collabRoot.innerHTML = COLLABORATION_SPEC.map((row) => `
@@ -88,10 +85,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="ofl-fit-text">${row.standard}</div>
                 </div>
                 <div>
-                    <span class="ofl-fit-cell-label">Client Assurance</span>
+                    <span class="ofl-fit-cell-label">Client Clarity</span>
                     <div class="ofl-fit-text">${row.guarantee}</div>
                 </div>
             </div>
         `).join('');
+    }
+
+    if (typeof window.OFLMountFasteners === 'function') {
+        window.OFLMountFasteners();
     }
 });

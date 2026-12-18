@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ec">
+    <title>The Anti-Wrapper Checklist: Cutting Unnecessary Agent Hops | Field Note 02 — OpenFrontier Labs</title>
+    <meta name="description" content="Profiling real RAG latency behind Gita AI API: separating <30ms local Cosine/KNN vector math from 500–1200ms external embedding HTTP overhead and removing wrapper chain bloat.">
+    <link rel="canonical" href="https://openfrontierlabs.tech/notes/anti-wrapper-rag-latency.html" />
+    <link rel="icon" type="image/png" href="../assets/images/openfrontier-mark.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+    <style>
+        body { background-color: #f7f4ec !important; color: #141413 !important; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "The Anti-Wrapper Checklist: Cutting Unnecessary Agent Hops",
+      "datePublished": "2026-07-10",
+      "author": { "@type": "Person", "name": "Anurag Pareek", "url": "https://anurag.openfrontierlabs.tech/" },
+      "publisher": { "@type": "Organization", "name": "OpenFrontier Labs", "url": "https://openfrontierlabs.tech/" },
+      "url": "https://openfrontierlabs.tech/notes/anti-wrapper-rag-latency.html"
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/css/core/style.css?v=2">
+    <link rel="stylesheet" href="../assets/css/features/intense_pack.css?v=3">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="../assets/css/core/cyber_theme.css?v=30">
+    <link rel="stylesheet" href="../assets/css/features/identity.css?v=5">
+    <link rel="stylesheet" href="../assets/css/features/studio_overrides.css?v=16">
+    <link rel="stylesheet" href="../assets/css/features/editorial_theme.css?v=37">
+    <link rel="stylesheet" href="../assets/css/features/editorial_pages.css?v=17">
+</head>
+
+<body>
+    <script>
+        (function () {
+            var pref = localStorage.getItem('studio-theme-preference') || 'light';
+            if (pref === 'light') document.body.classList.add('light-mode');
+            else document.body.classList.remove('light-mode');
+        })();
+    </script>
+
+    <div class="background-glow"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <a class="logo studio-brand-pill" href="../index.html" aria-label="OpenFrontier Labs Home">
+                <svg id="ofl-nav-mark" class="studio-brand-svg" viewBox="0 0 400 400" overflow="visible" aria-hidden="true">
+                    <g id="ofl-nav-rotor" transform="rotate(0 68 200)">
+                        <path d="M 75.42 257.40 A 150 150 0 1 0 75.42 142.60" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="butt"></path>
+                    </g>
+                    <circle cx="68" cy="200" r="45" fill="currentColor"></circle>
+                </svg>
+                <span class="ofl-nav-wordmark">OpenFrontier Labs</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../services.html">Services</a></li>
+            <li><a href="../systems.html">Systems</a></li>
+            <li><a href="../process.html">Sprints</a></li>
+            <li><a href="../research.html" class="active is-current-page">Notes</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../index.html#contact">Book Call</a></li>
+        </ul>
+        <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </button>
+    </nav>
+
+    <main>
+        <header class="ofl-subhero" style="padding-bottom: 32px;">
+            <div class="container ofl-note-article-shell">
+                <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> FIELD NOTE 02 · PUBLISHED JUL 2026 · RETRIEVAL &amp; LATENCY</span>
+                <h1 class="ofl-subhero-title">
+                    The Anti-Wrapper Checklist: <em>Cutting Unnecessary Agent Hops</em>
+                </h1>
+                <p class="ofl-subhero-lead">
+                    Separating honest network bounds from framework bloat while engineering <strong>Gita AI API</strong> (<code>anuragpareek016/gita-ai-api</code>).
+                </p>
+                <div class="ofl-subhero-actions">
+                    <a href="../research.html" class="ofl-svc-btn ofl-svc-btn--ghost">← All Field Notes</a>
+                    <a href="https://github.com/anuragpareek016/gita-ai-api" target="_blank" rel="noopener noreferrer" class="ofl-svc-btn ofl-svc-btn--ghost"><i class="fa-brands fa-github"></i> Inspect Repo ↗</a>
+                    <a href="../index.html?track=3-7%20Day%20Engineering%20Sprint&amp;service=RAG%20Latency%20Rescue#contact" class="ofl-svc-btn ofl-svc-btn--primary">Book 20-Min Fit Call →</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="ofl-practice-band ofl-practice-band--sand">
+            <div class="container ofl-note-article-shell">
+                <article class="ofl-note-article-card">
+                    <p class="ofl-baseline-note">By Anurag Pareek · Published July 2026 · Local vector math (&lt;30ms) vs. external embedding API HTTP roundtrip (500–1200ms end-to-end, Mar 2025 test harness).</p>
+
+                    <h2>1. Audit Where Latency Actually Lives</h2>
+                    <p>
+                        Many early AI prototypes stall not because retrieval itself is slow, but because multi-step agent wrappers make 3–5 sequential prompt calls just to rewrite queries, route intents, and format JSON. Once we inspect packet timings cleanly, the budget breaks down into local matrix search vs. outbound HTTP calls.
+                    </p>
+
+                    <h2>2. Local Vector Math (&lt;30ms) vs. External Embeds (500–1200ms)</h2>
+                    <p>
+                        In Gita AI API, keeping the normalized corpus embeddings in memory turns top-K Cosine Similarity &amp; KNN ranking into a sub-30ms NumPy operation. When calling an external embedding API per query, real network roundtrip bounds end-to-end time around 500–1200ms; switching read paths to lightweight local sentence-transformers or caching frequent query hashes brings full E2E latency down dramatically without changing correctness.
+                    </p>
+
+                    <div class="ofl-dispatch-snippet" aria-label="Direct FastAPI vector retrieval without chain wrappers">
+                        <span class="ofl-dispatch-snippet-label">DIRECT NUMPY VECTOR INDEX · GITA AI API</span>
+                        <pre><code>scores = emb_matrix @ normalize(query_vec)
+top_k = np.argpartition(scores, -k)[-k:]
+# Deterministic Pydantic schema serialization — zero wrapper hops</code></pre>
+                    </div>
+
+                    <h2>3. Practical Anti-Wrapper Rules</h2>
+                    <ul>
+                        <li><strong>Use Python for deterministic steps:</strong> Routing, validation, deduplication, and JSON schemas never need an LLM hop.</li>
+                        <li><strong>State latency bounds honestly:</strong> Distinguish local compute latency from third-party API HTTP latency in SLAs.</li>
+                        <li><strong>Verify boot invariants with Pytest:</strong> Run AST syntax checks and contract schema tests on every container push.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="container" aria-label="Apply this architecture">
+            <div class="ofl-cta-band">
+                <div>
+                    <span class="ofl-practice-code">STUCK WITH A SLOW OR FLAKY AI PROTOTYPE?</span>
+                    <h2>Turn brittle agent wrappers into a tested FastAPI service.</h2>
+                    <p>Book a free 20-min fit call and we'll pinpoint redundant hops, token leaks, and schema failure points inside 48 hours.</p>
+                </div>
+                <div>
+                    <a href="../index.html?track=3-7%20Day%20Engineering%20Sprint#contact" class="ofl-svc-btn ofl-svc-btn--primary">Book 20-Min Fit Call →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="../assets/js/core/script.js?v=11" defer></script>
+    <script src="../assets/js/core/particles.js?v=8" defer></script>
+    <script src="../assets/js/ui/studio_editorial.js?v=26" defer></script>
+    <script src="../assets/js/ui/notch_navbar.js?v=3" defer></script>
+    <script src="../assets/js/ui/reactive_grid.js?v=26" defer></script>
+    <script src="../assets/js/ui/radar_cursor.js?v=7" defer></script>
+    <script src="../assets/js/ui/logo_pivot.js?v=3" defer></script>
+</body>
+
+</html>

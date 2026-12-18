@@ -37,14 +37,14 @@ html body .navbar:not(.ofl-notch-ready) .nav-links a {
         padding: 6px 8px !important;
     }
     html body .navbar.ofl-notch-ready {
-        gap: 14px !important;
+        gap: 12px !important;
         padding: 22px 18px 0 18px !important;
     }
     html body .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item,
     html body.light-mode .navbar.ofl-notch-ready .nav-links li a.ofl-nav-item {
-        width: 66px !important;
-        min-width: 66px !important;
-        max-width: 66px !important;
+        width: 62px !important;
+        min-width: 62px !important;
+        max-width: 62px !important;
         padding: 7px 4px 10px !important;
     }
 }
@@ -1220,16 +1220,6 @@ body.light-mode .ofl-founder-profile-banner {
         width: 120px;
         height: 120px;
     }
-    html body button#hud-audio-toggle.hud-audio-pill {
-        right: 20px !important;
-        bottom: 20px !important;
-    }
-}
-
-/* Position HUD Audio toggle cleanly at bottom-right corner */
-html body button#hud-audio-toggle.hud-audio-pill {
-    right: 28px !important;
-    bottom: 28px !important;
 }
 
 /* Subhero Floating Editorial Artwork & Legal Document Sheets */
@@ -1309,5 +1299,103 @@ a.ofl-inline-link {
     }
     .ofl-subhero-aside .ofl-subhero-art .ofl-art-img {
         max-height: 290px;
+    }
+}
+
+/* Audit Additions: Plain-English Outcome Line & Honest Baseline Notes */
+.ofl-outcome-line {
+    margin: 0 0 10px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(245, 242, 235, 0.92);
+    background: rgba(217, 119, 87, 0.1);
+    border-left: 3px solid #d97757;
+}
+
+.ofl-outcome-line strong {
+    color: #f3a689;
+    font-weight: 700;
+}
+
+body.light-mode .ofl-outcome-line {
+    color: #1c1917;
+    background: rgba(217, 119, 87, 0.08);
+}
+
+body.light-mode .ofl-outcome-line strong {
+    color: #9a3412;
+}
+
+.ofl-practice-band--ink .ofl-outcome-line {
+    color: rgba(245, 242, 235, 0.92);
+    background: rgba(217, 119, 87, 0.12);
+}
+
+.ofl-practice-band--ink .ofl-outcome-line strong {
+    color: #f3a689;
+}
+
+.ofl-baseline-note {
+    margin: 0 0 12px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: rgba(245, 242, 235, 0.64);
+}
+
+body.light-mode .ofl-baseline-note {
+    color: #57534e;
+}
+
+.ofl-practice-band--ink .ofl-baseline-note {
+    color: rgba(245, 242, 235, 0.68);
+}
+
+.ofl-note-article-shell {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.ofl-note-article-card {
+    padding: 30px 34px;
+    border-radius: 20px;
+    background: rgba(22, 21, 19, 0.88);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.light-mode .ofl-note-article-card {
+    background: #ffffff;
+    box-shadow: 0 14px 36px rgba(20, 20, 19, 0.07);
+}
+
+.ofl-note-article-card h2 {
+    font-family: var(--ofl-ed-font-serif);
+    font-size: 1.65rem;
+    font-weight: 500;
+    margin: 26px 0 10px;
+    color: #f5f2eb;
+}
+
+body.light-mode .ofl-note-article-card h2 {
+    color: #141413;
+}
+
+.ofl-note-article-card p,
+.ofl-note-article-card li {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: rgba(245, 242, 235, 0.84);
+}
+
+body.light-mode .ofl-note-article-card p,
+body.light-mode .ofl-note-article-card li {
+    color: #44403c;
+}
+
+@media (max-width: 680px) {
+    .ofl-note-article-card {
+        padding: 22px 18px;
     }
 }

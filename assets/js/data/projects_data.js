@@ -1,41 +1,57 @@
 const projectsData = [
     {
-        "title": "Fintura - Financial PDF & RLS Platform",
-        "desc": "Vectorized Python/FastAPI bank statement extraction into QBO, CSV & JSON delivering 400x throughput and 45ms API latency with strict PostgreSQL Row-Level Security.",
+        "typeLabel": "Studio Product · Un-archived",
+        "title": "Fintura — Financial PDF & RLS Platform",
+        "desc": "Vectorized Python/FastAPI bank statement extraction into QBO, CSV & JSON achieving 400x parsing throughput vs. row-by-row .iterrows() (~45ms local API on statement fixtures) with PostgreSQL RLS.",
         "stack": ["Python", "FastAPI", "Postgres RLS", "Docker"],
         "repo": "https://github.com/anuragpareek016/fintura",
-        "demo": "https://fintura-eight.vercel.app"
+        "dossier": "systems.html#case-fintura"
     },
     {
-        "title": "Gita AI API - Semantic RAG Engine",
-        "desc": "Dockerized vector search & Retrieval-Augmented Generation microservice on Google Cloud Run replacing keyword search with Cosine Similarity & KNN (<300ms latency, 99.9% uptime).",
-        "stack": ["Python", "RAG", "Vector DB", "Cloud Run"],
-        "repo": "https://github.com/anuragpareek016/gita-ai-api"
-    },
-    {
-        "title": "Logistics Vision AI - Edge Computer Vision",
-        "desc": "Local-first Flutter DDD + YOLOv8/ONNX warehouse carton counting platform with calibrated IoU (0.70) and confidence (0.27), reducing manual audit errors by 40%.",
-        "stack": ["Flutter", "YOLOv8", "ONNX", "FastAPI"],
+        "typeLabel": "Personal R&D Prototype",
+        "title": "Logistics Vision AI (SmartLoad) — Edge CV",
+        "desc": "Offline-first Flutter DDD + quantized YOLOv8/ONNX carton counting prototype calibrated at IoU 0.70 / conf 0.27 (-40% counting variance in lab benchmark tests vs. uncalibrated baseline).",
+        "stack": ["Flutter DDD", "YOLOv8", "ONNX", "FastAPI"],
         "repo": "https://github.com/anuragpareek016/Logistics-Vision-AI",
-        "demo": "https://logistics-vision-ai.vercel.app"
+        "dossier": "systems.html#case-logistics-vision"
     },
     {
-        "title": "FlipBook Reader - Native 3D PDF Engine",
-        "desc": "Local macOS & Windows 3D GPU PDF reader featuring spring-damped page-curl physics, dynamic fold shadows, and zero-latency rendering engineered by OpenFrontier Labs.",
-        "stack": ["macOS", "Windows", "GPU Curl", "PDF Engine"],
+        "typeLabel": "Personal Build · Educational",
+        "title": "Gita AI API — Semantic RAG Engine",
+        "desc": "Dockerized FastAPI Cosine Similarity & KNN semantic vector search API (~500–1200ms end-to-end bounded by external embedding calls; local matrix math <30ms).",
+        "stack": ["Python", "FastAPI", "Vector KNN", "Docker"],
+        "repo": "https://github.com/anuragpareek016/gita-ai-api",
+        "dossier": "systems.html#case-gita-ai"
+    },
+    {
+        "typeLabel": "Internship · Vinayak Logistics (Jun–Aug 2025)",
+        "title": "Vinayak Fleet & Demand Analytics Suite",
+        "desc": "Modeled 50,000+ historical shipment rows with Statsmodels ARIMA and SQL route CTEs, raising fleet allocation accuracy +25% with a -15% projected fuel model and Power BI DAX KPIs.",
+        "stack": ["Python", "Statsmodels", "PostgreSQL CTEs", "Power BI DAX"],
+        "dossier": "systems.html#case-vinayak-forecasting"
+    },
+    {
+        "typeLabel": "Studio Build · Open Source",
+        "title": "FlipBook Reader — Native 3D PDF Engine",
+        "desc": "Local offline macOS & Windows 3D GPU PDF reader featuring spring-damped 60fps page-curl physics, dynamic fold shadows, and adjacent-page viewport caching.",
+        "stack": ["macOS", "Windows", "GPU Curl", "Offline Reader"],
         "repo": "https://github.com/anuragpareek016/flipbook-reader",
-        "demo": "https://github.com/anuragpareek016/flipbook-reader-windows"
+        "dossier": "systems.html#case-flipbook-reader"
     },
     {
-        "title": "Mac-SOC - Endpoint Telemetry Utility",
-        "desc": "macOS endpoint security desktop utility engineered for sub-50ms process monitoring, persistence verification, and automated network quarantine defense.",
-        "stack": ["macOS", "Python", "Telemetry", "pf Firewall"],
-        "repo": "https://github.com/anuragpareek016/Mac-SOC"
+        "typeLabel": "Personal Security Tool",
+        "title": "Mac-SOC — Endpoint Telemetry Utility",
+        "desc": "macOS desktop security monitor built with Electron, Node.js, C/EndpointSecurity helpers, and pf packet-filter automation for LaunchAgent persistence & DNS auditing.",
+        "stack": ["Electron", "Node.js", "C / EndpointSec", "pf Firewall"],
+        "repo": "https://github.com/anuragpareek016/Mac-SOC",
+        "dossier": "systems.html#case-mac-soc"
     },
     {
-        "title": "Telegram AI Bot - Async Agentic Assistant",
-        "desc": "High-concurrency asynchronous Telegram bot powered by aiogram and Gemini with clean session routing and automated workflow commands.",
-        "stack": ["Python", "aiogram", "Gemini", "AsyncIO"],
-        "repo": "https://github.com/anuragpareek016/telegram-ai-bot"
+        "typeLabel": "Personal Build · Un-archived",
+        "title": "Telegram AI Bot — Async Agentic Assistant",
+        "desc": "Asynchronous Telegram conversational bot built with Python 3.11, aiogram 2.x, Google Gemini API, persistent SQLite3 session storage, and Pytest handler mocks.",
+        "stack": ["Python", "aiogram", "Gemini API", "SQLite3"],
+        "repo": "https://github.com/anuragpareek016/telegram-ai-bot",
+        "dossier": "systems.html#case-telegram-ai-bot"
     }
 ];

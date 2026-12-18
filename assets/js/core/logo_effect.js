@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "OpenFrontier Labs",
         "Zero Agency Bloat",
         "400x PDF Pipelines",
-        "<300ms RAG APIs",
+        "<30ms Vector Lookup",
         "Postgres RLS Ready",
         "US / UK / EU Overlap",
         "Let's Ship Cleanly!"

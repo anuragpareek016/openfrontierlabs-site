@@ -1,7 +1,7 @@
 /* ==========================================================================
    OPENFRONTIER LABS — ANTHROPIC EDITORIAL SPOT ART & FIELD NOTES DATA
-   Organic Ink-Line + Muted Terracotta Risograph vector illustrations,
-   scholarly Field Notes architecture essays, and interactive System Card data.
+   Home page data aligned identically with systems_catalog, research_catalog,
+   services_catalog, and about_catalog ("Single Source of Truth").
    ========================================================================== */
 
 (function () {
@@ -82,99 +82,100 @@
     const FIELD_NOTES = [
         {
             id: 'note-fintura',
-            code: 'NOTE 01 · FINTURA ENGINE',
-            title: 'How Fintura hit 400x PDF throughput without brittle OCR',
-            summary: 'Replacing sequential LLM PDF loops with vectorized Pandas parsers and engine-enforced PostgreSQL Row-Level Security.',
-            meta: '400x Throughput · 45ms API · 4 min read',
-            track: 'AI Automation / FastAPI Sprint',
-            problem: 'Accounting teams were spending 10+ hours weekly extracting multi-page multi-bank statements using fragile regex scripts and slow per-page LLM calls that frequently hallucinated negative balances.',
+            code: 'NOTE 01 · JUN 2026 · FINTURA',
+            title: 'How Fintura hit 400x PDF parsing speedup vs. row-by-row .iterrows()',
+            summary: 'Replacing .iterrows() PDF loops with vectorized Pandas coordinate slicing, selective OCR fallback, and PostgreSQL Row-Level Security.',
+            meta: '400x vs .iterrows() · ~45ms API · Jun 2026',
+            url: 'notes/coordinate-pdf-parsing.html',
+            track: '3-7 Day Engineering Sprint',
+            problem: 'Row-by-row DataFrame .iterrows() loops and multimodal per-page LLM calls stall multi-page bank statements and risk silent debit/credit sign errors.',
             architecture: [
-                'Built a deterministic two-stage ingestion engine in Python/FastAPI combining vectorized Pandas table reconstruction with calibrated OCR fallback only on scanned pages.',
-                'Enforced multi-tenant isolation inside PostgreSQL itself using Row-Level Security (RLS) policies keyed on request JWT tenant claims.',
-                'Validated every extracted ledger row with double-entry invariant assertions (Debits == Credits) before generating QBO, CSV, and JSON exports.'
+                'Extract digital PDF word coordinates cleanly and slice tabular columns vectorized in Pandas (400x speedup vs. .iterrows() on Fintura benchmarks).',
+                'Enforce tenant isolation inside PostgreSQL FORCE ROW LEVEL SECURITY policies bound to verified JWT tenant claims.',
+                'Assert double-entry accounting equality (Debits == Credits) in Pytest prior to QBO, CSV, and JSON export.'
             ],
-            metrics: ['400x Throughput vs manual', '45ms P95 FastAPI latency', '100% Postgres RLS isolation'],
-            repo: 'https://github.com/anuragpareek016/fintura',
-            demo: 'https://fintura-eight.vercel.app'
+            metrics: ['400x vs .iterrows() (Jun 2026)', '~45ms local parser API', 'PostgreSQL FORCE RLS'],
+            repo: 'https://github.com/anuragpareek016/fintura'
         },
         {
             id: 'note-rag',
-            code: 'NOTE 02 · SEMANTIC RETRIEVAL',
-            title: 'Tuning semantic RAG microservices under 300ms on Cloud Run',
-            summary: 'Moving beyond keyword lookups using Cosine Similarity & KNN indexing inside stateless Dockerized FastAPI containers.',
-            meta: '<300ms Latency · 99.9% Uptime · 3 min read',
-            track: 'AI Automation / FastAPI Sprint',
-            problem: 'Keyword search missed paraphrased intent and domain concepts across long structured corpora, while heavyweight agent frameworks introduced 2–4 second cold-start delays.',
+            code: 'NOTE 02 · JUL 2026 · SEMANTIC RETRIEVAL',
+            title: 'Anti-wrapper retrieval: <30ms vector math vs. external API bounds',
+            summary: 'Cutting multi-hop orchestration wrappers in FastAPI with direct Cosine Similarity & KNN indexing while accounting honestly for external embed latency.',
+            meta: '<30ms Local Lookup · 500–1200ms E2E · Jul 2026',
+            url: 'notes/anti-wrapper-rag-latency.html',
+            track: '3-7 Day Engineering Sprint',
+            problem: 'Heavy agent chains stack redundant prompt retries on top of keyword queries, whereas clean vector lookups cut wrapper bloat down to typed FastAPI routes.',
             architecture: [
-                'Removed unnecessary chain abstractions and implemented a clean vectorized embedding index using normalized Cosine Similarity & KNN lookup.',
-                'Pre-warmed embedding models inside slim Alpine/Python Docker containers deployed to Google Cloud Run with request-level Pydantic validation.',
-                'Added Pytest regression fixtures checking retrieval top-k precision before every deployment.'
+                'Removed multi-step chain abstractions and implemented normalized Cosine Similarity & KNN matrix lookup (<30ms vector math locally).',
+                'Honest README telemetry: end-to-end latency sits ~500–1200ms when calling external LLM embed APIs; switch to local MiniLM weights when hard sub-300ms E2E is required.',
+                'Added recursive AST Pytest syntax checks prior to Docker container boot.'
             ],
-            metrics: ['<300ms Query P95', '99.9% Service uptime', 'Zero wrapper bloat'],
+            metrics: ['<30ms local Cosine/KNN', '~500–1200ms E2E w/ external embed', 'Pytest AST syntax gate'],
             repo: 'https://github.com/anuragpareek016/gita-ai-api'
         },
         {
             id: 'note-vision',
-            code: 'NOTE 03 · EDGE COMPUTER VISION',
-            title: 'Offline-first YOLOv8 carton auditing at calibrated IoU 0.70',
-            summary: 'Eliminating cloud dependencies on the warehouse floor using quantized ONNX inference inside a Flutter DDD client.',
-            meta: '-40% Counting Variance · Zero Cloud · 3 min read',
-            track: 'Edge CV / Full-Stack Build',
-            problem: 'Warehouse loading docks suffer spotty connectivity and strict real-time throughput needs where round-tripping HD frames to a cloud GPU breaks operator workflow.',
+            code: 'NOTE 03 · SEP 2026 · EDGE COMPUTER VISION',
+            title: 'Calibrating YOLOv8 ONNX at IoU 0.70 / Conf 0.27 for offline counting',
+            summary: 'Reducing stacked-carton counting variance by 40% in lab benchmarks using quantized ONNX inference inside a Flutter DDD mobile client.',
+            meta: '-40% Lab Variance · IoU 0.70 / Conf 0.27 · Sep 2026',
+            url: 'notes/yolov8-edge-calibration.html',
+            track: 'Full Production Build',
+            problem: 'Warehouse dock Wi-Fi stalls cloud frame roundtrips while default NMS thresholds double-count closely stacked cartons.',
             architecture: [
-                'Quantized custom-trained YOLOv8 weights to lightweight ONNX runtime with calibrated NMS IoU (0.70) and confidence (0.27) tuned on stacked carton angles.',
-                'Wrapped camera frame pipelines in Flutter Domain-Driven Design (Riverpod) with local queue persistence until warehouse sync.',
-                'Paired edge counts directly against PostgreSQL dispatch manifests with conflict audit trails.'
+                'Quantized YOLOv8 detection weights into local ONNX Runtime for self-contained device camera frame execution.',
+                'Tuned NMS IoU (0.70) and confidence (0.27) against uncalibrated baselines (-40% counting variance on carton test fixtures).',
+                'Decoupled local camera queues inside Flutter Riverpod DDD repositories independent of login portal administration.'
             ],
-            metrics: ['-40% Audit errors', 'Offline zero-cloud execution', 'IoU 0.70 / Conf 0.27'],
-            repo: 'https://github.com/anuragpareek016/Logistics-Vision-AI',
-            demo: 'https://logistics-vision-ai.vercel.app'
+            metrics: ['-40% counting variance (lab bench)', 'Offline ONNX execution', 'IoU 0.70 / Conf 0.27'],
+            repo: 'https://github.com/anuragpareek016/Logistics-Vision-AI'
         }
     ];
 
     const PRINCIPLES = [
         {
             num: '01',
-            title: 'Determinism over LLM wrapper fragility',
-            desc: 'We never put probabilistic prompts where vectorization, typed schemas, or SQL constraints belong. LLMs reason; deterministic code validates.'
+            title: 'Agents for judgment, deterministic code for truth',
+            desc: 'Where reasoning helps, we wire typed LLM tools; where correctness, math, or schemas are non-negotiable, deterministic Python and SQL enforce every invariant.'
         },
         {
             num: '02',
-            title: 'Isolation enforced at the database engine',
-            desc: 'Multi-tenant security belongs in PostgreSQL Row-Level Security policies — never just hope in an API middleware filter.'
+            title: 'Tenant isolation inside the database engine',
+            desc: 'Multi-tenant security belongs in PostgreSQL FORCE ROW LEVEL SECURITY policies — never just an API filter that one missed query can bypass.'
         },
         {
             num: '03',
-            title: 'Pytest suites & EXPLAIN ANALYZE before handoff',
-            desc: 'Every FastAPI route, PDF extractor, and analytical query ships with automated tests, benchmark numbers, and readable docs.'
+            title: 'Measurable baselines and honest labels everywhere',
+            desc: 'Every benchmark states what it was compared against, how it was measured, and whether a project is a studio build, personal prototype, or internship work.'
         },
         {
             num: '04',
-            title: 'Async execution with 4+ hrs daily live overlap',
-            desc: 'Direct engineer access via GitHub/Slack/Loom without account managers, overlapping live across US EST and UK/EU windows.'
+            title: 'Founder-led sprints with 4+ hrs Eastern Time overlap',
+            desc: 'Start with a free 20-minute fit call, then build directly with Founder & Lead Engineer Anurag Pareek — reply within 24 hours, technical plan in 48 hours.'
         }
     ];
 
     const STACK_MATRIX = [
         {
-            code: '01 // AI & BACKEND INFRA',
-            sla: '<300ms RAG · AsyncIO',
-            tags: ['Python', 'FastAPI', 'LLMs & RAG', 'Docker', 'GCP Cloud Run', 'Postman']
+            code: '01 // AI & FASTAPI INFRA',
+            sla: 'Cited JSON · AsyncIO',
+            tags: ['Python', 'FastAPI', 'LLMs & RAG', 'Docker', 'aiogram', 'Postman']
         },
         {
             code: '02 // DATA & POSTGRES RLS',
-            sla: '400x PDF · Row Security',
+            sla: '400x Parse (vs .iterrows)',
             tags: ['PostgreSQL & RLS', 'Pandas & NumPy', 'SQL / MySQL', 'Scikit-learn']
         },
         {
-            code: '03 // EXECUTIVE BI & APPS',
+            code: '03 // EXECUTIVE BI & PORTALS',
             sla: '50K+ Rows · +25% Accuracy',
             tags: ['Power BI (DAX)', 'Tableau', 'React & Vite', 'Flutter DDD']
         },
         {
-            code: '04 // EDGE VISION & SHIPPING',
-            sla: '-40% Errors · CI/CD',
-            tags: ['YOLO / Edge CV', 'Git / GitHub', 'Pytest Suites', 'macOS Security']
+            code: '04 // EDGE CV & SECURITY',
+            sla: '-40% Lab Variance · Electron/C',
+            tags: ['YOLO / Edge CV', 'Git / GitHub', 'Pytest Suites', 'Electron & Node.js']
         }
     ];
 
@@ -183,8 +184,8 @@
         const cls = extraClass ? ` ${extraClass}` : '';
         return `
             <figure class="ofl-art-plate${cls}">
-                <img src="assets/images/editorial/art-${name}-light.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light" decoding="async">
-                <img src="assets/images/editorial/art-${name}-dark.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark" decoding="async">
+                <img src="assets/images/editorial/art-${name}-light.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light" loading="lazy" decoding="async">
+                <img src="assets/images/editorial/art-${name}-dark.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark" loading="lazy" decoding="async">
             </figure>
         `;
     }

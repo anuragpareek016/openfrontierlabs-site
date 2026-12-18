@@ -1,8 +1,7 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — RESEARCH & FIELD NOTES PAGE CONTROLLER (research.html)
-   Renders Featured Architecture Essays, topic-filterable Engineering
-   Dispatches, Shared Reading Modal, Architectural Tradeoff Matrix, and
-   Deterministic Verification Harness cards.
+   OPENFRONTIER LABS — ENGINEERING FIELD NOTES CONTROLLER (research.html)
+   Renders dated, cited technical dispatches, standalone note links, modal
+   inspection, tradeoff ledger, and deterministic verification invariants.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeDispatches = DISPATCHES.filter((d) => d.enabled !== false);
     let currentTopic = 'all';
 
-    // 1. Render Topic Filter Bar
     const filterTabs = document.getElementById('ofl-research-filter-tabs');
     const filterCount = document.getElementById('ofl-research-filter-count');
 
@@ -30,29 +28,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = e.target.closest('.ofl-filter-pill');
             if (!btn) return;
             currentTopic = btn.dataset.topic || 'all';
-            filterTabs.querySelectorAll('.ofl-filter-pill').forEach((p) => {
-                p.classList.toggle('is-active', p === btn);
-            });
+            filterTabs.querySelectorAll('.ofl-filter-pill').forEach((p) => p.classList.toggle('is-active', p === btn));
             renderDispatches();
         });
     }
 
-    // 2. Dispatch Card Template
     function dispatchCardHTML(d, isCompact) {
         const badgeHtml = window.OFLBadges ? window.OFLBadges.getHTML(d.badge) : '';
-        const metricsHtml = (d.metrics || [])
-            .map((m) => `<span class="ofl-case-metric">${m}</span>`)
-            .join('');
+        const metricsHtml = (d.metrics || []).map((m) => `<span class="ofl-case-metric">${m}</span>`).join('');
         const flowHtml = (d.flow || [])
             .map((node, i) => `<span>${node}</span>${i < d.flow.length - 1 ? '<span class="ofl-flow-arrow" aria-hidden="true">→</span>' : ''}`)
             .join('');
-        const archHtml = (d.architecture || [])
-            .slice(0, isCompact ? 2 : 3)
-            .map((b) => `<li>${b}</li>`)
-            .join('');
-        const stackHtml = (d.stack || [])
-            .map((s) => `<span class="ofl-stack-chip">#${s}</span>`)
-            .join('');
+        const archHtml = (d.architecture || []).slice(0, isCompact ? 2 : 3).map((b) => `<li>${b}</li>`).join('');
+        const stackHtml = (d.stack || []).map((s) => `<span class="ofl-stack-chip">#${s}</span>`).join('');
         const scopeHref = `index.html?track=${encodeURIComponent(d.trackOption)}&amp;service=${encodeURIComponent(d.trackLabel)}#contact`;
 
         return `
@@ -67,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <h3 class="ofl-service-title">${d.title}</h3>
                     <p class="ofl-service-tagline">${d.summary}</p>
+                    ${d.citation ? `<p class="ofl-baseline-note">${d.citation}</p>` : ''}
                     <div class="ofl-case-metrics">${metricsHtml}</div>
                     <div class="ofl-service-flow" aria-label="Architecture flow">${flowHtml}</div>
                     ${d.snippet ? `
@@ -84,8 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${d.serviceLink ? `<a href="${d.serviceLink.href}" class="ofl-case-service-ref">${d.serviceLink.label}</a>` : ''}
                     </div>
                     <div class="ofl-service-actions">
-                        <button type="button" class="ofl-svc-btn ofl-svc-btn--ghost ofl-read-dispatch" data-dispatch-id="${d.id}">Read Dispatch →</button>
-                        <a href="${scopeHref}" class="ofl-svc-btn ofl-svc-btn--primary">Apply to Stack</a>
+                        ${d.url ? `<a href="${d.url}" class="ofl-svc-btn ofl-svc-btn--ghost">Open Note ↗</a>` : ''}
+                        <button type="button" class="ofl-svc-btn ofl-svc-btn--ghost ofl-read-dispatch" data-dispatch-id="${d.id}">Quick Read</button>
+                        <a href="${scopeHref}" class="ofl-svc-btn ofl-svc-btn--primary">Book Fit Call →</a>
                     </div>
                 </div>
             </article>
@@ -102,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : activeDispatches.filter((d) => d.topic === currentTopic);
 
         if (filterCount) {
-            filterCount.textContent = `Showing ${filtered.length} engineering dispatch${filtered.length === 1 ? '' : 'es'}`;
+            filterCount.textContent = `Showing ${filtered.length} dated field note${filtered.length === 1 ? '' : 's'}`;
         }
 
         if (featuredRoot && featuredSection) {
@@ -121,19 +111,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? filtered.filter((d) => !d.featured)
                 : filtered;
             const headingTitle = currentTopic === 'all'
-                ? 'Technical Notes &amp; <em>Deep Dives</em>'
-                : `${TOPICS.find((t) => t.id === currentTopic)?.label || 'Topic'} <em>Dispatches</em>`;
+                ? 'Technical Notes &amp; <em>Deep Dives (03–06)</em>'
+                : `${TOPICS.find((t) => t.id === currentTopic)?.label || 'Topic'} <em>Field Notes</em>`;
 
             archiveRoot.innerHTML = `
                 <section class="ofl-practice-band">
                     <div class="container">
                         <div class="ofl-practice-header">
                             <div>
-                                <span class="ofl-practice-code">02 // REPRODUCIBLE ENGINEERING NOTES</span>
+                                <span class="ofl-practice-code">02 // DATED FIELD NOTES &amp; CITATIONS</span>
                                 <h2 class="ofl-practice-title">${headingTitle}</h2>
                             </div>
                             <p class="ofl-practice-sub">
-                                Benchmarks, failure modes, SQL/PostgreSQL security rules, and ONNX calibration parameters tested across production client workloads.
+                                Standalone, bookmarkable architecture write-ups linking cleanly to our GitHub codebases, benchmark methods, and SQL/Pytest invariants.
                             </p>
                         </div>
                         <div class="ofl-services-grid">
@@ -150,7 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderDispatches();
 
-    // 3. Shared Editorial Reading Modal Integration
     function handleReadDispatch(e) {
         const btn = e.target.closest('.ofl-read-dispatch');
         if (!btn || !window.OFLOpenModal) return;
@@ -160,25 +149,24 @@ document.addEventListener('DOMContentLoaded', () => {
         window.OFLOpenModal({
             kicker: `${d.code} · ${d.readTime}`,
             title: d.title,
-            lead: d.summary,
+            lead: d.citation ? `${d.summary} (${d.citation})` : d.summary,
             metrics: d.metrics,
             problem: d.bottleneck,
             points: [
                 ...(d.architecture || []),
-                d.snippet ? `Verified check (${d.snippetLabel}): ${d.snippet.replace(/\n/g, ' ; ')}` : ''
+                d.snippet ? `Check (${d.snippetLabel}): ${d.snippet.replace(/\n/g, ' ; ')}` : ''
             ].filter(Boolean),
             track: d.trackOption,
             serviceLabel: d.trackLabel,
             scopeUrl: `index.html?track=${encodeURIComponent(d.trackOption)}&service=${encodeURIComponent(d.trackLabel)}#contact`,
             repo: d.repo,
-            demo: d.demo
+            extraLink: d.url ? { label: 'Standalone Note ↗', href: d.url } : d.extraLink
         });
     }
 
     featuredRoot?.addEventListener('click', handleReadDispatch);
     archiveRoot?.addEventListener('click', handleReadDispatch);
 
-    // 4. Render Architectural Tradeoff Decisions Matrix
     const tradeoffRoot = document.getElementById('ofl-tradeoff-ledger');
     if (tradeoffRoot && TRADEOFF_DECISIONS) {
         tradeoffRoot.innerHTML = TRADEOFF_DECISIONS.map((row) => `
@@ -188,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="ofl-fit-entry">${row.spec}</span>
                 </div>
                 <div>
-                    <span class="ofl-fit-cell-label">Our Engineering Standard</span>
+                    <span class="ofl-fit-cell-label">Our Standard</span>
                     <div class="ofl-fit-text">${row.recommended}</div>
                 </div>
                 <div>
@@ -199,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // 5. Render Deterministic Verification Harness Cards
     const harnessRoot = document.getElementById('ofl-verification-harness');
     if (harnessRoot && VERIFICATION_HARNESS) {
         harnessRoot.innerHTML = VERIFICATION_HARNESS.map((item) => `

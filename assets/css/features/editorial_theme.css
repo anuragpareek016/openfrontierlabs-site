@@ -216,6 +216,10 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
 }
 
 @media (min-width: 851px) {
+    html body .navbar.ofl-notch-ready .nav-links li.ofl-mobile-nav-footer {
+        display: none !important;
+    }
+
     html body .navbar.ofl-notch-ready {
         top: 12px !important;
         height: 84px !important;
@@ -306,13 +310,35 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
 
     html body .navbar.ofl-notch-ready .logo {
         margin-right: 0 !important;
-        padding: 4px !important;
-        width: 34px !important;
-        height: 34px !important;
+        padding: 4px 6px 4px 2px !important;
+        width: auto !important;
+        height: 36px !important;
         display: inline-flex !important;
         align-items: center !important;
-        justify-content: center !important;
-        gap: 0 !important;
+        justify-content: flex-start !important;
+        gap: 9px !important;
+        white-space: nowrap !important;
+        text-decoration: none !important;
+    }
+
+    html body .navbar.ofl-notch-ready .ofl-nav-wordmark {
+        font-family: var(--ofl-ed-font-sans, 'Inter', sans-serif) !important;
+        font-size: 0.84rem !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.015em !important;
+        color: #f5f2eb !important;
+        line-height: 1 !important;
+        display: inline-block !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .ofl-nav-wordmark {
+        color: #141413 !important;
+    }
+
+    @media (max-width: 1120px) {
+        html body .navbar.ofl-notch-ready .ofl-nav-wordmark {
+            font-size: 0.78rem !important;
+        }
     }
 
     html body .navbar.ofl-notch-ready .studio-brand-svg {
@@ -441,22 +467,34 @@ body.light-mode .navbar:not(.ofl-notch-ready) {
     }
 
     html body #theme-toggle-btn,
-    html body .theme-toggle-btn {
-        display: flex !important;
-        top: auto !important;
-        right: auto !important;
-        bottom: 16px !important;
-        left: 16px !important;
-        width: 42px !important;
-        height: 42px !important;
-        z-index: 9990 !important;
+    html body .theme-toggle-btn,
+    html body button#hud-audio-toggle.hud-audio-pill {
+        display: none !important;
     }
 
     html body .navbar.ofl-notch-ready .logo {
-        padding: 2px !important;
+        padding: 2px 4px 2px 0 !important;
         margin-right: 0 !important;
-        gap: 0 !important;
+        gap: 8px !important;
         height: auto !important;
+        width: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        text-decoration: none !important;
+    }
+
+    html body .navbar.ofl-notch-ready .ofl-nav-wordmark {
+        font-family: var(--ofl-ed-font-sans, 'Inter', sans-serif) !important;
+        font-size: 0.86rem !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.015em !important;
+        color: #f5f2eb !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+    }
+
+    html body.light-mode .navbar.ofl-notch-ready .ofl-nav-wordmark {
+        color: #141413 !important;
     }
 
     html body .navbar.ofl-notch-ready .studio-brand-svg {
@@ -3500,7 +3538,7 @@ body.light-mode .ofl-wm-ch {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-right: 84px;
+    padding-right: 0;
 }
 
 .ofl-footer-legal-links {
@@ -4013,3 +4051,267 @@ html body.light-mode #contact .audit-card:hover::after {
 .ofl-fit-card.ofl-nailed:hover .ofl-nail-pin--center { transform: translateX(-50%) scale(1.08) translateY(-1px); }
 .ofl-card-float.ofl-tack-pinned .ofl-tack-pin,
 .ofl-fit-card.ofl-tack-pinned:hover .ofl-tack-pin { transform: translateX(-50%) scale(1.1) translateY(-1.5px); }
+
+/* ==========================================================================
+   AUDIT UPDATES — WORDMARK, PROVENANCE PILLS, THEME CONTROLS & INTAKE RECEIPT
+   ========================================================================== */
+html body #theme-toggle-btn,
+html body .theme-toggle-btn,
+html body #hud-audio-toggle,
+html body #hero-cli-trigger {
+    display: none !important;
+}
+
+.ofl-mobile-nav-footer {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    .navbar.ofl-notch-ready .nav-links.active .ofl-mobile-nav-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(245, 242, 235, 0.12);
+        width: 100%;
+    }
+
+    body.light-mode .navbar.ofl-notch-ready .nav-links.active .ofl-mobile-nav-footer {
+        border-top-color: rgba(20, 20, 19, 0.1);
+    }
+
+    .ofl-mobile-cta {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-height: 44px !important;
+        border-radius: 12px !important;
+        font-family: var(--ofl-ed-font-sans, 'Inter', sans-serif) !important;
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        background: #f5f2eb !important;
+        color: #141413 !important;
+        padding: 10px 14px !important;
+    }
+
+    body.light-mode .ofl-mobile-cta {
+        background: #141413 !important;
+        color: #faf9f5 !important;
+    }
+
+    .ofl-mobile-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .ofl-mobile-mail {
+        font-family: var(--ofl-ed-font-mono) !important;
+        font-size: 0.72rem !important;
+        color: rgba(245, 242, 235, 0.76) !important;
+        text-decoration: none !important;
+        word-break: break-all;
+    }
+
+    body.light-mode .ofl-mobile-mail {
+        color: #57534e !important;
+    }
+
+    .ofl-mobile-theme-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 6px 11px !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(245, 242, 235, 0.18) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        color: #f5f2eb !important;
+        font-family: var(--ofl-ed-font-mono) !important;
+        font-size: 0.7rem !important;
+        cursor: pointer !important;
+    }
+
+    body.light-mode .ofl-mobile-theme-btn {
+        border-color: rgba(20, 20, 19, 0.16) !important;
+        background: rgba(20, 20, 19, 0.05) !important;
+        color: #141413 !important;
+    }
+}
+
+.ofl-footer-theme-btn {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 242, 235, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(245, 242, 235, 0.88);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ofl-footer-theme-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(245, 242, 235, 0.34);
+}
+
+body.light-mode .ofl-footer-theme-btn {
+    border-color: rgba(20, 20, 19, 0.16);
+    background: rgba(20, 20, 19, 0.05);
+    color: #292524;
+}
+
+body.light-mode .ofl-footer-theme-btn:hover {
+    background: rgba(20, 20, 19, 0.1);
+}
+
+.ofl-theme-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f7f4ec 50%, #141413 50%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+}
+
+body.light-mode .ofl-theme-swatch {
+    border-color: rgba(20, 20, 19, 0.35);
+}
+
+.ofl-proj-kind-pill {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(20, 20, 19, 0.1);
+    color: #141413;
+}
+
+#projects .ofl-system-card--wide {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+    #projects .ofl-system-card--wide {
+        grid-column: auto;
+    }
+}
+
+html body #contact .audit-card .audit-privacy-note,
+html body.light-mode #contact .audit-card .audit-privacy-note {
+    margin: 12px 0 0 !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.72rem !important;
+    line-height: 1.55 !important;
+    color: rgba(245, 242, 235, 0.72) !important;
+}
+
+html body #contact .audit-card .ofl-intake-confirmation:not([hidden]),
+html body.light-mode #contact .audit-card .ofl-intake-confirmation:not([hidden]) {
+    display: block !important;
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(22, 163, 74, 0.14);
+    border: 1px solid rgba(22, 163, 74, 0.36);
+    color: #f5f2eb !important;
+}
+
+.ofl-intake-confirmation[hidden] {
+    display: none !important;
+}
+
+html body #contact .audit-card .ofl-confirm-copy,
+html body.light-mode #contact .audit-card .ofl-confirm-copy {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: rgba(245, 242, 235, 0.90) !important;
+}
+
+html body #contact .audit-card .ofl-confirm-head,
+html body.light-mode #contact .audit-card .ofl-confirm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+html body #contact .audit-card .ofl-confirm-badge,
+html body.light-mode #contact .audit-card .ofl-confirm-badge {
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.78rem !important;
+    color: #86efac !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+}
+
+html body #contact .audit-card .ofl-confirm-badge strong,
+html body.light-mode #contact .audit-card .ofl-confirm-badge strong,
+html body #contact .audit-card .ofl-confirm-badge i,
+html body.light-mode #contact .audit-card .ofl-confirm-badge i {
+    color: #86efac !important;
+}
+
+html body #contact .audit-card .ofl-confirm-channel,
+html body.light-mode #contact .audit-card .ofl-confirm-channel {
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.07em !important;
+    text-transform: uppercase !important;
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #f5f2eb !important;
+}
+
+html body #contact .audit-card .ofl-confirm-copy strong,
+html body.light-mode #contact .audit-card .ofl-confirm-copy strong {
+    color: #ffffff !important;
+}
+
+.ofl-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+html body #contact .audit-card .ofl-intake-confirmation .ofl-svc-btn--ghost,
+html body.light-mode #contact .audit-card .ofl-intake-confirmation .ofl-svc-btn--ghost {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    color: #f5f2eb !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+html body #contact .audit-card .ofl-intake-confirmation .ofl-svc-btn--ghost:hover,
+html body.light-mode #contact .audit-card .ofl-intake-confirmation .ofl-svc-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+}

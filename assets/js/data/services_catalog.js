@@ -1,44 +1,44 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — MODULAR SERVICES & ARCHITECTURE CATALOG
-   12 productized engineering services across 5 deterministic practices.
-   Edit, reorder, or toggle `enabled: false` here without touching HTML.
+   OPENFRONTIER LABS — MODULAR SERVICES CATALOG (5 CORE + 7 ALSO AVAILABLE)
+   Zero internal strategy labels; every capability leads with a plain-English
+   client outcome sentence, honest baselines, and unified "Fit Call -> Sprint" pricing.
    ========================================================================== */
 
 (function () {
     const PRACTICES = [
         {
             id: 'ai-agents',
-            code: '01 // AI AGENTS, RAG & LLM RELIABILITY',
-            title: 'Autonomous Agents & <em>Semantic Retrieval</em>',
-            subtitle: 'Deterministic FastAPI microservices, production vector search, MCP tool connectors, and multi-channel ops bots with strict Pydantic schemas and eval suites.',
+            code: '01 // DETERMINISTIC AI & RETRIEVAL',
+            title: 'AI Agents & <em>Semantic Search</em>',
+            subtitle: 'Agents where unstructured judgment is needed; deterministic Python, strict Pydantic schemas, and vector search where correctness matters.',
             tone: 'cream'
         },
         {
             id: 'doc-fintech',
-            code: '02 // DOCUMENT INTELLIGENCE, FINTECH & ERP',
-            title: 'Financial PDF & <em>Ledger Pipelines</em>',
-            subtitle: 'High-speed vectorized extraction transforming multi-page bank statements, invoices, contracts, and GST/Tally records into reconciled double-entry schemas.',
+            code: '02 // DOCUMENT & LEDGER PIPELINES',
+            title: 'Financial PDF & <em>Extraction Engines</em>',
+            subtitle: 'Vectorized coordinate parsers transforming multi-page bank statements and invoices into double-entry checked QBO, CSV, and JSON records.',
             tone: 'ink'
         },
         {
             id: 'backends-rescue',
-            code: '03 // SAAS BACKENDS, POSTGRES RLS & AI RESCUE',
-            title: 'Database Isolation & <em>App Rescue</em>',
-            subtitle: 'Engine-enforced PostgreSQL Row-Level Security plus deep refactoring for slow LLM wrappers, broken token budgets, and unindexed analytical queries.',
+            code: '03 // POSTGRES RLS & AI APP RESCUE',
+            title: 'Tenant Isolation & <em>Wrapper Rescue</em>',
+            subtitle: 'Database-engine PostgreSQL Row-Level Security plus latency and token refactors for slow or hallucinating LLM MVPs.',
             tone: 'cream'
         },
         {
             id: 'data-bi',
-            code: '04 // PREDICTIVE ANALYTICS & EXECUTIVE BI',
-            title: 'Time-Series Forecasting & <em>Scorecards</em>',
-            subtitle: 'Production ARIMA/SARIMA demand models, SQL route optimization, and automated Power BI DAX / Tableau LOD executive command centers.',
+            code: '04 // FORECASTING, SQL & BI SCORECARDS',
+            title: 'Time-Series & <em>Executive Dashboards</em>',
+            subtitle: 'Chronological forecasting (ARIMA/SARIMA), indexed SQL CTEs, and automated Power BI DAX / Tableau LOD executive scorecards.',
             tone: 'sand'
         },
         {
             id: 'vision-native',
-            code: '05 // EDGE COMPUTER VISION & NATIVE SYSTEMS',
-            title: 'Offline Edge YOLO & <em>Native Tooling</em>',
-            subtitle: 'Zero-cloud ONNX warehouse computer vision, Flutter DDD offline mobile apps, Android Kotlin/Compose utilities, and macOS endpoint security tools.',
+            code: '05 // EDGE COMPUTER VISION',
+            title: 'Offline Edge YOLO <em>Prototypes</em>',
+            subtitle: 'Quantized ONNX inference inside local-first mobile clients built to operate on warehouse floors without continuous cloud Wi-Fi.',
             tone: 'cream'
         }
     ];
@@ -46,415 +46,379 @@
     const SCENARIOS = [
         {
             id: 'manual-pdfs',
-            label: 'Manual PDFs & Bank Reconciliation',
+            label: 'Manual PDFs & Ledger Reconciliation',
             practice: 'doc-fintech',
-            note: 'Recommended: Vectorized Financial PDF Engine (400x speedup)'
+            note: 'Core 02: Vectorized Bank Statement Engine (400x faster parse vs. .iterrows)'
         },
         {
             id: 'brittle-ai',
-            label: 'Slow / Expensive / Hallucinating AI',
+            label: 'Slow / Expensive / Hallucinating AI MVP',
             practice: 'backends-rescue',
-            note: 'Recommended: AI App Rescue + Semantic RAG Refactor'
+            note: 'Core 03: PostgreSQL RLS & AI App Rescue Sprint (3–7 Days)'
         },
         {
             id: 'rag-agents',
-            label: 'Need Private RAG Search or AI Bots',
+            label: 'Unsearchable Docs & Private RAG API',
             practice: 'ai-agents',
-            note: 'Recommended: Production RAG API (<300ms) & MCP Agents'
+            note: 'Core 01: Semantic Search & Grounded RAG FastAPI Service'
         },
         {
             id: 'sql-bi',
-            label: 'Broken Spreadsheets & Slow SQL',
+            label: 'Slow Reporting & Spreadsheet Merges',
             practice: 'data-bi',
-            note: 'Recommended: Forecasting Models + Power BI / Tableau Suite'
+            note: 'Core 04: SQL CTE Optimization + Executive Power BI DAX Suite'
         },
         {
             id: 'vision-apps',
-            label: 'Warehouse Vision or Custom App',
+            label: 'Offline Warehouse Vision / Custom Edge',
             practice: 'vision-native',
-            note: 'Recommended: Edge YOLO/ONNX or Flutter/Native Build'
+            note: 'Core 05: Offline YOLOv8/ONNX Edge Build (1–2 Weeks)'
         }
     ];
 
     const SERVICES = [
+        // ────────────────────── 5 CORE FLAGSHIP SERVICES ──────────────────────
         {
             id: 'rag-microservices',
+            tier: 'core',
             enabled: true,
             practice: 'ai-agents',
-            code: '01.A · CORE PROVEN',
+            code: 'CORE 01 · MOST REQUESTED',
             badge: 'svc-rag-search',
-            title: 'Production Semantic Search & RAG APIs',
-            tagline: 'Sub-300ms vector retrieval microservices with grounded source citations and Pytest eval harnesses.',
-            sla: '<300ms P95 · 99.9% Uptime',
-            timeline: '3–7 Days Sprint',
-            entryTier: 'Sprint / 48-Hr Audit',
-            bottleneck: 'Keyword queries miss intent across policies, catalogs, and docs, while bloated agent chains stall for 2–5 seconds.',
-            architecture: 'Stateless FastAPI service using normalized Cosine Similarity & KNN indexing (pgvector/Qdrant), strict Pydantic citation validation, and Dockerized Google Cloud Run scaling.',
-            flow: ['Clean Corpus Chunks', 'Cosine / KNN FastAPI', 'Cited <300ms JSON'],
+            title: 'Semantic Search & Grounded RAG APIs',
+            outcome: 'Your team gets cited answers from manuals, specs, and catalogs on the first query instead of digging through folders or chasing AI hallucinations.',
+            tagline: 'Lean FastAPI vector retrieval with Pydantic source citations and automated Pytest recall checks — built without heavy framework bloat.',
+            sla: 'Cited JSON · No Wrapper Bloat',
+            timeline: '5–7 Day Sprint',
+            entryTier: '$750–$1,800 · Fixed Sprint',
+            bottleneck: 'Exact keyword filters miss paraphrased questions, while multi-hop agent chains add 2–4 seconds of latency and ungrounded outputs.',
+            architecture: 'Stateless FastAPI service pairing normalized Cosine/KNN vector lookup with strict Pydantic citation contracts (benchmark note: Gita AI local vector math <30ms; ~500–1200ms e2e when calling external embed APIs).',
+            flow: ['Indexed Corpus Chunks', 'Cosine / KNN Lookup', 'Cited Pydantic Output'],
             deliverables: [
                 'Containerized FastAPI + OpenAPI spec',
-                'Chunking & hybrid embedding pipeline',
-                'Top-k retrieval Pytest eval fixtures',
-                'Cited response guardrails against hallucinations'
+                'Document chunking & embedding pipeline',
+                'Automated Pytest top-k retrieval eval fixtures',
+                'Grounded source IDs on every answer'
             ],
             antiPatterns: [
-                'No unindexed full-table scans on user queries',
-                'No multi-hop framework wrappers hiding latency'
+                'LLMs never invent citations not present in retrieved chunks',
+                'No multi-step wrapper abstractions where single lookup suffices'
             ],
-            stack: ['Python', 'FastAPI', 'pgvector', 'Docker', 'Cloud Run', 'Pytest'],
-            proof: { name: 'Gita AI API', url: 'https://github.com/anuragpareek016/gita-ai-api' },
-            trackOption: 'AI Automation / FastAPI Sprint',
-            trackLabel: 'Production Semantic Search & RAG API'
-        },
-        {
-            id: 'mcp-workflow-agents',
-            enabled: true,
-            practice: 'ai-agents',
-            code: '01.B · HIGH-DEMAND EXPANSION',
-            badge: 'svc-mcp-bridge',
-            title: 'Autonomous Multi-Agent & MCP Connectors',
-            tagline: 'Reliable tool-using AI agents wired securely into Postgres, Slack, Gmail, Notion, and CRMs via Model Context Protocol.',
-            sla: 'Deterministic Tool Contracts',
-            timeline: '1–2 Weeks',
-            entryTier: '48-Hr Audit → Build',
-            bottleneck: 'Teams want Claude or Gemini to take real operational actions across internal databases and tools without risking destructive writes.',
-            architecture: 'Scoped MCP tool servers and typed state machines with idempotent mutations, role-based approval gates for sensitive writes, and structured audit logs.',
-            flow: ['Intent & Auth Context', 'Typed MCP Tool Router', 'Audited DB / CRM Sync'],
-            deliverables: [
-                'Custom MCP server & typed tool definitions',
-                'Human-in-the-loop gate for write actions',
-                'Structured JSON execution telemetry logs',
-                'Fallback retry & rate-limit protection'
-            ],
-            antiPatterns: [
-                'Never allow unconstrained raw SQL execution from prompts',
-                'Never hardcode API keys in client config'
-            ],
-            stack: ['Python', 'MCP SDK', 'Claude / Gemini', 'FastAPI', 'PostgreSQL', 'OAuth2'],
-            proof: { name: 'Studio Workflows', url: 'https://github.com/anuragpareek016' },
-            trackOption: 'AI Automation / FastAPI Sprint',
-            trackLabel: 'Autonomous Multi-Agent & MCP Integration'
-        },
-        {
-            id: 'async-channel-bots',
-            enabled: true,
-            practice: 'ai-agents',
-            code: '01.C · CORE PROVEN',
-            badge: 'svc-async-bot',
-            title: 'Async Telegram, WhatsApp & Support Agents',
-            tagline: 'High-concurrency conversational assistants handling customer triage, invoice lookup, and booking workflows 24/7.',
-            sla: 'AsyncIO · Rate-Limited',
-            timeline: '3–6 Days',
-            entryTier: '3–7 Day Sprint',
-            bottleneck: 'Manual support queues and repetitive Telegram/WhatsApp inquiries burn staff hours and drop international leads overnight.',
-            architecture: 'Asynchronous aiogram / Flask + Twilio webhook workers backed by Redis state, per-user throttling, semantic FAQ lookup, and clean human escalation.',
-            flow: ['Telegram / WhatsApp', 'Async Bot + Guardrails', 'CRM Ticket / Answer'],
-            deliverables: [
-                'Async bot worker (aiogram or Flask webhook)',
-                'Per-tenant quota & abuse rate limiter',
-                'CRM / Google Sheets / Postgres sync hooks',
-                'Automated Pytest message-flow test suite'
-            ],
-            antiPatterns: [
-                'No synchronous blocking I/O inside event loops',
-                'No leaking stack traces to end-user chat'
-            ],
-            stack: ['Python', 'aiogram', 'Gemini API', 'Twilio', 'AsyncIO', 'Pytest'],
-            proof: { name: 'Telegram AI Bot', url: 'https://github.com/anuragpareek016/telegram-ai-bot' },
-            trackOption: 'AI Automation / FastAPI Sprint',
-            trackLabel: 'Async Telegram / WhatsApp Ops Bot'
+            stack: ['Python', 'FastAPI', 'pgvector / KNN', 'Docker', 'Pytest'],
+            proof: { name: 'Gita AI API Repo', url: 'https://github.com/anuragpareek016/gita-ai-api' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'Core 01: Semantic Search & RAG API'
         },
         {
             id: 'financial-pdf-engines',
+            tier: 'core',
             enabled: true,
             practice: 'doc-fintech',
-            code: '02.A · CORE PROVEN',
+            code: 'CORE 02 · FLAGSHIP TRACK',
             badge: 'svc-pdf-ledger',
             title: 'Vectorized Bank Statement & Invoice Engines',
-            tagline: '400x faster deterministic extraction from multi-bank PDFs into validated QBO, CSV, and JSON schemas.',
-            sla: '400x Speedup · 45ms API',
-            timeline: '5–10 Days',
-            entryTier: 'Sprint / Milestone',
-            bottleneck: 'Finance teams spend 10+ hrs/week fixing malformed PDF copy-pastes or hallucinated negative numbers from vision LLMs.',
-            architecture: 'Two-stage deterministic pipeline: vectorized Pandas column geometry + coordinate rules first, calibrated OCR fallback only on scanned pages, double-entry invariant verification.',
-            flow: ['Multi-Bank PDFs', 'Pandas + OCR Fallback', 'Validated QBO / JSON'],
+            outcome: 'Your finance team stops fixing broken CSV exports and negative-sign typos by hand — statements parse cleanly into balance-checked accounting rows.',
+            tagline: 'Deterministic X/Y coordinate parsing with Pandas vectorization and selective OCR fallback into QBO, CSV, and JSON.',
+            sla: '400x Parse Speedup (vs .iterrows)',
+            timeline: '4–7 Day Sprint',
+            entryTier: '$750–$1,800 · Fixed Sprint',
+            bottleneck: 'Fragile regex scripts break when bank layouts shift, while sending 50-page digital PDFs to vision LLMs adds steep latency and silent debit/credit errors.',
+            architecture: 'Two-stage extractor tested on Fintura fixtures (Jun 2026): vectorized Pandas coordinate slicing achieves 400x throughput over row-by-row .iterrows(), plus selective OCR fallback on scans and Debits == Credits balance assertions.',
+            flow: ['Multi-Bank Statements', 'Pandas Coords + OCR', 'Balance-Checked QBO/JSON'],
             deliverables: [
-                'Vectorized PDF table extraction microservice',
-                'Double-entry assertion validator (Debits == Credits)',
-                'QBO, CSV & strict JSON export formatters',
-                'Multi-tenant Postgres RLS tenant storage'
+                'Deterministic PDF table parser microservice',
+                'Double-entry math validator (Debits == Credits)',
+                'QBO, CSV & strict Pydantic JSON exports',
+                'Multi-tenant PostgreSQL RLS table isolation'
             ],
             antiPatterns: [
-                'No sending entire confidential ledgers to slow per-page LLM prompts',
-                'No silent rounding errors on currency decimals'
+                'No sending confidential digital tables to raw vision prompts',
+                'Zero silent currency rounding or sign inversion'
             ],
             stack: ['Python', 'Pandas', 'FastAPI', 'PostgreSQL RLS', 'pdfplumber', 'Docker'],
-            proof: { name: 'Fintura Engine', url: 'https://fintura-eight.vercel.app' },
-            trackOption: 'AI Automation / FastAPI Sprint',
-            trackLabel: 'Vectorized Financial PDF Pipeline'
+            proof: { name: 'Fintura Repo & Architecture', url: 'https://github.com/anuragpareek016/fintura' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'Core 02: Vectorized Financial PDF Engine'
         },
         {
-            id: 'tally-gst-erp',
-            enabled: true,
-            practice: 'doc-fintech',
-            code: '02.B · NICHE EXPANSION',
-            badge: 'svc-tally-erp',
-            title: 'Tally / Accounting & GST Reconciliation Tools',
-            tagline: 'Automated voucher posting, ledger auto-matching, and Excel/PDF GSTR variance reconciliation pipelines.',
-            sla: 'Zero Manual Voucher Entry',
-            timeline: '1–2 Weeks',
-            entryTier: '48-Hr Audit → Build',
-            bottleneck: 'Chartered accountants and SMB finance ops manually key in hundreds of purchase bills and hunt for GST mismatches across sheets.',
-            architecture: 'Python bridge parsing supplier PDFs/Excel exports against balanced double-entry accounting rules (Total Debits == Credits), generating formatted .xlsx mismatch packs and ERP XML/API payloads.',
-            flow: ['Bills & Bank CSV', 'Double-Entry Rule Engine', 'ERP Vouchers + Audit .xlsx'],
-            deliverables: [
-                'Balanced voucher parser & auto-ledger mapper',
-                'Bank & GSTR mismatch reconciliation engine',
-                'Clean formatted Excel & PDF audit workbooks',
-                'Dry-run preview mode before ledger commit'
-            ],
-            antiPatterns: [
-                'Never post unbalanced vouchers',
-                'Never overwrite historical FY closed periods'
-            ],
-            stack: ['Python', 'XML / HTTP Bridge', 'Pandas', 'OpenPyXL', 'Double-Entry QA'],
-            proof: { name: 'Financial Automation', url: 'https://github.com/anuragpareek016/fintura' },
-            trackOption: 'AI Automation / FastAPI Sprint',
-            trackLabel: 'Tally / Accounting & GST Automation'
-        },
-        {
-            id: 'contract-kyc-parsing',
-            enabled: true,
-            practice: 'doc-fintech',
-            code: '02.C · HIGH-DEMAND EXPANSION',
-            badge: 'svc-contract-kyc',
-            title: 'Contract, KYC & Compliance Document Parsing',
-            tagline: 'Extract structured clauses, entity IDs, renewal dates, and risk flags from vendor agreements with full source audit.',
-            sla: '100% Traceable Spans',
-            timeline: '4–8 Days',
-            entryTier: '3–7 Day Sprint',
-            bottleneck: 'Legal and procurement teams manually read 40-page contracts and onboarding packets to populate ERP fields and expiry reminders.',
-            architecture: 'Page-anchored layout segmentation paired with strict Pydantic clause extraction returning bounding coordinates/page citations alongside confidence thresholds.',
-            flow: ['Contracts & KYC Scans', 'Anchored Schema Extractor', 'Flagged Risk & ERP JSON'],
-            deliverables: [
-                'Typed clause, date & entity extraction API',
-                'Confidence score routing for human review',
-                'Page-number citation links for every field',
-                'Webhook push to CRM, Notion, or Postgres'
-            ],
-            antiPatterns: [
-                'No silent unverified acceptance of low-confidence fields',
-                'No storing PII unencrypted in temp buckets'
-            ],
-            stack: ['Python', 'FastAPI', 'Pydantic', 'OCR / LayoutParser', 'PostgreSQL'],
-            proof: { name: 'Doc Intelligence', url: 'https://github.com/anuragpareek016' },
-            trackOption: 'AI Automation / FastAPI Sprint',
-            trackLabel: 'Contract / KYC Extraction Pipeline'
-        },
-        {
-            id: 'postgres-rls-saas',
+            id: 'postgres-rls-rescue',
+            tier: 'core',
             enabled: true,
             practice: 'backends-rescue',
-            code: '03.A · CORE PROVEN',
+            code: 'CORE 03 · SECURITY & RESCUE',
             badge: 'svc-rls-vault',
-            title: 'Multi-Tenant FastAPI & PostgreSQL RLS Backends',
-            tagline: 'Rock-solid multi-tenant API foundations where cross-tenant isolation is enforced mathematically inside the database engine.',
-            sla: '45ms P95 · Engine RLS',
-            timeline: '1–3 Weeks',
-            entryTier: 'Milestone / Sprint',
-            bottleneck: 'Early SaaS MVPs rely on fragile WHERE org_id = ... application filters that create catastrophic cross-tenant leak risk.',
-            architecture: 'FastAPI async SQLAlchemy/asyncpg layered over strict PostgreSQL Row-Level Security (CREATE POLICY ...) activated per transaction from verified JWT tenant claims.',
-            flow: ['JWT Tenant Claim', 'FastAPI Async Session', 'Postgres RLS Engine Lock'],
+            title: 'PostgreSQL RLS Backends & AI App Rescue',
+            outcome: 'Eliminate cross-tenant data leak exposure inside the database itself and strip out slow, expensive prompt chains hurting your SaaS margins.',
+            tagline: 'Engine-enforced PostgreSQL Row-Level Security paired with SQL EXPLAIN ANALYZE indexing and deterministic Python refactoring.',
+            sla: 'Engine RLS + Cost Refactor',
+            timeline: '3–7 Day Sprint',
+            entryTier: '$750–$1,800 · Fixed Sprint',
+            bottleneck: 'MVPs rush out with app-layer WHERE org_id filters (one missed query exposes client data) and bloated LLM calls doing simple parsing/routing work.',
+            architecture: 'Bind verified JWT tenant IDs via transaction-scoped PostgreSQL policies (CREATE POLICY + FORCE ROW LEVEL SECURITY), backed by cross-tenant Pytest intrusion fixtures and replacing deterministic tasks in LLM loops with pure Python/SQL.',
+            flow: ['Auth Claim / Slow Chain', 'Engine RLS + Profiling', 'Tested Fast Backend'],
             deliverables: [
-                'PostgreSQL RLS schema & Alembic migrations',
-                'Async FastAPI RBAC & JWT auth middleware',
-                'Cross-tenant intrusion Pytest regression suite',
-                'Production Docker + CI/CD deployment pipeline'
+                'PostgreSQL RLS migrations & Alembic scripts',
+                'Cross-tenant Pytest intrusion regression tests',
+                'Prompt routing & deterministic Python refactor',
+                'SQL EXPLAIN ANALYZE before/after timing log'
             ],
             antiPatterns: [
-                'Zero reliance on developer remembering WHERE filters',
-                'Zero connection-pool session state bleed'
+                'Never rely solely on ORM filter predicates for multi-tenancy',
+                'Never burn LLM tokens on tasks deterministic code handles faster'
             ],
-            stack: ['FastAPI', 'PostgreSQL RLS', 'SQLAlchemy', 'Docker', 'Pytest', 'GitHub Actions'],
-            proof: { name: 'Fintura Backend', url: 'https://github.com/anuragpareek016/fintura' },
-            trackOption: 'Edge CV / Full-Stack Build',
-            trackLabel: 'Multi-Tenant FastAPI + Postgres RLS Backend'
+            stack: ['FastAPI', 'PostgreSQL RLS', 'SQLAlchemy', 'EXPLAIN ANALYZE', 'Pytest'],
+            proof: { name: 'Fintura RLS Policy', url: 'https://github.com/anuragpareek016/fintura' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'Core 03: Postgres RLS & AI App Rescue'
         },
         {
-            id: 'ai-app-rescue',
-            enabled: true,
-            practice: 'backends-rescue',
-            code: '03.B · MENTOR HIGH-ROI',
-            badge: 'svc-wrapper-rescue',
-            title: 'AI App Rescue, Cost Cutting & Latency Tuning',
-            tagline: 'Refactor brittle LangChain/no-code AI wrappers, cut monthly LLM token spend 50–80%, and unlock 10x response speed.',
-            sla: '48-Hr Audit · 50–80% Savings',
-            timeline: '3–7 Days',
-            entryTier: '48-Hr Audit → Rescue',
-            bottleneck: 'Startups hit a wall after MVP: prompts break silently in production, OpenAI/Anthropic bills spike, and Postgres queries lock up under 50 users.',
-            architecture: 'Teardown profiling of token traces + SQL EXPLAIN ANALYZE, replacing LLM guesswork with deterministic Python/SQL, prompt caching, model routing, and batch workers.',
-            flow: ['Slow Brittle Wrapper', 'Trace & SQL Profiling', 'Deterministic Fast System'],
-            deliverables: [
-                '48-hr latency & LLM cost audit scorecard',
-                'Refactored lean Python backend (wrapper removed)',
-                'Indexed SQL queries + Redis caching layer',
-                'Automated regression test lock against drift'
-            ],
-            antiPatterns: [
-                'No giant Frontier model calls for simple regex/classification work',
-                'No N+1 ORM loops under high concurrency'
-            ],
-            stack: ['Python', 'EXPLAIN ANALYZE', 'Prompt Caching', 'Redis', 'FastAPI', 'Pytest'],
-            proof: { name: 'Performance Tuning', url: '//anurag.openfrontierlabs.tech' },
-            trackOption: '48-Hr System Audit',
-            trackLabel: 'AI App Rescue & Latency Optimization'
-        },
-        {
-            id: 'forecasting-optimization',
+            id: 'powerbi-forecasting-suite',
+            tier: 'core',
             enabled: true,
             practice: 'data-bi',
-            code: '04.A · CORE PROVEN',
-            badge: 'svc-arima-forecast',
-            title: 'Demand Forecasting & Route Optimization',
-            tagline: 'Statistical time-series models (ARIMA/SARIMA) and SQL routing pipelines validated over 50,000+ operational records.',
-            sla: '+25% Accuracy · -15% Cost',
-            timeline: '1–2 Weeks',
-            entryTier: 'Sprint / Milestone',
-            bottleneck: 'Operations managers guess stock levels and vehicle routes from static averages, causing fuel waste and stockouts.',
-            architecture: 'Automated SQL feature engineering, seasonal stationarity testing, Statsmodels ARIMA/SARIMA + SMOTE imbalance calibration, and scheduled batch predictions.',
-            flow: ['50K+ Historical Rows', 'ARIMA / SQL Feature Engine', 'Automated Forecast Feed'],
-            deliverables: [
-                'Clean historical ETL & outlier pipeline',
-                'Validated forecasting model + backtest metrics',
-                'Scheduled CSV/Postgres prediction outputs',
-                'Scenario & sensitivity model documentation'
-            ],
-            antiPatterns: [
-                'No data leakage between future and training splits',
-                'No opaque deep models when classical time-series beats them'
-            ],
-            stack: ['Python', 'Pandas', 'Statsmodels', 'Scikit-Learn', 'PostgreSQL', 'SMOTE'],
-            proof: { name: 'Logistics Analytics', url: '//anurag.openfrontierlabs.tech' },
-            trackOption: 'Power BI / SQL Analytics Suite',
-            trackLabel: 'Demand Forecasting & Route Optimization'
-        },
-        {
-            id: 'powerbi-tableau-wh',
-            enabled: true,
-            practice: 'data-bi',
-            code: '04.B · CORE PROVEN',
+            code: 'CORE 04 · ANALYTICS & BI',
             badge: 'svc-powerbi-dax',
-            title: 'Executive BI Scorecards (Power BI DAX & Tableau)',
-            tagline: 'Automated SQL star-schema warehouses powering live drill-down executive KPI dashboards with zero spreadsheet manual refresh.',
-            sla: '+20% Ops Throughput',
-            timeline: '4–8 Days',
-            entryTier: '3–7 Day Sprint',
-            bottleneck: 'Founders wait until Friday afternoon for someone to merge 6 CSVs in Excel just to know unit margins and churn.',
-            architecture: 'PostgreSQL materialized CTE star schemas wired into semantic Power BI DAX measures or Tableau LOD expressions with scheduled refresh and anomaly alerts.',
-            flow: ['Raw Ops Databases', 'SQL CTE Star Schema', 'Live Power BI / Tableau'],
+            title: 'SQL Optimization, Forecasting & Executive BI',
+            outcome: 'Your weekly operations dashboards refresh automatically from clean SQL models in seconds instead of waiting all day for manual spreadsheet merges.',
+            tagline: 'Indexed PostgreSQL CTE star schemas, chronological ARIMA/SARIMA demand models, and automated Power BI DAX / Tableau LOD workbooks.',
+            sla: '50K+ Rows Benchmarked',
+            timeline: '4–7 Day Sprint',
+            entryTier: '$750–$1,800 · Fixed Sprint',
+            bottleneck: 'Spreadsheets break past tens of thousands of rows, static averages miss seasonality, and unindexed analytical views stall Power BI refreshes.',
+            architecture: 'Materialized PostgreSQL CTE views with strict chronological train/test splits (zero look-ahead leakage) feeding live DAX measures or Tableau LOD scorecards — pattern proved on 50,000+ logistics records (+25% allocation accuracy; Aug 2025 internship).',
+            flow: ['Operational DB / CSVs', 'Indexed SQL CTE + ARIMA', 'Automated Power BI / Tableau'],
             deliverables: [
-                'Clean SQL views / materialized KPI tables',
-                'Interactive Power BI .pbix or Tableau workbook',
-                'DAX / LOD formula library & metric dictionary',
-                'Scheduled auto-refresh + export templates'
+                'Clean PostgreSQL views / star schema SQL',
+                'Power BI .pbix (DAX) or Tableau LOD workbook',
+                'Chronological forecast backtest metrics (no leakage)',
+                'Scheduled refresh setup & KPI definitions'
             ],
             antiPatterns: [
-                'No slow nested row-by-row DAX calculators',
-                'No unnormalized wide flat tables crashing BI refresh'
+                'Never run random K-fold splits on time-series demand data',
+                'Never calculate heavy row-by-row DAX over unindexed wide tables'
             ],
-            stack: ['Power BI DAX', 'Tableau LOD', 'PostgreSQL CTEs', 'SQL Tuning', 'Python ETL'],
-            proof: { name: 'BI Dashboards', url: '//anurag.openfrontierlabs.tech' },
-            trackOption: 'Power BI / SQL Analytics Suite',
-            trackLabel: 'Executive BI & SQL Warehouse Suite'
+            stack: ['PostgreSQL CTEs', 'Power BI DAX', 'Tableau LOD', 'Statsmodels', 'Pandas'],
+            proof: { name: 'Vinayak Analytics Case', url: 'systems.html#case-vinayak-forecasting' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'Core 04: SQL Optimization & Executive BI'
         },
         {
             id: 'edge-computer-vision',
+            tier: 'core',
             enabled: true,
             practice: 'vision-native',
-            code: '05.A · CORE PROVEN',
+            code: 'CORE 05 · SPECIALIST BUILD',
             badge: 'svc-yolo-edge',
-            title: 'Offline-First Edge Computer Vision (YOLOv8)',
-            tagline: 'Zero-cloud quantized YOLO/ONNX mobile & edge inspection cutting manual warehouse counting variance by 40%.',
-            sla: '-40% Errors · Zero Cloud Cost',
-            timeline: '1–3 Weeks',
-            entryTier: 'Milestone Build',
-            bottleneck: 'Warehouses and factory floors have spotty Wi-Fi, high camera latency, and per-frame cloud vision API fees.',
-            architecture: 'Quantized YOLOv8/ONNX model calibrated at domain IoU/confidence thresholds running locally inside an offline-first Flutter (Riverpod DDD) app with background sync.',
-            flow: ['Device Camera Feed', 'On-Device YOLO + ONNX', 'Offline Count & Sync'],
+            title: 'Offline Edge Computer Vision (YOLOv8 / ONNX)',
+            outcome: 'Warehouse operators scan pallets on-device without waiting for weak dock Wi-Fi or paying per-frame cloud vision bills.',
+            tagline: 'Quantized YOLOv8/ONNX inference integrated into local-first Flutter DDD mobile tools. Requires 1–2 weeks for model calibration (longer than API sprints).',
+            sla: '-40% Variance (Lab Bench)',
+            timeline: '1–2 Weeks Scoped',
+            entryTier: '$2,500–$6,000 Milestone',
+            bottleneck: 'Spotty warehouse connectivity drops cloud vision calls while default detector thresholds double-count densely stacked cartons.',
+            architecture: 'Custom-calibrated YOLOv8 ONNX weights (IoU 0.70 / conf 0.27 benchmarked -40% counting variance in lab datasets vs. uncalibrated baseline) paired with offline Flutter Riverpod persistence; scoped at 1–2 weeks due to dataset & lighting calibration.',
+            flow: ['Device Camera Feed', 'On-Device YOLOv8 ONNX', 'Offline Sync Queue'],
             deliverables: [
-                'Calibrated ONNX / TFLite vision model + IoU report',
-                'Offline-first Flutter inspection mobile app',
-                'Local queue + FastAPI telemetry sync endpoint',
-                'Field lighting & confidence threshold guide'
+                'Quantized ONNX/TFLite model + threshold sweep log',
+                'Local-first Flutter inspection app client',
+                'Offline queue & FastAPI reconciliation sync endpoint',
+                'Operator lighting & calibration runbook'
             ],
             antiPatterns: [
-                'No roundtrip cloud frame uploads on shaky warehouse Wi-Fi',
-                'No shipping uncalibrated confidence cutoffs'
+                'No fragile live frame roundtrips over unreliable warehouse Wi-Fi',
+                'Transparent separation between dataset lab metrics and production rollout'
             ],
             stack: ['YOLOv8', 'ONNX Runtime', 'Flutter DDD', 'FastAPI', 'OpenCV'],
-            proof: { name: 'Logistics Vision AI', url: 'https://logistics-vision-ai.vercel.app' },
-            trackOption: 'Edge CV / Full-Stack Build',
-            trackLabel: 'Offline Edge Computer Vision System'
+            proof: { name: 'Logistics Vision Repo', url: 'https://github.com/anuragpareek016/Logistics-Vision-AI' },
+            trackOption: 'Full Production Build',
+            trackLabel: 'Core 05: Offline Edge Computer Vision'
+        },
+
+        // ────────────────────── 7 ALSO-AVAILABLE CAPABILITIES ──────────────────────
+        {
+            id: 'mcp-workflow-agents',
+            tier: 'secondary',
+            enabled: true,
+            practice: 'ai-agents',
+            code: 'ADDITIONAL · TOOL INTEGRATIONS',
+            badge: 'svc-mcp-bridge',
+            title: 'Typed MCP Tool Servers & Workflow Agents',
+            outcome: 'Connect internal databases and CRMs to Claude or Gemini with idempotent write locks and human approval gates instead of risky raw SQL prompts.',
+            tagline: 'Scoped Model Context Protocol connectors enforcing parameter validation, audit trails, and explicit approval before write actions.',
+            sla: 'Approval-Gated Writes',
+            timeline: '1–2 Weeks',
+            entryTier: 'From $1,200 · Scoped',
+            bottleneck: 'Unmanaged tool-calling agents risk corrupting production database state when write tools lack idempotency or schema checks.',
+            architecture: 'Agents decide which typed MCP tool to invoke; deterministic Python handlers enforce OAuth scopes, read/write boundaries, and JSON execution telemetry.',
+            flow: ['Natural Intent', 'Typed MCP Validation', 'Audited DB / CRM Write'],
+            deliverables: ['Typed MCP server', 'Write-approval gate', 'Audit logs', 'Pytest fixtures'],
+            antiPatterns: ['Never pass raw SQL strings from prompts into DB cursors'],
+            stack: ['Python', 'MCP SDK', 'FastAPI', 'PostgreSQL', 'OAuth2'],
+            proof: { name: 'Studio GitHub', url: 'https://github.com/anuragpareek016' },
+            trackOption: 'Full Production Build',
+            trackLabel: 'Typed MCP Tool Server Integration'
+        },
+        {
+            id: 'async-channel-bots',
+            tier: 'secondary',
+            enabled: true,
+            practice: 'ai-agents',
+            code: 'ADDITIONAL · MESSAGING OPS',
+            badge: 'svc-async-bot',
+            title: 'Async Telegram & WhatsApp Support Workers',
+            outcome: 'Customer status checks and triage replies go out 24/7 with rate limiting instead of piling up overnight in manual queues.',
+            tagline: 'Non-blocking aiogram / webhook workers backed by SQLite/Postgres session persistence and clean human handoff.',
+            sla: 'AsyncIO · Rate-Limited',
+            timeline: '3–6 Day Sprint',
+            entryTier: '$750–$1,500 · Sprint',
+            bottleneck: 'Synchronous bot scripts block under burst concurrency and forget conversation history across restarts.',
+            architecture: 'Async Python event loops with per-user rate throttling, SQLite/Postgres session storage, and structured escalation routes.',
+            flow: ['Telegram / WhatsApp', 'Async Router + State', 'Logged Escalation'],
+            deliverables: ['Async bot worker', 'Per-user throttling', 'SQL session store', 'Pytest handler mocks'],
+            antiPatterns: ['No blocking network calls inside bot event loops'],
+            stack: ['Python', 'aiogram', 'Gemini API', 'SQLite / Postgres', 'Pytest'],
+            proof: { name: 'Telegram Bot Repo', url: 'https://github.com/anuragpareek016/telegram-ai-bot' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'Async Telegram / WhatsApp Bot'
+        },
+        {
+            id: 'ai-app-rescue',
+            tier: 'secondary',
+            enabled: true,
+            practice: 'backends-rescue',
+            code: 'ADDITIONAL · LATENCY & TOKEN AUDIT',
+            badge: 'svc-wrapper-rescue',
+            title: 'LLM Cost Reduction & Prompt Refactor',
+            outcome: 'Lower runaway API token bills and stabilize broken prompt flows by moving math, formatting, and classification into deterministic Python.',
+            tagline: 'Step-by-step latency and cost teardown turning multi-call LLM chains into testable microservices.',
+            sla: 'Baseline Delta Logged',
+            timeline: '3–5 Day Sprint',
+            entryTier: '$750–$1,400 · Sprint',
+            bottleneck: 'Prototype agent chains trigger multiple redundant LLM calls per request for trivial string/validation tasks.',
+            architecture: 'Replace deterministic steps with Pydantic parsers, caching layers, and smaller/routed models backed by regression tests.',
+            flow: ['Wrapper Trace', 'Deterministic Replacement', 'Verified Delta'],
+            deliverables: ['Token & SQL bottleneck report', 'Lean FastAPI refactor', 'Caching layer', 'Pytest regression checks'],
+            antiPatterns: ['Never pay flagship LLM pricing for regex/classification work'],
+            stack: ['Python', 'FastAPI', 'Redis', 'Pydantic', 'Pytest'],
+            proof: { name: 'Anti-Wrapper Note', url: 'research.html#dispatch-wrapper-rescue' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'LLM Cost & Latency Rescue Sprint'
+        },
+        {
+            id: 'contract-kyc-parsing',
+            tier: 'secondary',
+            enabled: true,
+            practice: 'doc-fintech',
+            code: 'ADDITIONAL · COMPLIANCE EXTRACTION',
+            badge: 'svc-contract-kyc',
+            title: 'Contract, KYC & Document Clause Parsing',
+            outcome: 'Procurement teams extract vendor renewal dates, entity IDs, and clause references with clickable page numbers for quick verification.',
+            tagline: 'Structured Pydantic extraction with explicit source page anchors and confidence routing for human signoff.',
+            sla: 'Source Page Anchored',
+            timeline: '4–7 Day Sprint',
+            entryTier: '$900–$1,800 · Sprint',
+            bottleneck: 'Staff manually skim multi-page onboarding PDFs and vendor agreements to copy key dates into ERP fields.',
+            architecture: 'Deterministic layout segmentation + typed schema validation returning page spans and flagging uncertain fields for review.',
+            flow: ['PDF / Scan Input', 'Anchored Extractor', 'Reviewed ERP JSON'],
+            deliverables: ['Typed extraction endpoint', 'Page-span citations', 'Low-confidence review queue', 'CRM / DB push'],
+            antiPatterns: ['Never auto-commit low-confidence KYC values blindly'],
+            stack: ['Python', 'FastAPI', 'Pydantic', 'PyMuPDF', 'PostgreSQL'],
+            proof: { name: 'Coordinate Parsing Note', url: 'research.html#dispatch-fintura' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'Contract / KYC Document Extractor'
+        },
+        {
+            id: 'tally-gst-erp',
+            tier: 'secondary',
+            enabled: true,
+            practice: 'doc-fintech',
+            code: 'ADDITIONAL · ACCOUNTING TOOLING',
+            badge: 'svc-tally-erp',
+            title: 'Tally / ERP & GST Variance Workbooks',
+            outcome: 'Accountants catch supplier bill mismatches in minutes using balanced voucher dry-runs and formatted Excel exception packs.',
+            tagline: 'Automated Python double-entry reconciliation scripts outputting clean XLSX variance sheets and ERP import XML.',
+            sla: 'Debits == Credits Checked',
+            timeline: '1–2 Weeks',
+            entryTier: 'From $900 · Scoped',
+            bottleneck: 'Reconciling supplier purchase registers and GST sheets manually across Excel files creates late-filing discrepancies.',
+            architecture: 'Balanced voucher validator enforcing Total Debits == Credits plus dry-run preview logs before writing ERP vouchers.',
+            flow: ['Purchase CSV / Bills', 'Double-Entry Rule Engine', 'XLSX Variance + XML'],
+            deliverables: ['Voucher dry-run validator', 'Mismatch Excel workbook', 'XML / CSV export scripts', 'Operator guide'],
+            antiPatterns: ['Never post unbalanced entries or touch closed FY locks'],
+            stack: ['Python', 'Pandas', 'OpenPyXL', 'Double-Entry QA', 'XML'],
+            proof: { name: 'Fintura Repo', url: 'https://github.com/anuragpareek016/fintura' },
+            trackOption: '3-7 Day Engineering Sprint',
+            trackLabel: 'Accounting / ERP Reconciliation Tooling'
+        },
+        {
+            id: 'forecasting-optimization',
+            tier: 'secondary',
+            enabled: true,
+            practice: 'data-bi',
+            code: 'ADDITIONAL · PREDICTIVE MODELING',
+            badge: 'svc-arima-forecast',
+            title: 'Demand Forecasting & SQL Route Modeling',
+            outcome: 'Dispatch planners replace rough intuition with chronologically backtested route and shipment volume models.',
+            tagline: 'Statsmodels ARIMA/SARIMA forecasting pipelines with clean ETL backtests built without future data leakage.',
+            sla: 'Leak-Free Backtests',
+            timeline: '1–2 Weeks',
+            entryTier: 'From $1,200 · Scoped',
+            bottleneck: 'Ad-hoc spreadsheet averages hide regional demand swings and misallocate fleet capacity across hubs.',
+            architecture: 'Strict chronological split validation + SMOTE handling where applicable + automated PostgreSQL prediction tables.',
+            flow: ['Historical CSV / SQL', 'Leak-Free Backtest', 'Forecast Feed'],
+            deliverables: ['Historical ETL script', 'Backtested forecast notebooks & API', 'Projected scenario table', 'Documentation'],
+            antiPatterns: ['Never mix validation period rows into feature scaling'],
+            stack: ['Python', 'Statsmodels', 'Scikit-Learn', 'PostgreSQL', 'Pandas'],
+            proof: { name: 'Vinayak Analytics', url: 'systems.html#case-vinayak-forecasting' },
+            trackOption: 'Full Production Build',
+            trackLabel: 'Demand Forecasting & SQL Route Pipeline'
         },
         {
             id: 'native-apps-tooling',
+            tier: 'secondary',
             enabled: true,
             practice: 'vision-native',
-            code: '05.B · PROVEN & EXPANSION',
+            code: 'ADDITIONAL · DESKTOP & MOBILE CLIENT',
             badge: 'svc-native-desktop',
-            title: 'Native Android, Desktop Utilities & Admin Portals',
-            tagline: 'Production Kotlin/Compose Android apps, Flutter cross-platform tools, React/Vite portals, and low-latency desktop security software.',
-            sla: '60fps Native · Clean UI',
-            timeline: '1–4 Weeks',
-            entryTier: '48-Hr Audit → Build',
-            bottleneck: 'Cookie-cutter templates and heavy cross-platform wrappers feel sluggish when businesses need custom hardware, PDF, or ops control.',
-            architecture: 'Clean Architecture (MVVM / DDD): Jetpack Compose on Android, React + Vite dark-glass admin dashboards, or native macOS/Windows system tooling with automated UI testing.',
-            flow: ['User / Hardware Event', 'Native State Architecture', 'Fast Offline/Synced UI'],
-            deliverables: [
-                'Responsive React/Vite web app, Android Compose APK, or Flutter build',
-                'End-to-end API & offline persistence integration',
-                'Automated UI & unit test harness',
-                'App store / binary release packaging & docs'
-            ],
-            antiPatterns: [
-                'No bloated Electron memory hogs for lightweight utilities',
-                'No tight coupling of UI state to raw network calls'
-            ],
-            stack: ['Kotlin Compose', 'Flutter', 'React + Vite', 'macOS / Windows', 'FastAPI'],
-            proof: { name: 'FlipBook & Mac-SOC', url: 'https://github.com/anuragpareek016/flipbook-reader' },
-            trackOption: 'Edge CV / Full-Stack Build',
-            trackLabel: 'Native Mobile / Desktop / Portal Build'
+            title: 'React Portals, Flutter Apps & Desktop Tools',
+            outcome: 'Clean operator portals, offline-capable mobile utilities, and local desktop tools wired directly to tested backends.',
+            tagline: 'Focused client apps (React/Vite, Flutter DDD, Android Compose, or Electron/macOS desktop helpers) built when an internal workflow needs custom software.',
+            sla: 'Clean State + API Specs',
+            timeline: '2–4 Weeks',
+            entryTier: '$2,500–$6,000 Milestone',
+            bottleneck: 'Off-the-shelf templates fail when field ops or local OS tasks need offline queues, PDF rendering, or custom permissions.',
+            architecture: 'Decoupled presentation layers backed by typed API clients, offline local queues, and automated smoke tests.',
+            flow: ['User / Local Event', 'Typed Client State', 'Synced Backend'],
+            deliverables: ['Frontend / desktop build', 'API integration', 'Test harness', 'Release packaging'],
+            antiPatterns: ['No coupling business rules purely inside UI click handlers'],
+            stack: ['React + Vite', 'Flutter DDD', 'Electron / macOS', 'FastAPI'],
+            proof: { name: 'FlipBook & Mac-SOC', url: 'systems.html#case-flipbook-reader' },
+            trackOption: 'Full Production Build',
+            trackLabel: 'Custom Client / Portal / Desktop Build'
         }
     ];
 
     const FIT_MATRIX = [
         {
-            tier: '01 · 48-Hr System Audit',
-            bestFor: 'Slow APIs, unclear AI architecture, broken PDF/SQL bottlenecks',
-            timeline: '48 Hours',
-            entry: 'From $30/hr · Scoped Fixed Audit',
-            artifacts: 'Teardown report, bottleneck benchmarks, SQL/code diff recommendations & 60-sec Loom plan'
+            tier: '01 · 20-Min Technical Fit Call',
+            bestFor: 'Triaging manual PDFs, slow SQL queries, or AI reliability bottlenecks',
+            timeline: '20 Min Live',
+            entry: 'Free · No Obligation',
+            artifacts: 'Direct feasibility review, honest build vs. simplify advice & fixed sprint quote within 48 hours'
         },
         {
-            tier: '02 · 3–7 Day Automation Sprint',
-            bestFor: 'Shipping one high-ROI microservice (RAG, PDF parser, BI scorecard, MCP agent)',
+            tier: '02 · 3–7 Day Focused Sprint',
+            bestFor: 'Shipping one Core service (RAG API, PDF engine, RLS + AI Rescue, or BI suite)',
             timeline: '3–7 Days',
-            entry: 'Custom Fixed Sprint Quote',
-            artifacts: 'Production repo, Docker container, Pytest regression suite, clean OpenAPI/README & handoff video'
+            entry: '$750–$1,800 (50% / 50%)',
+            artifacts: 'Production code in your Git repo, Docker setup, Pytest suite, measured delta & Loom walkthrough'
         },
         {
-            tier: '03 · AI Rescue & Cost Refactor',
-            bestFor: 'Apps suffering high OpenAI/Anthropic bills, slow wrappers, or hallucination bugs',
-            timeline: '3–7 Days',
-            entry: 'Scoped After 48-Hr Trace',
-            artifacts: 'Lean Python/SQL replacement, prompt caching, latency benchmark delta & test safety net'
-        },
-        {
-            tier: '04 · Full Production Milestone Build',
-            bestFor: 'End-to-end multi-tenant SaaS backends, Edge YOLO apps, or native client software',
-            timeline: '2–4+ Weeks',
-            entry: 'Milestone-Based Delivery',
-            artifacts: 'Postgres RLS DB, API, UI client (React/Flutter/Compose), CI/CD & 4+ hr daily US/UK/EU live overlap'
+            tier: '03 · 2–4 Week Production Build',
+            bestFor: 'Multi-milestone SaaS RLS backends, Edge YOLOv8 apps, or React/Flutter portals',
+            timeline: '2–4 Weeks',
+            entry: '$2,500–$6,000 Milestone',
+            artifacts: 'PostgreSQL RLS schema, API + client app, CI checks & 4+ hrs daily US Eastern / UK / EU live overlap'
         }
     ];
 

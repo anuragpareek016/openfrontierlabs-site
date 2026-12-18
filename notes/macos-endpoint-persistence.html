@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ec">
+    <title>Auditing macOS TCC, Quarantine &amp; LaunchAgents with Electron + pf | Field Note 06 — OpenFrontier Labs</title>
+    <meta name="description" content="Systems architecture notes from Mac-SOC: querying TCC privacy permissions, Gatekeeper QuarantineEvents, LaunchAgents, and pf stealth rules cleanly from Node.js + Electron.">
+    <link rel="canonical" href="https://openfrontierlabs.tech/notes/macos-endpoint-persistence.html" />
+    <link rel="icon" type="image/png" href="../assets/images/openfrontier-mark.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+    <style>
+        body { background-color: #f7f4ec !important; color: #141413 !important; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Auditing macOS TCC, Quarantine & LaunchAgents with Electron + pf",
+      "datePublished": "2026-10-12",
+      "author": { "@type": "Person", "name": "Anurag Pareek", "url": "https://anurag.openfrontierlabs.tech/" },
+      "publisher": { "@type": "Organization", "name": "OpenFrontier Labs", "url": "https://openfrontierlabs.tech/" },
+      "url": "https://openfrontierlabs.tech/notes/macos-endpoint-persistence.html"
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/css/core/style.css?v=2">
+    <link rel="stylesheet" href="../assets/css/features/intense_pack.css?v=3">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="../assets/css/core/cyber_theme.css?v=30">
+    <link rel="stylesheet" href="../assets/css/features/identity.css?v=5">
+    <link rel="stylesheet" href="../assets/css/features/studio_overrides.css?v=16">
+    <link rel="stylesheet" href="../assets/css/features/editorial_theme.css?v=37">
+    <link rel="stylesheet" href="../assets/css/features/editorial_pages.css?v=17">
+</head>
+
+<body>
+    <script>
+        (function () {
+            var pref = localStorage.getItem('studio-theme-preference') || 'light';
+            if (pref === 'light') document.body.classList.add('light-mode');
+            else document.body.classList.remove('light-mode');
+        })();
+    </script>
+
+    <div class="background-glow"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <a class="logo studio-brand-pill" href="../index.html" aria-label="OpenFrontier Labs Home">
+                <svg id="ofl-nav-mark" class="studio-brand-svg" viewBox="0 0 400 400" overflow="visible" aria-hidden="true">
+                    <g id="ofl-nav-rotor" transform="rotate(0 68 200)">
+                        <path d="M 75.42 257.40 A 150 150 0 1 0 75.42 142.60" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="butt"></path>
+                    </g>
+                    <circle cx="68" cy="200" r="45" fill="currentColor"></circle>
+                </svg>
+                <span class="ofl-nav-wordmark">OpenFrontier Labs</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../services.html">Services</a></li>
+            <li><a href="../systems.html">Systems</a></li>
+            <li><a href="../process.html">Sprints</a></li>
+            <li><a href="../research.html" class="active is-current-page">Notes</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../index.html#contact">Book Call</a></li>
+        </ul>
+        <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </button>
+    </nav>
+
+    <main>
+        <header class="ofl-subhero" style="padding-bottom: 32px;">
+            <div class="container ofl-note-article-shell">
+                <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> FIELD NOTE 06 · PUBLISHED OCT 2026 · NATIVE SYSTEMS UTILITY</span>
+                <h1 class="ofl-subhero-title">
+                    Auditing macOS TCC &amp; LaunchAgents with <em>Electron + pf</em>
+                </h1>
+                <p class="ofl-subhero-lead">
+                    How <strong>Mac-SOC</strong> (<code>anuragpareek016/Mac-SOC</code>) pairs Node.js telemetry collectors, forensic macOS SQLite readers, and <code>pf</code> firewall helpers.
+                </p>
+                <div class="ofl-subhero-actions">
+                    <a href="../research.html" class="ofl-svc-btn ofl-svc-btn--ghost">← All Field Notes</a>
+                    <a href="https://github.com/anuragpareek016/Mac-SOC" target="_blank" rel="noopener noreferrer" class="ofl-svc-btn ofl-svc-btn--ghost"><i class="fa-brands fa-github"></i> Inspect Mac-SOC Repo ↗</a>
+                    <a href="../index.html?track=Full%20Production%20Build&amp;service=Systems%20Tooling#contact" class="ofl-svc-btn ofl-svc-btn--primary">Book 20-Min Fit Call →</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="ofl-practice-band ofl-practice-band--sand">
+            <div class="container ofl-note-article-shell">
+                <article class="ofl-note-article-card">
+                    <p class="ofl-baseline-note">By Anurag Pareek · Published October 2026 · Architecture verified directly against anuragpareek016/Mac-SOC (Electron + Node.js Express/WebSockets + pf helpers).</p>
+
+                    <h2>1. Lightweight Collector vs. Bloated Kernel Suites</h2>
+                    <p>
+                        Developer workstations rarely want heavyweight enterprise daemons polling continuously in the background. Mac-SOC uses a native Electron interface backed by Node.js (Express &amp; WebSockets) to surface security posture directly from existing macOS databases and socket monitors.
+                    </p>
+
+                    <h2>2. TCC, QuarantineEvents &amp; LaunchAgent Inspection</h2>
+                    <p>
+                        On demand or streamed over local IPC, collectors query macOS TCC privacy permissions, Gatekeeper <code>QuarantineEventsV2</code>, KnowledgeC usage logs, and LaunchAgent/LaunchDaemon plists, alongside optional C EndpointSecurity hooks (which require Apple System Extension entitlements for production deployment).
+                    </p>
+
+                    <div class="ofl-dispatch-snippet" aria-label="pf firewall stealth example">
+                        <span class="ofl-dispatch-snippet-label">MACOS PF STEALTH &amp; INTERFACE CONTROL</span>
+                        <pre><code>block drop in quick on en0 proto tcp flags S/SA
+# Combined with sysctl Delayed ACK &amp; mDNS toggle helpers in Mac-SOC</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="container" aria-label="Apply this architecture">
+            <div class="ofl-cta-band">
+                <div>
+                    <span class="ofl-practice-code">BUILDING DESKTOP OR SYSTEMS TOOLING?</span>
+                    <h2>Ship cross-platform Electron/Node utilities with clean OS boundaries.</h2>
+                    <p>Book a free 20-min fit call to discuss desktop workflows, native instrumentation, or local inference tooling.</p>
+                </div>
+                <div>
+                    <a href="../index.html?track=Full%20Production%20Build#contact" class="ofl-svc-btn ofl-svc-btn--primary">Book 20-Min Fit Call →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="../assets/js/core/script.js?v=11" defer></script>
+    <script src="../assets/js/core/particles.js?v=8" defer></script>
+    <script src="../assets/js/ui/studio_editorial.js?v=26" defer></script>
+    <script src="../assets/js/ui/notch_navbar.js?v=3" defer></script>
+    <script src="../assets/js/ui/reactive_grid.js?v=26" defer></script>
+    <script src="../assets/js/ui/radar_cursor.js?v=7" defer></script>
+    <script src="../assets/js/ui/logo_pivot.js?v=3" defer></script>
+</body>
+
+</html>

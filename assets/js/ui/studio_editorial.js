@@ -35,13 +35,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Apply editorial serif + italic rhythm to existing section headings
     const sectionTitles = {
-        '#benchmarks .section-title': 'Verified <em>Impact</em>',
+        '#benchmarks .section-title': 'Measured <em>Results</em>',
         '#pillars .section-title': 'Core <em>Pillars</em>',
         '#projects .section-title': 'Shipped <em>Systems</em>',
         '#engagements .section-title': 'Engagement <em>Tiers</em>',
         '#skills .section-title': 'Core <em>Stack</em>',
         '#founder .section-title': 'Engineering <em>Lead</em>',
-        '#contact .section-title': 'Book <em>Audit</em>'
+        '#contact .section-title': 'Book <em>Fit Call</em>'
     };
     Object.entries(sectionTitles).forEach(([sel, html]) => {
         const el = document.querySelector(sel);
@@ -92,13 +92,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const actionsEl = document.getElementById('ofl-m-actions');
         const links = [];
         if (cfg.track) {
-            links.push(`<button type="button" class="ofl-ed-btn ofl-ed-btn-primary ofl-ed-scope-btn" data-track="${cfg.track}">Build Something Similar →</button>`);
+            links.push(`<button type="button" class="ofl-ed-btn ofl-ed-btn-primary ofl-ed-scope-btn" data-track="${cfg.track}">Book 20-Min Fit Call →</button>`);
         }
         if (cfg.repo) {
             links.push(`<a href="${cfg.repo}" target="_blank" rel="noopener noreferrer" class="ofl-ed-btn ofl-ed-btn-secondary"><i class="fa-brands fa-github"></i> View Repository</a>`);
         }
+        if (cfg.extraLink) {
+            const isExt = /^https?:\/\//i.test(cfg.extraLink.href || '');
+            links.push(`<a href="${cfg.extraLink.href}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="ofl-ed-btn ofl-ed-btn-secondary">${cfg.extraLink.label}</a>`);
+        }
         if (cfg.demo) {
-            links.push(`<a href="${cfg.demo}" target="_blank" rel="noopener noreferrer" class="ofl-ed-btn ofl-ed-btn-secondary">Live System ↗</a>`);
+            links.push(`<a href="${cfg.demo}" target="_blank" rel="noopener noreferrer" class="ofl-ed-btn ofl-ed-btn-secondary">Live Demo ↗</a>`);
         }
         actionsEl.innerHTML = links.join('');
 
@@ -195,21 +199,21 @@ document.addEventListener('DOMContentLoaded', () => {
         workflowSec.className = 'section ofl-editorial-section';
         const bentoSteps = {
             before: {
-                kicker: '01 · MANUAL INPUT',
-                title: 'Scattered statements & brittle wrappers',
-                copy: 'Teams lose 10+ hours every week manually reconciling PDF tables, waiting on slow SQL views, or patching fragile prompt chains.',
+                kicker: '01 · MANUAL & FRAGILE INPUT',
+                title: 'Manual PDFs & brittle prompt chains',
+                copy: 'Teams burn engineering and ops hours cleaning malformed CSVs, fighting slow SQL reports, or debugging fragile LLM wrappers.',
                 svg: data.SPOT_ART.bento.before
             },
             pipeline: {
-                kicker: '02 · VECTORIZED ENGINE',
-                title: 'Deterministic Python + Postgres RLS core',
-                copy: 'OpenFrontier slots cleanly behind your existing API or database — vectorized Pandas extraction, semantic retrieval, and engine-level RLS.',
+                kicker: '02 · DETERMINISTIC CORE',
+                title: 'Python + PostgreSQL RLS enforcement',
+                copy: 'LLMs reason on unstructured input; deterministic Pandas slicing, Cosine/KNN search, and engine-level PostgreSQL RLS enforce math and security.',
                 svg: data.SPOT_ART.bento.pipeline
             },
             after: {
                 kicker: '03 · VERIFIED OUTPUT',
-                title: '45ms structured APIs & crisp BI telemetry',
-                copy: 'Validated QBO/JSON feeds, sub-300ms vector queries, and Power BI DAX scorecards backed by Pytest invariants.',
+                title: 'Tested FastAPI endpoints & BI scorecards',
+                copy: 'Balance-checked QBO/JSON feeds, grounded RAG citations, and Power BI DAX scorecards backed by Pytest invariants.',
                 svg: data.SPOT_ART.bento.after
             }
         };
@@ -279,12 +283,15 @@ document.addEventListener('DOMContentLoaded', () => {
                                             </div>
                                             <h3 class="ofl-note-title">${n.title}</h3>
                                             <p class="ofl-note-summary">${n.summary}</p>
-                                            <span class="ofl-note-read">Read Dispatch →</span>
+                                            <div class="ofl-note-actions-inline">
+                                                <span class="ofl-note-read">Quick Read</span>
+                                                ${n.url ? `<a href="${n.url}" class="ofl-note-permalink" onclick="event.stopPropagation()">Standalone Note ↗</a>` : ''}
+                                            </div>
                                         </article>
                                     `).join('')}
                                 </div>
                                 <div style="margin-top: 22px;">
-                                    <a href="research.html" class="ofl-svc-btn ofl-svc-btn--ghost">Read All 6 Technical Dispatches &amp; Tradeoffs →</a>
+                                    <a href="research.html" class="ofl-svc-btn ofl-svc-btn--ghost">Read All 6 Dated Field Notes &amp; Tradeoffs →</a>
                                 </div>
                             </div>
                             <div class="ofl-art-pane ofl-notes-art-pane ofl-art-pane--floating" aria-label="Field notes research illustration">
@@ -310,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     points: note.architecture,
                     track: note.track,
                     repo: note.repo,
-                    demo: note.demo
+                    extraLink: note.url ? { label: 'Open Standalone Dispatch ↗', href: note.url } : undefined
                 });
             };
             row.addEventListener('click', openNote);
@@ -350,17 +357,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const openProject = (e) => {
                 if (e.target.closest('a.project-corner-repo')) return;
                 openEditorialModal({
-                    kicker: `SYSTEM CARD // ${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
+                    kicker: `${proj.typeLabel ? proj.typeLabel.toUpperCase() : 'SYSTEM CARD'} // ${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
                     title: proj.title,
                     lead: proj.desc,
                     metrics: (proj.stack || []).map((t) => `#${t}`),
                     points: [
-                        `Engineered & tested by OpenFrontier Labs for reproducible production deployment.`,
+                        `Engineered & documented by OpenFrontier Labs with reproducible fixtures.`,
                         `Primary stack: ${(proj.stack || []).join(', ')}.`
                     ],
-                    track: i === 2 ? 'Edge CV / Full-Stack Build' : 'AI Automation / FastAPI Sprint',
+                    track: proj.title.includes('Logistics Vision') || proj.title.includes('FlipBook') || proj.title.includes('Mac-SOC')
+                        ? 'Full Production Build'
+                        : '3-7 Day Engineering Sprint',
                     repo: proj.repo,
-                    demo: proj.demo
+                    extraLink: proj.dossier ? { label: 'Full Dossier & Baselines →', href: proj.dossier } : undefined
                 });
             };
             card.addEventListener('click', openProject);
@@ -410,6 +419,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 : `<span class="ofl-wm-ch" style="--i:${idx}">${ch}</span>`)
             .join('');
 
+        const basePrefix = document.body.dataset.oflAbs === '1' ? '/' : (window.location.pathname.includes('/notes/') ? '../' : '');
+        const legalSubPrefix = basePrefix ? `${basePrefix}index.html` : anchorPrefix;
         footerEl.classList.add('ofl-editorial-footer');
         footerEl.innerHTML = `
             <div class="ofl-footer-grid ofl-footer-grid--legal container">
@@ -422,34 +433,38 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="ofl-footer-name">OpenFrontier Labs</span>
                     </div>
                     <p class="ofl-footer-thesis">
-                        Applied AI engineering, financial document intelligence, and SQL/BI systems engineered for deterministic scale.
+                        Founder-led engineering practice (Anurag Pareek · Guwahati, Assam, India). Deterministic Python, FastAPI, PostgreSQL RLS, BI &amp; Edge Vision · 4+ hrs Eastern Time overlap.
                     </p>
+                    <button type="button" class="ofl-footer-theme-btn" id="ofl-footer-theme-toggle" data-ofl-theme-toggle="1" aria-label="Toggle studio color theme">
+                        <span class="ofl-theme-swatch" aria-hidden="true"></span>
+                        <span class="ofl-theme-toggle-text">Switch Theme</span>
+                    </button>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Studio Index</h4>
-                    <a href="index.html">Home</a>
-                    <a href="services.html">Services Catalog (12)</a>
-                    <a href="systems.html">Shipped Systems (7)</a>
-                    <a href="process.html">Sprint Workflow &amp; SLA</a>
-                    <a href="research.html">Field Notes &amp; Research (6)</a>
-                    <a href="about.html">About Studio &amp; Founder</a>
+                    <a href="${basePrefix}index.html">Home</a>
+                    <a href="${basePrefix}services.html">Services (5 Core + 7)</a>
+                    <a href="${basePrefix}systems.html">Systems &amp; Cases (7)</a>
+                    <a href="${basePrefix}process.html">Fit Call &amp; Sprints</a>
+                    <a href="${basePrefix}research.html">Field Notes (6)</a>
+                    <a href="${basePrefix}about.html">About &amp; Founder</a>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Trust &amp; Legal</h4>
-                    <a href="privacy.html">Privacy Policy</a>
-                    <a href="terms.html">Terms of Engagement</a>
-                    <a href="security.html">Security &amp; NDA Posture</a>
-                    <a href="sitemap.xml">XML Sitemap</a>
-                    <a href="${anchorPrefix}#principles">Engineering Principles</a>
-                    <a href="${anchorPrefix}#notes">Field Notes</a>
+                    <a href="${basePrefix}privacy.html">Privacy Policy</a>
+                    <a href="${basePrefix}terms.html">Terms of Engagement</a>
+                    <a href="${basePrefix}security.html">Security &amp; NDA Posture</a>
+                    <a href="${basePrefix}sitemap.xml">XML Sitemap</a>
+                    <a href="${legalSubPrefix}#principles">Engineering Principles</a>
+                    <a href="${legalSubPrefix}#notes">Field Notes</a>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Direct Channels</h4>
                     <a href="mailto:anuragpareek@openfrontierlabs.tech">anuragpareek@openfrontierlabs.tech</a>
-                    <a href="//anurag.openfrontierlabs.tech" target="_blank" rel="noopener noreferrer">Anurag Portfolio ↗</a>
+                    <a href="https://anurag.openfrontierlabs.tech" target="_blank" rel="noopener noreferrer">Anurag Portfolio &amp; Writing ↗</a>
                     <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer">Studio LinkedIn ↗</a>
                     <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a href="${anchorPrefix}#contact">Book 48-Hr Audit →</a>
+                    <a href="${basePrefix}index.html#contact">Book 20-Min Fit Call →</a>
                 </div>
             </div>
             <div class="ofl-footer-horizon-stage">
@@ -469,13 +484,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
             <div class="ofl-footer-bottom container">
-                <span>&copy; 2026 OpenFrontier Labs · Built by Anurag Pareek. All rights reserved.</span>
+                <span>&copy; 2026 OpenFrontier Labs · Sole Proprietorship led by Anurag Pareek · Guwahati, Assam, India.</span>
                 <span class="ofl-footer-legal-links">
-                    <a href="privacy.html">Privacy</a>
+                    <a href="${basePrefix}privacy.html">Privacy</a>
                     <span aria-hidden="true">·</span>
-                    <a href="terms.html">Terms</a>
+                    <a href="${basePrefix}terms.html">Terms</a>
                     <span aria-hidden="true">·</span>
-                    <a href="security.html">Security &amp; NDA</a>
+                    <a href="${basePrefix}security.html">Security &amp; NDA</a>
                 </span>
             </div>
         `;
@@ -1010,10 +1025,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectEl || !wrap || wrap.querySelector('.ofl-track-trigger')) return;
 
         const SUBTITLES = {
-            '48-Hr System Audit': 'Architecture teardown & Loom plan · From $30/hr',
-            'AI Automation / FastAPI Sprint': 'Production RAG, FastAPI & vectorized PDFs · 3–7 Days',
-            'Power BI / SQL Analytics Suite': 'DAX, Tableau & PostgreSQL RLS tuning',
-            'Edge CV / Full-Stack Build': 'Offline YOLOv8, Flutter/React & Cloud Run deploy'
+            '20-Min Fit Call': 'Free 20-min call with Anurag · Fixed sprint quote in 48h',
+            '3-7 Day Engineering Sprint': 'Core RAG, Financial PDF, Postgres RLS or BI · $750–$1,800',
+            'Power BI / SQL Analytics Suite': 'PostgreSQL CTEs, DAX & Forecasting · 4–7 Days ($750–$1,800)',
+            'Full Production Build': 'Multi-milestone SaaS RLS, Edge YOLOv8 or Portal · $2,500–$6,000'
         };
 
         selectEl.classList.add('studio-select--enhanced');

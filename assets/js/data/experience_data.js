@@ -1,38 +1,38 @@
 const experienceData = [
     {
-        role: "01 // AI AUTOMATION, FASTAPI & RAG",
-        company: "Deterministic AI Backends & Agents",
-        year: "<300ms Latency",
-        tags: ["FastAPI", "RAG / Vector DB", "GCP Cloud Run", "aiogram", "Docker", "Pytest"],
+        role: "01 // AI AGENTS, RAG & DETERMINISTIC WORKFLOWS",
+        company: "Semantic Search & Agent Backends",
+        year: "Verified Math & Schemas",
+        tags: ["FastAPI", "Cosine / KNN", "aiogram", "MCP SDK", "Docker", "Pytest"],
         badge: "pillar-ai",
         icon: "fa-solid fa-robot",
-        desc: "Production semantic vector & Cosine/KNN RAG microservices (<300ms query latency, 99.9% uptime) plus async Telegram (aiogram + Gemini) and WhatsApp automation bots with rate limiting and Pytest suites."
+        desc: "LLMs handle unstructured reasoning and routing; deterministic Python, strict Pydantic schemas, and automated Pytest retrieval harnesses enforce accuracy without bloated framework wrappers."
     },
     {
         role: "02 // FINANCIAL PDF INTELLIGENCE & RLS",
-        company: "Multi-Bank Document Extraction",
-        year: "400x Throughput",
-        tags: ["Pandas Vectorized", "PostgreSQL RLS", "QBO / CSV / JSON", "45ms API", "OCR Fallback"],
+        company: "Vectorized Ledger & Statement Pipelines",
+        year: "400x Parse Speedup (vs .iterrows)",
+        tags: ["Pandas Vectorized", "PostgreSQL RLS", "QBO / CSV / JSON", "~45ms API", "OCR Fallback"],
         badge: "pillar-pdf",
         icon: "fa-solid fa-file-invoice-dollar",
-        desc: "High-speed vectorized Pandas parsing turning messy multi-page bank statements and vendor PDFs into validated QBO, CSV, and JSON schemas - secured with engine-enforced PostgreSQL Row-Level Security."
+        desc: "Two-stage X/Y coordinate extraction converts multi-page bank statements and vendor PDFs into balance-checked QBO, CSV, and JSON schemas under engine-enforced PostgreSQL Row-Level Security."
     },
     {
         role: "03 // DATA ANALYTICS & EXECUTIVE BI",
         company: "Forecasting, SQL Tuning & Dashboards",
-        year: "50,000+ Records",
+        year: "50K+ Rows · +25% Accuracy",
         tags: ["Power BI DAX", "Tableau LOD", "PostgreSQL CTEs", "Statsmodels ARIMA", "SMOTE"],
         badge: "pillar-bi",
         icon: "fa-solid fa-chart-line",
-        desc: "Time-series forecasting (ARIMA/SARIMA) and SQL route optimization (+25% fleet accuracy, -15% projected fuel cost) paired with Power BI DAX, Tableau LOD scorecards, and EXPLAIN ANALYZE query tuning."
+        desc: "Chronological time-series forecasting and SQL route optimization (measured during 50K+ row logistics internship: +25% allocation accuracy, -15% projected fuel model) wired into DAX/LOD scorecards."
     },
     {
-        role: "04 // EDGE VISION & DESKTOP / ERP TOOLING",
-        company: "Offline YOLO & Workflow Automation",
-        year: "-40% Errors",
-        tags: ["Flutter DDD", "YOLOv8 / ONNX", "React + Vite", "macOS Security", "Office/ERP"],
+        role: "04 // EDGE VISION & NATIVE SYSTEMS",
+        company: "Offline YOLO & Cross-Platform Tooling",
+        year: "-40% Variance (Lab Bench)",
+        tags: ["Flutter DDD", "YOLOv8 / ONNX", "React + Vite", "Electron / C", "Android Compose"],
         badge: "pillar-edge",
         icon: "fa-solid fa-microchip",
-        desc: "Offline-first Flutter (Riverpod DDD) + quantized YOLO/ONNX warehouse inspection (-40% counting variance), native 3D GPU desktop utilities, Word/Excel/PDF/GST pipelines, and macOS EndpointSecurity monitoring."
+        desc: "Quantized on-device YOLOv8 ONNX warehouse prototypes (-40% lab counting variance at IoU 0.70, conf 0.27), native 3D GPU PDF viewers, and local endpoint utilities without cloud roundtrips."
     }
 ];

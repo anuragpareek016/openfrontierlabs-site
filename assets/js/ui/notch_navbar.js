@@ -19,11 +19,11 @@
     function pickIconKey(anchor) {
         const href = (anchor.getAttribute('href') || '').toLowerCase();
         const txt = (anchor.textContent || '').trim().toLowerCase();
-        if (href.includes('#contact') || txt.includes('audit')) return 'audit';
+        if (href.includes('#contact') || txt.includes('audit') || txt.includes('call')) return 'audit';
         if (href.includes('services') || txt.includes('service')) return 'services';
         if (href.includes('systems') || txt.includes('system')) return 'systems';
         if (href.includes('process') || txt.includes('sprint')) return 'sprints';
-        if (href.includes('research') || txt.includes('research')) return 'research';
+        if (href.includes('research') || txt.includes('note')) return 'research';
         if (href.includes('about') || txt.includes('about')) return 'about';
         return 'home';
     }
@@ -32,6 +32,15 @@
         const navbar = document.querySelector('.navbar');
         const navLinksEl = navbar?.querySelector('.nav-links');
         if (!navbar || !navLinksEl) return;
+
+        // Add subtle OpenFrontier Labs wordmark beside navbar logo mark if missing
+        const brandPill = navbar.querySelector('.logo.studio-brand-pill');
+        if (brandPill && !brandPill.querySelector('.ofl-nav-wordmark')) {
+            const wm = document.createElement('span');
+            wm.className = 'ofl-nav-wordmark';
+            wm.textContent = 'OpenFrontier Labs';
+            brandPill.appendChild(wm);
+        }
 
         const links = Array.from(navLinksEl.querySelectorAll('a'));
         if (!links.length) return;
@@ -43,12 +52,42 @@
             const iconSvg = NAV_ICONS[iconKey] || NAV_ICONS.home;
             a.classList.add('ofl-nav-item');
             a.dataset.navIdx = String(index);
+            const normalizedLabel = (labelText === 'Book Audit' || labelText === 'Book Call')
+                ? 'Book Call'
+                : labelText === 'Research'
+                    ? 'Notes'
+                    : labelText;
             a.innerHTML = `
                 <span class="ofl-nav-icon" aria-hidden="true">${iconSvg}</span>
-                <span class="ofl-nav-label">${labelText === 'Book Audit' ? 'Audit' : labelText}</span>
+                <span class="ofl-nav-label">${normalizedLabel}</span>
             `;
             return { el: a, iconKey, iconSvg, idx: index };
         });
+
+        // Mobile drawer footer with Book Call CTA, Email & Theme toggle (eliminates blank space on mobile)
+        if (!navLinksEl.querySelector('.ofl-mobile-nav-footer')) {
+            const mobFooter = document.createElement('li');
+            mobFooter.className = 'ofl-mobile-nav-footer';
+            const isNotesPage = window.location.pathname.includes('/notes/');
+            const navBasePrefix = document.body.dataset.oflAbs === '1' ? '/' : (isNotesPage ? '../' : '');
+            const contactHref = (window.location.pathname.endsWith('index.html') || window.location.pathname === '/')
+                ? '#contact'
+                : `${navBasePrefix}index.html#contact`;
+            mobFooter.innerHTML = `
+                <a href="${contactHref}" class="ofl-mobile-cta">Book 20-Min Fit Call →</a>
+                <div class="ofl-mobile-meta-row">
+                    <a href="mailto:anuragpareek@openfrontierlabs.tech" class="ofl-mobile-mail">anuragpareek@openfrontierlabs.tech</a>
+                    <button type="button" class="ofl-mobile-theme-btn" data-ofl-theme-toggle="1" aria-label="Toggle site theme">
+                        <span class="ofl-theme-toggle-text">Switch Theme</span>
+                    </button>
+                </div>
+            `;
+            navLinksEl.appendChild(mobFooter);
+            mobFooter.querySelector('.ofl-mobile-cta')?.addEventListener('click', () => {
+                navLinksEl.classList.remove('active');
+                navbar.querySelector('.hamburger')?.classList.remove('active');
+            });
+        }
 
         // Inject true-transparent concave cutout SVG backdrop + elevated floating circular orb
         const svgNS = 'http://www.w3.org/2000/svg';

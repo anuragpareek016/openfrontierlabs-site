@@ -1,16 +1,15 @@
 /* ==========================================================================
    OPENFRONTIER LABS — WORKFLOW & SPRINT SLA PAGE CONTROLLER
-   Renders 3 engagement cards (48-Hr Audit, 3-7 Day Sprint, Full Build),
-   Sprint Cadence grid, Delivery SLA matrix, FAQ accordion, and modal handler.
+   Renders 3 engagement cards (Free 20-Min Fit Call, 3-7 Day Sprint, 2-4 Wk Build),
+   Best Fit / Not a Fit block, Sprint Cadence, Delivery SLA, and FAQs.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
     const data = window.OFLProcessCatalog;
     if (!data) return;
 
-    const { ENGAGEMENT_MODELS, SPRINT_CADENCE, SLA_LEDGER, PROCESS_FAQS } = data;
+    const { ENGAGEMENT_MODELS, FIT_QUALIFICATION, SPRINT_CADENCE, SLA_LEDGER, PROCESS_FAQS } = data;
 
-    // 1. Render Engagement Cards inside #ofl-engagement-cards
     const engRoot = document.getElementById('ofl-engagement-cards');
     if (engRoot && ENGAGEMENT_MODELS) {
         engRoot.innerHTML = ENGAGEMENT_MODELS.map((m) => {
@@ -41,8 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="ofl-service-footer">
                         <span class="ofl-service-timing">${m.timeline} · ${m.entryTier}</span>
                         <div class="ofl-service-actions">
-                            <button type="button" class="ofl-svc-btn ofl-svc-btn--ghost ofl-inspect-tier" data-tier-id="${m.id}">Inspect Breakdown</button>
-                            <a href="${scopeHref}" class="ofl-svc-btn ofl-svc-btn--primary">Start Track →</a>
+                            <button type="button" class="ofl-svc-btn ofl-svc-btn--ghost ofl-inspect-tier" data-tier-id="${m.id}">Details</button>
+                            <a href="${scopeHref}" class="ofl-svc-btn ofl-svc-btn--primary">Book Fit Call →</a>
                         </div>
                     </div>
                 </article>
@@ -72,7 +71,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Render 4-Step Sprint Cadence Cards
+    const fitRoot = document.getElementById('ofl-fit-qualification');
+    if (fitRoot && FIT_QUALIFICATION) {
+        fitRoot.innerHTML = FIT_QUALIFICATION.map((row) => `
+            <div class="ofl-fit-row ofl-bench-row">
+                <div>
+                    <div class="ofl-fit-tier">${row.item}</div>
+                    <span class="ofl-fit-entry">${row.spec}</span>
+                </div>
+                <div>
+                    <span class="ofl-fit-cell-label">Who This Is (And Is Not) Built For</span>
+                    <div class="ofl-fit-text">${row.detail}</div>
+                </div>
+                <div>
+                    <span class="ofl-fit-cell-label">Guidance</span>
+                    <div class="ofl-fit-text">${row.guarantee}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
     const cadenceRoot = document.getElementById('ofl-sprint-cadence');
     if (cadenceRoot && SPRINT_CADENCE) {
         cadenceRoot.innerHTML = SPRINT_CADENCE.map((c) => `
@@ -84,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // 3. Render Delivery SLA Matrix
     const slaRoot = document.getElementById('ofl-sla-ledger');
     if (slaRoot && SLA_LEDGER) {
         slaRoot.innerHTML = SLA_LEDGER.map((row) => `
@@ -94,18 +111,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="ofl-fit-entry">${row.spec}</span>
                 </div>
                 <div>
-                    <span class="ofl-fit-cell-label">Execution Standard</span>
+                    <span class="ofl-fit-cell-label">Operating Standard</span>
                     <div class="ofl-fit-text">${row.detail}</div>
                 </div>
                 <div>
-                    <span class="ofl-fit-cell-label">Client Guarantee</span>
+                    <span class="ofl-fit-cell-label">Guarantee</span>
                     <div class="ofl-fit-text">${row.guarantee}</div>
                 </div>
             </div>
         `).join('');
     }
 
-    // 4. Render FAQ List (Native Accessible Details Accordion)
     const faqRoot = document.getElementById('ofl-faq-list');
     if (faqRoot && PROCESS_FAQS) {
         faqRoot.innerHTML = PROCESS_FAQS.map((item, idx) => `
@@ -117,5 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="ofl-faq-body">${item.a}</div>
             </details>
         `).join('');
+    }
+
+    if (typeof window.OFLMountFasteners === 'function') {
+        window.OFLMountFasteners();
     }
 });
