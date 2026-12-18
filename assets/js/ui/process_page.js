@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 .map((node, i) => `<span>${node}</span>${i < m.flow.length - 1 ? '<span class="ofl-flow-arrow" aria-hidden="true">→</span>' : ''}`)
                 .join('');
             const delivHtml = (m.deliverables || []).map((d) => `<li>${d}</li>`).join('');
-            const stackHtml = (m.stack || []).map((t) => `<span class="ofl-stack-chip">#${t}</span>`).join('');
+            const stackHtml = (m.stack || []).map((t) => `<span class="ofl-stack-chip">${t}</span>`).join('');
             const scopeHref = `index.html?track=${encodeURIComponent(m.trackOption)}&amp;service=${encodeURIComponent(m.trackLabel)}#contact`;
 
             return `

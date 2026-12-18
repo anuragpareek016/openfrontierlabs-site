@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     kicker: `${proj.typeLabel ? proj.typeLabel.toUpperCase() : 'SYSTEM CARD'} // ${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
                     title: proj.title,
                     lead: proj.desc,
-                    metrics: (proj.stack || []).map((t) => `#${t}`),
+                    metrics: (proj.stack || []),
                     points: [
                         `Engineered & documented by OpenFrontier Labs with reproducible fixtures.`,
                         `Primary stack: ${(proj.stack || []).join(', ')}.`

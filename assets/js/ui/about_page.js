@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="ofl-fit-cell-label">Measured Outcome</span>
                     <div class="ofl-fit-text"><strong>${c.metric}</strong></div>
                     <div class="ofl-fit-stack">
-                        ${(c.tags || []).map((t) => `<span class="ofl-stack-chip">#${t}</span>`).join('')}
+                        ${(c.tags || []).map((t) => `<span class="ofl-stack-chip">${t}</span>`).join('')}
                     </div>
                 </div>
                 <div>

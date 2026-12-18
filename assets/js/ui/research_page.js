@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .map((node, i) => `<span>${node}</span>${i < d.flow.length - 1 ? '<span class="ofl-flow-arrow" aria-hidden="true">→</span>' : ''}`)
             .join('');
         const archHtml = (d.architecture || []).slice(0, isCompact ? 2 : 3).map((b) => `<li>${b}</li>`).join('');
-        const stackHtml = (d.stack || []).map((s) => `<span class="ofl-stack-chip">#${s}</span>`).join('');
+        const stackHtml = (d.stack || []).map((s) => `<span class="ofl-stack-chip">${s}</span>`).join('');
         const scopeHref = `index.html?track=${encodeURIComponent(d.trackOption)}&amp;service=${encodeURIComponent(d.trackLabel)}#contact`;
 
         return `

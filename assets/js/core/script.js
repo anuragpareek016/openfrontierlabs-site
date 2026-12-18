@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <p class="exec-desc">${escapeHTML(exp.desc)}</p>
                     <div class="exec-tags">
-                        ${(exp.tags || []).map(t => `<span class="exec-tag">#${escapeHTML(t)}</span>`).join('')}
+                        ${(exp.tags || []).map(t => `<span class="exec-tag">${escapeHTML(t)}</span>`).join('')}
                     </div>
                 </div>
             `;
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? `<span class="ofl-proj-kind-pill">${escapeHTML(project.typeLabel)}</span>`
                 : '';
             const stackTags = (project.stack || [])
-                .map(tag => `<span class="exec-tag">#${escapeHTML(tag)}</span>`)
+                .map(tag => `<span class="exec-tag">${escapeHTML(tag)}</span>`)
                 .join('');
 
             card.innerHTML = `

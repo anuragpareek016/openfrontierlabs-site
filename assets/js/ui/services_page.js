@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .map((node, i) => `<span>${node}</span>${i < svc.flow.length - 1 ? '<span class="ofl-flow-arrow" aria-hidden="true">→</span>' : ''}`)
             .join('');
         const delivHtml = (svc.deliverables || []).map((item) => `<li>${item}</li>`).join('');
-        const stackHtml = (svc.stack || []).map((t) => `<span class="ofl-stack-chip">#${t}</span>`).join('');
+        const stackHtml = (svc.stack || []).map((t) => `<span class="ofl-stack-chip">${t}</span>`).join('');
         const trackQuery = encodeURIComponent(svc.trackOption || '20-Min Fit Call');
         const labelQuery = encodeURIComponent(svc.trackLabel || svc.title);
 
@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
             kicker: `${svc.code} · ${svc.timeline.toUpperCase()}`,
             title: svc.title,
             lead: svc.outcome ? `${svc.outcome} ${svc.tagline}` : svc.tagline,
-            metrics: [svc.sla, svc.entryTier, ...svc.stack.slice(0, 3).map((t) => `#${t}`)],
+            metrics: [svc.sla, svc.entryTier, ...svc.stack.slice(0, 3)],
             problem: svc.bottleneck,
             points: [
                 svc.architecture,
