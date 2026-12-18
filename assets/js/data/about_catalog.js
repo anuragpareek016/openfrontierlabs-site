@@ -51,89 +51,81 @@
 
     const CAREER_TRACK = [
         {
-            role: 'Core Engineering Studio',
-            org: 'OpenFrontier Labs',
-            period: 'Apr 2024 – Present',
-            metric: '400x PDF (vs .iterrows) · Dedicated Production Studio',
-            detail: 'Full-time systems engineering studio shipping deterministic FastAPI workflows, Fintura financial PDF/RLS pipelines, Power BI/SQL analytics, and offline Edge vision systems.',
-            tags: ['Engineering Team', 'Python', 'FastAPI', 'PostgreSQL RLS', 'Power BI']
+            role: 'Financial PDF & Multi-Tenant SaaS Systems',
+            org: 'OpenFrontier Labs · Core Practice',
+            period: '2024 – Present',
+            metric: '400x PDF Parse Speedup (vs .iterrows)',
+            detail: 'Architected two-stage X/Y coordinate PDF extraction pipelines, OCR fallback routers, double-entry ledger validators, and PostgreSQL Row-Level Security (RLS) backends.',
+            tags: ['FastAPI', 'Pandas Vectorized', 'PostgreSQL RLS', 'QBO / CSV / JSON']
         },
         {
-            role: 'Data Analyst Intern (Summer Internship)',
-            org: 'Vinayak Logistics',
-            period: 'Jun 2025 – Aug 2025',
-            metric: '50,000+ Records · +25% Accuracy · -15% Fuel (Projected)',
-            detail: 'Modeled 50,000+ historical logistics shipment rows using Python, Statsmodels ARIMA/SARIMA, and SQL route CTEs — improving fleet allocation accuracy 25% with a -15% projected fuel model.',
-            tags: ['Internship', 'Statsmodels', 'PostgreSQL CTEs', 'Power BI DAX']
+            role: 'Deterministic AI & Semantic Retrieval',
+            org: 'OpenFrontier Labs · AI Systems',
+            period: '2024 – Present',
+            metric: '<30ms Local Lookup · Strict Pydantic Schemas',
+            detail: 'Engineered low-latency FastAPI RAG services, Cosine Similarity / KNN retrieval indices, and structured tool-calling workflows with automated Pytest accuracy harnesses.',
+            tags: ['Python', 'FastAPI', 'KNN / Vector Math', 'Pytest']
         },
         {
-            role: 'AI/ML & Data Science Intern (Summer)',
-            org: 'Coding Blocks',
-            period: 'Jun 2024 – Aug 2024',
-            metric: '100,000+ Rows · +18% F1 · +15% Precision',
-            detail: 'Standardized 100,000+ Pandas records, corrected severe 98:2 class imbalance via SMOTE resampling (+18% F1-score), and raised classifier precision 15% with systematic GridSearchCV tuning.',
-            tags: ['Internship', 'Pandas', 'Scikit-learn', 'SMOTE', 'GridSearchCV']
+            role: 'Time-Series Forecasting & Executive BI',
+            org: 'OpenFrontier Labs · Data Analytics',
+            period: '2024 – Present',
+            metric: '50,000+ Records · +25% Allocation Accuracy',
+            detail: 'Built chronological ARIMA/SARIMA forecasting pipelines, PostgreSQL CTE route optimizers, and executive Power BI DAX & Tableau LOD operational dashboards.',
+            tags: ['Power BI DAX', 'Tableau LOD', 'Statsmodels', 'PostgreSQL CTEs']
         },
         {
-            role: 'Data Analyst Intern (Virtual)',
-            org: 'Codsoft',
-            period: 'Mar 2024 – Apr 2024',
-            metric: '99.4% Schema Match · +25% Reporting Speed',
-            detail: 'Consolidated multi-source enterprise CSV/SQL extracts from 5+ upstream feeds into normalized PostgreSQL schemas alongside dynamic Tableau LOD operational views.',
-            tags: ['Virtual Internship', 'PostgreSQL', 'ETL', 'Tableau LOD']
-        },
-        {
-            role: 'Python Developer Intern (Virtual)',
-            org: 'Upskill Campus',
-            period: 'Feb 2024 – Mar 2024',
-            metric: '-20% Runtime · -35% Memory Overhead',
-            detail: 'Refactored iterative row-by-row Python loops into vectorized NumPy and Pandas pipelines backed by automated Pytest unit suites.',
-            tags: ['Virtual Internship', 'Python', 'NumPy', 'Pandas', 'Pytest']
+            role: 'Offline Edge Vision & Native Security Tooling',
+            org: 'OpenFrontier Labs · Edge & Systems',
+            period: '2025 – Present',
+            metric: '-40% Counting Variance · Zero Cloud Dependency',
+            detail: 'Delivered quantized YOLOv8/ONNX Flutter mobile scanners and native macOS telemetry/firewall desktop monitors built for privacy-sensitive offline environments.',
+            tags: ['YOLOv8 / ONNX', 'Flutter DDD', 'Electron / Node.js', 'Pytest']
         }
     ];
 
     const CREDENTIALS = [
         {
-            title: 'B.Tech CSE — GLA University (2022–2026)',
-            issuer: 'Bachelor of Technology · Graduated 2026',
-            detail: 'Completed B.Tech in Computer Science and Engineering covering DBMS, Data Structures & Algorithms, Software Engineering, and Applied Machine Learning.',
-            linkLabel: 'Resume & Transcripts ↗',
-            href: 'https://anurag.openfrontierlabs.tech/resume.html'
+            title: '400x Vectorized PDF Throughput',
+            issuer: 'Benchmark · Fintura Parser Engine',
+            detail: 'Measured ~45ms FastAPI response via vectorized coordinate slicing vs. iterative .iterrows() table parsing on multi-page financial statements.',
+            linkLabel: 'Read Field Note ↗',
+            href: 'notes/coordinate-pdf-parsing.html'
         },
         {
-            title: "Harvard CS50's Introduction to Programming with Python (CS50P)",
-            issuer: 'Harvard University CS50 · Awarded 2024',
-            detail: 'Verified completion of nine problem sets and final project under David J. Malan: Pytest suites, OOP, regex, file I/O, and clean Python architecture.',
-            linkLabel: 'Verify Harvard ID ↗',
-            href: 'https://cs50.harvard.edu/certificates/7253a0fa-31ef-4423-8a9e-d93870d1fad2'
+            title: '<30ms Local RAG Vector Retrieval',
+            issuer: 'Benchmark · Anti-Wrapper Architecture',
+            detail: 'Stripped multi-hop orchestration overhead in favor of direct FastAPI + Cosine/KNN retrieval with honest external embedding latency bounds.',
+            linkLabel: 'Read Field Note ↗',
+            href: 'notes/anti-wrapper-rag-latency.html'
         },
         {
-            title: 'Postman API Fundamentals Student Expert',
-            issuer: 'Postman · Feb 2024',
-            detail: 'Certified proficiency authoring REST requests, scripted test assertions, environment variables, and API contract collections.',
-            linkLabel: 'Certificate PDF ↗',
-            href: 'https://anurag.openfrontierlabs.tech/certificates.html'
+            title: 'Engine-Enforced PostgreSQL RLS',
+            issuer: 'Security Standard · Multi-Tenant Isolation',
+            detail: 'Row-Level Security policies enforced directly inside PostgreSQL with Pytest cross-tenant isolation suites — never relying solely on app-layer filters.',
+            linkLabel: 'Read Field Note ↗',
+            href: 'notes/postgres-engine-rls.html'
         },
         {
-            title: 'HackerRank Python & Problem Solving (Basic)',
-            issuer: 'HackerRank · 2023 Assessments',
-            detail: 'Validated core algorithmic problem solving and structured Python data-structure implementation.',
-            linkLabel: 'Certificates Archive ↗',
-            href: 'https://anurag.openfrontierlabs.tech/certificates.html'
+            title: '-40% Edge Vision Counting Variance',
+            issuer: 'Benchmark · Calibrated YOLOv8 ONNX',
+            detail: 'Quantized on-device YOLOv8 ONNX inference inside a Flutter DDD mobile client tuned at IoU 0.70 / Conf 0.27 with zero cloud latency.',
+            linkLabel: 'Read Field Note ↗',
+            href: 'notes/yolov8-edge-calibration.html'
         },
         {
-            title: 'Data Science & Analytics Foundations',
-            issuer: 'Great Learning & Course Tracks (2024–2025)',
-            detail: 'Completed applied data science and analytics tracks covering exploratory data work, statistical modeling, and BI visualization.',
-            linkLabel: 'Certificates Archive ↗',
-            href: 'https://anurag.openfrontierlabs.tech/certificates.html'
+            title: '100% Client Source IP & Docker Handoff',
+            issuer: 'Delivery Standard · Every Sprint',
+            detail: 'All bespoke code, SQL migrations, Dockerfiles, OpenAPI specs, and Pytest verification suites transfer cleanly to your organization Git upon completion.',
+            linkLabel: 'View Delivery SLA ↗',
+            href: 'process.html'
         },
         {
-            title: 'Internship & Virtual Experience Records (4)',
-            issuer: 'Coding Blocks · Upskill Campus · TCS Forage',
-            detail: 'Backed by verifiable PDF completion records across Coding Blocks x GLA, Upskill Campus, and TCS British Airways / Cybersecurity virtual programs.',
-            linkLabel: 'Inspect PDFs ↗',
-            href: 'https://anurag.openfrontierlabs.tech/certificates.html'
+            title: '4+ Hrs Daily US Eastern, UK & EU Overlap',
+            issuer: 'Operations · Guwahati, India',
+            detail: 'Predictable synchronous overlap for live architecture reviews, PR walkthroughs, and fixed-scope 3–7 day sprint turnarounds.',
+            linkLabel: 'Book 20-Min Fit Call →',
+            href: 'index.html?track=20-Min%20Fit%20Call#contact'
         }
     ];
 
