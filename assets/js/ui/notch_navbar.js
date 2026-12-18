@@ -33,14 +33,9 @@
         const navLinksEl = navbar?.querySelector('.nav-links');
         if (!navbar || !navLinksEl) return;
 
-        // Add subtle OpenFrontier Labs wordmark beside navbar logo mark if missing
+        // Keep navbar logo clean (orbital mark only, no text wordmark)
         const brandPill = navbar.querySelector('.logo.studio-brand-pill');
-        if (brandPill && !brandPill.querySelector('.ofl-nav-wordmark')) {
-            const wm = document.createElement('span');
-            wm.className = 'ofl-nav-wordmark';
-            wm.textContent = 'OpenFrontier Labs';
-            brandPill.appendChild(wm);
-        }
+        brandPill?.querySelector('.ofl-nav-wordmark')?.remove();
 
         const links = Array.from(navLinksEl.querySelectorAll('a'));
         if (!links.length) return;
