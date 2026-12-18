@@ -1,8 +1,7 @@
 /* ==========================================================================
-   OPENFRONTIER LABS — ABOUT STUDIO, LEADERSHIP & CREDENTIALS CATALOG
+   OPENFRONTIER LABS — ABOUT STUDIO, TEAM & CAPABILITIES CATALOG
    Single Source of Truth:
-   Title: Founder & Lead Engineer, OpenFrontier Labs
-   Education: B.Tech CSE, GLA University (2022–2026)
+   Studio: OpenFrontier Labs Engineering & AI Studio
    Base: Guwahati, Assam, India · 4+ hrs Eastern Time / UK / EU live overlap
    Email: anuragpareek@openfrontierlabs.tech
    ========================================================================== */
@@ -12,9 +11,9 @@
         {
             id: 'direct-engineering',
             badge: 'abt-direct-commit',
-            code: '01 · FOUNDER-LED STUDIO',
-            title: 'Direct Lead-Engineer Accountability',
-            summary: 'From the first 20-minute fit call to production GitHub PRs, your system is designed and built directly by Founder & Lead Engineer Anurag Pareek.',
+            code: '01 · TEAM-LED STUDIO',
+            title: 'Direct Engineering Team Accountability',
+            summary: 'From the first 20-minute fit call to production GitHub PRs, your system is architected and shipped directly by the OpenFrontier Labs engineering team.',
             points: [
                 'Zero layered account managers or unvetted outsourcing handoffs',
                 'Daily Git commits and async Loom walkthroughs inside your repo'
@@ -52,12 +51,12 @@
 
     const CAREER_TRACK = [
         {
-            role: 'Founder & Lead Engineer',
-            org: 'OpenFrontier Labs (Independent Studio)',
+            role: 'Core Engineering Studio',
+            org: 'OpenFrontier Labs',
             period: 'Apr 2024 – Present',
-            metric: '400x PDF (vs .iterrows) · Full-Time Studio Focus',
-            detail: 'Founded while completing B.Tech CSE (2022–2026) and seasonal internships; now dedicated full-time to deterministic FastAPI workflows, Fintura financial PDF/RLS pipelines, and BI/vision systems.',
-            tags: ['Studio Lead', 'Python', 'FastAPI', 'PostgreSQL RLS', 'Power BI']
+            metric: '400x PDF (vs .iterrows) · Dedicated Production Studio',
+            detail: 'Full-time systems engineering studio shipping deterministic FastAPI workflows, Fintura financial PDF/RLS pipelines, Power BI/SQL analytics, and offline Edge vision systems.',
+            tags: ['Engineering Team', 'Python', 'FastAPI', 'PostgreSQL RLS', 'Power BI']
         },
         {
             role: 'Data Analyst Intern (Summer Internship)',
@@ -140,10 +139,10 @@
 
     const COLLABORATION_SPEC = [
         {
-            item: 'Education, Base & Title',
-            spec: 'Founder & Lead Engineer · Guwahati, India',
-            standard: 'Anurag Pareek — B.Tech CSE (GLA University, 2022–2026), based in Guwahati, Assam, India with 4+ hours daily live US Eastern Time, UK & EU overlap.',
-            guarantee: 'One direct engineer · anuragpareek@openfrontierlabs.tech'
+            item: 'Studio Base & Overlap',
+            spec: 'OpenFrontier Labs Team · Guwahati, India',
+            standard: 'Dedicated engineering team based in Guwahati, Assam, India with 4+ hours daily live US Eastern Time, UK & EU overlap.',
+            guarantee: 'Direct engineering squad · anuragpareek@openfrontierlabs.tech'
         },
         {
             item: 'Entry Engagement',
@@ -152,9 +151,9 @@
             guarantee: 'No obligation · 50% upfront / 50% on verified PR handoff'
         },
         {
-            item: 'Legal Proprietor & IP Transfer',
-            spec: 'OpenFrontier Labs · Sole Proprietorship (India)',
-            standard: 'Contracting entity led by Anurag Pareek (Guwahati, Assam, India). All bespoke code, schemas, Dockerfiles & Pytest suites transfer 100% to client Git upon settlement.',
+            item: 'Contracting & IP Transfer',
+            spec: 'OpenFrontier Labs · Engineering & AI Studio',
+            standard: 'Guwahati, Assam, India studio entity. All bespoke code, schemas, Dockerfiles & Pytest suites transfer 100% to client Git upon settlement.',
             guarantee: 'SOW-first clarity & NDA protection upfront'
         }
     ];

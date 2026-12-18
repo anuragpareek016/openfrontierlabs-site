@@ -4317,10 +4317,10 @@ html body.light-mode #contact .audit-card .ofl-intake-confirmation .ofl-svc-btn-
 }
 
 /* ==========================================================================
-   OPTION D: SPLIT TERRACOTTA INDEX CHIP (.exec-badge.ofl-split-tag)
+   OPTION D: SPLIT TERRACOTTA INDEX CHIP (UNIVERSAL ACROSS ALL NUMBERED TAGS)
    ========================================================================== */
-html body .exec-badge.ofl-split-tag,
-html body.light-mode .exec-badge.ofl-split-tag {
+html body .ofl-split-tag,
+html body.light-mode .ofl-split-tag {
     display: inline-flex !important;
     align-items: stretch !important;
     padding: 0 !important;
@@ -4336,30 +4336,88 @@ html body.light-mode .exec-badge.ofl-split-tag {
     font-family: var(--ofl-ed-font-mono, "JetBrains Mono", monospace) !important;
     font-size: 0.72rem !important;
     font-weight: 700 !important;
-    letter-spacing: 0.1em !important;
+    letter-spacing: 0.09em !important;
     text-transform: uppercase !important;
-    line-height: 1.2 !important;
+    line-height: 1.25 !important;
+    max-width: 100% !important;
 }
 
-html body .exec-badge.ofl-split-tag .ofl-split-idx,
-html body.light-mode .exec-badge.ofl-split-tag .ofl-split-idx {
+html body .ofl-split-tag--compact,
+html body.light-mode .ofl-split-tag--compact {
+    font-size: 0.67rem !important;
+    margin-bottom: 6px !important;
+}
+
+html body .ofl-split-tag .ofl-split-idx,
+html body.light-mode .ofl-split-tag .ofl-split-idx {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 5px 9px !important;
     background: #d97757 !important;
     color: #ffffff !important;
+    flex-shrink: 0 !important;
 }
 
-html body .exec-badge.ofl-split-tag .ofl-split-lbl {
+html body .ofl-split-tag .ofl-split-lbl {
     display: inline-flex !important;
     align-items: center !important;
-    padding: 5px 12px !important;
+    padding: 5px 11px !important;
     background: rgba(255, 255, 255, 0.08) !important;
     color: #f3efe6 !important;
 }
 
-html body.light-mode .exec-badge.ofl-split-tag .ofl-split-lbl {
+html body.light-mode .ofl-split-tag .ofl-split-lbl {
     background: rgba(20, 20, 19, 0.07) !important;
     color: #181715 !important;
+}
+
+/* Polished Standalone Note & Inline Editorial Links */
+html body .ofl-note-permalink,
+html body .ofl-inline-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 5px 12px !important;
+    border-radius: 6px !important;
+    font-family: var(--ofl-ed-font-mono, "JetBrains Mono", monospace) !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-decoration: none !important;
+    background: rgba(217, 119, 87, 0.14) !important;
+    color: #e89477 !important;
+    border: 1px solid rgba(217, 119, 87, 0.28) !important;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+html body.light-mode .ofl-note-permalink,
+html body.light-mode .ofl-inline-link {
+    background: rgba(217, 119, 87, 0.11) !important;
+    color: #b84a27 !important;
+    border: 1px solid rgba(217, 119, 87, 0.26) !important;
+}
+
+html body .ofl-note-permalink:hover,
+html body .ofl-inline-link:hover {
+    background: #d97757 !important;
+    color: #ffffff !important;
+    border-color: #d97757 !important;
+    transform: translateY(-1px) !important;
+}
+
+html body .ofl-note-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+}
+
+html body .ofl-note-read {
+    font-family: var(--ofl-ed-font-mono, "JetBrains Mono", monospace) !important;
+    font-size: 0.71rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    opacity: 0.72 !important;
 }

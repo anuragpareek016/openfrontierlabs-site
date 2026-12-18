@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '#projects .section-title': 'Shipped <em>Systems</em>',
         '#engagements .section-title': 'Engagement <em>Tiers</em>',
         '#skills .section-title': 'Core <em>Stack</em>',
-        '#founder .section-title': 'Engineering <em>Lead</em>',
+        '#team .section-title': 'Engineering <em>Team</em>',
         '#contact .section-title': 'Book <em>Fit Call</em>'
     };
     Object.entries(sectionTitles).forEach(([sel, html]) => {
@@ -1025,7 +1025,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectEl || !wrap || wrap.querySelector('.ofl-track-trigger')) return;
 
         const SUBTITLES = {
-            '20-Min Fit Call': 'Free 20-min call with Anurag · Fixed sprint quote in 48h',
+            '20-Min Fit Call': 'Free 20-min engineering call · Fixed sprint quote in 48h',
             '3-7 Day Engineering Sprint': 'Core RAG, Financial PDF, Postgres RLS or BI · $750–$1,800',
             'Power BI / SQL Analytics Suite': 'PostgreSQL CTEs, DAX & Forecasting · 4–7 Days ($750–$1,800)',
             'Full Production Build': 'Multi-milestone SaaS RLS, Edge YOLOv8 or Portal · $2,500–$6,000'
@@ -1200,4 +1200,50 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('blur', releaseFloat, { passive: true });
     }
     mountCardFloatHysteresis();
+
+    // Universal Option D Split Terracotta Index Chip Upgrade across all numbered tags
+    function upgradeNumberedTags(root = document) {
+        const selectors = [
+            '.ofl-pillar-code',
+            '.ofl-spec-code',
+            '.ofl-note-code',
+            '.ofl-practice-code',
+            '.ofl-service-code',
+            '.ofl-card-code',
+            '.ofl-step-code',
+            '.ofl-kicker',
+            '.tier-card-flex h3',
+            '.ofl-process-tier h3'
+        ];
+        root.querySelectorAll(selectors.join(',')).forEach((el) => {
+            if (el.querySelector('.ofl-split-idx')) return;
+            const raw = (el.textContent || '').trim();
+            const m = raw.match(/^((?:NOTE|CASE|CORE|STEP|INVARIANT)\s+\d{1,2}|\d{1,2})\s*(?:\/\/|·)\s*(.+)$/i);
+            if (!m) return;
+            const idx = m[1].trim();
+            const lbl = m[2].trim();
+            const isTierHeading = el.tagName === 'H3';
+            const idxSpan = document.createElement('span');
+            idxSpan.className = 'ofl-split-idx';
+            idxSpan.textContent = idx;
+            const lblSpan = document.createElement('span');
+            lblSpan.className = 'ofl-split-lbl';
+            lblSpan.textContent = lbl;
+            el.textContent = '';
+            if (isTierHeading) {
+                const chip = document.createElement('span');
+                chip.className = 'ofl-split-tag';
+                chip.appendChild(idxSpan);
+                chip.appendChild(lblSpan);
+                el.appendChild(chip);
+            } else {
+                el.classList.add('ofl-split-tag', 'ofl-split-tag--compact');
+                el.appendChild(idxSpan);
+                el.appendChild(lblSpan);
+            }
+        });
+    }
+    window.OFLUpgradeNumberedTags = upgradeNumberedTags;
+    upgradeNumberedTags();
+    setTimeout(() => upgradeNumberedTags(), 180);
 });

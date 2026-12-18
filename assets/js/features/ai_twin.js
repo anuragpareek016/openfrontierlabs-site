@@ -25,7 +25,7 @@ function initAITwin() {
                 <i class="fa-solid fa-xmark" style="cursor:pointer;" id="ai-close-btn"></i>
             </div>
             <div class="ai-win-body" id="ai-twin-body">
-                <div class="ai-msg bot">Hi! I'm the OpenFrontier Labs studio assistant. Ask about FastAPI RAG pipelines, Fintura PDF extraction, Power BI/SQL optimization, pricing sprints, or Anurag's portfolio!</div>
+                <div class="ai-msg bot">Hi! I'm the OpenFrontier Labs studio assistant. Ask about FastAPI RAG pipelines, Fintura PDF extraction, Power BI/SQL optimization, or pricing sprints!</div>
             </div>
             <div class="ai-win-input">
                 <input type="text" id="ai-input" class="ai-input-field" placeholder="Ask about services, sprints, Fintura..." autocomplete="off">
@@ -70,7 +70,7 @@ function initAITwin() {
         { q: ["pdf", "fintura", "rls", "bank", "invoice", "qbo"], a: "We build vectorized Pandas financial PDF pipelines into QBO/CSV/JSON — like <b>Fintura</b> (400x speedup, 45ms API, PostgreSQL RLS). <a href='systems.html#case-fintura' style='color:#d97757;'>Inspect Fintura Case Study →</a>" },
         { q: ["ai", "rag", "fastapi", "bot", "telegram", "llm"], a: "We ship containerized FastAPI &amp; RAG semantic search APIs (&lt;300ms query latency on Cloud Run) and async bots. <a href='services.html' style='color:#d97757;'>Browse All 12 Services →</a>" },
         { q: ["sql", "power bi", "tableau", "analytics", "forecast", "data"], a: "We optimize PostgreSQL queries with CTEs/RLS and deliver Power BI DAX &amp; Tableau LOD dashboards (modeled 50K+ records at +25% accuracy). <a href='research.html' style='color:#d97757;'>Read Engineering Dispatches →</a>" },
-        { q: ["founder", "anurag", "portfolio", "resume", "about", "team"], a: "OpenFrontier Labs is led by <b>Anurag Pareek</b>. View studio background at <a href='about.html' style='color:#d97757;'>About Studio</a> or his portfolio at <a href='//anurag.openfrontierlabs.tech' target='_blank' rel='noopener noreferrer' style='color:#d97757;'>anurag.openfrontierlabs.tech ↗</a>." },
+        { q: ["founder", "anurag", "portfolio", "resume", "about", "team"], a: "OpenFrontier Labs is an engineering-first AI &amp; data systems team. View our capabilities and track record at <a href='about.html' style='color:#d97757;'>About Studio</a>." },
         { q: ["legal", "privacy", "terms", "nda", "security", "compliance", "policy"], a: "Inspect our zero-tracker <a href='privacy.html' style='color:#d97757;'>Privacy Policy</a>, <a href='terms.html' style='color:#d97757;'>Terms of Engagement</a>, or <a href='security.html' style='color:#d97757;'>Security &amp; NDA Posture →</a>." },
         { q: ["hire", "contact", "email", "whatsapp", "book"], a: "Email <b>anuragpareek@openfrontierlabs.tech</b> or <a href='index.html#contact' style='color:#d97757;'>jump to Book Audit →</a> to submit via Email or WhatsApp." }
     ];

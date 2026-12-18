@@ -13,7 +13,7 @@
             badge: 'tier-audit',
             code: '01 · ZERO-OBLIGATION ENTRY',
             title: '20-Min Technical Fit Call',
-            tagline: 'Speak directly with Founder & Lead Engineer Anurag Pareek to inspect your manual PDF, slow SQL, or LLM workflow and get an honest execution plan.',
+            tagline: 'Speak directly with the OpenFrontier Labs engineering team to inspect your manual PDF, slow SQL, or LLM workflow and get an honest execution plan.',
             sla: 'Free · Reply in 24h · Plan in 48h',
             timeline: '20 Minutes Live',
             entryTier: 'Free Technical Call',
@@ -148,7 +148,7 @@
         {
             item: 'Contracting & NDA Hygiene',
             spec: 'Proprietor Practice · SOW First',
-            detail: 'Operated by Founder Anurag Pareek (Guwahati, Assam, India). Mutual NDAs honored; work uses redacted sample fixtures and scoped tokens.',
+            detail: 'Operated by OpenFrontier Labs (Guwahati, Assam, India). Mutual NDAs honored; work uses redacted sample fixtures and scoped tokens.',
             guarantee: '100% bespoke client source IP ownership on payment'
         }
     ];
@@ -168,7 +168,7 @@
         },
         {
             q: 'Who actually writes the code during my sprint?',
-            a: 'Anurag Pareek (Founder & Lead Engineer) designs, writes, tests, and commits the code directly to your Git repository — zero layered account managers or hidden outsourcing.'
+            a: 'The OpenFrontier Labs engineering team designs, writes, tests, and commits the code directly to your Git repository — zero layered account managers or hidden outsourcing.'
         },
         {
             q: 'How fast can we start after a call?',
