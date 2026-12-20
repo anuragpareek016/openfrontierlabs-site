@@ -1,0 +1,25 @@
+# OpenFrontier Labs
+
+> Engineering-led AI automation, deterministic financial document intelligence, multi-tenant PostgreSQL RLS, and executive BI studio based in Guwahati, Assam, India with 4+ hours daily US Eastern / UK / EU overlap.
+
+## Core Pages
+- [Home](https://openfrontierlabs.tech/): Studio overview, measured engineering benchmarks, engagement tiers, and 20-min fit call intake.
+- [Services](https://openfrontierlabs.tech/services.html): 5 Core Flagship Services (Semantic RAG APIs, Vectorized Financial PDF Parsing, PostgreSQL FORCE RLS Backends, SQL & Power BI Analytics, AI Wrapper Rescue) + 7 specialized engineering capabilities.
+- [Shipped Systems](https://openfrontierlabs.tech/systems.html): 7 documented systems with explicit provenance — Fintura (400x PDF parsing vs `.iterrows()`, Jun 2026), Logistics Vision AI / SmartLoad (-40% counting variance at IoU 0.70 / Conf 0.27, Jan 2026), Gita AI API (<30ms local Cosine/KNN, 500–1200ms E2E), Vinayak Logistics Analytics (50,000+ rows ARIMA forecasting), FlipBook Reader, Mac-SOC, and Telegram AI Bot (`aiogram 2.x`).
+- [Sprints & Pricing](https://openfrontierlabs.tech/process.html): Free 20-Min Technical Fit Call; 3–7 Day Fixed-Scope Engineering Sprints ($750–$1,800, 50%/50%); 2–4 Week Production Builds ($2,500–$6,000 milestones). 100% client IP ownership on payment.
+- [Engineering Field Notes](https://openfrontierlabs.tech/research.html): 6 technical architecture teardowns and verification invariants.
+- [About Studio](https://openfrontierlabs.tech/about.html): Studio thesis, 4 practice tracks, and collaboration specifications.
+
+## Technical Field Notes
+- [Field Note 01: Coordinate PDF Parsing (400x vs .iterrows())](https://openfrontierlabs.tech/notes/coordinate-pdf-parsing.html)
+- [Field Note 02: Anti-Wrapper RAG Latency (<30ms Local vs E2E)](https://openfrontierlabs.tech/notes/anti-wrapper-rag-latency.html)
+- [Field Note 03: PostgreSQL Engine-Level FORCE RLS](https://openfrontierlabs.tech/notes/postgres-engine-rls.html)
+- [Field Note 04: YOLOv8 ONNX Edge Calibration (IoU 0.70 / Conf 0.27)](https://openfrontierlabs.tech/notes/yolov8-edge-calibration.html)
+- [Field Note 05: Chronological ARIMA Freight Forecasting (50K+ Rows)](https://openfrontierlabs.tech/notes/arima-chronological-forecasting.html)
+- [Field Note 06: macOS TCC, Quarantine & LaunchAgents Auditing](https://openfrontierlabs.tech/notes/macos-endpoint-persistence.html)
+
+## Trust, Legal & Security
+- [Security & NDA Posture](https://openfrontierlabs.tech/security.html): Mutual NDA before repo access, engine-enforced PostgreSQL RLS, zero training on client data, <24h vulnerability disclosure response.
+- [Privacy Policy](https://openfrontierlabs.tech/privacy.html): Zero advertising trackers, zero behavioral analytics, local theme preference only.
+- [Terms of Engagement](https://openfrontierlabs.tech/terms.html): Written SOW-first contracting, 100% custom source IP transfer, Pytest verification acceptance.
+- Contact: anuragpareek@openfrontierlabs.tech

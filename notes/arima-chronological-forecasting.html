@@ -4,16 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="theme-color" content="#f7f4ec">
-    <title>Preventing Temporal Leakage in 50K+ Row ARIMA Freight Forecasts | Field Note 05 · OpenFrontier Labs</title>
-    <meta name="description" content="Retrospective engineering notes from our Vinayak Logistics summer internship: strict chronological splits, indexed SQL route CTEs, and honest separation of analytical projections.">
+    <title>50K+ Row ARIMA Freight Forecasts | OpenFrontier Labs</title>
+    <meta name="description" content="Retrospective engineering notes from our prior Vinayak Logistics analytics engagement: strict chronological splits, indexed SQL route CTEs, and honest separation of analytical projections.">
     <link rel="canonical" href="https://openfrontierlabs.tech/notes/arima-chronological-forecasting.html" />
     <link rel="icon" type="image/png" href="../assets/images/openfrontier-mark.png">
+    <link rel="apple-touch-icon" href="../assets/images/openfrontier-mark.png">
+    <link rel="manifest" href="../manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+    <script>
+        (function(){if(localStorage.getItem('studio-theme-preference')==='dark'){document.documentElement.classList.add('ofl-dark-init');}})();
+    </script>
     <style>
-        body { background-color: #f7f4ec !important; color: #141413 !important; }
+        html:not(.ofl-dark-init) body { background-color: #f7f4ec; color: #141413; }
+        html.ofl-dark-init body { background-color: #141413; color: #f4f1ea; }
     </style>
     <script type="application/ld+json">
     {
@@ -34,9 +43,47 @@
     <link rel="stylesheet" href="../assets/css/features/studio_overrides.css?v=16">
     <link rel="stylesheet" href="../assets/css/features/editorial_theme.css?v=42">
     <link rel="stylesheet" href="../assets/css/features/editorial_pages.css?v=18">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="OpenFrontier Labs">
+    <meta property="og:url" content="https://openfrontierlabs.tech/notes/arima-chronological-forecasting.html">
+    <meta property="og:title" content="50K+ Row ARIMA Freight Forecasts | OpenFrontier Labs">
+    <meta property="og:description" content="Retrospective engineering notes from our prior Vinayak Logistics analytics engagement: strict chronological splits, indexed SQL route CTEs, and honest separation of analytical projections.">
+    <meta property="og:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="50K+ Row ARIMA Freight Forecasts | OpenFrontier Labs">
+    <meta name="twitter:description" content="Retrospective engineering notes from our prior Vinayak Logistics analytics engagement: strict chronological splits, indexed SQL route CTEs, and honest separation of analytical projections.">
+    <meta name="twitter:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://openfrontierlabs.tech/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Field Notes",
+            "item": "https://openfrontierlabs.tech/research.html"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "50K+ Row ARIMA Freight Forecasts",
+            "item": "https://openfrontierlabs.tech/notes/arima-chronological-forecasting.html"
+        }
+    ]
+}
+    </script>
 </head>
 
 <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <script>
         (function () {
             var pref = localStorage.getItem('studio-theme-preference') || 'light';
@@ -75,19 +122,19 @@
         </button>
     </nav>
 
-    <main>
+    <main id="main-content">
         <header class="ofl-subhero" style="padding-bottom: 32px;">
             <div class="container ofl-note-article-shell">
-                <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> FIELD NOTE 05 · AUG 2025 INTERNSHIP RETROSPECTIVE · TIME-SERIES &amp; BI</span>
+                <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> FIELD NOTE 05 · AUG 2025 ANALYTICS RETROSPECTIVE · TIME-SERIES &amp; BI</span>
                 <h1 class="ofl-subhero-title">
                     Preventing Temporal Leakage in <em>50K+ Row Freight Forecasts</em>
                 </h1>
                 <p class="ofl-subhero-lead">
-                    Chronological validation splits, SQL route optimization, and Power BI star schemas from our summer analytics internship at <strong>Vinayak Logistics</strong>.
+                    Chronological validation splits, SQL route optimization, and Power BI star schemas from our prior analytics engagement at <strong>Vinayak Logistics</strong>.
                 </p>
                 <div class="ofl-subhero-actions">
                     <a href="../research.html" class="ofl-svc-btn ofl-svc-btn--ghost">← All Field Notes</a>
-                    <a href="https://openfrontierlabs.tech/about.html" target="_blank" rel="noopener noreferrer" class="ofl-svc-btn ofl-svc-btn--ghost">Internship Experience ↗</a>
+                    <a href="https://openfrontierlabs.tech/about.html" target="_blank" rel="noopener noreferrer" class="ofl-svc-btn ofl-svc-btn--ghost">prior industry engagement Experience ↗</a>
                     <a href="../index.html?track=Power%20BI%20%2F%20SQL%20Analytics%20Suite&amp;service=SQL%20%26%20BI%20Forecasting#contact" class="ofl-svc-btn ofl-svc-btn--primary">Book 20-Min Fit Call →</a>
                 </div>
             </div>
@@ -96,7 +143,7 @@
         <section class="ofl-practice-band ofl-practice-band--sand">
             <div class="container ofl-note-article-shell">
                 <article class="ofl-note-article-card">
-                    <p class="ofl-baseline-note">Work Provenance: Vinayak Logistics Summer Internship (Jun–Aug 2025, 50,000+ historical shipment rows). +25% fleet allocation uplift measured on historical backtest; -15% fuel cost represents modeled analytical route projection.</p>
+                    <p class="ofl-baseline-note">Work Provenance: Prior Vinayak Logistics Analytics Engagement (Jun–Aug 2025, 50,000+ historical shipment rows). +25% fleet allocation uplift measured on historical backtest; -15% fuel cost represents modeled analytical route projection.</p>
 
                     <h2>1. Why Random K-Fold Lies About Freight Accuracy</h2>
                     <p>

@@ -1,7 +1,7 @@
 /* ==========================================================================
    OPENFRONTIER LABS · SHIPPED SYSTEMS & CASE STUDIES CATALOG
    Strictly ordered 01..07, explicitly classified (Studio Product / Personal
-   Build / Internship), verified baselines + methods + dates, accurate repo
+   Build / Prior Industry Engagement), verified baselines + methods + dates, accurate repo
    tags, and ZERO fake live login walls or portfolio-homepage mislinks.
    ========================================================================== */
 
@@ -53,8 +53,8 @@
             enabled: true,
             featured: true,
             domain: 'vision-native',
-            code: 'CASE 02 · PERSONAL R&D PROTOTYPE · EDGE VISION',
-            kindLabel: 'Personal R&D Prototype',
+            code: 'CASE 02 · STUDIO R&D PROTOTYPE · EDGE VISION',
+            kindLabel: 'Studio R&D Prototype',
             badge: 'sys-logistics-cv',
             title: 'Logistics Vision AI (SmartLoad) · Edge Carton Auditor',
             tagline: 'Offline-first Flutter DDD mobile prototype running quantized YOLOv8/ONNX inference at calibrated IoU 0.70 / conf 0.27 (-40% counting variance in lab dataset benchmarks).',
@@ -117,17 +117,17 @@
             enabled: true,
             featured: false,
             domain: 'data-bi',
-            code: 'CASE 04 · INTERNSHIP WORK · VINAYAK LOGISTICS (JUN–AUG 2025)',
-            kindLabel: 'Internship Work',
+            code: 'CASE 04 · PRIOR INDUSTRY ENGAGEMENT · VINAYAK LOGISTICS (2025)',
+            kindLabel: 'Prior Industry Engagement',
             badge: 'sys-vinayak-bi',
             title: 'Vinayak Fleet & Demand Analytics Suite',
-            tagline: 'Summer Data Analyst Internship work modeling 50,000+ historical shipment records with Statsmodels ARIMA and SQL route CTEs (+25% allocation accuracy; -15% projected fuel model).',
+            tagline: 'Prior logistics analytics engagement modeling 50,000+ historical shipment records with Statsmodels ARIMA and SQL route CTEs (+25% allocation accuracy; -15% projected fuel model).',
             metrics: [
                 '50,000+ Rows Modeled (Aug 2025)',
                 '+25% Fleet Allocation Accuracy',
                 '-15% Fuel (Projected Model)'
             ],
-            baselineNote: 'Completed during Jun–Aug 2025 Data Analyst Internship at Vinayak Logistics. Fuel saving (-15%) is an analytical model projection vs. historical baseline, not metered pump telemetry; internal datasets/workbooks are proprietary.',
+            baselineNote: 'Completed during Jun–Aug 2025 analytics engagement at Vinayak Logistics. Fuel saving (-15%) is an analytical model projection vs. historical baseline, not metered pump telemetry; internal datasets/workbooks are proprietary.',
             flow: ['50K+ Dispatch Records', 'ARIMA + SQL Route CTEs', 'Power BI / Tableau KPI'],
             bottleneck: 'Manual spreadsheet averages masked seasonal hub surges, increasing vehicle idle time across regional corridors.',
             architecture: [
@@ -135,9 +135,9 @@
                 'Modeled corridor dispatch volumes with Statsmodels ARIMA/SARIMA and geospatial route distance matrices.',
                 'Built interactive Power BI DAX and Tableau LOD operational views for dispatch oversight.'
             ],
-            stack: ['Internship', 'Python', 'Statsmodels ARIMA', 'PostgreSQL CTEs', 'Power BI DAX'],
+            stack: ['Prior Engagement', 'Python', 'Statsmodels ARIMA', 'PostgreSQL CTEs', 'Power BI DAX'],
             extraLink: {
-                label: 'Internship Record ↗',
+                label: 'Studio Provenance →',
                 href: 'https://anurag.openfrontierlabs.tech/#experience'
             },
             relatedService: {
@@ -263,7 +263,7 @@
             invariant: 'Recursive AST Pytest check prior to Docker container boot'
         },
         {
-            system: 'Vinayak Analytics (Internship · Jun–Aug 2025)',
+            system: 'Vinayak Analytics (Prior Engagement · 2025)',
             metric: '+25% Fleet Accuracy · -15% Fuel Projected (Aug 2025)',
             method: 'Baseline: Statsmodels ARIMA/SARIMA + PostgreSQL route CTEs across 50,000+ historical shipment rows vs. static average allocation (fuel figure is a model projection)',
             invariant: 'Chronological train/validation cutoff (zero future data leakage)'

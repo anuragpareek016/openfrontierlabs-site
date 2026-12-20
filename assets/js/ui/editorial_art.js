@@ -179,13 +179,34 @@
         }
     ];
 
+    const ART_DIMS = {
+        about: [892, 578],
+        assembly: [597, 784],
+        benchmarks: [718, 708],
+        engine: [765, 664],
+        fitcall: [810, 709],
+        journal: [840, 484],
+        matrix: [620, 754],
+        principles: [583, 727],
+        privacy: [800, 765],
+        process: [534, 768],
+        relay: [545, 788],
+        research: [920, 377],
+        services: [820, 624],
+        terms: [852, 711],
+        vault: [718, 632],
+        vision: [355, 604]
+    };
+
     function renderArtPlate(name, altText, extraClass = '') {
         const safeAlt = String(altText || 'OpenFrontier Labs editorial illustration').replace(/"/g, '&quot;');
         const cls = extraClass ? ` ${extraClass}` : '';
+        const dims = ART_DIMS[name];
+        const dimAttrs = dims ? ` width="${dims[0]}" height="${dims[1]}"` : '';
         return `
             <figure class="ofl-art-plate${cls}">
-                <img src="assets/images/editorial/art-${name}-light.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light" loading="lazy" decoding="async">
-                <img src="assets/images/editorial/art-${name}-dark.png" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark" loading="lazy" decoding="async">
+                <img src="assets/images/editorial/art-${name}-light.webp" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light"${dimAttrs} loading="lazy" decoding="async">
+                <img src="assets/images/editorial/art-${name}-dark.webp" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark"${dimAttrs} loading="lazy" decoding="async">
             </figure>
         `;
     }

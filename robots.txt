@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# Explicitly allow AI search & citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
 Sitemap: https://openfrontierlabs.tech/sitemap.xml

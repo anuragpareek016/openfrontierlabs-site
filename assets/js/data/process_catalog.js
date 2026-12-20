@@ -19,7 +19,7 @@
             entryTier: 'Free Technical Call',
             flow: ['Share Workflow Brief', '20-Min Architecture Call', 'Fixed Sprint Proposal'],
             deliverables: [
-                'Direct feasibility & bottleneck diagnosis with the engineer',
+                'Direct feasibility & bottleneck diagnosis with our engineering team',
                 'Clear recommendation on build vs. simplify (no sales script)',
                 'Written fixed-scope sprint range & milestone outline in 48 hours',
                 'Best fit / not-a-fit honesty before any money moves'
@@ -92,7 +92,7 @@
         {
             item: 'Best Fit · Enquire If You Are',
             spec: 'Operations, FinTech, Logistics or SaaS Teams',
-            detail: 'US, UK, EU, or Indian teams with $750–$6,000 fixed project budget replacing brittle LLM chains, slow PDF copy-paste, unindexed SQL reports, or multi-tenant leak risks, and wanting direct access to the engineer writing the code.',
+            detail: 'US, UK, EU, or Indian teams with $750–$6,000 fixed project budget replacing brittle LLM chains, slow PDF copy-paste, unindexed SQL reports, or multi-tenant leak risks, and wanting direct access to the engineers writing the code.',
             guarantee: 'Fastest velocity when sample data (redacted PDFs/CSVs) is ready'
         },
         {
@@ -147,7 +147,7 @@
         },
         {
             item: 'Contracting & NDA Hygiene',
-            spec: 'Proprietor Practice · SOW First',
+            spec: 'Studio Practice · SOW First',
             detail: 'Operated by OpenFrontier Labs (Guwahati, Assam, India). Mutual NDAs honored; work uses redacted sample fixtures and scoped tokens.',
             guarantee: '100% bespoke client source IP ownership on payment'
         }

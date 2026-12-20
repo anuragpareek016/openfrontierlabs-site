@@ -4,18 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="theme-color" content="#f7f4ec">
     <title>OpenFrontier Labs | AI Agents, Data Pipelines &amp; Engineering Studio</title>
 
-    <meta name="description" content="OpenFrontier Labs builds deterministic Python/FastAPI AI workflows, vectorized financial PDF pipelines, PostgreSQL RLS backends, Power BI DAX analytics, and offline Edge YOLO vision systems with 4+ hrs Eastern Time overlap.">
+    <meta name="description" content="OpenFrontier Labs builds deterministic Python/FastAPI AI workflows, 400x vectorized PDF parsers, PostgreSQL RLS backends, and BI suites. Free 20-min fit call.">
     <link rel="canonical" href="https://openfrontierlabs.tech/" />
     <link rel="icon" type="image/png" href="assets/images/openfrontier-mark.png">
+    <link rel="apple-touch-icon" href="assets/images/openfrontier-mark.png">
+    <link rel="manifest" href="manifest.json">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+    <script>
+        (function(){if(localStorage.getItem('studio-theme-preference')==='dark'){document.documentElement.classList.add('ofl-dark-init');}})();
+    </script>
     <style>
-        body { background-color: #f7f4ec !important; color: #141413 !important; }
+        html:not(.ofl-dark-init) body { background-color: #f7f4ec; color: #141413; }
+        html.ofl-dark-init body { background-color: #141413; color: #f4f1ea; }
     </style>
 
     <link rel="stylesheet" href="assets/css/core/style.css?v=2">
@@ -64,6 +73,7 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <div class="background-glow"></div>
 
     <div class="progress-container">
@@ -99,10 +109,11 @@
         </button>
     </nav>
 
+    <main id="main-content">
     <header id="home" class="hero">
         <div class="hero-content fade-in-up">
             <span class="greeting">Engineering &amp; AI Studio · Guwahati, India</span>
-            <h1 id="typing-text" aria-label="OpenFrontier Labs" role="status" aria-live="polite">OPENFRONTIER LABS</h1>
+            <h1 id="typing-text" aria-label="OpenFrontier Labs — Deterministic systems, engineered to scale." role="status" aria-live="polite">Deterministic systems, engineered to scale.</h1>
             <h2 class="subtitle"><span class="highlight">Deterministic AI, Financial PDFs &amp; Data Systems</span></h2>
             <p class="hero-text">
                 For US, UK, EU startups and operations teams losing 10+ hours a week to manual bank PDFs, fragile AI wrappers, or slow SQL reporting, OpenFrontier Labs ships tested Python, FastAPI, PostgreSQL RLS, and Power BI systems directly with our engineering team (4+ hrs daily Eastern Time overlap).
@@ -174,7 +185,7 @@
                         <div class="about-card glass scroll-reveal">
                             <div class="ofl-badge-wrap" data-ofl-badge="pdf-throughput"></div>
                             <h3>400x PDF Parsing Speedup</h3>
-                            <p>Vectorized Pandas financial extraction vs. Python .iterrows baseline (Aug 2025 benchmark), paired with PostgreSQL Row-Level Security and accounting schema validation in Fintura.</p>
+                            <p>Vectorized Pandas financial extraction vs. Python .iterrows baseline (Jun 2026 benchmark), paired with PostgreSQL Row-Level Security and accounting schema validation in Fintura.</p>
                         </div>
                         <div class="about-card glass scroll-reveal delay-100">
                             <div class="ofl-badge-wrap" data-ofl-badge="rag-latency"></div>
@@ -184,7 +195,7 @@
                         <div class="about-card glass scroll-reveal delay-200">
                             <div class="ofl-badge-wrap" data-ofl-badge="fleet-forecast"></div>
                             <h3>+25% Fleet Utilization</h3>
-                            <p>50,000+ record ARIMA demand modeling &amp; SQL route aggregation projecting -15% fuel cost alongside executive Power BI DAX scorecards (Vinayak Logistics internship, Aug 2025).</p>
+                            <p>50,000+ record ARIMA demand modeling &amp; SQL route aggregation projecting -15% fuel cost alongside executive Power BI DAX scorecards (prior Vinayak Logistics engagement, Aug 2025).</p>
                         </div>
                         <div class="about-card glass scroll-reveal delay-100">
                             <div class="ofl-badge-wrap" data-ofl-badge="edge-vision"></div>
@@ -246,7 +257,7 @@
                         <div class="about-card glass">
                             <span class="ofl-proj-kind-pill">STUDIO PRODUCT</span>
                             <h3>Fintura, Financial PDF &amp; Multi-Tenant Workspace</h3>
-                            <p>400x faster Pandas vector parsing vs .iterrows (Aug 2025 benchmark), PostgreSQL RLS tenant isolation, and clean CSV/QBO accounting exports.</p>
+                            <p>400x faster Pandas vector parsing vs .iterrows (Jun 2026 benchmark), PostgreSQL RLS tenant isolation, and clean CSV/QBO accounting exports.</p>
                         </div>
                         <div class="about-card glass">
                             <span class="ofl-proj-kind-pill">PERSONAL R&amp;D PROTOTYPE</span>
@@ -438,6 +449,10 @@
             </div>
         </div>
     </section>
+
+    </main>
+
+    </main>
 
     <footer>
         <div class="footer-socials">

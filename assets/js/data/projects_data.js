@@ -8,7 +8,7 @@ const projectsData = [
         "dossier": "systems.html#case-fintura"
     },
     {
-        "typeLabel": "Personal R&D Prototype",
+        "typeLabel": "Studio R&D Prototype",
         "title": "Logistics Vision AI (SmartLoad) · Edge CV",
         "desc": "Offline-first Flutter DDD + quantized YOLOv8/ONNX carton counting prototype calibrated at IoU 0.70 / conf 0.27 (-40% counting variance in lab benchmark tests vs. uncalibrated baseline).",
         "stack": ["Flutter DDD", "YOLOv8", "ONNX", "FastAPI"],
@@ -24,7 +24,7 @@ const projectsData = [
         "dossier": "systems.html#case-gita-ai"
     },
     {
-        "typeLabel": "Internship · Vinayak Logistics (Jun–Aug 2025)",
+        "typeLabel": "Prior Industry Engagement · Vinayak Logistics (2025)",
         "title": "Vinayak Fleet & Demand Analytics Suite",
         "desc": "Modeled 50,000+ historical shipment rows with Statsmodels ARIMA and SQL route CTEs, raising fleet allocation accuracy +25% with a -15% projected fuel model and Power BI DAX KPIs.",
         "stack": ["Python", "Statsmodels", "PostgreSQL CTEs", "Power BI DAX"],

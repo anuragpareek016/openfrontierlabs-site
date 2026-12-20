@@ -4453,3 +4453,29 @@ html body .ofl-note-read {
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   ACCESSIBILITY: SKIP-TO-CONTENT & ZERO-FOUC THEME INITIALIZATION
+   ========================================================================== */
+.skip-to-content {
+    position: fixed;
+    top: -120px;
+    left: 16px;
+    z-index: 100000;
+    padding: 10px 16px;
+    background: #141413;
+    color: #f7f4ec;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: top 0.16s ease;
+}
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+    top: 16px;
+    outline: 2px solid #c25937;
+    outline-offset: 2px;
+}

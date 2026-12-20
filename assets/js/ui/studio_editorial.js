@@ -73,7 +73,14 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.body.appendChild(modal);
 
+    let lastFocusedBeforeModal = null;
+
+    function getModalFocusable() {
+        return Array.from(modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    }
+
     function openEditorialModal(cfg) {
+        lastFocusedBeforeModal = document.activeElement;
         document.getElementById('ofl-m-kicker').textContent = cfg.kicker || '';
         document.getElementById('ofl-m-title').textContent = cfg.title || '';
         document.getElementById('ofl-m-lead').textContent = cfg.lead || '';
@@ -129,6 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        const closeBtn = modal.querySelector('.ofl-ed-modal-close');
+        if (closeBtn) closeBtn.focus();
     }
 
     window.OFLOpenModal = openEditorialModal;
@@ -137,13 +146,34 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+            lastFocusedBeforeModal.focus();
+        }
+        lastFocusedBeforeModal = null;
     }
 
     modal.addEventListener('click', (e) => {
         if (e.target.closest('[data-close="1"]')) closeEditorialModal();
     });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeEditorialModal();
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+            closeEditorialModal();
+            return;
+        }
+        if (e.key === 'Tab') {
+            const focusable = getModalFocusable();
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
     });
 
     // 5. Inject Anthropic "Engineering Principles" section + Full Right-Side Risograph Art Plate after #benchmarks
@@ -433,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="ofl-footer-name">OpenFrontier Labs</span>
                     </div>
                     <p class="ofl-footer-thesis">
-                        Founder-led engineering practice (Anurag Pareek · Guwahati, Assam, India). Deterministic Python, FastAPI, PostgreSQL RLS, BI &amp; Edge Vision · 4+ hrs Eastern Time overlap.
+                        Engineering-led AI systems &amp; data studio (Guwahati, Assam, India). Deterministic Python, FastAPI, PostgreSQL RLS, BI &amp; Edge Vision · 4+ hrs Eastern Time overlap.
                     </p>
                     <button type="button" class="ofl-footer-theme-btn" id="ofl-footer-theme-toggle" data-ofl-theme-toggle="1" aria-label="Toggle studio color theme">
                         <span class="ofl-theme-swatch" aria-hidden="true"></span>
@@ -447,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="${basePrefix}systems.html">Systems &amp; Cases (7)</a>
                     <a href="${basePrefix}process.html">Fit Call &amp; Sprints</a>
                     <a href="${basePrefix}research.html">Field Notes (6)</a>
-                    <a href="${basePrefix}about.html">About &amp; Founder</a>
+                    <a href="${basePrefix}about.html">About Studio</a>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Trust &amp; Legal</h4>
@@ -461,7 +491,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="ofl-footer-col">
                     <h4>Direct Channels</h4>
                     <a href="mailto:anuragpareek@openfrontierlabs.tech">anuragpareek@openfrontierlabs.tech</a>
-                    <a href="https://anurag.openfrontierlabs.tech" target="_blank" rel="noopener noreferrer">Anurag Portfolio &amp; Writing ↗</a>
                     <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer">Studio LinkedIn ↗</a>
                     <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     <a href="${basePrefix}index.html#contact">Book 20-Min Fit Call →</a>
@@ -484,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
             <div class="ofl-footer-bottom container">
-                <span>&copy; 2026 OpenFrontier Labs · Sole Proprietorship led by Anurag Pareek · Guwahati, Assam, India.</span>
+                <span>&copy; 2026 OpenFrontier Labs · Engineering &amp; AI Studio · Guwahati, Assam, India.</span>
                 <span class="ofl-footer-legal-links">
                     <a href="${basePrefix}privacy.html">Privacy</a>
                     <span aria-hidden="true">·</span>
@@ -642,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Core Ledger Panels · distinct hardware on each standalone panel
         tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-nailed');
         tagFastener(document.querySelector('#workflow .ofl-bento-card'), 'ofl-stapled');
-        tagFastener(document.querySelector('#founder .exec-card'), 'ofl-sealed');
+        tagFastener(document.querySelector('#team .exec-card, #founder .exec-card'), 'ofl-sealed');
         tagFastener(document.querySelector('#contact .audit-card'), 'ofl-binder-clipped');
         tagFastener(document.querySelector('.ofl-founder-profile-banner'), 'ofl-binder-clipped');
 
@@ -1139,7 +1168,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '#pillars .timeline-content',
             '.ofl-service-card',
             '.ofl-cadence-card',
-            '#founder .exec-card'
+            '#team .exec-card, #founder .exec-card'
         ].join(', ');
 
         let activeCard = null;

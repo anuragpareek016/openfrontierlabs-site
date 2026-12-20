@@ -4,18 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="theme-color" content="#f7f4ec">
     <title>Privacy Policy | OpenFrontier Labs</title>
 
     <meta name="description" content="Privacy Policy and client data handling practices at OpenFrontier Labs. Zero ad trackers, transparent local preferences, and strict client dataset isolation.">
     <link rel="canonical" href="https://openfrontierlabs.tech/privacy.html" />
     <link rel="icon" type="image/png" href="assets/images/openfrontier-mark.png">
+    <link rel="apple-touch-icon" href="assets/images/openfrontier-mark.png">
+    <link rel="manifest" href="manifest.json">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+    <script>
+        (function(){if(localStorage.getItem('studio-theme-preference')==='dark'){document.documentElement.classList.add('ofl-dark-init');}})();
+    </script>
     <style>
-        body { background-color: #f7f4ec !important; color: #141413 !important; }
+        html:not(.ofl-dark-init) body { background-color: #f7f4ec; color: #141413; }
+        html.ofl-dark-init body { background-color: #141413; color: #f4f1ea; }
     </style>
 
     <link rel="stylesheet" href="assets/css/core/style.css?v=2">
@@ -34,9 +43,42 @@
     <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=16">
     <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=42">
     <link rel="stylesheet" href="assets/css/features/editorial_pages.css?v=18">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy | OpenFrontier Labs">
+    <meta name="twitter:description" content="Privacy Policy and client data handling practices at OpenFrontier Labs. Zero ad trackers, transparent local preferences, and strict client dataset isolation.">
+    <meta name="twitter:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy | OpenFrontier Labs",
+    "url": "https://openfrontierlabs.tech/privacy.html"
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://openfrontierlabs.tech/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy Policy",
+            "item": "https://openfrontierlabs.tech/privacy.html"
+        }
+    ]
+}
+    </script>
 </head>
 
 <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <script>
         (function () {
             var pref = localStorage.getItem('studio-theme-preference') || 'light';
@@ -80,7 +122,7 @@
         </button>
     </nav>
 
-    <main>
+    <main id="main-content">
         <header class="ofl-subhero">
             <div class="container">
                 <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> LEGAL &amp; DATA PRIVACY · EFFECTIVE DECEMBER 2026</span>
@@ -99,8 +141,8 @@
                     </div>
                     <div class="ofl-subhero-aside">
                         <figure class="ofl-art-plate ofl-subhero-art">
-                            <img src="assets/images/editorial/art-privacy-light.png" alt="Faceted diamond shield hovering above sealed archival envelopes illustration" class="ofl-art-img ofl-art-img--light" loading="lazy" decoding="async">
-                            <img src="assets/images/editorial/art-privacy-dark.png" alt="Faceted diamond shield hovering above sealed archival envelopes illustration" class="ofl-art-img ofl-art-img--dark" loading="lazy" decoding="async">
+                            <img src="assets/images/editorial/art-privacy-light.webp" alt="Faceted diamond shield hovering above sealed archival envelopes illustration" width="800" height="765" class="ofl-art-img ofl-art-img--light" loading="eager" fetchpriority="high" decoding="async">
+                            <img src="assets/images/editorial/art-privacy-dark.webp" alt="Faceted diamond shield hovering above sealed archival envelopes illustration" width="800" height="765" class="ofl-art-img ofl-art-img--dark" loading="eager" fetchpriority="high" decoding="async">
                         </figure>
                     </div>
                 </div>
@@ -112,7 +154,7 @@
                     </div>
                     <div class="ofl-stat-cell">
                         <span class="ofl-stat-val">Local Only</span>
-                        <span class="ofl-stat-label">Theme &amp; Audio Keys</span>
+                        <span class="ofl-stat-label">Theme Preference</span>
                     </div>
                     <div class="ofl-stat-cell">
                         <span class="ofl-stat-val">Direct Send</span>
@@ -216,8 +258,6 @@
         </div>
         <p>&copy; 2026 OpenFrontier Labs · Engineering &amp; AI Studio · Guwahati, Assam, India.</p>
     </footer>
-
-    <script src="assets/js/ui/studio_badges.js?v=5" defer></script>
     <script src="assets/js/core/script.js?v=18" defer></script>
     <script src="assets/js/core/particles.js?v=8" defer></script>
     <script src="assets/js/ui/editorial_art.js?v=6" defer></script>

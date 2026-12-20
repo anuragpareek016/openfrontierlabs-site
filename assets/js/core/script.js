@@ -210,7 +210,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Studio Fit Call Intake: Generates Reference ID, Copyable Brief, .ics Invite & Honest Routing Confirmation
+    let activeIcsUrl = null;
+    function nextBusinessDayUtc(daysAhead) {
+        const d = new Date();
+        let added = 0;
+        while (added < daysAhead) {
+            d.setUTCDate(d.getUTCDate() + 1);
+            const day = d.getUTCDay();
+            if (day !== 0 && day !== 6) added++;
+        }
+        d.setUTCHours(14, 30, 0, 0); // 10:30 AM EDT / 9:30 AM EST (~8:00 PM IST overlap window)
+        return d;
+    }
+
+    // Studio Fit Call Intake: Generates Reference ID, Copyable Brief, Weekday .ics Invite & Honest Routing Confirmation
     function renderIntakeConfirmation({ channel, name, email, track, message }) {
         const statusEl = document.getElementById('ofl-intake-confirmation');
         if (!statusEl) return;
@@ -218,9 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const code = `OFL-${stamp}-${Math.floor(1000 + Math.random() * 9000)}`;
         const summaryText = `Ref: ${code}\nChannel: ${channel}\nName: ${name}\nEmail: ${email}\nTrack: ${track}\nBrief:\n${message}`;
 
-        // Build downloadable .ics next-business-day Eastern Time fit call slot
-        const nextDay = new Date(Date.now() + 86400000 * 2);
-        nextDay.setUTCHours(14, 30, 0, 0); // 10:30 AM EDT / 9:30 AM EST (~8:00 PM IST overlap window)
+        // Build downloadable .ics next-business-day Eastern Time fit call slot (skips Sat/Sun)
+        const nextDay = nextBusinessDayUtc(2);
         const endTime = new Date(nextDay.getTime() + 20 * 60000);
         const fmtIcs = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
         const icsContent = [
@@ -232,14 +244,15 @@ document.addEventListener('DOMContentLoaded', () => {
             `DTSTAMP:${fmtIcs(new Date())}`,
             `DTSTART:${fmtIcs(nextDay)}`,
             `DTEND:${fmtIcs(endTime)}`,
-            `SUMMARY:OpenFrontier Labs, 20-Min Technical Fit Call (${track})`,
+            `SUMMARY:OpenFrontier Labs — 20-Min Technical Fit Call (${track})`,
             `DESCRIPTION:Ref ${code}\\nWith: OpenFrontier Labs Engineering Team (anuragpareek@openfrontierlabs.tech)\\nTrack: ${track}`,
             'LOCATION:Google Meet / Video Call (Link confirmed via email reply)',
             'END:VEVENT',
             'END:VCALENDAR'
         ].join('\r\n');
+        if (activeIcsUrl) URL.revokeObjectURL(activeIcsUrl);
         const icsBlob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const icsUrl = URL.createObjectURL(icsBlob);
+        activeIcsUrl = URL.createObjectURL(icsBlob);
 
         statusEl.hidden = false;
         statusEl.innerHTML = `
@@ -248,11 +261,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="ofl-confirm-channel">${escapeHTML(channel)}</span>
             </div>
             <p class="ofl-confirm-copy">
-                Your ${escapeHTML(track)} draft opened in ${escapeHTML(channel)} for <strong>anuragpareek@openfrontierlabs.tech</strong>. Reply within 24 hours · written sprint proposal within 48 hours.
+                Your ${escapeHTML(track)} draft opened in ${escapeHTML(channel)} for <strong>anuragpareek@openfrontierlabs.tech</strong>. If your browser didn't open a mail app, copy the brief or email directly below. Reply within 24h · written sprint plan in 48h.
             </p>
             <div class="ofl-confirm-actions">
                 <button type="button" class="ofl-svc-btn ofl-svc-btn--ghost" id="ofl-copy-brief-btn">Copy Brief Summary</button>
-                <a href="${icsUrl}" download="OpenFrontier-FitCall-${code}.ics" class="ofl-svc-btn ofl-svc-btn--ghost">Download .ics Calendar Slot</a>
+                <button type="button" class="ofl-svc-btn ofl-svc-btn--ghost" id="ofl-copy-email-fallback">Copy Studio Email</button>
+                <a href="${activeIcsUrl}" download="OpenFrontier-FitCall-${code}.ics" class="ofl-svc-btn ofl-svc-btn--ghost">Download .ics Slot (Weekday)</a>
             </div>
         `;
         const cp = document.getElementById('ofl-copy-brief-btn');
@@ -261,6 +275,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 try { await navigator.clipboard.writeText(summaryText); } catch (_) {}
                 cp.textContent = 'Brief Copied';
                 setTimeout(() => { cp.textContent = 'Copy Brief Summary'; }, 1600);
+            });
+        }
+        const cpEmail = document.getElementById('ofl-copy-email-fallback');
+        if (cpEmail) {
+            cpEmail.addEventListener('click', async () => {
+                try { await navigator.clipboard.writeText('anuragpareek@openfrontierlabs.tech'); } catch (_) {}
+                cpEmail.textContent = 'Email Copied';
+                setTimeout(() => { cpEmail.textContent = 'Copy Studio Email'; }, 1600);
             });
         }
     }

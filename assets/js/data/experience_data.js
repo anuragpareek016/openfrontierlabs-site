@@ -24,7 +24,7 @@ const experienceData = [
         tags: ["Power BI DAX", "Tableau LOD", "PostgreSQL CTEs", "Statsmodels ARIMA", "SMOTE"],
         badge: "pillar-bi",
         icon: "fa-solid fa-chart-line",
-        desc: "Chronological time-series forecasting and SQL route optimization (measured during 50K+ row logistics internship: +25% allocation accuracy, -15% projected fuel model) wired into DAX/LOD scorecards."
+        desc: "Chronological time-series forecasting and SQL route optimization (measured during 50K+ row Vinayak Logistics analytics engagement: +25% allocation accuracy, -15% projected fuel model) wired into DAX/LOD scorecards."
     },
     {
         role: "04 // EDGE VISION & NATIVE SYSTEMS",

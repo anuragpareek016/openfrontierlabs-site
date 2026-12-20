@@ -1,7 +1,7 @@
 /* ==========================================================================
    OPENFRONTIER LABS · SHIPPED SYSTEMS & CASE STUDIES PAGE CONTROLLER
    Sequential CASE 01..07 ordering (never 01, 03, 02), explicit provenance
-   badges (Studio Product / Personal Build / Internship Work), baseline notes,
+   badges (Studio Product / Studio R&D / Prior Engagement), baseline notes,
    and repo/dossier links without misleading login-walled "Live" claims.
    ========================================================================== */
 
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : activeSystems.filter((s) => s.domain === currentDomain);
 
         if (filterCount) {
-            filterCount.textContent = `Showing ${filtered.length} documented system${filtered.length === 1 ? '' : 's'} (Studio, Personal & Internship)`;
+            filterCount.textContent = `Showing ${filtered.length} documented system${filtered.length === 1 ? '' : 's'} (Studio, R&D & Prior Engagements)`;
         }
 
         const featuredSection = document.getElementById('featured-showcase');
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? filtered.filter((s) => !s.featured)
                 : filtered;
             const headingTitle = currentDomain === 'all'
-                ? 'Remaining Systems &amp; <em>Internship Case (03–07)</em>'
+                ? 'Remaining Systems &amp; <em>Case Studies (03–07)</em>'
                 : `${DOMAINS.find((d) => d.id === currentDomain)?.label || 'Domain'} <em>Systems</em>`;
 
             catalogRoot.innerHTML = `
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <h2 class="ofl-practice-title">${headingTitle}</h2>
                             </div>
                             <p class="ofl-practice-sub">
-                                Transparent provenance: Studio builds, personal educational APIs, open-source desktop tools, and verified 2025 internship work listed separately with exact methods.
+                                Transparent provenance: Studio builds, personal educational APIs, open-source desktop tools, and verified 2025 prior industry engagements listed separately with exact methods.
                             </p>
                         </div>
                         <div class="ofl-services-grid">
