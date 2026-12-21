@@ -1,6 +1,7 @@
 /* ==========================================================================
-   LIQUID GLASS LENS + KINETIC MICRO-DOT CURSOR
-   Borderless frosted glass orb + zero-lag velocity-stretched core dot
+   ORIGAMI TWO-TONE CHEVRON CURSOR (OPTION 14)
+   Folded geometric pointer split matte ink/cream + champagne gold + terracotta apex.
+   Zero-lag 1:1 tracking with crisp Light/Dark mode adaptation and I-beam text caret.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isTouchDevice) return;
 
     const isSnake = window.location.pathname.includes('snake');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Hide native cursor cleanly across interactive surfaces
     const style = document.createElement('style');
@@ -20,53 +20,40 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
     document.body.classList.add('custom-cursor-enabled');
 
-    // Outer spring-following borderless Liquid Glass lens + crisp core dot
+    // Mount Origami Two-Tone Chevron cursor container
     const wrapper = document.createElement('div');
     wrapper.id = 'radar-cursor-container';
-    wrapper.className = isSnake ? 'cursor-snake-mode' : '';
+    wrapper.className = isSnake ? 'ofl-origami-cursor cursor-snake-mode' : 'ofl-origami-cursor';
     wrapper.style.opacity = '0';
     wrapper.innerHTML = `
-        <div class="liquid-cursor-lens" id="liquid-cursor-lens"></div>
-        <div class="liquid-cursor-core" id="liquid-cursor-core">
-            <div class="liquid-cursor-dot" id="liquid-cursor-dot"></div>
+        <div class="liquid-cursor-core ofl-origami-core" id="liquid-cursor-core">
+            <svg class="ofl-origami-svg" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Left primary wing (Matte Ink in Light Mode / Alabaster Cream in Dark Mode) -->
+                <path class="ofl-origami-wing-primary" d="M2 2L9.5 25L13.2 16.2L2 2Z" />
+                <!-- Right folded wing (Brushed Champagne Gold) -->
+                <path class="ofl-origami-wing-gold" d="M2 2L23.5 13.5L13.2 16.2L2 2Z" />
+                <!-- Terracotta folded apex tip (left + right micro-facets) -->
+                <path class="ofl-origami-tip-left" d="M2 2L4.25 8.9L5.81 6.83L2 2Z" />
+                <path class="ofl-origami-tip-right" d="M2 2L8.45 5.45L5.81 6.83L2 2Z" />
+                <!-- Subtle central origami fold crease & perimeter hairline -->
+                <path class="ofl-origami-crease" d="M2 2L13.2 16.2" />
+                <path class="ofl-origami-outline" d="M2 2L9.5 25L13.2 16.2L23.5 13.5L2 2Z" />
+            </svg>
+            <div class="ofl-origami-caret" aria-hidden="true"></div>
         </div>
     `;
     document.body.appendChild(wrapper);
 
-    const lensEl = document.getElementById('liquid-cursor-lens');
     const coreEl = document.getElementById('liquid-cursor-core');
-    const dotEl = document.getElementById('liquid-cursor-dot');
 
-    let mouseX = window.innerWidth * 0.5;
-    let mouseY = window.innerHeight * 0.5;
-    let coreX = mouseX;
-    let coreY = mouseY;
-    let lensX = mouseX;
-    let lensY = mouseY;
-    let velX = 0;
-    let velY = 0;
-    let stretchScale = 1;
-    let stretchAngle = 0;
+    let isVisible = false;
 
-    let isHoverAction = false;
-    let isHoverCard = false;
-    let isTextHover = false;
-    let isPressed = false;
-    let magneticTargetX = 0;
-    let magneticTargetY = 0;
-
-    const actionSelectors = 'a, button, [role="button"], [onclick], .btn, .preset-btn, .ide-tab, .project-corner-repo, .hero-brand-link, .category-list li, .theme-toggle-btn, .hud-audio-pill, .nav-links a, .social-link';
+    const actionSelectors = 'a, button, [role="button"], [onclick], .btn, .preset-btn, .ide-tab, .project-corner-repo, .hero-brand-link, .category-list li, .theme-toggle-btn, .hud-audio-pill, .nav-links a, .social-link, .ofl-bento-tab, .ofl-note-row, .ofl-system-card, .ofl-track-trigger, .ofl-track-option, #hero-profile-container.ofl-astrolabe-stage';
     const cardSelectors = '.card, .about-card, .project-card, .certificate-card, .cert-card, .game-card, .article-card, .timeline-content, .exec-card, .ide-hero-card';
-    const textInputSelectors = 'input:not([type="button"]):not([type="submit"]):not([type="range"]), textarea, [contenteditable]';
+    const textInputSelectors = 'input:not([type="button"]):not([type="submit"]):not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable]';
 
     function setStateClasses(target) {
         if (!target || target === document || target === document.documentElement) {
-            isHoverAction = false;
-            isHoverCard = false;
-            isTextHover = false;
-            magneticTargetX = 0;
-            magneticTargetY = 0;
-            lensEl.classList.remove('is-action', 'is-card', 'is-text', 'is-disabled');
             coreEl.classList.remove('is-action', 'is-card', 'is-text', 'is-disabled');
             return;
         }
@@ -75,15 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const actionEl = target.closest(actionSelectors);
         const cardEl = target.closest(cardSelectors);
 
-        isTextHover = Boolean(textEl);
-        isHoverAction = !isTextHover && Boolean(actionEl);
-        isHoverCard = !isTextHover && !isHoverAction && Boolean(cardEl);
+        const isTextHover = Boolean(textEl);
+        const isHoverAction = !isTextHover && Boolean(actionEl);
+        const isHoverCard = !isTextHover && !isHoverAction && Boolean(cardEl);
 
-        lensEl.classList.toggle('is-text', isTextHover);
         coreEl.classList.toggle('is-text', isTextHover);
-        lensEl.classList.toggle('is-action', isHoverAction);
         coreEl.classList.toggle('is-action', isHoverAction);
-        lensEl.classList.toggle('is-card', isHoverCard);
         coreEl.classList.toggle('is-card', isHoverCard);
 
         const isDisabled = Boolean(
@@ -91,36 +75,20 @@ document.addEventListener('DOMContentLoaded', () => {
             (actionEl && (actionEl.disabled || actionEl.classList.contains('disabled'))) ||
             target.closest('[disabled]')
         );
-        lensEl.classList.toggle('is-disabled', isDisabled);
         coreEl.classList.toggle('is-disabled', isDisabled);
+    }
 
-        if (isHoverAction && actionEl) {
-            const rect = actionEl.getBoundingClientRect();
-            const cx = rect.left + rect.width * 0.5;
-            const cy = rect.top + rect.height * 0.5;
-            const dx = cx - mouseX;
-            const dy = cy - mouseY;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 0 && dist < 90 && rect.width < 260) {
-                const pull = Math.min(3.5, dist * 0.06);
-                magneticTargetX = (dx / dist) * pull;
-                magneticTargetY = (dy / dist) * pull;
-            } else {
-                magneticTargetX = 0;
-                magneticTargetY = 0;
-            }
-        } else {
-            magneticTargetX = 0;
-            magneticTargetY = 0;
+    function moveCursor(x, y) {
+        coreEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        if (!isVisible) {
+            isVisible = true;
+            wrapper.style.opacity = '1';
         }
     }
 
-    document.addEventListener('mousemove', (e) => {
-        velX = e.clientX - mouseX;
-        velY = e.clientY - mouseY;
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        wrapper.style.opacity = '1';
+    document.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        moveCursor(e.clientX, e.clientY);
         setStateClasses(e.target);
     }, { passive: true });
 
@@ -129,60 +97,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
+        isVisible = false;
         wrapper.style.opacity = '0';
     });
 
-    document.addEventListener('mouseenter', () => {
-        wrapper.style.opacity = '1';
+    document.addEventListener('mouseenter', (e) => {
+        moveCursor(e.clientX, e.clientY);
     });
 
-    document.addEventListener('mousedown', () => {
-        isPressed = true;
-        lensEl.classList.add('is-pressed');
+    document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') return;
+        moveCursor(e.clientX, e.clientY);
         coreEl.classList.add('is-pressed');
     }, { passive: true });
 
-    document.addEventListener('mouseup', () => {
-        isPressed = false;
-        lensEl.classList.remove('is-pressed');
+    document.addEventListener('pointerup', () => {
         coreEl.classList.remove('is-pressed');
     }, { passive: true });
 
-    function tick() {
-        // Core dot stays locked to pointer (+ slight magnetic pull on compact CTAs)
-        coreX += (mouseX + magneticTargetX - coreX) * 0.65;
-        coreY += (mouseY + magneticTargetY - coreY) * 0.65;
-
-        // Trailing Liquid Glass lens glides smoothly behind
-        const lensEase = prefersReducedMotion ? 1.0 : 0.28;
-        lensX += (mouseX + magneticTargetX * 1.2 - lensX) * lensEase;
-        lensY += (mouseY + magneticTargetY * 1.2 - lensY) * lensEase;
-
-        coreEl.style.transform = `translate3d(${coreX.toFixed(2)}px, ${coreY.toFixed(2)}px, 0)`;
-        lensEl.style.transform = `translate3d(${lensX.toFixed(2)}px, ${lensY.toFixed(2)}px, 0)`;
-
-        // Subtle kinetic velocity stretch along travel angle (#5)
-        const speed = Math.hypot(velX, velY);
-        const targetStretch = (!prefersReducedMotion && !isTextHover && !isPressed)
-            ? Math.min(1.65, 1.0 + speed * 0.022)
-            : 1.0;
-
-        if (speed > 1.2) {
-            stretchAngle = Math.atan2(velY, velX) * (180 / Math.PI);
-        }
-        stretchScale += (targetStretch - stretchScale) * 0.24;
-        velX *= 0.72;
-        velY *= 0.72;
-
-        const squeezeY = 1.0 / Math.sqrt(Math.max(1.0, stretchScale));
-        if (isTextHover) {
-            dotEl.style.transform = 'none';
-        } else {
-            dotEl.style.transform = `rotate(${stretchAngle.toFixed(1)}deg) scale(${stretchScale.toFixed(3)}, ${squeezeY.toFixed(3)})`;
-        }
-
-        requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
+    window.addEventListener('blur', () => {
+        coreEl.classList.remove('is-pressed');
+    });
 });
