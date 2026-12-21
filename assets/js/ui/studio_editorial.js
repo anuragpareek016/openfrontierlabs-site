@@ -740,9 +740,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let letterEntries = [];
 
         function layoutArcWordmark() {
-            // Top-centered Monolith ceramic rim channel (R=296 inside 720x720 viewBox, centered at 12 o'clock / -90°)
+            // Exact concentric outer planetary channel (R=296 inside 720x720 chronometer bezel)
             const rArc = 296;
-            const targetSpanRad = (84 * Math.PI) / 180;
+            // Exact 88 deg span (-44 deg 'O' center -> +44 deg 'S' center), leaving 15+ deg clear of both brackets
+            const targetSpanRad = (88 * Math.PI) / 180;
 
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');
@@ -783,6 +784,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
+            // Normalize strictly against actual measured first/last glyph centers
+            // (prevents Chrome/WebKit letter-spacing vs getComputedTextLength skew)
             const visible = centers.filter((c) => c.ch !== ' ');
             const firstMid = visible.length ? visible[0].mid : 0;
             const lastMid = visible.length ? visible[visible.length - 1].mid : 1;
@@ -794,8 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
             centers.forEach((item, idx) => {
                 if (item.ch === ' ') return;
                 const norm = ((item.mid - firstMid) / actualSpan) - 0.5;
-                // Center around -PI/2 (12 o'clock top rim)
-                const angle = -Math.PI / 2 + norm * targetSpanRad;
+                const angle = norm * targetSpanRad;
                 const x = RING_CX + rArc * Math.cos(angle);
                 const y = RING_CY + rArc * Math.sin(angle);
                 const deg = (angle * 180) / Math.PI + 90;
