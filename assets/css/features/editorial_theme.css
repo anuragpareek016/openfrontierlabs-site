@@ -3318,7 +3318,8 @@ html body.light-mode #hero-profile-container.ofl-astrolabe-stage {
     height: 100% !important;
     display: block !important;
     overflow: visible !important;
-    transform: translateZ(18px);
+    shape-rendering: geometricPrecision;
+    transform: none !important;
 }
 
 /* Chronometer Dial Plates & Metallic Applied Center Emblem */
@@ -3557,21 +3558,25 @@ html body.light-mode .ofl-arc-ch {
     filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.5));
 }
 
-/* 9 Connected Metallic Icons Locked Exactly to R = 296/720 (41.111%) Left-Top Chronometer Channel */
+/* 9 Connected Metallic Icons Locked Exactly to R = 296/720 (41.111%) via GPU translate3d (zero jitter) */
 html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble {
     position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
     right: auto !important;
     bottom: auto !important;
     width: 36px !important;
     height: 36px !important;
+    margin-left: -18px !important;
+    margin-top: -18px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     animation: none !important;
-    transform: translate(-50%, -50%) translateZ(26px) !important;
     cursor: grab !important;
     z-index: 12 !important;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+    transition: none !important;
 }
 
 html body #hero-profile-container.ofl-astrolabe-stage.is-dragging .idea-bubble {
@@ -3579,7 +3584,6 @@ html body #hero-profile-container.ofl-astrolabe-stage.is-dragging .idea-bubble {
 }
 
 html body #hero-profile-container.ofl-astrolabe-stage:not(.is-dragging) .idea-bubble:hover {
-    transform: translate(-50%, -50%) translateZ(34px) scale(1.16) !important;
     z-index: 30 !important;
 }
 
@@ -3589,7 +3593,7 @@ html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble i {
     line-height: 1 !important;
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)) !important;
     text-shadow: none !important;
-    transition: color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 html body.light-mode #hero-profile-container.ofl-astrolabe-stage .idea-bubble i {
@@ -3598,7 +3602,7 @@ html body.light-mode #hero-profile-container.ofl-astrolabe-stage .idea-bubble i 
 
 html body #hero-profile-container.ofl-astrolabe-stage:not(.is-dragging) .idea-bubble:hover i {
     color: var(--ofl-astro-accent) !important;
-    transform: none !important;
+    transform: scale(1.16) !important;
 }
 
 /* Hover Capability Tooltip Pill on Each of the 9 Icons */
@@ -3628,17 +3632,6 @@ html body #hero-profile-container.ofl-astrolabe-stage:not(.is-dragging) .idea-bu
     transform: translateX(-50%) translateY(0);
 }
 
-/* Initial Coordinates for R = 41.111% (296/720) along Option 1 left-to-top arc [124..270 deg] */
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-1 { left: 27.01%; top: 84.08%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-2 { left: 17.49%; top: 75.17%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-3 { left: 11.25%; top: 63.72%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-4 { left:  8.90%; top: 50.90%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-5 { left: 10.69%; top: 37.98%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-6 { left: 16.43%; top: 26.27%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-7 { left: 25.55%; top: 16.95%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-8 { left: 37.12%; top: 10.96%; }
-html body #hero-profile-container.ofl-astrolabe-stage .bubble-9 { left: 50.00%; top:  8.89%; }
-
 @media (max-width: 1080px) {
     html body #hero-profile-container.ofl-astrolabe-stage,
     html body.light-mode #hero-profile-container.ofl-astrolabe-stage {
@@ -3658,6 +3651,8 @@ html body #hero-profile-container.ofl-astrolabe-stage .bubble-9 { left: 50.00%; 
     html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble {
         width: 28px !important;
         height: 28px !important;
+        margin-left: -14px !important;
+        margin-top: -14px !important;
     }
 
     html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble i {

@@ -4,8 +4,8 @@
    - Brushed champagne-gold outer & inner bezels + recessed obsidian/alabaster dial
    - 120-tick outer chapter ring, concentric engine-turned guilloché grooves,
      60-minute inner chronometer scale with 05–60 numerals & terracotta quadrants
-   - 9 upright-orbiting metallic capability icons + OPEN FRONTIER LABS outer channel
-   - Synthesized Web Audio mechanical watch bezel detent clicks & horological chimes
+   - 9 upright-orbiting metallic capability icons (GPU translate3d, zero jitter)
+   - Sample-accurate Web Audio mechanical bezel detent clicks (1:1 RAF synced)
    - 1:1 mouse/touch radial dial dragging with counter-geared rings & flywheel inertia
    ========================================================================== */
 
@@ -44,99 +44,153 @@ function initOrbitalEmblem() {
 
     // =========================================================================
     // MECHANICAL CHRONOMETER SOUND SYNTHESIZER (Web Audio API, zero dependencies)
-    // Dry machined-steel watch bezel click with sample-accurate detent scheduling
+    // Reliable cross-browser unlock + 1:1 VSync-locked bezel detent ticks
     // =========================================================================
     const ChronoAudio = (() => {
         let ctx = null;
         let clickBuf = null;
-        let nextAllowedTime = 0;
+        let masterGain = null;
+        let lastTickMs = 0;
+        let unlocked = false;
+
+        function buildClickBuffer(audio) {
+            // 13ms dry machined-steel pawl impulse (crisp snap + fast exponential decay)
+            const len = Math.floor(audio.sampleRate * 0.013);
+            const buf = audio.createBuffer(1, len, audio.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+                const env = Math.exp(-i / (len * 0.13));
+                const snap = i < 4 ? (1 - i * 0.22) : 0;
+                data[i] = Math.max(-1, Math.min(1, ((Math.random() * 2 - 1) * 0.82 + snap) * env));
+            }
+            return buf;
+        }
 
         function ensureContext() {
             if (!ctx) {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return null;
                 try {
-                    ctx = new AudioCtx();
+                    ctx = new AudioCtx({ latencyHint: 'interactive' });
                 } catch (_) {
-                    return null;
+                    try {
+                        ctx = new AudioCtx();
+                    } catch (__) {
+                        return null;
+                    }
                 }
+                masterGain = ctx.createGain();
+                masterGain.gain.setValueAtTime(1.0, ctx.currentTime);
+                masterGain.connect(ctx.destination);
+                clickBuf = buildClickBuffer(ctx);
             }
+
             if (ctx.state === 'suspended') {
                 ctx.resume().catch(() => {});
             }
-            if (!clickBuf && ctx) {
-                // Pre-baked 14ms dry mechanical pawl impulse (sharp initial snap + fast decay)
-                const len = Math.floor(ctx.sampleRate * 0.014);
-                clickBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-                const data = clickBuf.getChannelData(0);
-                for (let i = 0; i < len; i++) {
-                    const env = Math.exp(-i / (len * 0.14));
-                    const snap = i < 4 ? (1 - i * 0.2) : 0;
-                    data[i] = Math.max(-1, Math.min(1, ((Math.random() * 2 - 1) * 0.85 + snap) * env));
-                }
+
+            // Safari / WebKit silent 1-sample primer ensures the hardware output unlocks immediately
+            if (!unlocked && ctx.state === 'running') {
+                try {
+                    const silent = ctx.createBuffer(1, 1, ctx.sampleRate);
+                    const s = ctx.createBufferSource();
+                    s.buffer = silent;
+                    s.connect(masterGain);
+                    s.start(0);
+                    unlocked = true;
+                } catch (_) {}
             }
             return ctx;
         }
 
-        // Pre-unlock AudioContext on first user gesture anywhere so the very first drag tick fires cleanly
-        const unlockOnce = () => {
-            ensureContext();
-            window.removeEventListener('pointerdown', unlockOnce, true);
-            window.removeEventListener('keydown', unlockOnce, true);
-        };
-        window.addEventListener('pointerdown', unlockOnce, true);
-        window.addEventListener('keydown', unlockOnce, true);
-
-        // Tactile mechanical watch bezel detent click (1:1 synced to 6° detents, zero electronic beep)
-        function playDetentTick(intensity = 0.72, offsetSec = 0) {
+        const unlockGesture = () => {
             const audio = ensureContext();
-            if (!audio) return;
+            if (audio && audio.state === 'running') {
+                unlocked = true;
+            }
+        };
 
-            const now = audio.currentTime;
-            const requested = now + Math.max(0, offsetSec);
-            const t = Math.max(requested, nextAllowedTime);
-            if (t - now > 0.09) return; // Never queue stale clicks behind the visual dial
-            nextAllowedTime = t + 0.015;
+        // Keep lightweight gesture unlock listeners so resuming after browser tab sleep always works
+        window.addEventListener('pointerdown', unlockGesture, { capture: true, passive: true });
+        window.addEventListener('touchstart', unlockGesture, { capture: true, passive: true });
+        window.addEventListener('keydown', unlockGesture, { capture: true, passive: true });
 
-            const gainScale = Math.max(0.3, Math.min(1.05, intensity));
-            const jitter = 0.96 + Math.random() * 0.08;
+        function scheduleClickNow(audio, intensity, delaySec = 0) {
+            const t = audio.currentTime + Math.max(0, delaySec);
+            const gainScale = Math.max(0.35, Math.min(1.0, intensity));
+            const jitter = 0.97 + Math.random() * 0.06;
 
-            // 1. Dry steel pawl click (bandpass-shaped short mechanical transient)
+            // 1. Crisp steel pawl click
             if (clickBuf) {
                 const src = audio.createBufferSource();
                 src.buffer = clickBuf;
                 const bp = audio.createBiquadFilter();
                 bp.type = 'bandpass';
-                bp.frequency.setValueAtTime(2150 * jitter, t);
-                bp.Q.setValueAtTime(2.6, t);
+                bp.frequency.setValueAtTime(2200 * jitter, t);
+                bp.Q.setValueAtTime(2.5, t);
                 const gClick = audio.createGain();
-                gClick.gain.setValueAtTime(0.24 * gainScale, t);
+                gClick.gain.setValueAtTime(0.28 * gainScale, t);
                 gClick.gain.exponentialRampToValueAtTime(0.0008, t + 0.012);
                 src.connect(bp);
                 bp.connect(gClick);
-                gClick.connect(audio.destination);
+                gClick.connect(masterGain || audio.destination);
                 src.start(t);
-                src.stop(t + 0.015);
+                src.stop(t + 0.014);
             }
 
-            // 2. Subtle physical case housing thump (11ms low-end tactile body)
+            // 2. Subtle physical bezel case body thump
             const thump = audio.createOscillator();
             thump.type = 'sine';
-            thump.frequency.setValueAtTime(165 * jitter, t);
-            thump.frequency.exponentialRampToValueAtTime(62, t + 0.011);
+            thump.frequency.setValueAtTime(170 * jitter, t);
+            thump.frequency.exponentialRampToValueAtTime(64, t + 0.011);
             const gThump = audio.createGain();
-            gThump.gain.setValueAtTime(0.095 * gainScale, t);
+            gThump.gain.setValueAtTime(0.11 * gainScale, t);
             gThump.gain.exponentialRampToValueAtTime(0.0008, t + 0.012);
             thump.connect(gThump);
-            gThump.connect(audio.destination);
+            gThump.connect(masterGain || audio.destination);
             thump.start(t);
             thump.stop(t + 0.014);
         }
 
+        // Single, zero-lag tactile watch bezel detent click (strictly synced to rendered frame)
+        function playDetentTick(intensity = 0.72) {
+            const nowMs = performance.now();
+            // 24ms minimum ratchet spacing prevents audio smearing on fast spins without dropping steady turns
+            if (nowMs - lastTickMs < 24) return;
+            lastTickMs = nowMs;
+
+            const audio = ensureContext();
+            if (!audio) return;
+
+            if (audio.state === 'running') {
+                scheduleClickNow(audio, intensity, 0);
+            } else if (audio.state === 'suspended') {
+                const firedAt = nowMs;
+                audio.resume().then(() => {
+                    // Only fire if resume completed almost immediately (never burst stale clicks)
+                    if (audio.state === 'running' && performance.now() - firedAt < 60) {
+                        unlocked = true;
+                        scheduleClickNow(audio, intensity, 0);
+                    }
+                }).catch(() => {});
+            }
+        }
+
         // Crisp mechanical crown double-click on center orb or capability icon tap
         function playMechanicalChime() {
-            playDetentTick(0.95, 0);
-            playDetentTick(0.6, 0.032);
+            const audio = ensureContext();
+            if (!audio) return;
+            const fire = () => {
+                scheduleClickNow(audio, 0.95, 0);
+                scheduleClickNow(audio, 0.62, 0.034);
+            };
+            if (audio.state === 'running') {
+                fire();
+            } else {
+                audio.resume().then(() => {
+                    if (audio.state === 'running') fire();
+                }).catch(() => {});
+            }
         }
 
         return { ensureContext, playDetentTick, playMechanicalChime };
@@ -157,7 +211,7 @@ function initOrbitalEmblem() {
     const RING_R = 82;
     const ORB_R = 82;
     const OUTER_PLANET_R = 296;
-    const OUTER_PLANET_PCT = (OUTER_PLANET_R / VIEWBOX_SIZE) * 100; // 41.1111%
+    const OUTER_PLANET_RATIO = OUTER_PLANET_R / VIEWBOX_SIZE; // 0.411111...
 
     // Option 1 Left-to-Top Arc Order: Brain (7 o'clock, 124°) -> Code </> (12 o'clock, 270°)
     const ICON_BASE_ANGLES = [124, 142.25, 160.5, 178.75, 197, 215.25, 233.5, 251.75, 270];
@@ -183,6 +237,35 @@ function initOrbitalEmblem() {
         ? Array.from(heroContainer.querySelectorAll('.idea-bubble'))
         : [];
 
+    // Cached container pixel dimensions for jitter-free GPU translate3d icon orbiting
+    let stageWidth = heroContainer ? heroContainer.clientWidth : 500;
+    let stageHeight = heroContainer ? heroContainer.clientHeight : 500;
+    let cachedArcWordmark = null;
+
+    function measureStage() {
+        if (!heroContainer) return;
+        const w = heroContainer.clientWidth;
+        const h = heroContainer.clientHeight;
+        if (w > 0 && h > 0) {
+            stageWidth = w;
+            stageHeight = h;
+        }
+    }
+
+    if (heroContainer && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+            measureStage();
+            renderHeroGeometry();
+        });
+        ro.observe(heroContainer);
+    } else {
+        window.addEventListener('resize', () => {
+            measureStage();
+            renderHeroGeometry();
+        }, { passive: true });
+    }
+
+    // Continuous (unwrapped) angles eliminate 360° modulo discontinuities & detent glitches
     let orbitDeg = 0;
     let boostOmega = 0;
     let cursorGravityBoost = 0;
@@ -200,10 +283,12 @@ function initOrbitalEmblem() {
     let isHoveringIcon = false;
     let accentIdx = 0;
 
-    // Interactive Mouse/Touch Dial Drag & Flywheel Inertia State
+    // Interactive Mouse/Touch Dial Drag & Flywheel Inertia State (strictly VSync-coalesced)
     let isDragging = false;
     let dragPointerId = null;
     let prevPointerAngle = 0;
+    let pendingDragDelta = 0;
+    let pendingSpeedIntensity = 0.65;
     let dragVelocity = 0; // deg/sec
     let lastDragTime = 0;
     let totalDragDeg = 0;
@@ -284,7 +369,6 @@ function initOrbitalEmblem() {
 
         // 3. Inner 60-Minute Chronometer Chapter Scale + Numerals (60, 05 .. 55) + Terracotta Quadrants
         if (stippleSubLayer && !stippleSubLayer.childNodes.length) {
-            // Subtle inner track hairlines
             stippleSubLayer.appendChild(el('circle', {
                 class: 'ofl-astro-ring',
                 cx: RING_CX,
@@ -294,7 +378,6 @@ function initOrbitalEmblem() {
                 opacity: '0.42'
             }));
 
-            // 180 fine ticks (every 2°) with terracotta quadrant highlights (48–60 min & 15–24 min)
             for (let i = 0; i < 180; i++) {
                 const deg = i * 2 - 90;
                 const minVal = (i / 3) % 60;
@@ -316,7 +399,6 @@ function initOrbitalEmblem() {
                 }));
             }
 
-            // 12 Crisp Monospace Numerals: 60, 05, 10 ... 55
             const LABELS = ['60', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55'];
             LABELS.forEach((label, idx) => {
                 const deg = idx * 30 - 90;
@@ -361,14 +443,7 @@ function initOrbitalEmblem() {
         }
 
         // 5. Outer Channel Decorative Double-Arc Brackets + Bottom CHRONOMETER Micro-Engraving
-        //    Mathematically separated angular zones:
-        //    - OPEN FRONTIER LABS: -46° .. +46°
-        //    - Top-right bracket:  -76° .. -62° (16° clear of 'O', 14° clear of '</>' at -90°)
-        //    - Bottom-right bracket: +61° .. +71° (15° clear of 'S', 6.5°+ clear of PRECISION)
-        //    - 6 o'clock micro text: PRECISION (+82°) | divider (+90°) | CHRONOMETER (+99°) at r=308
-        //    - Bottom-left bracket:  +108° .. +116° (clear of CHRONOMETER & Brain at 124°)
         if (bracketsLayer && !bracketsLayer.childNodes.length) {
-            // Top-right double-arc bracket (-76° to -62°)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
                 d: arcPath(RING_CX, RING_CY, 302, -76, -62, 1)
@@ -392,7 +467,6 @@ function initOrbitalEmblem() {
                 r: '4.0'
             }));
 
-            // Bottom-right double-arc bracket (+61° to +71°, safely clear of 'S' and PRECISION)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
                 d: arcPath(RING_CX, RING_CY, 296, 61, 71, 1)
@@ -409,7 +483,6 @@ function initOrbitalEmblem() {
                 r: '3.8'
             }));
 
-            // Bottom-left double-arc bracket (+108° to +116°, safely clear of CHRONOMETER and Brain)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
                 d: arcPath(RING_CX, RING_CY, 296, 108, 116, 1)
@@ -426,7 +499,6 @@ function initOrbitalEmblem() {
                 r: '3.1'
             }));
 
-            // 6 o'clock radial divider + clean CHRONOMETER / PRECISION micro-inscription
             const [d1x, d1y] = polar(RING_CX, RING_CY, 282, 90);
             const [d2x, d2y] = polar(RING_CX, RING_CY, 314, 90);
             bracketsLayer.appendChild(el('line', {
@@ -520,14 +592,9 @@ function initOrbitalEmblem() {
         orbitDeg += deltaDeg * 1.45;
 
         const bucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
-        if (withSound) {
-            const crossed = Math.abs(bucket - lastDetentBucket);
-            if (crossed > 0) {
-                const ticksToPlay = Math.min(crossed, 3);
-                for (let i = 0; i < ticksToPlay; i++) {
-                    ChronoAudio.playDetentTick(speedScale, i * 0.016);
-                }
-            }
+        if (withSound && bucket !== lastDetentBucket) {
+            // Fire exactly one crisp click synced to this rendered frame's detent crossing
+            ChronoAudio.playDetentTick(speedScale);
         }
         lastDetentBucket = bucket;
     }
@@ -555,41 +622,44 @@ function initOrbitalEmblem() {
             pivotHit.setAttribute('cx', ox.toFixed(2));
             pivotHit.setAttribute('cy', oy.toFixed(2));
         }
-        if (rotor) {
-            rotor.setAttribute('transform', `rotate(0 ${RING_CX} ${RING_CY})`);
-        }
 
         // Concentric chronometer rings
         if (innerTicksLayer) {
-            innerTicksLayer.setAttribute('transform', `rotate(${innerTickAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
+            innerTicksLayer.setAttribute('transform', `rotate(${innerTickAngle.toFixed(3)} ${RING_CX} ${RING_CY})`);
         }
         if (medallionsLayer) {
-            medallionsLayer.setAttribute('transform', `rotate(${medallionAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
+            medallionsLayer.setAttribute('transform', `rotate(${medallionAngle.toFixed(3)} ${RING_CX} ${RING_CY})`);
         }
         if (dashedOrbitLayer) {
-            dashedOrbitLayer.setAttribute('transform', `rotate(${dashedAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
+            dashedOrbitLayer.setAttribute('transform', `rotate(${dashedAngle.toFixed(3)} ${RING_CX} ${RING_CY})`);
         }
         if (calibrationLayer) {
-            calibrationLayer.setAttribute('transform', `rotate(${calibrationAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
+            calibrationLayer.setAttribute('transform', `rotate(${calibrationAngle.toFixed(3)} ${RING_CX} ${RING_CY})`);
         }
         if (outerDashLayer) {
-            outerDashLayer.setAttribute('transform', `rotate(${outerDashAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
+            outerDashLayer.setAttribute('transform', `rotate(${outerDashAngle.toFixed(3)} ${RING_CX} ${RING_CY})`);
         }
 
         // Ring 6: Outer Planetary Channel (Wordmark + Brackets + Connectors + 9 Upright-Orbiting Icons)
-        const planetRot = `rotate(${outerPlanetAngle.toFixed(2)} ${RING_CX} ${RING_CY})`;
+        const planetRot = `rotate(${outerPlanetAngle.toFixed(3)} ${RING_CX} ${RING_CY})`;
         if (bracketsLayer) bracketsLayer.setAttribute('transform', planetRot);
         if (connectorsLayer) connectorsLayer.setAttribute('transform', planetRot);
-        const arcWordmark = heroSvg.querySelector('#ofl-hero-arc-wordmark');
-        if (arcWordmark) arcWordmark.setAttribute('transform', planetRot);
+        if (!cachedArcWordmark || !cachedArcWordmark.isConnected) {
+            cachedArcWordmark = heroSvg.querySelector('#ofl-hero-arc-wordmark');
+        }
+        if (cachedArcWordmark) cachedArcWordmark.setAttribute('transform', planetRot);
 
-        if (iconBubbles.length) {
+        // GPU-composited subpixel translate3d positioning (zero layout thrash or vibration)
+        if (iconBubbles.length && stageWidth > 0 && stageHeight > 0) {
+            const halfW = stageWidth * 0.5;
+            const halfH = stageHeight * 0.5;
+            const orbitRx = stageWidth * OUTER_PLANET_RATIO;
+            const orbitRy = stageHeight * OUTER_PLANET_RATIO;
             for (let i = 0; i < iconBubbles.length && i < ICON_BASE_ANGLES.length; i++) {
                 const aRad = degToRad(ICON_BASE_ANGLES[i] + outerPlanetAngle);
-                const leftPct = 50 + OUTER_PLANET_PCT * Math.cos(aRad);
-                const topPct = 50 + OUTER_PLANET_PCT * Math.sin(aRad);
-                iconBubbles[i].style.left = `${leftPct.toFixed(3)}%`;
-                iconBubbles[i].style.top = `${topPct.toFixed(3)}%`;
+                const xPx = halfW + orbitRx * Math.cos(aRad);
+                const yPx = halfH + orbitRy * Math.sin(aRad);
+                iconBubbles[i].style.transform = `translate3d(${xPx.toFixed(2)}px, ${yPx.toFixed(2)}px, 0)`;
             }
         }
     }
@@ -665,7 +735,7 @@ function initOrbitalEmblem() {
     }
 
     // =========================================================================
-    // INTERACTIVE MOUSE & TOUCH DIAL DRAGGING (1:1 Radial Rotation + Inertia)
+    // INTERACTIVE MOUSE & TOUCH DIAL DRAGGING (VSync-Coalesced 1:1 Rotation)
     // =========================================================================
     function getPointerAngleDeg(clientX, clientY) {
         const rect = heroSvg.getBoundingClientRect();
@@ -681,6 +751,7 @@ function initOrbitalEmblem() {
             isDragging = true;
             dragPointerId = e.pointerId;
             prevPointerAngle = getPointerAngleDeg(e.clientX, e.clientY);
+            pendingDragDelta = 0;
             lastDragTime = performance.now();
             dragVelocity = 0;
             totalDragDeg = 0;
@@ -688,7 +759,6 @@ function initOrbitalEmblem() {
             lastDetentBucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
 
             heroContainer.classList.add('is-dragging');
-            heroContainer.style.transform = 'rotateX(0deg) rotateY(0deg)';
             try {
                 heroContainer.setPointerCapture(e.pointerId);
             } catch (_) {}
@@ -711,14 +781,24 @@ function initOrbitalEmblem() {
 
             const instVelocity = delta / dt;
             dragVelocity = dragVelocity * 0.55 + Math.max(-720, Math.min(720, instVelocity)) * 0.45;
+            pendingSpeedIntensity = Math.min(1, 0.48 + Math.abs(instVelocity) / 380);
+            // Coalesce drag deltas for the next single RAF frame (eliminates double-render stutter)
+            pendingDragDelta += delta;
 
-            const speedIntensity = Math.min(1, 0.45 + Math.abs(instVelocity) / 380);
-            applyDialDelta(delta, true, speedIntensity);
-            renderHeroGeometry();
+            // If reduced motion disables RAF, still render directly
+            if (reducedMotion && pendingDragDelta !== 0) {
+                applyDialDelta(pendingDragDelta, true, pendingSpeedIntensity);
+                pendingDragDelta = 0;
+                renderHeroGeometry();
+            }
         });
 
         const endDrag = (e) => {
             if (!isDragging || (e.pointerId !== undefined && e.pointerId !== dragPointerId)) return;
+            if (pendingDragDelta !== 0) {
+                applyDialDelta(pendingDragDelta, true, pendingSpeedIntensity);
+                pendingDragDelta = 0;
+            }
             isDragging = false;
             dragPointerId = null;
             heroContainer.classList.remove('is-dragging');
@@ -802,6 +882,7 @@ function initOrbitalEmblem() {
         });
     }
 
+    measureStage();
     buildChronometerDetails();
     renderHeroGeometry();
     renderNavGeometry();
@@ -812,32 +893,36 @@ function initOrbitalEmblem() {
             const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
             lastTime = now;
 
-            navOrbitDeg = (navOrbitDeg + (BASE_OMEGA_DEG * 1.15 + boostOmega * 0.55) * dt) % 360;
+            navOrbitDeg += (BASE_OMEGA_DEG * 1.15 + boostOmega * 0.55) * dt;
 
-            if (!isDragging) {
-                if (Math.abs(dragVelocity) > 2.5) {
-                    // Flywheel inertia after user spins & releases the dial
-                    const stepDeg = dragVelocity * dt;
-                    const speedIntensity = Math.min(0.95, 0.35 + Math.abs(dragVelocity) / 420);
-                    applyDialDelta(stepDeg, true, speedIntensity);
-                    dragVelocity *= Math.exp(-dt * 2.8);
-                } else {
-                    dragVelocity = 0;
-                    const omega = BASE_OMEGA_DEG + boostOmega + cursorGravityBoost;
-                    const ringBoost = boostOmega * 0.085;
-
-                    orbitDeg = (orbitDeg + omega * dt) % 360;
-                    innerTickAngle = (innerTickAngle + (4.2 + ringBoost) * dt) % 360;
-                    medallionAngle = (medallionAngle - (3.0 + ringBoost * 0.8) * dt) % 360;
-                    dashedAngle = (dashedAngle + (2.0 + ringBoost * 0.55) * dt) % 360;
-                    calibrationAngle = (calibrationAngle - (1.4 + ringBoost * 0.4) * dt) % 360;
-                    outerDashAngle = 0;
-
-                    const targetScale = isHoveringIcon ? 0.12 : 1;
-                    outerPlanetSpeedScale += (targetScale - outerPlanetSpeedScale) * Math.min(1, dt * 6);
-                    outerPlanetAngle = (outerPlanetAngle + (2.6 * outerPlanetSpeedScale + ringBoost * 0.35) * dt) % 360;
-                    lastDetentBucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
+            if (isDragging) {
+                // Apply coalesced drag delta strictly once per VSync frame with 1:1 detent audio
+                if (pendingDragDelta !== 0) {
+                    applyDialDelta(pendingDragDelta, true, pendingSpeedIntensity);
+                    pendingDragDelta = 0;
                 }
+            } else if (Math.abs(dragVelocity) > 2.5) {
+                // Flywheel inertia after user spins & releases the dial
+                const stepDeg = dragVelocity * dt;
+                const speedIntensity = Math.min(0.95, 0.38 + Math.abs(dragVelocity) / 420);
+                applyDialDelta(stepDeg, true, speedIntensity);
+                dragVelocity *= Math.exp(-dt * 2.8);
+            } else {
+                dragVelocity = 0;
+                const omega = BASE_OMEGA_DEG + boostOmega + cursorGravityBoost;
+                const ringBoost = boostOmega * 0.085;
+
+                orbitDeg += omega * dt;
+                innerTickAngle += (4.2 + ringBoost) * dt;
+                medallionAngle -= (3.0 + ringBoost * 0.8) * dt;
+                dashedAngle += (2.0 + ringBoost * 0.55) * dt;
+                calibrationAngle -= (1.4 + ringBoost * 0.4) * dt;
+                outerDashAngle = 0;
+
+                const targetScale = isHoveringIcon ? 0.12 : 1;
+                outerPlanetSpeedScale += (targetScale - outerPlanetSpeedScale) * Math.min(1, dt * 6);
+                outerPlanetAngle += (2.6 * outerPlanetSpeedScale + ringBoost * 0.35) * dt;
+                lastDetentBucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
             }
 
             boostOmega *= Math.exp(-dt * 2.7);
