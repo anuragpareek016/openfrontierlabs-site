@@ -359,37 +359,41 @@ window.addEventListener('scroll', () => {
             const themeBtn = document.createElement('button');
             themeBtn.type = 'button';
             themeBtn.id = 'theme-toggle-btn';
-            themeBtn.className = 'theme-toggle-btn';
-            themeBtn.setAttribute('aria-label', 'Toggle light/dark theme');
+            themeBtn.className = 'theme-toggle-btn ofl-monolith-pill-toggle';
+            themeBtn.setAttribute('role', 'switch');
+            themeBtn.setAttribute('aria-label', 'Toggle light and dark theme');
             themeBtn.innerHTML = `
-                <svg class="theme-toggle-svg" viewBox="-6 -6 36 36" width="38" height="38" aria-hidden="true">
-                    <circle class="sun-corona" cx="12" cy="12" r="5" />
-                    <mask id="moon-mask-icon">
-                        <rect x="0" y="0" width="24" height="24" fill="white" />
-                        <circle class="moon-cutter" cx="17" cy="7" r="6" fill="black" />
-                    </mask>
-                    <g class="sun-rays">
-                        <line x1="12" y1="1" x2="12" y2="3" />
-                        <line x1="12" y1="21" x2="12" y2="23" />
-                        <line x1="1" y1="12" x2="3" y2="12" />
-                        <line x1="21" y1="12" x2="23" y2="12" />
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                    </g>
-                    <circle class="sun-body" cx="12" cy="12" r="6" mask="url(#moon-mask-icon)" />
-                </svg>
+                <span class="ofl-pill-track" aria-hidden="true">
+                    <span class="ofl-pill-slit"></span>
+                    <span class="ofl-pill-dot"></span>
+                    <span class="ofl-pill-thumb">
+                        <svg class="ofl-pill-icon ofl-pill-icon--sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"></circle>
+                            <line x1="12" y1="2.4" x2="12" y2="4.6"></line>
+                            <line x1="12" y1="19.4" x2="12" y2="21.6"></line>
+                            <line x1="2.4" y1="12" x2="4.6" y2="12"></line>
+                            <line x1="19.4" y1="12" x2="21.6" y2="12"></line>
+                            <line x1="5.2" y1="5.2" x2="6.8" y2="6.8"></line>
+                            <line x1="17.2" y1="17.2" x2="18.8" y2="18.8"></line>
+                            <line x1="5.2" y1="18.8" x2="6.8" y2="17.2"></line>
+                            <line x1="17.2" y1="6.8" x2="18.8" y2="5.2"></line>
+                        </svg>
+                        <svg class="ofl-pill-icon ofl-pill-icon--moon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                            <path d="M20.354 14.354A8.5 8.5 0 0 1 9.646 3.646 8.503 8.503 0 1 0 20.354 14.354Z"></path>
+                        </svg>
+                    </span>
+                </span>
             `;
             document.body.appendChild(themeBtn);
 
             themeBtn.addEventListener('click', () => {
                 if (themeBtn.classList.contains('animating')) return;
                 themeBtn.classList.add('animating');
-                setTimeout(() => {
-                    window.OFLToggleTheme(themeBtn);
-                    setTimeout(() => themeBtn.classList.remove('animating'), 100);
-                }, 150);
+                if (window.CyberSound && typeof window.CyberSound.playDetentTick === 'function') {
+                    window.CyberSound.playDetentTick(0.85);
+                }
+                window.OFLToggleTheme(themeBtn);
+                setTimeout(() => themeBtn.classList.remove('animating'), 260);
             });
         }
 
