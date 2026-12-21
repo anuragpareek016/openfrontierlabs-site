@@ -741,10 +741,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let letterEntries = [];
 
         function layoutArcWordmark() {
-            // Exact concentric outer planetary track (R=322 inside 720x720 viewBox)
-            const rArc = 322;
-            // Span 110 deg (+125 deg bottom-left 'O' -> +235 deg top-left 'S') leaving 17+ deg clear of top/bottom brackets
-            const targetSpanRad = (110 * Math.PI) / 180;
+            // Exact concentric outer planetary channel (R=296 inside 720x720 chronometer bezel)
+            const rArc = 296;
+            // Span 106 deg (-53 deg top-right 'O' -> +53 deg bottom-right 'S'), matching Option 1 dial layout
+            const targetSpanRad = (106 * Math.PI) / 180;
 
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');
@@ -781,7 +781,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             } else {
-                const step = 26;
+                const step = 25;
                 totalWidth = WORD.length * step;
                 for (let i = 0; i < WORD.length; i++) {
                     centers.push({ ch: WORD[i], mid: i * step + step * 0.5 });
@@ -796,7 +796,7 @@ document.addEventListener('DOMContentLoaded', () => {
             centers.forEach((item, idx) => {
                 if (item.ch === ' ') return;
                 const norm = (item.mid / safeTotal) - 0.5;
-                const angle = Math.PI + norm * targetSpanRad;
+                const angle = norm * targetSpanRad;
                 const x = RING_CX + rArc * Math.cos(angle);
                 const y = RING_CY + rArc * Math.sin(angle);
                 const deg = (angle * 180) / Math.PI + 90;
@@ -851,12 +851,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.addEventListener('pointermove', (e) => {
                 if (e.pointerType === 'touch' || !letterEntries.length) return;
+                if (heroContainer.classList.contains('is-dragging')) return;
                 const svgRect = heroSvg.getBoundingClientRect();
                 if (!svgRect.width || !svgRect.height) return;
                 const scale = svgRect.width / 720;
                 const cx = svgRect.left + RING_CX * scale;
                 const cy = svgRect.top + RING_CY * scale;
-                const rArcPx = 322 * scale;
+                const rArcPx = 296 * scale;
                 const px = e.clientX;
                 const py = e.clientY;
                 if (Math.hypot(px - cx, py - cy) > rArcPx + 120) {

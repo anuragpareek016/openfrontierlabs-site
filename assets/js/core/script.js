@@ -45,24 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    document.querySelectorAll('.idea-bubble').forEach((bubble, index) => {
-        const playSound = (e) => {
-            e.stopPropagation();
-            if (window.CyberSound) window.CyberSound.playSymbolSound(index);
-            const icon = bubble.querySelector('i');
-            if (icon) {
-                const currentTransform = icon.style.transform;
-                icon.style.transition = 'transform 0.1s';
-                icon.style.transform = 'scale(0.8)';
-                setTimeout(() => { icon.style.transform = currentTransform || ''; }, 100);
-            }
-        };
-        bubble.addEventListener('mousedown', playSound);
-        bubble.addEventListener('touchstart', (e) => {
-            if (e.cancelable) e.preventDefault();
-            playSound(e);
-        }, { passive: false });
-    });
+    // Icon tap sound & drag gestures are unified inside logo_pivot.js chronometer controller
 
     // Render Skills
     const skillsContainer = document.getElementById('skills-container');
@@ -172,16 +155,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Hero 3D tilt
+    // Hero 3D tilt (pauses cleanly while user drags the interactive chronometer dial)
     const heroSection = document.querySelector('.hero');
     const profileContainer = document.querySelector('.profile-image-container');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (heroSection && profileContainer && !prefersReducedMotion) {
         heroSection.addEventListener('mousemove', (e) => {
+            if (profileContainer.classList.contains('is-dragging')) {
+                profileContainer.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                return;
+            }
             const { offsetWidth: width, offsetHeight: height } = heroSection;
             const xPos = (e.clientX - width / 2) / width;
             const yPos = (e.clientY - height / 2) / height;
-            profileContainer.style.transform = `rotateX(${yPos * 25}deg) rotateY(${xPos * -25}deg)`;
+            profileContainer.style.transform = `rotateX(${yPos * 14}deg) rotateY(${xPos * -14}deg)`;
         });
         heroSection.addEventListener('mouseleave', () => {
             profileContainer.style.transform = `rotateX(0deg) rotateY(0deg)`;
