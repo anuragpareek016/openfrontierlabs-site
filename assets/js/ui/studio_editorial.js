@@ -743,8 +743,8 @@ document.addEventListener('DOMContentLoaded', () => {
         function layoutArcWordmark() {
             // Exact concentric outer planetary channel (R=296 inside 720x720 chronometer bezel)
             const rArc = 296;
-            // Span 92 deg (-46 deg top-right 'O' -> +46 deg bottom-right 'S'), leaving 16+ deg clear of brackets
-            const targetSpanRad = (92 * Math.PI) / 180;
+            // Exact 88 deg span (-44 deg 'O' center -> +44 deg 'S' center), leaving 15+ deg clear of both brackets
+            const targetSpanRad = (88 * Math.PI) / 180;
 
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');
@@ -755,47 +755,49 @@ document.addEventListener('DOMContentLoaded', () => {
             heroSvg.appendChild(probe);
 
             const centers = [];
-            let totalWidth = 0;
+            let measured = false;
             try {
-                totalWidth = probe.getComputedTextLength() || 0;
-            } catch (_) {
-                totalWidth = 0;
-            }
-
-            if (totalWidth > 10) {
-                let fallbackCursor = 0;
-                for (let i = 0; i < WORD.length; i++) {
-                    if (WORD[i] === ' ') {
-                        centers.push({ ch: ' ', mid: fallbackCursor + 12 });
-                        fallbackCursor += 24;
-                        continue;
-                    }
-                    try {
+                if ((probe.getComputedTextLength() || 0) > 10) {
+                    let fallbackCursor = 0;
+                    for (let i = 0; i < WORD.length; i++) {
+                        if (WORD[i] === ' ') {
+                            centers.push({ ch: ' ', mid: fallbackCursor + 12 });
+                            fallbackCursor += 24;
+                            continue;
+                        }
                         const ext = probe.getExtentOfChar(i);
                         const mid = ext.x + ext.width * 0.5;
-                        centers.push({ ch: WORD[i], mid });
+                        centers.push({ ch: WORD[i], mid, left: ext.x, right: ext.x + ext.width });
                         fallbackCursor = ext.x + ext.width;
-                    } catch (_) {
-                        centers.push({ ch: WORD[i], mid: fallbackCursor + 13 });
-                        fallbackCursor += 26;
                     }
+                    measured = centers.some((c) => c.ch !== ' ' && Number.isFinite(c.mid));
                 }
-            } else {
+            } catch (_) {
+                measured = false;
+            }
+            probe.remove();
+
+            if (!measured) {
+                centers.length = 0;
                 const step = 25;
-                totalWidth = WORD.length * step;
                 for (let i = 0; i < WORD.length; i++) {
                     centers.push({ ch: WORD[i], mid: i * step + step * 0.5 });
                 }
             }
-            probe.remove();
+
+            // Normalize strictly against actual measured first/last glyph centers
+            // (prevents Chrome/WebKit letter-spacing vs getComputedTextLength skew)
+            const visible = centers.filter((c) => c.ch !== ' ');
+            const firstMid = visible.length ? visible[0].mid : 0;
+            const lastMid = visible.length ? visible[visible.length - 1].mid : 1;
+            const actualSpan = Math.max(1, lastMid - firstMid);
 
             arcGroup.innerHTML = '';
             letterEntries = [];
 
-            const safeTotal = Math.max(1, totalWidth);
             centers.forEach((item, idx) => {
                 if (item.ch === ' ') return;
-                const norm = (item.mid / safeTotal) - 0.5;
+                const norm = ((item.mid - firstMid) / actualSpan) - 0.5;
                 const angle = norm * targetSpanRad;
                 const x = RING_CX + rArc * Math.cos(angle);
                 const y = RING_CY + rArc * Math.sin(angle);
