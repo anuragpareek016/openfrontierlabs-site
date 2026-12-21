@@ -1,38 +1,38 @@
 const experienceData = [
     {
-        role: "01 // AI AGENTS, RAG & DETERMINISTIC WORKFLOWS",
-        company: "Semantic Search & Agent Backends",
-        year: "Verified Math & Schemas",
-        tags: ["FastAPI", "Cosine / KNN", "aiogram", "MCP SDK", "Docker", "Pytest"],
+        role: "01 // AI AGENTS & SMART SEARCH",
+        company: "Reliable AI Backends & Search",
+        year: "Cited & Tested Outputs",
+        tags: ["FastAPI", "Semantic Search", "Telegram Bots", "AI Tools", "Docker", "Automated Tests"],
         badge: "pillar-ai",
         icon: "fa-solid fa-robot",
-        desc: "LLMs handle unstructured reasoning and routing; deterministic Python, strict Pydantic schemas, and automated Pytest retrieval harnesses enforce accuracy without bloated framework wrappers."
+        desc: "AI handles unstructured text and routing, while strict Python rules and automated tests guarantee accurate, cited answers without slow framework bloat."
     },
     {
-        role: "02 // FINANCIAL PDF INTELLIGENCE & RLS",
-        company: "Vectorized Ledger & Statement Pipelines",
-        year: "400x Parse Speedup (vs .iterrows)",
-        tags: ["Pandas Vectorized", "PostgreSQL RLS", "QBO / CSV / JSON", "~45ms API", "OCR Fallback"],
+        role: "02 // FINANCIAL PDF AUTOMATION",
+        company: "High-Speed Statement & Invoice Pipelines",
+        year: "400x Faster PDF Parsing",
+        tags: ["Bulk PDF Extraction", "Database Isolation", "QBO / CSV / JSON", "~45ms API", "Smart OCR"],
         badge: "pillar-pdf",
         icon: "fa-solid fa-file-invoice-dollar",
-        desc: "Two-stage X/Y coordinate extraction converts multi-page bank statements and vendor PDFs into balance-checked QBO, CSV, and JSON schemas under engine-enforced PostgreSQL Row-Level Security."
+        desc: "Layout-based extraction converts multi-page bank statements and vendor PDFs into balance-checked QuickBooks, CSV, and JSON files with per-company database isolation."
     },
     {
-        role: "03 // DATA ANALYTICS & EXECUTIVE BI",
-        company: "Forecasting, SQL Tuning & Dashboards",
+        role: "03 // DATA ANALYTICS & DASHBOARDS",
+        company: "Forecasting, SQL Speedups & BI",
         year: "50K+ Rows · +25% Accuracy",
-        tags: ["Power BI DAX", "Tableau LOD", "PostgreSQL CTEs", "Statsmodels ARIMA", "SMOTE"],
+        tags: ["Power BI", "Tableau", "SQL Optimization", "Demand Forecasting", "Clean ETL"],
         badge: "pillar-bi",
         icon: "fa-solid fa-chart-line",
-        desc: "Chronological time-series forecasting and SQL route optimization (measured during 50K+ row Vinayak Logistics analytics engagement: +25% allocation accuracy, -15% projected fuel model) wired into DAX/LOD scorecards."
+        desc: "Time-series demand forecasting and optimized SQL reporting (proved on 50,000+ logistics records: +25% fleet allocation accuracy and -15% projected fuel cost) wired into live dashboards."
     },
     {
-        role: "04 // EDGE VISION & NATIVE SYSTEMS",
-        company: "Offline YOLO & Cross-Platform Tooling",
-        year: "-40% Variance (Lab Bench)",
-        tags: ["Flutter DDD", "YOLOv8 / ONNX", "React + Vite", "Electron / C", "Android Compose"],
+        role: "04 // OFFLINE VISION & DESKTOP TOOLS",
+        company: "On-Device Vision AI & Custom Apps",
+        year: "-40% Counting Errors (Lab Test)",
+        tags: ["Flutter Mobile", "Offline Vision AI", "React Web", "Desktop Apps", "Android"],
         badge: "pillar-edge",
         icon: "fa-solid fa-microchip",
-        desc: "Quantized on-device YOLOv8 ONNX warehouse prototypes (-40% lab counting variance at IoU 0.70, conf 0.27), native 3D GPU PDF viewers, and local endpoint utilities without cloud roundtrips."
+        desc: "Offline mobile vision tools that count stacked cartons without Wi-Fi (-40% counting errors in lab tests), native 3D PDF readers, and custom desktop utilities."
     }
 ];

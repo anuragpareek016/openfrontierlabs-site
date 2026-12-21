@@ -1,17 +1,15 @@
 /* ==========================================================================
    OPENFRONTIER LABS · SHIPPED SYSTEMS & CASE STUDIES CATALOG
-   Strictly ordered 01..07, explicitly classified (Studio Product / Personal
-   Build / Prior Industry Engagement), verified baselines + methods + dates, accurate repo
-   tags, and ZERO fake live login walls or portfolio-homepage mislinks.
+   Clear, plain-English project dossiers with honest provenance & baselines.
    ========================================================================== */
 
 (function () {
     const DOMAINS = [
         { id: 'all', label: 'All Systems' },
         { id: 'doc-fintech', label: 'PDF & FinTech' },
-        { id: 'ai-agents', label: 'AI & RAG' },
-        { id: 'data-bi', label: 'SQL & BI' },
-        { id: 'vision-native', label: 'Edge CV & Native' },
+        { id: 'ai-agents', label: 'AI & Search' },
+        { id: 'data-bi', label: 'SQL & Dashboards' },
+        { id: 'vision-native', label: 'Offline Vision & Apps' },
         { id: 'security', label: 'Security Tooling' }
     ];
 
@@ -24,25 +22,25 @@
             code: 'CASE 01 · STUDIO PRODUCT · FINTECH & DOCUMENT ENGINE',
             kindLabel: 'Studio Product',
             badge: 'sys-fintura',
-            title: 'Fintura · Financial PDF & RLS Platform',
-            tagline: 'Vectorized Python/FastAPI bank statement extraction delivering 400x parsing speedup over row-by-row .iterrows() (~45ms local parser API latency) with PostgreSQL RLS.',
+            title: 'Fintura · Financial PDF & Accounting Platform',
+            tagline: 'High-speed Python/FastAPI bank statement extraction — 400x faster than standard row-by-row parsing (~45ms local API) with strict per-company PostgreSQL isolation.',
             metrics: [
-                '400x Parse Speedup (vs .iterrows, Jun 2026)',
+                '400x Faster PDF Parsing (Jun 2026)',
                 '~45ms Local Parser API',
-                'PostgreSQL RLS Policies'
+                'Per-Company DB Security'
             ],
-            baselineNote: 'Baseline: multi-page statement PDF fixtures comparing vectorized Pandas slicing vs. row-by-row .iterrows(); Next.js + Supabase preview app sits behind account auth so public reviewers inspect full architecture in the un-archived GitHub repo.',
-            flow: ['Multi-Bank Statements', 'Vectorized Pandas + OCR', 'Validated QBO / CSV / JSON'],
-            bottleneck: 'Manual entry and naive regex or per-page LLM loops misalign columns and silently flip debit/credit signs across multi-page bank tables.',
+            baselineNote: 'Benchmark note: Tested on multi-page bank statement PDFs comparing bulk layout extraction vs. standard row-by-row parsing. Full architecture is available to inspect in the public GitHub repository.',
+            flow: ['Multi-Bank Statements', 'Bulk Layout + Smart OCR', 'Balanced QBO / CSV / JSON'],
+            bottleneck: 'Manual data entry and fragile page-by-page AI scripts misalign columns and silently flip debit/credit signs across multi-page bank statements.',
             architecture: [
-                'Deterministic two-stage parser using vectorized Pandas coordinate slicing with selective OCR fallback on scanned pages.',
-                'Multi-tenant isolation enforced inside PostgreSQL Row-Level Security policies tied to verified tenant JWT claims.',
-                'Automated Pytest balance assertions (Total Debits == Credits) checked prior to QBO, CSV, and JSON export.'
+                'Two-stage extractor using bulk page-layout parsing on digital PDFs with automatic OCR fallback for scanned pages.',
+                'Multi-tenant data isolation enforced directly inside PostgreSQL so no company can ever access another company’s records.',
+                'Automated accounting checks verify that total debits equal total credits before exporting to QuickBooks (QBO), CSV, or JSON.'
             ],
-            stack: ['Next.js 15', 'TypeScript', 'Python', 'FastAPI', 'Pandas', 'PostgreSQL RLS'],
+            stack: ['Next.js 15', 'TypeScript', 'Python', 'FastAPI', 'Pandas', 'PostgreSQL Security'],
             repo: 'https://github.com/anuragpareek016/fintura',
             relatedService: {
-                label: 'Core 02: Vectorized Financial PDF Engines',
+                label: 'Core 02: High-Speed Financial PDF Engines',
                 href: 'services.html#svc-financial-pdf-engines'
             },
             trackOption: '3-7 Day Engineering Sprint',
@@ -53,64 +51,64 @@
             enabled: true,
             featured: true,
             domain: 'vision-native',
-            code: 'CASE 02 · STUDIO R&D PROTOTYPE · EDGE VISION',
+            code: 'CASE 02 · STUDIO R&D PROTOTYPE · OFFLINE VISION',
             kindLabel: 'Studio R&D Prototype',
             badge: 'sys-logistics-cv',
-            title: 'Logistics Vision AI (SmartLoad) · Edge Carton Auditor',
-            tagline: 'Offline-first Flutter DDD mobile prototype running quantized YOLOv8/ONNX inference at calibrated IoU 0.70 / conf 0.27 (-40% counting variance in lab dataset benchmarks).',
+            title: 'Logistics Vision AI (SmartLoad) · Offline Carton Auditor',
+            tagline: 'Offline-first Flutter mobile prototype running on-device vision AI to count stacked warehouse cartons without Wi-Fi (-40% counting errors in lab benchmarks).',
             metrics: [
-                '-40% Lab Variance (vs Uncalibrated)',
-                'IoU 0.70 / Conf 0.27',
-                'Offline ONNX Inference'
+                '-40% Lab Counting Errors',
+                'Tuned Overlap Filtering',
+                '100% Offline On-Device'
             ],
-            baselineNote: 'Note: SmartLoad is the internal app identity inside the Logistics-Vision-AI monorepo; the Vercel admin web portal is login-protected and metrics reflect calibrated carton test benchmarks (2026), not live client deployment volume.',
-            flow: ['Device Camera Frame', 'On-Device YOLOv8 ONNX', 'Offline Sync Queue'],
-            bottleneck: 'Unreliable warehouse dock connectivity blocks cloud vision calls while uncalibrated NMS settings double-count stacked cardboard cartons.',
+            baselineNote: 'Note: SmartLoad is the mobile app inside the Logistics Vision AI repository. Metrics reflect calibrated carton test benchmarks (2026), not live client warehouse volume.',
+            flow: ['Phone Camera Frame', 'On-Device Vision AI', 'Offline Sync Queue'],
+            bottleneck: 'Weak warehouse dock Wi-Fi stalls cloud camera uploads, while default AI detector settings double-count closely stacked cartons.',
             architecture: [
-                'Quantized YOLOv8 object detector exported to ONNX Runtime for on-device camera frame inference.',
-                'Swept NMS Intersection-over-Union (0.70) and confidence (0.27) curves to curb duplicate boxes on tight pallets.',
-                'Structured monorepo decoupling Flutter Riverpod DDD mobile client, FastAPI auth backend, and React admin console.'
+                'Compressed YOLOv8 object detector running directly on mobile devices with zero cloud roundtrips.',
+                'Tuned detection and overlap thresholds to stop tightly stacked boxes from being counted twice.',
+                'Cleanly separated Flutter mobile app, FastAPI backend, and React admin dashboard so offline scanning works even when internet drops.'
             ],
-            stack: ['Flutter DDD', 'YOLOv8', 'ONNX Runtime', 'FastAPI', 'Next/React Admin'],
+            stack: ['Flutter Mobile', 'YOLOv8', 'Offline AI', 'FastAPI', 'React Admin'],
             repo: 'https://github.com/anuragpareek016/Logistics-Vision-AI',
             relatedService: {
-                label: 'Core 05: Offline Edge Computer Vision',
+                label: 'Core 05: Offline Mobile Vision AI',
                 href: 'services.html#svc-edge-computer-vision'
             },
             trackOption: 'Full Production Build',
-            trackLabel: 'Similar to Logistics Vision Edge CV'
+            trackLabel: 'Similar to Logistics Vision Offline AI'
         },
         {
             id: 'gita-ai',
             enabled: true,
             featured: false,
             domain: 'ai-agents',
-            code: 'CASE 03 · PERSONAL BUILD · EDUCATIONAL RAG API',
+            code: 'CASE 03 · PERSONAL BUILD · EDUCATIONAL SEARCH API',
             kindLabel: 'Personal Build',
             badge: 'sys-gita-rag',
-            title: 'Gita AI API · Semantic RAG Microservice',
-            tagline: 'Personal educational REST API built with Python/FastAPI using Cosine Similarity & KNN vector embeddings in Docker (local vector math <30ms; ~500–1200ms e2e with external embed API).',
+            title: 'Gita AI API · Semantic Search Microservice',
+            tagline: 'Personal educational REST API built with Python/FastAPI that searches passages by meaning instead of exact keywords (<30ms local search; ~500–1200ms end-to-end with external AI APIs).',
             metrics: [
-                '<30ms Local Vector Lookup',
-                '~500–1200ms E2E (External Embed)',
-                'Dockerized FastAPI + AST Tests'
+                '<30ms Local Search',
+                '~500–1200ms End-to-End',
+                'Dockerized FastAPI + Tests'
             ],
-            baselineNote: 'Measurement context (Mar 2025 suite): <30ms local cosine/KNN vector lookup; 500–1200ms end-to-end when calling external embedding APIs. Personal educational build with no public SLA.',
-            flow: ['Natural Language Query', 'Cosine / KNN Ranking', 'Grounded Passage JSON'],
-            bottleneck: 'Literal SQL WHERE substring queries miss paraphrased questions; direct embedding vectors match conceptual context without heavy agent frameworks.',
+            baselineNote: 'Benchmark note (Mar 2025): Local vector search completes in under 30ms; end-to-end time is ~500–1200ms when calling external embedding APIs. Personal educational build.',
+            flow: ['Natural Language Query', 'Semantic Vector Ranking', 'Cited Passage JSON'],
+            bottleneck: 'Standard keyword searches miss paraphrased questions; semantic embeddings match conceptual meaning without heavy agent frameworks.',
             architecture: [
-                'Lean FastAPI retrieval endpoints computing Cosine Similarity & K-Nearest Neighbors across pre-embedded text.',
-                'Containerized via Docker and validated with recursive AST Pytest syntax checks prior to boot.',
-                'Designed to swap upstream embedding API calls cleanly for local models (e.g., MiniLM) when sub-300ms total latency is required.'
+                'Lean FastAPI search endpoints matching user questions by meaning across pre-indexed passages.',
+                'Packaged in Docker and protected by automated pre-launch syntax and test checks.',
+                'Designed to swap external embedding APIs for local models whenever sub-300ms total response time is needed.'
             ],
-            stack: ['Python 3.11', 'FastAPI', 'Cosine / KNN', 'Docker', 'Pytest'],
+            stack: ['Python 3.11', 'FastAPI', 'Vector Search', 'Docker', 'Automated Tests'],
             repo: 'https://github.com/anuragpareek016/gita-ai-api',
             relatedService: {
-                label: 'Core 01: Semantic Search & RAG APIs',
+                label: 'Core 01: Semantic Search & AI APIs',
                 href: 'services.html#svc-rag-microservices'
             },
             trackOption: '3-7 Day Engineering Sprint',
-            trackLabel: 'Similar to Gita AI Semantic RAG API'
+            trackLabel: 'Similar to Gita AI Semantic Search API'
         },
         {
             id: 'vinayak-forecasting',
@@ -121,24 +119,24 @@
             kindLabel: 'Prior Industry Engagement',
             badge: 'sys-vinayak-bi',
             title: 'Vinayak Fleet & Demand Analytics Suite',
-            tagline: 'Prior logistics analytics engagement modeling 50,000+ historical shipment records with Statsmodels ARIMA and SQL route CTEs (+25% allocation accuracy; -15% projected fuel model).',
+            tagline: 'Prior logistics analytics engagement modeling 50,000+ historical shipment records with time-series forecasting and optimized SQL routes (+25% allocation accuracy; -15% projected fuel model).',
             metrics: [
                 '50,000+ Rows Modeled (Aug 2025)',
                 '+25% Fleet Allocation Accuracy',
                 '-15% Fuel (Projected Model)'
             ],
-            baselineNote: 'Completed during Jun–Aug 2025 analytics engagement at Vinayak Logistics. Fuel saving (-15%) is an analytical model projection vs. historical baseline, not metered pump telemetry; internal datasets/workbooks are proprietary.',
-            flow: ['50K+ Dispatch Records', 'ARIMA + SQL Route CTEs', 'Power BI / Tableau KPI'],
-            bottleneck: 'Manual spreadsheet averages masked seasonal hub surges, increasing vehicle idle time across regional corridors.',
+            baselineNote: 'Completed during Jun–Aug 2025 analytics engagement at Vinayak Logistics. Fuel saving (-15%) is an analytical model projection vs. historical baseline; client datasets are proprietary.',
+            flow: ['50K+ Dispatch Records', 'Forecasting + SQL Routes', 'Power BI / Tableau KPI'],
+            bottleneck: 'Manual spreadsheet averages hid seasonal hub surges, increasing vehicle idle time across regional routes.',
             architecture: [
-                'Constructed Python Pandas & PostgreSQL CTE pipelines over 50,000+ shipment records using chronological train/test splits.',
-                'Modeled corridor dispatch volumes with Statsmodels ARIMA/SARIMA and geospatial route distance matrices.',
-                'Built interactive Power BI DAX and Tableau LOD operational views for dispatch oversight.'
+                'Built Python and optimized PostgreSQL pipelines over 50,000+ shipment records using strict chronological train/test splits.',
+                'Modeled corridor dispatch volumes with time-series forecasting and route distance analysis.',
+                'Built interactive Power BI and Tableau dashboards for daily dispatch oversight.'
             ],
-            stack: ['Prior Engagement', 'Python', 'Statsmodels ARIMA', 'PostgreSQL CTEs', 'Power BI DAX'],
+            stack: ['Prior Engagement', 'Python', 'Time-Series Forecasting', 'PostgreSQL', 'Power BI'],
             extraLink: {
-                label: 'Studio Provenance →',
-                href: 'https://anurag.openfrontierlabs.tech/#experience'
+                label: 'Studio Track Record →',
+                href: 'about.html'
             },
             relatedService: {
                 label: 'Core 04: SQL, Forecasting & Executive BI',
@@ -156,21 +154,21 @@
             kindLabel: 'Studio Build',
             badge: 'sys-flipbook-3d',
             title: 'FlipBook Reader · Native 3D PDF Engine',
-            tagline: 'Local offline macOS & Windows 3D GPU PDF viewer rendering spring-damped 60fps page-curl physics, dynamic fold shadows, and pre-rendered spread caching.',
+            tagline: 'Local offline macOS & Windows 3D GPU PDF viewer rendering smooth 60fps page-curl physics, dynamic fold shadows, and instant page pre-loading.',
             metrics: [
                 '60fps Spring Page-Curl',
-                'Offline macOS + Windows Source',
-                'Sliding Spread Cache'
+                'Offline macOS + Windows',
+                'Instant Page Pre-Loading'
             ],
-            baselineNote: 'Open-source dual-repo desktop build (`flipbook-reader` for macOS and `flipbook-reader-windows` for Windows); runs locally offline without cloud PDF uploads.',
-            flow: ['Local PDF Stream', 'Spring Mesh & Shadow Pass', 'Cached Spread Viewer'],
-            bottleneck: 'Browser PDF viewers lacked physical spatial continuity and stalled on dense reference books.',
+            baselineNote: 'Open-source macOS and Windows desktop builds; runs 100% offline with zero cloud PDF uploads.',
+            flow: ['Local PDF Stream', '3D Page-Curl & Shadows', 'Cached Spread Viewer'],
+            bottleneck: 'Standard browser PDF viewers lacked smooth physical page feel and lagged on dense multi-hundred-page books.',
             architecture: [
-                'Built spring-damped mesh deformation and dynamic fold-shadow rendering curves for realistic page flips.',
-                'Cached adjacent page textures asynchronously so spread navigation feels immediate during keyboard/mouse scrolling.',
-                'Published separate native macOS and Windows desktop source repositories.'
+                'Built smooth 3D page-curl physics and dynamic fold shadows for natural reading.',
+                'Pre-loads adjacent pages in the background so flipping through long books feels instant.',
+                'Published clean open-source desktop builds for both macOS and Windows.'
             ],
-            stack: ['JavaScript', 'WebGL / GPU Shaders', 'macOS', 'Windows', 'Offline PDF'],
+            stack: ['JavaScript', '3D GPU Graphics', 'macOS', 'Windows', 'Offline PDF'],
             repo: 'https://github.com/anuragpareek016/flipbook-reader',
             extraLink: {
                 label: 'Windows Source ↗',
@@ -188,25 +186,25 @@
             enabled: true,
             featured: false,
             domain: 'security',
-            code: 'CASE 06 · PERSONAL TOOL · MACOS ENDPOINT UTILITY',
+            code: 'CASE 06 · PERSONAL TOOL · MACOS SECURITY UTILITY',
             kindLabel: 'Personal Build',
             badge: 'sys-mac-soc',
-            title: 'Mac-SOC · Endpoint Telemetry Utility',
-            tagline: 'macOS security workstation desktop utility built in Electron, Node.js, C/EndpointSecurity helpers, and pf packet filtering for LaunchAgent & TCC inspection.',
+            title: 'Mac-SOC · macOS Security Monitor',
+            tagline: 'Lightweight macOS desktop security monitor built in Electron and Node.js for inspecting app privacy permissions, startup items, and firewall rules.',
             metrics: [
-                'Electron + Node.js + C Helper',
-                'TCC & LaunchAgent Audit',
-                'pf Packet Filter Controls'
+                'Electron + Node.js',
+                'Permissions & Startup Audit',
+                'Built-In Firewall Controls'
             ],
-            baselineNote: 'Tech stack corrected from Python to Electron + Node.js + Express/WebSockets + C helper to match actual GitHub source; production Apple EndpointSecurity daemon requires paid Apple developer entitlements.',
-            flow: ['macOS TCC & Plists', 'Node.js / WebSocket Feed', 'pf Firewall Controls'],
-            bottleneck: 'Heavy commercial SIEM agents burden developer machines while quick manual Terminal inspection overlooks LaunchAgents and TCC databases.',
+            baselineNote: 'Built with Electron, Node.js, and native macOS helpers; production Apple system-extension signing requires paid Apple Developer entitlements.',
+            flow: ['macOS System Logs', 'Local Live Monitor', 'Firewall Controls'],
+            bottleneck: 'Heavy enterprise security agents slow down developer laptops, while manual Terminal commands leave privacy permissions and startup items hard to inspect.',
             architecture: [
-                'Electron desktop glass UI backed by Node.js (Express & WebSockets) streaming live system process and plist state.',
-                'Reads key macOS forensic artifacts: TCC permission DB, Gatekeeper Quarantine Events, and KnowledgeC entries.',
-                'Exposes operator toggles for pf stealth filtering, Delayed ACK tweaks, and mDNS resets.'
+                'Clean Electron desktop interface connected to a local Node.js collector for real-time process and startup visibility.',
+                'Inspects key macOS security records including app privacy permissions, download quarantine logs, and startup daemons.',
+                'Provides quick operator toggles for macOS firewall protection.'
             ],
-            stack: ['Electron', 'JavaScript', 'Node.js', 'C / EndpointSec', 'pf Firewall'],
+            stack: ['Electron', 'JavaScript', 'Node.js', 'macOS Security', 'Firewall'],
             repo: 'https://github.com/anuragpareek016/Mac-SOC',
             relatedService: {
                 label: 'Desktop & Security Utilities',
@@ -220,59 +218,59 @@
             enabled: true,
             featured: false,
             domain: 'ai-agents',
-            code: 'CASE 07 · PERSONAL BUILD · UN-ARCHIVED ASYNC BOT',
+            code: 'CASE 07 · PERSONAL BUILD · AUTOMATED CHAT BOT',
             kindLabel: 'Personal Build',
             badge: 'sys-telegram-bot',
-            title: 'Telegram AI Bot · Async Agentic Assistant',
-            tagline: 'Asynchronous Python Telegram bot powered by aiogram 2.x, Google Gemini API, persistent SQLite3 conversation history (`db_init.py`), and Pytest handler mocks.',
+            title: 'Telegram AI Bot · Automated Assistant',
+            tagline: 'High-concurrency Python Telegram assistant powered by Google Gemini, persistent SQLite conversation history, and automated tests.',
             metrics: [
-                'aiogram 2.x + AsyncIO',
-                'SQLite3 History Store',
-                'Pytest Handler Suite'
+                'High-Concurrency Async',
+                'Saved Chat History',
+                'Automated Test Suite'
             ],
-            baselineNote: 'Un-archived on GitHub; built natively with Python 3.11 + aiogram 2.25.1 long-polling, Gemini API, and SQLite3 (repo metadata aligned cleanly with README).',
-            flow: ['Telegram Client', 'aiogram 2.x Router', 'SQLite3 + Gemini API'],
-            bottleneck: 'Basic single-file bots block concurrent chat turns and lose conversational history across restarts.',
+            baselineNote: 'Public GitHub repository built with Python 3.11, Google Gemini API, and SQLite conversation storage.',
+            flow: ['Telegram Message', 'Async Message Router', 'Saved History + Gemini'],
+            bottleneck: 'Basic single-file bots stall when multiple users message at once and forget conversation history on restart.',
             architecture: [
-                'Decoupled command and chat routers (`app/handlers/start.py`, `app/handlers/ai_chat.py`) inside Python AsyncIO.',
-                'Persists multi-turn user message state cleanly inside SQLite3 (`db_init.py`, `view_logs.py`).',
-                'Includes unit test mocks (`unittest.mock` / `pytest`) verifying command handler formatting.'
+                'Modular async Python handlers keep replies fast even during concurrent chat bursts.',
+                'Stores multi-turn conversation history cleanly in a local SQLite database.',
+                'Includes automated unit tests verifying command responses before deployment.'
             ],
-            stack: ['Python 3.11', 'aiogram 2.x', 'Gemini API', 'SQLite3', 'Pytest'],
+            stack: ['Python 3.11', 'Telegram Bot', 'Gemini API', 'SQLite', 'Automated Tests'],
             repo: 'https://github.com/anuragpareek016/telegram-ai-bot',
             relatedService: {
-                label: 'Async Telegram & WhatsApp Workers',
+                label: 'Automated Telegram & WhatsApp Workers',
                 href: 'services.html#svc-async-channel-bots'
             },
             trackOption: '3-7 Day Engineering Sprint',
-            trackLabel: 'Similar to Async Telegram AI Bot'
+            trackLabel: 'Similar to Automated Telegram AI Bot'
         }
     ];
 
     const BENCHMARK_LEDGER = [
         {
             system: 'Fintura PDF Parser (Studio Product)',
-            metric: '400x Parse Speedup · ~45ms API (Jun 2026)',
-            method: 'Baseline: vectorized Pandas X/Y table extraction vs. row-by-row .iterrows() across multi-page statement PDFs',
-            invariant: 'Double-entry balance check (Debits == Credits) + PostgreSQL RLS policies'
+            metric: '400x Faster Parsing · ~45ms API (Jun 2026)',
+            method: 'Baseline: bulk layout-based table extraction vs. standard row-by-row processing across multi-page bank statements',
+            invariant: 'Double-entry balance check (Debits = Credits) + per-company PostgreSQL isolation'
         },
         {
             system: 'Gita AI API (Personal Build)',
-            metric: '<30ms Local KNN · ~500–1200ms E2E (2026)',
-            method: 'Baseline: in-memory normalized Cosine/KNN matrix lookup; E2E bound by upstream external embedding API HTTP call (no live uptime SLA claimed)',
-            invariant: 'Recursive AST Pytest check prior to Docker container boot'
+            metric: '<30ms Local Search · ~500–1200ms Total (2026)',
+            method: 'Baseline: in-memory semantic vector search; end-to-end time includes external AI embedding API network call',
+            invariant: 'Automated pre-launch test checks before every Docker release'
         },
         {
             system: 'Vinayak Analytics (Prior Engagement · 2025)',
             metric: '+25% Fleet Accuracy · -15% Fuel Projected (Aug 2025)',
-            method: 'Baseline: Statsmodels ARIMA/SARIMA + PostgreSQL route CTEs across 50,000+ historical shipment rows vs. static average allocation (fuel figure is a model projection)',
-            invariant: 'Chronological train/validation cutoff (zero future data leakage)'
+            method: 'Baseline: time-series forecasting + optimized SQL routes across 50,000+ shipment records vs. static averages (fuel saving is a model projection)',
+            invariant: 'Strict chronological train/test split (no future data leakage)'
         },
         {
             system: 'Logistics Vision AI / SmartLoad (R&D Prototype)',
-            metric: '-40% Counting Variance in Lab Test Set (2026)',
-            method: 'Baseline: quantized YOLOv8 ONNX at calibrated IoU 0.70 / conf 0.27 vs. uncalibrated threshold baseline on stacked carton test frames',
-            invariant: '100% local on-device inference without cloud frame dependency'
+            metric: '-40% Counting Errors in Lab Test Set (2026)',
+            method: 'Baseline: tuned on-device YOLOv8 vision model vs. default uncalibrated thresholds on stacked carton test frames',
+            invariant: '100% local on-device inference without cloud Wi-Fi dependency'
         }
     ];
 

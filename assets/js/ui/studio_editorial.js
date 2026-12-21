@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="pinned-section-wrapper">
                     <div class="pinned-heading ofl-principles-aside">
                         <h2 class="section-title">Our <em>Principles</em></h2>
-                        <p class="ofl-pinned-sub">Four deterministic engineering rules enforced on every sprint.</p>
+                        <p class="ofl-pinned-sub">Four practical engineering rules we follow on every project.</p>
                     </div>
                     <div class="section-content">
                         <div class="ofl-editorial-split ofl-principles-split">
@@ -229,21 +229,21 @@ document.addEventListener('DOMContentLoaded', () => {
         workflowSec.className = 'section ofl-editorial-section';
         const bentoSteps = {
             before: {
-                kicker: '01 · MANUAL & FRAGILE INPUT',
-                title: 'Manual PDFs & brittle prompt chains',
-                copy: 'Teams burn engineering and ops hours cleaning malformed CSVs, fighting slow SQL reports, or debugging fragile LLM wrappers.',
+                kicker: '01 · MANUAL & FRAGILE WORK',
+                title: 'Manual PDFs & brittle AI scripts',
+                copy: 'Teams lose hours every week fixing broken spreadsheets, waiting on slow database reports, or babysitting unreliable AI scripts.',
                 svg: data.renderArtPlate ? data.renderArtPlate('workflow-before', 'Wide editorial ink illustration of cascading financial ledgers, punch cards, astrolabe, and metronome', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.before
             },
             pipeline: {
-                kicker: '02 · DETERMINISTIC CORE',
-                title: 'Python + PostgreSQL RLS enforcement',
-                copy: 'LLMs reason on unstructured input; deterministic Pandas slicing, Cosine/KNN search, and engine-level PostgreSQL RLS enforce math and security.',
+                kicker: '02 · RELIABLE ENGINE',
+                title: 'Structured data processing & strict security',
+                copy: 'AI handles messy text, while structured Python pipelines, smart search, and database-level access rules guarantee accurate math and strict data isolation.',
                 svg: data.renderArtPlate ? data.renderArtPlate('workflow-pipeline', 'Wide editorial ink illustration of an engineer hand slotting a gear key into a precision rail, vector polyhedron lattice, and locked database cylinder', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.pipeline
             },
             after: {
-                kicker: '03 · VERIFIED OUTPUT',
-                title: 'Tested FastAPI endpoints & BI scorecards',
-                copy: 'Balance-checked QBO/JSON feeds, grounded RAG citations, and Power BI DAX scorecards backed by Pytest invariants.',
+                kicker: '03 · VERIFIED RESULTS',
+                title: 'Tested APIs & executive dashboards',
+                copy: 'Accounting-ready exports, cited AI answers, and Power BI dashboards—all verified by automated quality checks before delivery.',
                 svg: data.renderArtPlate ? data.renderArtPlate('workflow-after', 'Wide editorial ink illustration of an exploded crystal prism engine, precision balance scale, ascending analytics chart, and verified telemetry cards', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.after
             }
         };
@@ -256,9 +256,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         <h2 class="ofl-bento-title">Fits your workflow.<br><em>Upgrades the engine.</em></h2>
                         <p class="ofl-bento-copy" id="ofl-bento-copy">${bentoSteps.before.copy}</p>
                         <div class="ofl-bento-tabs" role="tablist" aria-label="Pipeline architecture stages">
-                            <button type="button" class="ofl-bento-tab is-active" data-step="before">01 Manual Input</button>
-                            <button type="button" class="ofl-bento-tab" data-step="pipeline">02 Vector Pipeline</button>
-                            <button type="button" class="ofl-bento-tab" data-step="after">03 Verified Output</button>
+                            <button type="button" class="ofl-bento-tab is-active" data-step="before">01 Manual Work</button>
+                            <button type="button" class="ofl-bento-tab" data-step="pipeline">02 Core Engine</button>
+                            <button type="button" class="ofl-bento-tab" data-step="after">03 Verified Results</button>
                         </div>
                     </div>
                     <div class="ofl-bento-visual" id="ofl-bento-visual">${bentoSteps.before.svg}</div>
@@ -463,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="ofl-footer-name">OpenFrontier Labs</span>
                     </div>
                     <p class="ofl-footer-thesis">
-                        Engineering-led AI systems &amp; data studio (Guwahati, Assam, India). Deterministic Python, FastAPI, PostgreSQL RLS, BI &amp; Edge Vision · 4+ hrs Eastern Time overlap.
+                        AI automation, data systems, and software studio based in Guwahati, Assam, India. We build reliable backends, financial document tools, business dashboards, and vision systems · 4+ hrs daily US Eastern Time overlap.
                     </p>
                     <button type="button" class="ofl-footer-theme-btn" id="ofl-footer-theme-toggle" data-ofl-theme-toggle="1" aria-label="Toggle studio color theme">
                         <span class="ofl-theme-swatch" aria-hidden="true"></span>
@@ -1050,10 +1050,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectEl || !wrap || wrap.querySelector('.ofl-track-trigger')) return;
 
         const SUBTITLES = {
-            '20-Min Fit Call': 'Free 20-min engineering call · Fixed sprint quote in 48h',
-            '3-7 Day Engineering Sprint': 'Core RAG, Financial PDF, Postgres RLS or BI · $750–$1,800',
-            'Power BI / SQL Analytics Suite': 'PostgreSQL CTEs, DAX & Forecasting · 4–7 Days ($750–$1,800)',
-            'Full Production Build': 'Multi-milestone SaaS RLS, Edge YOLOv8 or Portal · $2,500–$6,000'
+            '20-Min Fit Call': 'Free 20-min call · Fixed project quote in 48h',
+            '3-7 Day Engineering Sprint': 'AI search, PDF automation, secure backend or BI · $750–$1,800',
+            'Power BI / SQL Analytics Suite': 'Custom dashboards, SQL reporting & forecasting · 4–7 Days ($750–$1,800)',
+            'Full Production Build': 'Multi-milestone SaaS platform, Vision AI or Portal · $2,500–$6,000'
         };
 
         selectEl.classList.add('studio-select--enhanced');

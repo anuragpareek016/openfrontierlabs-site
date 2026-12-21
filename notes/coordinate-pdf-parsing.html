@@ -8,8 +8,8 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="theme-color" content="#f7f4ec">
-    <title>400x PDF Parsing vs .iterrows() | OpenFrontier Labs</title>
-    <meta name="description" content="Engineering teardown behind Fintura: replacing Python DataFrame .iterrows() loops with vectorized Pandas X/Y coordinate bounds, double-entry Pytest balance assertions, and PostgreSQL RLS.">
+    <title>400x Faster Financial PDF Parsing | OpenFrontier Labs</title>
+    <meta name="description" content="Engineering teardown behind Fintura: replacing slow row-by-row PDF scripts with layout-aware batch processing, automatic accounting balance checks, and strict multi-tenant data isolation.">
     <link rel="canonical" href="https://openfrontierlabs.tech/notes/coordinate-pdf-parsing.html" />
     <link rel="icon" type="image/png" href="../assets/images/openfrontier-mark.png">
     <link rel="apple-touch-icon" href="../assets/images/openfrontier-mark.png">
@@ -28,7 +28,7 @@
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "Why Vectorized Coordinate Parsing Beats .iterrows() by 400x",
+      "headline": "How Layout-Aware Batch Processing Parses Financial PDFs 400x Faster",
       "datePublished": "2026-06-15",
       "author": { "@type": "Organization", "name": "OpenFrontier Labs", "url": "https://openfrontierlabs.tech/" },
       "publisher": { "@type": "Organization", "name": "OpenFrontier Labs", "url": "https://openfrontierlabs.tech/" },
@@ -47,12 +47,12 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="OpenFrontier Labs">
     <meta property="og:url" content="https://openfrontierlabs.tech/notes/coordinate-pdf-parsing.html">
-    <meta property="og:title" content="400x PDF Parsing vs .iterrows() | OpenFrontier Labs">
-    <meta property="og:description" content="Engineering teardown behind Fintura: replacing Python DataFrame .iterrows() loops with vectorized Pandas X/Y coordinate bounds, double-entry Pytest balance assertions, and PostgreSQL RLS.">
+    <meta property="og:title" content="400x Faster Financial PDF Parsing | OpenFrontier Labs">
+    <meta property="og:description" content="Engineering teardown behind Fintura: replacing slow row-by-row PDF scripts with layout-aware batch processing, automatic accounting balance checks, and strict multi-tenant data isolation.">
     <meta property="og:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="400x PDF Parsing vs .iterrows() | OpenFrontier Labs">
-    <meta name="twitter:description" content="Engineering teardown behind Fintura: replacing Python DataFrame .iterrows() loops with vectorized Pandas X/Y coordinate bounds, double-entry Pytest balance assertions, and PostgreSQL RLS.">
+    <meta name="twitter:title" content="400x Faster Financial PDF Parsing | OpenFrontier Labs">
+    <meta name="twitter:description" content="Engineering teardown behind Fintura: replacing slow row-by-row PDF scripts with layout-aware batch processing, automatic accounting balance checks, and strict multi-tenant data isolation.">
     <meta name="twitter:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
     <script type="application/ld+json">
 {
@@ -74,7 +74,7 @@
         {
             "@type": "ListItem",
             "position": 3,
-            "name": "400x PDF Parsing vs .iterrows()",
+            "name": "400x Faster Financial PDF Parsing",
             "item": "https://openfrontierlabs.tech/notes/coordinate-pdf-parsing.html"
         }
     ]
@@ -127,14 +127,14 @@
             <div class="container ofl-note-article-shell">
                 <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> FIELD NOTE 01 · PUBLISHED JUN 2026 · DOCUMENT INTELLIGENCE</span>
                 <h1 class="ofl-subhero-title">
-                    Why Vectorized Coordinate Parsing Beats <em>.iterrows() by 400x</em>
+                    How Layout-Aware Batch Processing Parses Financial PDFs <em>400x Faster</em>
                 </h1>
                 <p class="ofl-subhero-lead">
-                    Baseline, spatial extraction invariants, and PostgreSQL tenant boundaries from engineering <strong>Fintura</strong> (<code>anuragpareek016/fintura</code>).
+                    How we engineered <strong>Fintura</strong> to turn bank statements and invoices into accounting-ready data with automatic math verification and strict tenant privacy.
                 </p>
                 <div class="ofl-subhero-actions">
                     <a href="../research.html" class="ofl-svc-btn ofl-svc-btn--ghost">← All Field Notes</a>
-                    <a href="https://github.com/anuragpareek016/fintura" target="_blank" rel="noopener noreferrer" class="ofl-svc-btn ofl-svc-btn--ghost"><i class="fa-brands fa-github"></i> Inspect Fintura Repo ↗</a>
+                    <a href="https://github.com/anuragpareek016/fintura" target="_blank" rel="noopener noreferrer" class="ofl-svc-btn ofl-svc-btn--ghost"><i class="fa-brands fa-github"></i> View Project on GitHub ↗</a>
                     <a href="../index.html?track=3-7%20Day%20Engineering%20Sprint&amp;service=Financial%20PDF%20Pipeline#contact" class="ofl-svc-btn ofl-svc-btn--primary">Book 20-Min Fit Call →</a>
                 </div>
             </div>
@@ -143,34 +143,34 @@
         <section class="ofl-practice-band ofl-practice-band--sand">
             <div class="container ofl-note-article-shell">
                 <article class="ofl-note-article-card">
-                    <p class="ofl-baseline-note">By OpenFrontier Labs Engineering · Published June 2026 · Verified against Fintura parser-service (~45ms local FastAPI response vs. row-by-row <code>.iterrows()</code> baseline, Jun 2026 benchmark).</p>
+                    <p class="ofl-baseline-note">By OpenFrontier Labs Engineering · Published June 2026 · Verified on Fintura (~45ms local API response vs. traditional row-by-row processing, Jun 2026 benchmark).</p>
 
-                    <h2>1. Where Financial PDF Pipelines Fail</h2>
+                    <h2>1. Why Typical PDF Scripts Fail on Financial Data</h2>
                     <p>
-                        Sending clean digital bank statements or invoices through vision language models page-by-page adds unnecessary HTTP latency and token cost while still risking silent debit/credit column swaps on multi-line descriptions. Even Python scripts using raw regex over plain extracted text break the moment a payee string spans two wrapped lines or omits leading zeros.
+                        Sending digital bank statements or invoices through AI vision models page-by-page is slow, expensive, and still risks silently swapping debit and credit columns on multi-line entries. Even standard text-scraping scripts break the moment a vendor name wraps onto a second line.
                     </p>
 
-                    <h2>2. Spatial Bounding-Box Slicing + Pandas Vectorization</h2>
+                    <h2>2. Exact Page Layout Mapping + Batch Processing</h2>
                     <p>
-                        Instead of stripping geometry during PDF extraction, Fintura captures exact <code>(x0, top, x1, bottom)</code> glyph coordinates with <code>pdfplumber</code> and bins tokens against detected table column header bounds using vectorized NumPy/Pandas array masks (<code>400x</code> speedup over Pandas <code>.iterrows()</code> row iteration). Only genuinely image-scanned PDFs fall back selectively to OCR.
+                        Instead of flattening a PDF into plain text, Fintura reads the exact visual position of every number and column header on the page, then processes entire tables in batch rather than one row at a time (achieving a <strong>400x speedup</strong> over row-by-row loops). Only truly scanned image PDFs are routed to optical character recognition (OCR), keeping digital statements fast.
                     </p>
 
-                    <h2>3. Mandatory Double-Entry &amp; RLS Verification Gate</h2>
+                    <h2>3. Automatic Balance &amp; Privacy Safeguards</h2>
                     <p>
-                        Fast extraction means nothing if silent arithmetic drift reaches QuickBooks or Postgres. Every parsed statement clears two non-negotiable release assertions before CSV, JSON, or QBO serialization:
+                        Fast extraction means nothing if a subtle rounding error or wrong column reaches QuickBooks or your database. Every parsed statement must pass two automated checks before export:
                     </p>
 
-                    <div class="ofl-dispatch-snippet" aria-label="Fintura ledger balance invariant">
-                        <span class="ofl-dispatch-snippet-label">PYTEST RELEASE INVARIANT · FINTURA</span>
-                        <pre><code>assert abs(round(debits, 2) - round(credits, 2)) == 0.0
-assert rls_query(tenant_b_jwt, tenant_a_doc_id) == []</code></pre>
+                    <div class="ofl-dispatch-snippet" aria-label="Fintura automated quality checks">
+                        <span class="ofl-dispatch-snippet-label">AUTOMATED QUALITY SAFEGUARDS · FINTURA</span>
+                        <pre><code>1. Accounting Check: Total debits and credits must match to the exact cent before export.
+2. Tenant Isolation: Database rules guarantee one client account can never read another client's files.</code></pre>
                     </div>
 
                     <h2>4. Key Architecture Takeaways</h2>
                     <ul>
-                        <li><strong>Preserve X/Y geometry:</strong> Columns belong to coordinate bands, not fragile regex word positions.</li>
-                        <li><strong>Vectorize Pandas transforms:</strong> Replace <code>.iterrows()</code> row loops with masked series operations (~45ms local extraction API roundtrip).</li>
-                        <li><strong>Enforce math &amp; tenancy in code/DB:</strong> Double-entry equality plus PostgreSQL <code>FORCE ROW LEVEL SECURITY</code> catch failures LLM prompts miss.</li>
+                        <li><strong>Keep the page layout intact:</strong> Reading column positions directly prevents multi-line descriptions from shifting numbers into the wrong column.</li>
+                        <li><strong>Process tables in batch:</strong> Replacing row-by-row loops with batch table operations brings local extraction down to ~45ms per request.</li>
+                        <li><strong>Verify math and privacy automatically:</strong> Built-in accounting balance checks and database-level access rules catch errors that AI prompts alone miss.</li>
                     </ul>
                 </article>
             </div>
@@ -194,7 +194,7 @@ assert rls_query(tenant_b_jwt, tenant_a_doc_id) == []</code></pre>
 
     <script src="../assets/js/core/script.js?v=18" defer></script>
     <script src="../assets/js/core/particles.js?v=8" defer></script>
-    <script src="../assets/js/ui/studio_editorial.js?v=31" defer></script>
+    <script src="../assets/js/ui/studio_editorial.js?v=35" defer></script>
     <script src="../assets/js/ui/notch_navbar.js?v=6" defer></script>
     <script src="../assets/js/ui/reactive_grid.js?v=26" defer></script>
     <script src="../assets/js/ui/radar_cursor.js?v=7" defer></script>
