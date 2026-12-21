@@ -4522,8 +4522,11 @@ html body .ofl-note-read {
 }
 
 /* ==========================================================================
-   OPTION 1: MONOLITH TACTILE CERAMIC PILL SWITCH (#theme-toggle-btn)
-   Matches Option 4 Monolith Ceramic & Smoked Glass Hero Dial.
+   OPTION 1: MONOLITH TACTILE CERAMIC PILL SWITCH (OFL-SW-01)
+   1:1 spec: 2:1 pill (64x32px), recessed ceramic/smoked-glass trough,
+   chamfered 2-tier ceramic thumb, 10:30 inlaid terracotta micro-dot (light),
+   engraved hollow charcoal sun (light), brushed champagne-gold crescent +
+   curved 3 o'clock glowing terracotta arc slit (dark).
    ========================================================================== */
 html body #theme-toggle-btn.ofl-monolith-pill-toggle,
 html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle,
@@ -4531,17 +4534,18 @@ html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
     position: fixed !important;
     top: 24px !important;
     right: 24px !important;
-    width: 72px !important;
-    height: 36px !important;
-    padding: 3px !important;
+    width: 64px !important;
+    height: 32px !important;
+    padding: 0 !important;
     box-sizing: border-box !important;
     border-radius: 999px !important;
-    background: linear-gradient(155deg, #2d2b28 0%, #1c1b19 65%, #141312 100%) !important;
-    border: 1px solid rgba(255, 250, 240, 0.13) !important;
+    background: linear-gradient(180deg, #1b1a18 0%, #100f0e 100%) !important;
+    border: 1px solid rgba(255, 250, 240, 0.14) !important;
     box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.52),
-        inset 0 1px 1px rgba(255, 250, 240, 0.16),
-        inset 0 -1px 2px rgba(0, 0, 0, 0.55) !important;
+        0 8px 20px rgba(0, 0, 0, 0.62),
+        0 1px 0 rgba(255, 250, 240, 0.12),
+        inset 0 2px 5px rgba(0, 0, 0, 0.88),
+        inset 0 -1px 1px rgba(255, 250, 240, 0.08) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     display: inline-flex !important;
@@ -4555,12 +4559,13 @@ html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
 }
 
 html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
-    border-color: rgba(217, 119, 87, 0.55) !important;
+    border-color: rgba(217, 119, 87, 0.45) !important;
     box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.58),
-        0 0 0 2px rgba(217, 119, 87, 0.18),
-        inset 0 1px 1px rgba(255, 250, 240, 0.22) !important;
-    transform: translateY(-1px) !important;
+        0 10px 24px rgba(0, 0, 0, 0.68),
+        0 0 0 2px rgba(217, 119, 87, 0.16),
+        inset 0 2px 5px rgba(0, 0, 0, 0.88),
+        inset 0 -1px 1px rgba(255, 250, 240, 0.12) !important;
+    transform: translateY(-0.5px) !important;
 }
 
 html body #theme-toggle-btn.ofl-monolith-pill-toggle:active {
@@ -4572,107 +4577,94 @@ html body #theme-toggle-btn.ofl-monolith-pill-toggle:focus-visible {
     outline-offset: 3px !important;
 }
 
-/* Light Mode Sculpted Alabaster Ceramic Pill Housing */
+/* Light Mode Recessed Matte Ceramic Track Housing (Base #f7f4ec) */
 html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle,
 html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
-    background: linear-gradient(155deg, #faf7f0 0%, #ebe5d8 65%, #ddd5c6 100%) !important;
+    background: linear-gradient(160deg, #e7e1d4 0%, #f1ece0 55%, #faf7ef 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.92) !important;
     box-shadow:
-        0 8px 20px rgba(20, 18, 16, 0.14),
-        0 0 0 1px rgba(20, 18, 16, 0.08),
-        inset 0 1px 1px rgba(255, 255, 255, 0.96),
-        inset 0 -1px 2px rgba(20, 18, 16, 0.09) !important;
+        0 3px 10px rgba(34, 30, 24, 0.10),
+        0 -1px 2px rgba(255, 255, 255, 0.95),
+        0 0 0 1px rgba(140, 130, 115, 0.18),
+        inset 0 2px 5px rgba(84, 76, 64, 0.16),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.92) !important;
     transform: none !important;
 }
 
 html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
-    border-color: rgba(194, 89, 55, 0.48) !important;
+    border-color: rgba(194, 89, 55, 0.36) !important;
     box-shadow:
-        0 10px 24px rgba(20, 18, 16, 0.18),
-        0 0 0 2px rgba(194, 89, 55, 0.16),
-        inset 0 1px 1px rgba(255, 255, 255, 1) !important;
-    transform: translateY(-1px) !important;
+        0 5px 14px rgba(34, 30, 24, 0.14),
+        0 0 0 2px rgba(194, 89, 55, 0.12),
+        inset 0 2px 5px rgba(84, 76, 64, 0.16),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.96) !important;
+    transform: translateY(-0.5px) !important;
 }
 
-/* Recessed Smoked-Glass Track Well */
+/* Inner Recessed Well & Subtle Travel Guide */
 #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-track {
     position: relative;
     width: 100%;
     height: 100%;
     border-radius: 999px;
-    background: radial-gradient(circle at 40% 30%, #1d1c1a 0%, #11100f 70%, #0b0a09 100%);
+    background: radial-gradient(ellipse at 32% 28%, #1e1d1b 0%, #121110 62%, #0a0908 100%);
     box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, 0.72),
-        inset 0 -1px 1px rgba(255, 250, 240, 0.08);
+        inset 0 2px 6px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 1px rgba(255, 250, 240, 0.06);
     display: flex;
     align-items: center;
     overflow: hidden;
 }
 
 html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-track {
-    background: radial-gradient(circle at 40% 30%, #e4ddd0 0%, #d8d0c0 72%, #ccc3b2 100%);
+    background: linear-gradient(180deg, #e5dfd1 0%, #ede8dc 46%, #f4f0e5 100%);
     box-shadow:
-        inset 0 2px 4px rgba(20, 18, 16, 0.16),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.72);
+        inset 0 2px 5px rgba(68, 60, 48, 0.16),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.9),
+        inset 0 0 0 1px rgba(130, 120, 105, 0.10);
 }
 
-/* Dark Mode Left Glowing Terracotta Slit */
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-slit {
+/* Subtle Diagonal Smoked-Glass Sheen (Dark Mode) / Subtle Ceramic Travel Guide (Light Mode) */
+#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-glass-sheen {
     position: absolute;
-    left: 14px;
-    top: 50%;
-    width: 2.5px;
-    height: 10px;
+    inset: 0;
     border-radius: 999px;
-    background: #d97757;
-    box-shadow: 0 0 7px rgba(217, 119, 87, 0.85);
-    transform: translateY(-50%) scaleY(1);
-    opacity: 0.95;
-    transition: opacity 0.24s ease, transform 0.28s ease;
+    background: linear-gradient(
+        132deg,
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(255, 255, 255, 0.025) 38%,
+        rgba(255, 255, 255, 0) 48%
+    );
+    pointer-events: none;
 }
 
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-slit {
-    opacity: 0;
-    transform: translateY(-50%) scaleY(0.4);
+html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-glass-sheen {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 100%
+    );
 }
 
-/* Light Mode Right Terracotta Micro-Dot */
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-dot {
-    position: absolute;
-    right: 13px;
-    top: 50%;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #c25937;
-    box-shadow: 0 0 5px rgba(194, 89, 55, 0.55);
-    transform: translateY(-50%) scale(0.4);
-    opacity: 0;
-    transition: opacity 0.24s ease, transform 0.28s ease;
-}
-
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-dot {
-    opacity: 0.95;
-    transform: translateY(-50%) scale(1);
-}
-
-/* Sliding Chamfered Circular Ceramic Thumb */
+/* Sliding Chamfered Circular Ceramic Thumb (26px inside 32px pill) */
 #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-thumb {
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #35332f 0%, #201f1c 100%);
-    border: 1px solid rgba(255, 250, 240, 0.16);
+    background: linear-gradient(145deg, #3c3a36 0%, #242320 48%, #151412 100%);
+    border: 1px solid rgba(255, 250, 240, 0.18);
     box-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.65),
-        inset 0 1px 1px rgba(255, 250, 240, 0.22);
+        -2px 3px 7px rgba(0, 0, 0, 0.78),
+        0 1px 2px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 250, 240, 0.24),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: translate3d(36px, 0, 0);
+    transform: translate3d(32px, 0, 0);
     transition:
         transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
         background 0.25s ease,
@@ -4681,38 +4673,103 @@ html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-dot {
     will-change: transform;
 }
 
+/* Inner Chamfered Step Face on the Ceramic Thumb */
+#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-thumb-face {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #2c2b28 0%, #1f1e1c 68%, #181715 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 250, 240, 0.10),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+}
+
 html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-thumb {
-    background: linear-gradient(145deg, #ffffff 0%, #efe9dc 100%);
+    background: linear-gradient(145deg, #ffffff 0%, #f4efe4 52%, #ddd5c5 100%);
     border: 1px solid rgba(255, 255, 255, 0.98);
     box-shadow:
-        0 3px 7px rgba(20, 18, 16, 0.22),
-        inset 0 1px 1px rgba(255, 255, 255, 1);
+        2px 3px 6px rgba(48, 42, 34, 0.24),
+        0 1px 2px rgba(48, 42, 34, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        inset 0 -1px 2px rgba(140, 130, 112, 0.22);
     transform: translate3d(0, 0, 0);
 }
 
-/* Crisp Sun & Champagne-Gold Crescent Icons Inside Thumb */
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-icon {
+html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-thumb-face {
+    background: radial-gradient(circle at 38% 32%, #faf7f0 0%, #f2ede2 72%, #e8e2d4 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1.5px rgba(130, 120, 104, 0.16);
+}
+
+/* Inlaid Terracotta Micro-Dot (#c25937) at 10:30 on Light Ceramic Thumb */
+#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-dot {
     position: absolute;
+    top: 4.5px;
+    left: 4.5px;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 35%, #dc6b46 0%, #c25937 72%, #9a3f22 100%);
+    box-shadow:
+        inset 0 0.5px 1px rgba(0, 0, 0, 0.35),
+        0 0.5px 0 rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 3;
+}
+
+html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-dot {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Curved Glowing Terracotta Indicator Slit (#d97757) on Right Edge (3 o'clock) of Dark Thumb */
+#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-slit-svg {
+    position: absolute;
+    inset: -1px;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 0 3px rgba(217, 119, 87, 0.95));
+    opacity: 1;
+    transition: opacity 0.22s ease;
+}
+
+html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-slit-svg {
+    opacity: 0;
+}
+
+/* Engraved Matte Charcoal Sun & Brushed Champagne-Gold Crescent Moon Icons */
+#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-icon {
+    position: relative;
+    z-index: 2;
     transition: opacity 0.24s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-icon--sun {
-    color: #181715 !important;
-    stroke: #181715 !important;
+    position: absolute;
+    color: #32302c !important;
+    stroke: #32302c !important;
+    filter: drop-shadow(0 0.6px 0 rgba(255, 255, 255, 0.85));
     opacity: 0;
     transform: rotate(-45deg) scale(0.6);
 }
 
 #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-icon--moon {
-    color: #e6d7bb !important;
-    fill: #e6d7bb !important;
+    position: absolute;
+    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.65));
     opacity: 1;
     transform: rotate(0deg) scale(1);
 }
 
 html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-icon--sun {
-    color: #181715 !important;
-    stroke: #181715 !important;
+    color: #32302c !important;
+    stroke: #32302c !important;
     opacity: 1;
     transform: rotate(0deg) scale(1);
 }

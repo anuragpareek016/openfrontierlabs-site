@@ -364,22 +364,36 @@ window.addEventListener('scroll', () => {
             themeBtn.setAttribute('aria-label', 'Toggle light and dark theme');
             themeBtn.innerHTML = `
                 <span class="ofl-pill-track" aria-hidden="true">
-                    <span class="ofl-pill-slit"></span>
-                    <span class="ofl-pill-dot"></span>
+                    <span class="ofl-pill-glass-sheen"></span>
                     <span class="ofl-pill-thumb">
-                        <svg class="ofl-pill-icon ofl-pill-icon--sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"></circle>
-                            <line x1="12" y1="2.4" x2="12" y2="4.6"></line>
-                            <line x1="12" y1="19.4" x2="12" y2="21.6"></line>
-                            <line x1="2.4" y1="12" x2="4.6" y2="12"></line>
-                            <line x1="19.4" y1="12" x2="21.6" y2="12"></line>
-                            <line x1="5.2" y1="5.2" x2="6.8" y2="6.8"></line>
-                            <line x1="17.2" y1="17.2" x2="18.8" y2="18.8"></line>
-                            <line x1="5.2" y1="18.8" x2="6.8" y2="17.2"></line>
-                            <line x1="17.2" y1="6.8" x2="18.8" y2="5.2"></line>
+                        <span class="ofl-pill-thumb-face"></span>
+                        <span class="ofl-pill-dot"></span>
+                        <svg class="ofl-pill-slit-svg" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+                            <path class="ofl-pill-slit-glow" d="M 22.9 9.1 A 10.6 10.6 0 0 1 22.9 16.9" fill="none" stroke="#d97757" stroke-width="2.6" stroke-linecap="round"></path>
+                            <path class="ofl-pill-slit-core" d="M 22.9 9.4 A 10.6 10.6 0 0 1 22.9 16.6" fill="none" stroke="#ff9d76" stroke-width="1.25" stroke-linecap="round"></path>
                         </svg>
-                        <svg class="ofl-pill-icon ofl-pill-icon--moon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                            <path d="M20.354 14.354A8.5 8.5 0 0 1 9.646 3.646 8.503 8.503 0 1 0 20.354 14.354Z"></path>
+                        <svg class="ofl-pill-icon ofl-pill-icon--sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4.1"></circle>
+                            <line x1="12" y1="2.5" x2="12" y2="5.0"></line>
+                            <line x1="12" y1="19.0" x2="12" y2="21.5"></line>
+                            <line x1="2.5" y1="12" x2="5.0" y2="12"></line>
+                            <line x1="19.0" y1="12" x2="21.5" y2="12"></line>
+                            <line x1="5.3" y1="5.3" x2="7.05" y2="7.05"></line>
+                            <line x1="16.95" y1="16.95" x2="18.7" y2="18.7"></line>
+                            <line x1="5.3" y1="18.7" x2="7.05" y2="16.95"></line>
+                            <line x1="16.95" y1="7.05" x2="18.7" y2="5.3"></line>
+                        </svg>
+                        <svg class="ofl-pill-icon ofl-pill-icon--moon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="ofl-moon-gold-grad" x1="15%" y1="10%" x2="88%" y2="90%">
+                                    <stop offset="0%" stop-color="#f7ebd2"></stop>
+                                    <stop offset="32%" stop-color="#dfcaa0"></stop>
+                                    <stop offset="64%" stop-color="#b49868"></stop>
+                                    <stop offset="86%" stop-color="#e8d6b2"></stop>
+                                    <stop offset="100%" stop-color="#9e8253"></stop>
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#ofl-moon-gold-grad)" d="M19.8 14.2A8.1 8.1 0 0 1 9.8 4.2a8.2 8.2 0 1 0 10.0 10.0Z"></path>
                         </svg>
                     </span>
                 </span>
