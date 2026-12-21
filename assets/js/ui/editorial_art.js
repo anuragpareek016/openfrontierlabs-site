@@ -195,7 +195,11 @@
         services: [820, 624],
         terms: [852, 711],
         vault: [718, 632],
-        vision: [355, 604]
+        vision: [355, 604],
+        'workflow-before': [1120, 414],
+        'workflow-pipeline': [1120, 452],
+        'workflow-after': [1120, 343],
+        'field-notes-tall': [864, 1115]
     };
 
     function renderArtPlate(name, altText, extraClass = '') {

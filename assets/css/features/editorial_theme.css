@@ -1870,9 +1870,9 @@ body.light-mode .ofl-principle-copy p {
    ========================================================================== */
 .ofl-bento-card {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.24fr);
     align-items: center;
-    gap: 36px;
+    gap: 32px;
     padding: 40px 44px;
     border-radius: 28px;
     background: rgba(31, 30, 27, 0.9);
@@ -4696,34 +4696,69 @@ html body .ofl-note-read {
     opacity: 0.72 !important;
 }
 
-/* Sticky Left-Column Editorial Spot Plates & Bento Visual Sizing */
+/* Clean Left-Column Headings + Full-Width Bento Plates & Full-Height Field Notes Plate */
 .ofl-pinned-spot-art {
+    display: none !important;
+}
+
+.ofl-bento-visual {
     width: 100%;
-    max-width: 215px;
-    margin-top: 32px;
-    align-self: flex-end;
-    pointer-events: none;
-    opacity: 0.96;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.ofl-pinned-spot-art .ofl-art-img {
-    max-width: 215px;
-    max-height: 215px;
-}
-
-.ofl-bento-visual .ofl-art-plate.ofl-bento-plate {
+.ofl-bento-visual .ofl-art-plate.ofl-bento-plate,
+.ofl-bento-visual .ofl-art-plate.ofl-bento-plate--wide {
     width: 100%;
-    max-width: 310px;
+    max-width: 100%;
 }
 
-.ofl-bento-visual .ofl-bento-plate .ofl-art-img {
-    max-width: 290px;
-    max-height: 270px;
+.ofl-bento-visual .ofl-bento-plate .ofl-art-img,
+.ofl-bento-visual .ofl-bento-plate--wide .ofl-art-img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 360px;
+    height: auto;
+    object-fit: contain;
 }
 
-@media (max-width: 960px) {
-    .ofl-pinned-spot-art {
-        display: none !important;
+.ofl-notes-split {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 1.05fr);
+    align-items: stretch;
+    gap: 44px;
+}
+
+.ofl-notes-art-pane {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.ofl-notes-art-pane .ofl-art-plate--tall {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ofl-notes-art-pane .ofl-art-plate--tall .ofl-art-img {
+    width: 100%;
+    max-width: 600px;
+    max-height: 760px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 1020px) {
+    .ofl-notes-split {
+        grid-template-columns: 1fr;
+    }
+    .ofl-notes-art-pane .ofl-art-plate--tall .ofl-art-img {
+        max-height: 540px;
     }
 }
 

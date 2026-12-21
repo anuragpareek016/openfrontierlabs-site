@@ -232,19 +232,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 kicker: '01 · MANUAL & FRAGILE INPUT',
                 title: 'Manual PDFs & brittle prompt chains',
                 copy: 'Teams burn engineering and ops hours cleaning malformed CSVs, fighting slow SQL reports, or debugging fragile LLM wrappers.',
-                svg: data.renderArtPlate ? data.renderArtPlate('relay', 'Editorial pen-and-ink illustration of an astrolabe metronome feeding punch cards into balanced ledger sheets', 'ofl-bento-plate') : data.SPOT_ART.bento.before
+                svg: data.renderArtPlate ? data.renderArtPlate('workflow-before', 'Wide editorial ink illustration of cascading financial ledgers, punch cards, astrolabe, and metronome', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.before
             },
             pipeline: {
                 kicker: '02 · DETERMINISTIC CORE',
                 title: 'Python + PostgreSQL RLS enforcement',
                 copy: 'LLMs reason on unstructured input; deterministic Pandas slicing, Cosine/KNN search, and engine-level PostgreSQL RLS enforce math and security.',
-                svg: data.renderArtPlate ? data.renderArtPlate('engine', 'Editorial pen-and-ink illustration of an engineer hand slotting a gear key into a mechanical pipeline track', 'ofl-bento-plate') : data.SPOT_ART.bento.pipeline
+                svg: data.renderArtPlate ? data.renderArtPlate('workflow-pipeline', 'Wide editorial ink illustration of an engineer hand slotting a gear key into a precision rail, vector polyhedron lattice, and locked database cylinder', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.pipeline
             },
             after: {
                 kicker: '03 · VERIFIED OUTPUT',
                 title: 'Tested FastAPI endpoints & BI scorecards',
                 copy: 'Balance-checked QBO/JSON feeds, grounded RAG citations, and Power BI DAX scorecards backed by Pytest invariants.',
-                svg: data.renderArtPlate ? data.renderArtPlate('assembly', 'Editorial pen-and-ink illustration of an exploded three-tier isometric crystal prism and gear engine assembly', 'ofl-bento-plate') : data.SPOT_ART.bento.after
+                svg: data.renderArtPlate ? data.renderArtPlate('workflow-after', 'Wide editorial ink illustration of an exploded crystal prism engine, precision balance scale, ascending analytics chart, and verified telemetry cards', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.after
             }
         };
 
@@ -285,9 +285,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const notesArt = data.renderArtPlate
             ? data.renderArtPlate(
-                'journal',
-                'Editorial ink illustration of a technical field notebook and magnifying glass over semantic graph nodes',
-                'ofl-art-plate--journal'
+                'field-notes-tall',
+                'Tall editorial ink illustration of an open technical field notebook and magnifying loupe rising into coordinate grids, geodesic vector graphs, and an optical calibration lens',
+                'ofl-art-plate--journal ofl-art-plate--tall'
             )
             : '';
 
@@ -1272,29 +1272,5 @@ document.addEventListener('DOMContentLoaded', () => {
     upgradeNumberedTags();
     setTimeout(() => upgradeNumberedTags(), 180);
 
-    // 10. Mount uncluttered editorial pen-and-ink spot plates inside sticky left columns
-    function mountStickySectionArt() {
-        if (!data.renderArtPlate) return;
-        const placements = [
-            { selector: '#benchmarks .pinned-heading',         art: 'benchmarks', alt: 'Editorial ink illustration of a precision stopwatch over ledger sheets' },
-            { selector: '#pillars .pinned-heading',            art: 'engine',     alt: 'Editorial ink illustration of a hand slotting a gear key into a mechanical track' },
-            { selector: '#projects .pinned-heading',           art: 'assembly',   alt: 'Editorial ink illustration of an exploded isometric engine assembly' },
-            { selector: '#skills .pinned-heading',             art: 'matrix',     alt: 'Editorial ink illustration of stacked geometric polyhedra with calipers on a grid' },
-            { selector: '#contact .pinned-heading',            art: 'fitcall',    alt: 'Editorial ink illustration of two hands unrolling a collaborative blueprint scroll' },
-            { selector: '#pricing-comparison .pinned-heading', art: 'relay',      alt: 'Editorial ink illustration of a metronome astrolabe guiding punch cards' },
-            { selector: '#fit-checklist .pinned-heading',      art: 'fitcall',    alt: 'Editorial ink illustration of collaborative blueprint bridge planning' },
-            { selector: '#invariants .pinned-heading',         art: 'matrix',     alt: 'Editorial ink illustration of stacked geometric invariants on a grid' },
-            { selector: '#collaboration-spec .pinned-heading', art: 'fitcall',    alt: 'Editorial ink illustration of engineering blueprint collaboration' }
-        ];
-        placements.forEach(({ selector, art, alt }) => {
-            const heading = document.querySelector(selector);
-            if (!heading || heading.querySelector('.ofl-pinned-spot-art')) return;
-            const slot = document.createElement('div');
-            slot.className = 'ofl-pinned-spot-art';
-            slot.setAttribute('aria-hidden', 'true');
-            slot.innerHTML = data.renderArtPlate(art, alt, 'ofl-pinned-art-figure');
-            heading.appendChild(slot);
-        });
-    }
-    mountStickySectionArt();
+    // Sticky left-column headings intentionally stay clean & typographic (no small spot art below titles)
 });
