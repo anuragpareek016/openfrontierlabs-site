@@ -155,24 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Hero 3D tilt (pauses cleanly while user drags the interactive chronometer dial)
-    const heroSection = document.querySelector('.hero');
+    // Hero dial stays grounded and flat (no 3D hover tilt) so radial dial dragging feels solid
     const profileContainer = document.querySelector('.profile-image-container');
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (heroSection && profileContainer && !prefersReducedMotion) {
-        heroSection.addEventListener('mousemove', (e) => {
-            if (profileContainer.classList.contains('is-dragging')) {
-                profileContainer.style.transform = 'rotateX(0deg) rotateY(0deg)';
-                return;
-            }
-            const { offsetWidth: width, offsetHeight: height } = heroSection;
-            const xPos = (e.clientX - width / 2) / width;
-            const yPos = (e.clientY - height / 2) / height;
-            profileContainer.style.transform = `rotateX(${yPos * 14}deg) rotateY(${xPos * -14}deg)`;
-        });
-        heroSection.addEventListener('mouseleave', () => {
-            profileContainer.style.transform = `rotateX(0deg) rotateY(0deg)`;
-        });
+    if (profileContainer) {
+        profileContainer.style.transform = 'none';
     }
 
     // Ensure static mailto links remain clean while supporting one-click copy

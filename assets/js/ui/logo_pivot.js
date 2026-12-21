@@ -44,11 +44,12 @@ function initOrbitalEmblem() {
 
     // =========================================================================
     // MECHANICAL CHRONOMETER SOUND SYNTHESIZER (Web Audio API, zero dependencies)
+    // Dry machined-steel watch bezel click with sample-accurate detent scheduling
     // =========================================================================
     const ChronoAudio = (() => {
         let ctx = null;
-        let noiseBuf = null;
-        let lastTickMs = 0;
+        let clickBuf = null;
+        let nextAllowedTime = 0;
 
         function ensureContext() {
             if (!ctx) {
@@ -63,103 +64,79 @@ function initOrbitalEmblem() {
             if (ctx.state === 'suspended') {
                 ctx.resume().catch(() => {});
             }
-            if (!noiseBuf && ctx) {
-                const len = Math.floor(ctx.sampleRate * 0.025);
-                noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-                const data = noiseBuf.getChannelData(0);
+            if (!clickBuf && ctx) {
+                // Pre-baked 14ms dry mechanical pawl impulse (sharp initial snap + fast decay)
+                const len = Math.floor(ctx.sampleRate * 0.014);
+                clickBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const data = clickBuf.getChannelData(0);
                 for (let i = 0; i < len; i++) {
-                    const env = Math.exp(-i / (len * 0.16));
-                    data[i] = (Math.random() * 2 - 1) * env;
+                    const env = Math.exp(-i / (len * 0.14));
+                    const snap = i < 4 ? (1 - i * 0.2) : 0;
+                    data[i] = Math.max(-1, Math.min(1, ((Math.random() * 2 - 1) * 0.85 + snap) * env));
                 }
             }
             return ctx;
         }
 
-        // Tactile mechanical watch bezel detent / escapement click (60 clicks per revolution)
-        function playDetentTick(intensity = 0.65) {
-            const nowMs = performance.now();
-            if (nowMs - lastTickMs < 20) return; // Keep rapid flicks crisp, never muddy
-            lastTickMs = nowMs;
+        // Pre-unlock AudioContext on first user gesture anywhere so the very first drag tick fires cleanly
+        const unlockOnce = () => {
+            ensureContext();
+            window.removeEventListener('pointerdown', unlockOnce, true);
+            window.removeEventListener('keydown', unlockOnce, true);
+        };
+        window.addEventListener('pointerdown', unlockOnce, true);
+        window.addEventListener('keydown', unlockOnce, true);
 
+        // Tactile mechanical watch bezel detent click (1:1 synced to 6° detents, zero electronic beep)
+        function playDetentTick(intensity = 0.72, offsetSec = 0) {
             const audio = ensureContext();
-            if (!audio || audio.state !== 'running') return;
+            if (!audio) return;
 
-            const t = audio.currentTime;
-            const gainScale = Math.max(0.25, Math.min(1.1, intensity));
+            const now = audio.currentTime;
+            const requested = now + Math.max(0, offsetSec);
+            const t = Math.max(requested, nextAllowedTime);
+            if (t - now > 0.09) return; // Never queue stale clicks behind the visual dial
+            nextAllowedTime = t + 0.015;
+
+            const gainScale = Math.max(0.3, Math.min(1.05, intensity));
             const jitter = 0.96 + Math.random() * 0.08;
 
-            // 1. Crisp mechanical pawl transient (high-pass filtered impulse)
-            if (noiseBuf) {
+            // 1. Dry steel pawl click (bandpass-shaped short mechanical transient)
+            if (clickBuf) {
                 const src = audio.createBufferSource();
-                src.buffer = noiseBuf;
-                const hp = audio.createBiquadFilter();
-                hp.type = 'highpass';
-                hp.frequency.setValueAtTime(2200 * jitter, t);
-                const gNoise = audio.createGain();
-                gNoise.gain.setValueAtTime(0.11 * gainScale, t);
-                gNoise.gain.exponentialRampToValueAtTime(0.0008, t + 0.012);
-                src.connect(hp);
-                hp.connect(gNoise);
-                gNoise.connect(audio.destination);
+                src.buffer = clickBuf;
+                const bp = audio.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.setValueAtTime(2150 * jitter, t);
+                bp.Q.setValueAtTime(2.6, t);
+                const gClick = audio.createGain();
+                gClick.gain.setValueAtTime(0.24 * gainScale, t);
+                gClick.gain.exponentialRampToValueAtTime(0.0008, t + 0.012);
+                src.connect(bp);
+                bp.connect(gClick);
+                gClick.connect(audio.destination);
                 src.start(t);
-                src.stop(t + 0.018);
+                src.stop(t + 0.015);
             }
 
-            // 2. Damped brass/steel escapement body ping
-            const osc = audio.createOscillator();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(3050 * jitter, t);
-            osc.frequency.exponentialRampToValueAtTime(1680 * jitter, t + 0.018);
-
-            const gOsc = audio.createGain();
-            gOsc.gain.setValueAtTime(0.065 * gainScale, t);
-            gOsc.gain.exponentialRampToValueAtTime(0.0005, t + 0.022);
-
-            osc.connect(gOsc);
-            gOsc.connect(audio.destination);
-            osc.start(t);
-            osc.stop(t + 0.025);
+            // 2. Subtle physical case housing thump (11ms low-end tactile body)
+            const thump = audio.createOscillator();
+            thump.type = 'sine';
+            thump.frequency.setValueAtTime(165 * jitter, t);
+            thump.frequency.exponentialRampToValueAtTime(62, t + 0.011);
+            const gThump = audio.createGain();
+            gThump.gain.setValueAtTime(0.095 * gainScale, t);
+            gThump.gain.exponentialRampToValueAtTime(0.0008, t + 0.012);
+            thump.connect(gThump);
+            gThump.connect(audio.destination);
+            thump.start(t);
+            thump.stop(t + 0.014);
         }
 
-        // Subtle horological brass chime on center orb or capability icon tap
-        function playMechanicalChime(index = 0) {
-            const audio = ensureContext();
-            if (!audio || audio.state !== 'running') return;
-
-            const t = audio.currentTime;
-            const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.51];
-            const baseFreq = scale[Math.abs(index) % scale.length];
-
-            // Soft click attack + warm bell harmonic
-            playDetentTick(0.8);
-
-            const osc = audio.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(baseFreq, t);
-
-            const overtone = audio.createOscillator();
-            overtone.type = 'sine';
-            overtone.frequency.setValueAtTime(baseFreq * 2.0, t);
-
-            const gMain = audio.createGain();
-            gMain.gain.setValueAtTime(0.001, t);
-            gMain.gain.linearRampToValueAtTime(0.055, t + 0.006);
-            gMain.gain.exponentialRampToValueAtTime(0.0006, t + 0.24);
-
-            const gOver = audio.createGain();
-            gOver.gain.setValueAtTime(0.001, t);
-            gOver.gain.linearRampToValueAtTime(0.02, t + 0.004);
-            gOver.gain.exponentialRampToValueAtTime(0.0005, t + 0.12);
-
-            osc.connect(gMain);
-            overtone.connect(gOver);
-            gMain.connect(audio.destination);
-            gOver.connect(audio.destination);
-
-            osc.start(t);
-            overtone.start(t);
-            osc.stop(t + 0.26);
-            overtone.stop(t + 0.14);
+        // Crisp mechanical crown double-click on center orb or capability icon tap
+        function playMechanicalChime() {
+            playDetentTick(0.95, 0);
+            playDetentTick(0.6, 0.032);
         }
 
         return { ensureContext, playDetentTick, playMechanicalChime };
@@ -167,7 +144,7 @@ function initOrbitalEmblem() {
 
     // Expose cleanly for any external hook
     window.CyberSound = {
-        playSymbolSound: (idx) => ChronoAudio.playMechanicalChime(idx),
+        playSymbolSound: () => ChronoAudio.playMechanicalChime(),
         playDetentTick: (intensity) => ChronoAudio.playDetentTick(intensity)
     };
 
@@ -533,23 +510,26 @@ function initOrbitalEmblem() {
 
     function applyDialDelta(deltaDeg, withSound = false, speedScale = 0.7) {
         outerPlanetAngle += deltaDeg;
-        // Counter-geared horological coupling across all concentric watch rings
-        outerDashAngle += deltaDeg * 0.25;
+        // Keep outer 120-tick chapter bezel stationary so every 6° click aligns 1:1 with every 2nd outer tick
+        outerDashAngle = 0;
+        // Counter-geared horological coupling across inner concentric watch rings
         calibrationAngle -= deltaDeg * 0.45;
         dashedAngle += deltaDeg * 0.72;
         medallionAngle -= deltaDeg * 0.85;
         innerTickAngle += deltaDeg * 1.2;
         orbitDeg += deltaDeg * 1.45;
 
+        const bucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
         if (withSound) {
-            const bucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
-            if (bucket !== lastDetentBucket) {
-                lastDetentBucket = bucket;
-                ChronoAudio.playDetentTick(speedScale);
+            const crossed = Math.abs(bucket - lastDetentBucket);
+            if (crossed > 0) {
+                const ticksToPlay = Math.min(crossed, 3);
+                for (let i = 0; i < ticksToPlay; i++) {
+                    ChronoAudio.playDetentTick(speedScale, i * 0.016);
+                }
             }
-        } else {
-            lastDetentBucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
         }
+        lastDetentBucket = bucket;
     }
 
     function renderHeroGeometry() {
@@ -851,7 +831,7 @@ function initOrbitalEmblem() {
                     medallionAngle = (medallionAngle - (3.0 + ringBoost * 0.8) * dt) % 360;
                     dashedAngle = (dashedAngle + (2.0 + ringBoost * 0.55) * dt) % 360;
                     calibrationAngle = (calibrationAngle - (1.4 + ringBoost * 0.4) * dt) % 360;
-                    outerDashAngle = (outerDashAngle + (0.45 + ringBoost * 0.2) * dt) % 360;
+                    outerDashAngle = 0;
 
                     const targetScale = isHoveringIcon ? 0.12 : 1;
                     outerPlanetSpeedScale += (targetScale - outerPlanetSpeedScale) * Math.min(1, dt * 6);

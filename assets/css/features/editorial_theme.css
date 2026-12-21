@@ -3170,12 +3170,8 @@ html body.light-mode .ofl-footer-legal-links a {
    ========================================================================== */
 html body .hero-visual .floating-wrapper {
     margin-left: 0 !important;
-    animation: oflAstroFloat 7s ease-in-out infinite !important;
-}
-
-@keyframes oflAstroFloat {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
+    animation: none !important;
+    transform: none !important;
 }
 
 html body #hero-profile-container.ofl-astrolabe-stage,
