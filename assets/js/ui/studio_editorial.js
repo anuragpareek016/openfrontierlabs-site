@@ -805,7 +805,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mountTactileFasteners();
     setTimeout(mountTactileFasteners, 60);
 
-    // 9c. Hero Astrolabe Left-Arc Wordmark ("OPEN FRONTIER LABS" concentric with 5 telemetry rings & 9 icons)
+    // 9c. Hero Astrolabe Left-Arc Wordmark ("OPEN FRONTIER LABS" on 720x720 outer planetary ring)
     function mountHeroArcWordmark() {
         const heroContainer = document.getElementById('hero-profile-container');
         const heroSvg = document.getElementById('ofl-hero-mark');
@@ -813,8 +813,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
         const WORD = 'OPEN FRONTIER LABS';
-        const RING_CX = 320;
-        const RING_CY = 320;
+        const RING_CX = 360;
+        const RING_CY = 360;
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         let arcGroup = heroSvg.querySelector('#ofl-hero-arc-wordmark');
@@ -831,10 +831,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let letterEntries = [];
 
         function layoutArcWordmark() {
-            // Exact concentric outer track (R=276 inside 640x640 viewBox) matching the 9 right-side icons & brackets
-            const rArc = 276;
-            // Span 118 deg (+121 deg bottom-left 'O' -> +239 deg top-left 'S') cleanly framed by top/bottom brackets
-            const targetSpanRad = (118 * Math.PI) / 180;
+            // Exact concentric outer planetary track (R=322 inside 720x720 viewBox)
+            const rArc = 322;
+            // Span 110 deg (+125 deg bottom-left 'O' -> +235 deg top-left 'S') leaving 17+ deg clear of top/bottom brackets
+            const targetSpanRad = (110 * Math.PI) / 180;
 
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');
@@ -943,10 +943,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (e.pointerType === 'touch' || !letterEntries.length) return;
                 const svgRect = heroSvg.getBoundingClientRect();
                 if (!svgRect.width || !svgRect.height) return;
-                const scale = svgRect.width / 640;
+                const scale = svgRect.width / 720;
                 const cx = svgRect.left + RING_CX * scale;
                 const cy = svgRect.top + RING_CY * scale;
-                const rArcPx = 276 * scale;
+                const rArcPx = 322 * scale;
                 const px = e.clientX;
                 const py = e.clientY;
                 if (Math.hypot(px - cx, py - cy) > rArcPx + 120) {

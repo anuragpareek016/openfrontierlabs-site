@@ -68,7 +68,7 @@
     <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=30">
     <link rel="stylesheet" href="assets/css/features/identity.css?v=5">
     <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=16">
-    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=43">
+    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=44">
     <link rel="stylesheet" href="assets/css/features/editorial_pages.css?v=18">
 </head>
 
@@ -127,7 +127,7 @@
         <div class="hero-visual fade-in-up delay-200">
             <div class="floating-wrapper">
                 <div class="profile-image-container ofl-emblem-stage ofl-astrolabe-stage" id="hero-profile-container">
-                    <svg id="ofl-hero-mark" class="ofl-hero-mark ofl-astrolabe-svg" viewBox="0 0 640 640" overflow="visible" role="img" aria-label="OpenFrontier Labs Interactive Astrolabe Emblem">
+                    <svg id="ofl-hero-mark" class="ofl-hero-mark ofl-astrolabe-svg" viewBox="0 0 720 720" overflow="visible" role="img" aria-label="OpenFrontier Labs Interactive Planetary Astrolabe Emblem">
                         <defs>
                             <linearGradient id="ofl-trail-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#d97757" stop-opacity="0.88"></stop>
@@ -141,119 +141,119 @@
                             </radialGradient>
                         </defs>
 
-                        <!-- Ring 5: Outermost framing dashed ring (slow CCW) -->
+                        <!-- Ring 5: Outermost framing dashed ring (r=274, slow CW) -->
                         <g id="ofl-astro-outer-dashed" aria-hidden="true">
-                            <circle class="ofl-astro-ring ofl-astro-ring--outer-dash" cx="320" cy="320" r="224"></circle>
+                            <circle class="ofl-astro-ring ofl-astro-ring--outer-dash" cx="360" cy="360" r="274"></circle>
                         </g>
 
-                        <!-- Ring 4: Outer calibration ring with 4 cardinal markers (stationary) -->
+                        <!-- Ring 4: Outer calibration ring with 4 cardinal markers (r=250, slow CCW) -->
                         <g id="ofl-astro-calibration" aria-hidden="true">
-                            <circle class="ofl-astro-ring ofl-astro-ring--calibration" cx="320" cy="320" r="212"></circle>
+                            <circle class="ofl-astro-ring ofl-astro-ring--calibration" cx="360" cy="360" r="250"></circle>
                             <!-- 12 o'clock double-ring + pulsing terracotta beacon -->
-                            <g transform="translate(320 108)">
-                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="10.5"></circle>
-                                <circle class="ofl-astro-accent-fill ofl-astro-beacon" cx="0" cy="0" r="4.5"></circle>
+                            <g transform="translate(360 110)">
+                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="10"></circle>
+                                <circle class="ofl-astro-accent-fill ofl-astro-beacon" cx="0" cy="0" r="4.3"></circle>
                             </g>
                             <!-- 3 o'clock crosshair target -->
-                            <g transform="translate(532 320)">
-                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="10.5"></circle>
-                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="4.5"></circle>
-                                <line class="ofl-astro-accent-stroke" x1="-6.5" y1="0" x2="6.5" y2="0"></line>
-                                <line class="ofl-astro-accent-stroke" x1="0" y1="-6.5" x2="0" y2="6.5"></line>
+                            <g transform="translate(610 360)">
+                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="10"></circle>
+                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="4.3"></circle>
+                                <line class="ofl-astro-accent-stroke" x1="-6.2" y1="0" x2="6.2" y2="0"></line>
+                                <line class="ofl-astro-accent-stroke" x1="0" y1="-6.2" x2="0" y2="6.2"></line>
                             </g>
                             <!-- 9 o'clock crosshair target -->
-                            <g transform="translate(108 320)">
-                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="10.5"></circle>
-                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="4.5"></circle>
-                                <line class="ofl-astro-accent-stroke" x1="-6.5" y1="0" x2="6.5" y2="0"></line>
-                                <line class="ofl-astro-accent-stroke" x1="0" y1="-6.5" x2="0" y2="6.5"></line>
+                            <g transform="translate(110 360)">
+                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="10"></circle>
+                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="4.3"></circle>
+                                <line class="ofl-astro-accent-stroke" x1="-6.2" y1="0" x2="6.2" y2="0"></line>
+                                <line class="ofl-astro-accent-stroke" x1="0" y1="-6.2" x2="0" y2="6.2"></line>
                             </g>
                             <!-- 6 o'clock solid ink anchor dot -->
-                            <circle class="ofl-astro-ink-fill" cx="320" cy="532" r="4.5"></circle>
+                            <circle class="ofl-astro-ink-fill" cx="360" cy="610" r="4.5"></circle>
                         </g>
 
-                        <!-- Ring 3: Dashed orbit + deterministic stippled terracotta dust arcs (slow CW) -->
+                        <!-- Ring 3: Dashed orbit + deterministic stippled terracotta dust arcs (r=216, slow CW) -->
                         <g id="ofl-astro-dashed-orbit" aria-hidden="true">
-                            <circle class="ofl-astro-ring ofl-astro-ring--dashed" cx="320" cy="320" r="190"></circle>
+                            <circle class="ofl-astro-ring ofl-astro-ring--dashed" cx="360" cy="360" r="216"></circle>
                             <g id="ofl-astro-stipple-layer"></g>
                         </g>
 
-                        <!-- Ring 2: Middle medallion track with 4 scientific badges & dotted terracotta trails (slow CCW) -->
+                        <!-- Ring 2: Middle medallion track with 4 scientific badges & dotted terracotta trails (r=182, slow CCW) -->
                         <g id="ofl-astro-medallions" aria-hidden="true">
-                            <circle class="ofl-astro-ring ofl-astro-ring--mid" cx="320" cy="320" r="162"></circle>
+                            <circle class="ofl-astro-ring ofl-astro-ring--mid" cx="360" cy="360" r="182"></circle>
                             <!-- Dotted terracotta arc accents -->
-                            <path class="ofl-astro-dotted-accent" d="M 426.0 442.5 A 162 162 0 0 1 344.0 480.2"></path>
-                            <path class="ofl-astro-dotted-accent" d="M 192.0 420.0 A 162 162 0 0 1 163.0 356.0"></path>
+                            <path class="ofl-astro-dotted-accent" d="M 473.0 502.5 A 182 182 0 0 1 386.0 540.0"></path>
+                            <path class="ofl-astro-dotted-accent" d="M 218.0 473.0 A 182 182 0 0 1 182.5 394.0"></path>
                             <!-- 9 o'clock orbital gear badge -->
-                            <g transform="translate(158 320)">
-                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="17"></circle>
-                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="7"></circle>
-                                <circle class="ofl-astro-accent-fill" cx="0" cy="0" r="2.2"></circle>
-                                <line class="ofl-astro-ink-stroke" x1="0" y1="-10" x2="0" y2="-4.5"></line>
-                                <line class="ofl-astro-ink-stroke" x1="0" y1="4.5" x2="0" y2="10"></line>
-                                <line class="ofl-astro-ink-stroke" x1="-10" y1="0" x2="-4.5" y2="0"></line>
-                                <line class="ofl-astro-ink-stroke" x1="4.5" y1="0" x2="10" y2="0"></line>
+                            <g transform="translate(178 360)">
+                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="15"></circle>
+                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="6.2"></circle>
+                                <circle class="ofl-astro-accent-fill" cx="0" cy="0" r="2.0"></circle>
+                                <line class="ofl-astro-ink-stroke" x1="0" y1="-9" x2="0" y2="-4"></line>
+                                <line class="ofl-astro-ink-stroke" x1="0" y1="4" x2="0" y2="9"></line>
+                                <line class="ofl-astro-ink-stroke" x1="-9" y1="0" x2="-4" y2="0"></line>
+                                <line class="ofl-astro-ink-stroke" x1="4" y1="0" x2="9" y2="0"></line>
                             </g>
                             <!-- 6 o'clock concentric target badge -->
-                            <g transform="translate(320 482)">
-                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="15"></circle>
-                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="9.5"></circle>
-                                <circle class="ofl-astro-accent-stroke" cx="0" cy="0" r="4.2"></circle>
-                                <circle class="ofl-astro-ink-fill" cx="7" cy="-7" r="1.8"></circle>
+                            <g transform="translate(360 542)">
+                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="14"></circle>
+                                <circle class="ofl-astro-ink-stroke" cx="0" cy="0" r="8.8"></circle>
+                                <circle class="ofl-astro-accent-stroke" cx="0" cy="0" r="3.8"></circle>
+                                <circle class="ofl-astro-ink-fill" cx="6.4" cy="-6.4" r="1.7"></circle>
                             </g>
                             <!-- 4:30 database cylinder badge -->
-                            <g transform="translate(434.55 434.55)">
-                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="18"></circle>
-                                <ellipse class="ofl-astro-ink-stroke" cx="0" cy="-5.5" rx="7.5" ry="2.6"></ellipse>
-                                <path class="ofl-astro-ink-stroke" d="M -7.5 -5.5 L -7.5 5.5 A 7.5 2.6 0 0 0 7.5 5.5 L 7.5 -5.5"></path>
-                                <path class="ofl-astro-ink-stroke" d="M -7.5 0 A 7.5 2.6 0 0 0 7.5 0"></path>
+                            <g transform="translate(488.69 488.69)">
+                                <circle class="ofl-astro-badge-bg" cx="0" cy="0" r="15.5"></circle>
+                                <ellipse class="ofl-astro-ink-stroke" cx="0" cy="-4.8" rx="6.6" ry="2.3"></ellipse>
+                                <path class="ofl-astro-ink-stroke" d="M -6.6 -4.8 L -6.6 4.8 A 6.6 2.3 0 0 0 6.6 4.8 L 6.6 -4.8"></path>
+                                <path class="ofl-astro-ink-stroke" d="M -6.6 0 A 6.6 2.3 0 0 0 6.6 0"></path>
                             </g>
                             <!-- 7:30 terracotta 3-dot constellation ring -->
-                            <g transform="translate(205.45 434.55)">
-                                <circle class="ofl-astro-constellation-ring" cx="0" cy="0" r="16"></circle>
-                                <line class="ofl-astro-accent-stroke" x1="-8" y1="-6" x2="8" y2="6"></line>
-                                <circle class="ofl-astro-accent-fill" cx="-7.5" cy="-5.5" r="2.3"></circle>
-                                <circle class="ofl-astro-accent-fill" cx="0" cy="0" r="2.6"></circle>
-                                <circle class="ofl-astro-accent-fill" cx="7.5" cy="5.5" r="2.3"></circle>
+                            <g transform="translate(231.31 488.69)">
+                                <circle class="ofl-astro-constellation-ring" cx="0" cy="0" r="14.5"></circle>
+                                <line class="ofl-astro-accent-stroke" x1="-7.2" y1="-5.4" x2="7.2" y2="5.4"></line>
+                                <circle class="ofl-astro-accent-fill" cx="-6.8" cy="-5.0" r="2.1"></circle>
+                                <circle class="ofl-astro-accent-fill" cx="0" cy="0" r="2.4"></circle>
+                                <circle class="ofl-astro-accent-fill" cx="6.8" cy="5.0" r="2.1"></circle>
                             </g>
                         </g>
 
-                        <!-- Ring 1: Inner radial tick ring (slow CW) -->
+                        <!-- Ring 1: Inner radial tick ring (r=140, slow CW) -->
                         <g id="ofl-astro-inner-ticks" aria-hidden="true">
-                            <circle class="ofl-astro-ring ofl-astro-ring--inner" cx="320" cy="320" r="140"></circle>
+                            <circle class="ofl-astro-ring ofl-astro-ring--inner" cx="360" cy="360" r="140"></circle>
                             <g id="ofl-astro-ticks-layer"></g>
                             <!-- 12 o'clock calibration tick + terracotta node -->
-                            <line class="ofl-astro-ink-stroke" x1="320" y1="166" x2="320" y2="186"></line>
-                            <circle class="ofl-astro-accent-fill" cx="320" cy="180" r="4.6"></circle>
+                            <line class="ofl-astro-ink-stroke" x1="360" y1="210" x2="360" y2="228"></line>
+                            <circle class="ofl-astro-accent-fill" cx="360" cy="220" r="4.3"></circle>
                             <!-- 3 o'clock terracotta node -->
-                            <circle class="ofl-astro-accent-fill" cx="460" cy="320" r="4.6"></circle>
+                            <circle class="ofl-astro-accent-fill" cx="500" cy="360" r="4.3"></circle>
                         </g>
 
-                        <!-- Top & Bottom Decorative Double-Arc Brackets (populated by logo_pivot.js) -->
+                        <!-- Ring 6: Top & Bottom Decorative Double-Arc Brackets (rotates with outer planetary ring) -->
                         <g id="ofl-astro-brackets" aria-hidden="true"></g>
 
-                        <!-- 8 Crisp Arc Connectors Bridging the 9 Right-Side Icons (populated by logo_pivot.js) -->
+                        <!-- Ring 6: 8 Crisp Arc Connectors Bridging the 9 Capability Icons (rotates with outer planetary ring) -->
                         <g id="ofl-astro-icon-connectors" aria-hidden="true"></g>
 
                         <!-- Interactive Ripple Layer -->
                         <g id="ofl-ripple-layer" aria-hidden="true"></g>
 
-                        <!-- Center Thick Open Ring with Magnetic Repulsion Gap -->
+                        <!-- Center Thick Open Ring with Magnetic Repulsion Gap (r=84) -->
                         <g id="ofl-ring-rotor" class="ofl-ring-rotor">
-                            <path id="ofl-arc-trail" class="ofl-arc-trail" d="M 360.37 244.07 A 86 86 0 1 1 279.63 244.07" fill="none" stroke="url(#ofl-trail-grad)" stroke-width="22" stroke-linecap="butt"></path>
-                            <path id="ofl-arc-main" class="ofl-arc-main" d="M 360.37 244.07 A 86 86 0 1 1 279.63 244.07" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="butt"></path>
-                            <path id="ofl-arc-hit" class="ofl-arc-hit" d="M 360.37 244.07 A 86 86 0 1 1 279.63 244.07" fill="none" stroke="transparent" stroke-width="44" stroke-linecap="butt"></path>
+                            <path id="ofl-arc-trail" class="ofl-arc-trail" d="M 399.43 285.83 A 84 84 0 1 1 320.57 285.83" fill="none" stroke="url(#ofl-trail-grad)" stroke-width="22" stroke-linecap="butt"></path>
+                            <path id="ofl-arc-main" class="ofl-arc-main" d="M 399.43 285.83 A 84 84 0 1 1 320.57 285.83" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="butt"></path>
+                            <path id="ofl-arc-hit" class="ofl-arc-hit" d="M 399.43 285.83 A 84 84 0 1 1 320.57 285.83" fill="none" stroke="transparent" stroke-width="44" stroke-linecap="butt"></path>
                         </g>
 
                         <!-- Orbiting Solid Orb Pivot Button (starts at 12 o'clock) -->
                         <g id="ofl-pivot-btn" class="ofl-pivot-btn" tabindex="0" role="button" aria-label="Click or hold orbiting emblem orb to accelerate astrolabe">
                             <g id="ofl-pivot-pin" transform="translate(0 0)">
-                                <circle class="ofl-pivot-aura" cx="320" cy="234" r="42" fill="url(#ofl-pivot-aura)"></circle>
-                                <circle class="ofl-pivot-guide" cx="320" cy="234" r="34" fill="none"></circle>
-                                <circle id="ofl-pivot-charge-ring" class="ofl-pivot-charge-ring" cx="320" cy="234" r="31" fill="none"></circle>
-                                <circle id="ofl-pivot-core" class="ofl-pivot-core" cx="320" cy="234" r="25" fill="currentColor"></circle>
+                                <circle class="ofl-pivot-aura" cx="360" cy="276" r="40" fill="url(#ofl-pivot-aura)"></circle>
+                                <circle class="ofl-pivot-guide" cx="360" cy="276" r="33" fill="none"></circle>
+                                <circle id="ofl-pivot-charge-ring" class="ofl-pivot-charge-ring" cx="360" cy="276" r="30" fill="none"></circle>
+                                <circle id="ofl-pivot-core" class="ofl-pivot-core" cx="360" cy="276" r="24" fill="currentColor"></circle>
                             </g>
-                            <circle id="ofl-pivot-hit" class="ofl-pivot-hit" cx="320" cy="234" r="46" fill="transparent"></circle>
+                            <circle id="ofl-pivot-hit" class="ofl-pivot-hit" cx="360" cy="276" r="44" fill="transparent"></circle>
                         </g>
                     </svg>
 
@@ -568,11 +568,11 @@
     <script src="assets/js/core/particles.js?v=8" defer></script>
     <script src="assets/js/features/identity.js?v=4" defer></script>
     <script src="assets/js/ui/editorial_art.js?v=6" defer></script>
-    <script src="assets/js/ui/studio_editorial.js?v=32" defer></script>
+    <script src="assets/js/ui/studio_editorial.js?v=33" defer></script>
     <script src="assets/js/ui/notch_navbar.js?v=6" defer></script>
     <script src="assets/js/ui/reactive_grid.js?v=26" defer></script>
     <script src="assets/js/ui/radar_cursor.js?v=7" defer></script>
-    <script src="assets/js/ui/logo_pivot.js?v=4" defer></script>
+    <script src="assets/js/ui/logo_pivot.js?v=5" defer></script>
     <script src="assets/js/ui/evervault_portrait.js?v=2" defer></script>
 </body>
 

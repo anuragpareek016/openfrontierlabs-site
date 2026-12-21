@@ -1,14 +1,17 @@
 /* ==========================================================================
-   OPENFRONTIER LABS · ASTROLABE ORBITAL MAGNETIC REPULSION ENGINE
-   Concentric scientific-astrolabe hero emblem centered on (320, 320) in a
-   640x640 viewBox:
-   - Center open ring + solid orb orbiting 360° starting at 12 o'clock (-90°)
-     with dynamic negative-space magnetic repulsion gap.
-   - 5 concentric telemetry rings (inner radial ticks, middle medallion track,
-     dashed orbit with stippled dust arcs, cardinal calibration ring, and
-     outer framing dashed ring) with calm counter-rotating motion.
-   - Decorative top & bottom double-arc brackets + 8 arc connector segments
-     bridging the 9 right-arc capability icons.
+   OPENFRONTIER LABS · PLANETARY ASTROLABE ORBITAL ENGINE (720x720)
+   Full celestial orrery hero emblem centered on (360, 360) with zero-overlap
+   concentric spacing across all 6 tracks:
+   - Center open ring (r=84) + solid orb (r=24) orbiting 360° clockwise with
+     dynamic negative-space magnetic repulsion gap.
+   - Ring 1 (r=140): Inner radial terracotta tick ring (slow CW).
+   - Ring 2 (r=182): Middle medallion track with 4 scientific badges (slow CCW).
+   - Ring 3 (r=216): Dashed orbit + stippled terracotta dust arcs (slow CW).
+   - Ring 4 (r=250): Calibration ring + 4 cardinal markers (slow CCW).
+   - Ring 5 (r=274): Outermost framing dashed ring (slow CW).
+   - Ring 6 (r=322): Outer planetary ring — "OPEN FRONTIER LABS" curved text,
+     top/bottom double-arc brackets, 8 icon connectors, and 9 upright-orbiting
+     monochrome capability icons moving together like a planetary system.
    - Preserves independent navbar emblem (#ofl-nav-mark) orbital motion.
    ========================================================================== */
 
@@ -31,6 +34,7 @@ function initOrbitalEmblem() {
     const medallionsLayer = document.getElementById('ofl-astro-medallions');
     const dashedOrbitLayer = document.getElementById('ofl-astro-dashed-orbit');
     const stippleSubLayer = document.getElementById('ofl-astro-stipple-layer');
+    const calibrationLayer = document.getElementById('ofl-astro-calibration');
     const outerDashLayer = document.getElementById('ofl-astro-outer-dashed');
     const bracketsLayer = document.getElementById('ofl-astro-brackets');
     const connectorsLayer = document.getElementById('ofl-astro-icon-connectors');
@@ -42,12 +46,17 @@ function initOrbitalEmblem() {
 
     if (!heroSvg && !navSvg) return;
 
-    // Hero Astrolabe Geometry (640x640 viewBox)
-    const RING_CX = 320;
-    const RING_CY = 320;
-    const RING_R = 86;
-    const ORB_R = 86;
-    const INITIAL_ANGLE_RAD = -Math.PI / 2; // 12 o'clock (-90°) matching reference PNG
+    // Hero Astrolabe Geometry (720x720 viewBox, collision-free concentric tracks)
+    const VIEWBOX_SIZE = 720;
+    const RING_CX = 360;
+    const RING_CY = 360;
+    const RING_R = 84;
+    const ORB_R = 84;
+    const OUTER_PLANET_R = 322;
+    const OUTER_PLANET_PCT = (OUTER_PLANET_R / VIEWBOX_SIZE) * 100; // 44.7222%
+    const ICON_BASE_ANGLES = [-76, -57, -38, -19, 0, 19, 38, 57, 76];
+
+    const INITIAL_ANGLE_RAD = -Math.PI / 2; // 12 o'clock (-90°)
     const INITIAL_ORB_X = RING_CX + ORB_R * Math.cos(INITIAL_ANGLE_RAD);
     const INITIAL_ORB_Y = RING_CY + ORB_R * Math.sin(INITIAL_ANGLE_RAD);
 
@@ -63,15 +72,25 @@ function initOrbitalEmblem() {
     const reducedMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const iconBubbles = heroContainer
+        ? Array.from(heroContainer.querySelectorAll('.idea-bubble'))
+        : [];
+
     let orbitDeg = 0; // 0° offset corresponds to 12 o'clock (-90°)
     let boostOmega = 0;
     let cursorGravityBoost = 0;
     let gapExtraDeg = 0;
     let navOrbitDeg = 0;
+
+    // Planetary ring angles (all 6 concentric tracks in motion)
     let innerTickAngle = 0;
     let medallionAngle = 0;
     let dashedAngle = 0;
+    let calibrationAngle = 0;
     let outerDashAngle = 0;
+    let outerPlanetAngle = 0;
+    let outerPlanetSpeedScale = 1;
+    let isHoveringIcon = false;
     let accentIdx = 0;
 
     if (rotor) rotor.setAttribute('transform', `rotate(0 ${RING_CX} ${RING_CY})`);
@@ -101,16 +120,16 @@ function initOrbitalEmblem() {
         return node;
     }
 
-    // Build precision astrolabe micro-details once on mount
+    // Build precision astrolabe micro-details once on mount with strict clearance
     function buildAstrolabeDetails() {
         if (!heroSvg) return;
 
-        // 1. Fine radial terracotta ticks along upper arc of Inner Ring (r = 140)
+        // 1. Fine radial terracotta ticks on Ring 1 (r=140, ticks strictly in 143..151.5 -> 15.5px clear of Ring 2 badges)
         if (ticksSubLayer && !ticksSubLayer.childNodes.length) {
             for (let deg = -148; deg <= -12; deg += 3.2) {
                 const isMajor = Math.abs(Math.round(deg) % 16) < 2;
-                const rInner = 144;
-                const rOuter = isMajor ? 153.5 : 150.2;
+                const rInner = 143;
+                const rOuter = isMajor ? 151.5 : 148.5;
                 const [x1, y1] = polar(RING_CX, RING_CY, rInner, deg);
                 const [x2, y2] = polar(RING_CX, RING_CY, rOuter, deg);
                 ticksSubLayer.appendChild(el('line', {
@@ -125,7 +144,7 @@ function initOrbitalEmblem() {
             }
         }
 
-        // 2. Deterministic organic stippled terracotta dust arcs on Dashed Ring (r = 190..208)
+        // 2. Deterministic stippled terracotta dust arcs on Ring 3 (r=216, dust strictly in 219..227 -> 12px clear of Ring 4)
         if (stippleSubLayer && !stippleSubLayer.childNodes.length) {
             let seed = 4219;
             const rand = () => {
@@ -133,82 +152,80 @@ function initOrbitalEmblem() {
                 return seed / 4294967296;
             };
             const bands = [
-                { start: 192, end: 262, count: 140 }, // Upper-left quadrant
-                { start: 12, end: 82, count: 140 }    // Lower-right quadrant
+                { start: 194, end: 260, count: 145 }, // Upper-left quadrant
+                { start: 14, end: 80, count: 145 }    // Lower-right quadrant
             ];
             bands.forEach(({ start, end, count }) => {
                 for (let i = 0; i < count; i++) {
                     const t = i / count;
                     const angle = start + (end - start) * (t + (rand() - 0.5) * 0.04);
-                    // Taper radial spread near band ends for refined stipple fade
                     const edgeFade = Math.sin(Math.PI * Math.max(0.05, Math.min(0.95, t)));
-                    const r = 196 + (rand() - 0.5) * 11 * edgeFade;
+                    const r = 223 + (rand() - 0.5) * 8 * edgeFade;
                     const [x, y] = polar(RING_CX, RING_CY, r, angle);
                     stippleSubLayer.appendChild(el('circle', {
                         class: 'ofl-astro-stipple',
                         cx: x.toFixed(2),
                         cy: y.toFixed(2),
-                        r: (0.65 + rand() * 0.85).toFixed(2),
-                        opacity: (0.28 + rand() * 0.55 * edgeFade).toFixed(2)
+                        r: (0.7 + rand() * 0.9).toFixed(2),
+                        opacity: (0.3 + rand() * 0.55 * edgeFade).toFixed(2)
                     }));
                 }
             });
         }
 
-        // 3. Decorative Top & Bottom Double-Arc Brackets flanking OPEN FRONTIER LABS & icons
+        // 3. Top & Bottom Double-Arc Brackets on Ring 6 (strictly in -104..-87° & +87..+104° -> 17°+ clear of text, 11° clear of icons)
         if (bracketsLayer && !bracketsLayer.childNodes.length) {
-            // Top bracket (-109° to -90°)
+            // Top bracket (-104° to -87°)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 282, -109, -90, 1)
+                d: arcPath(RING_CX, RING_CY, 328, -104, -87, 1)
             }));
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 266, -106, -91.5, 1)
+                d: arcPath(RING_CX, RING_CY, 314, -102, -88.5, 1)
             }));
-            const [topDotX, topDotY] = polar(RING_CX, RING_CY, 266, -90);
+            const [topDotX, topDotY] = polar(RING_CX, RING_CY, 314, -87);
             bracketsLayer.appendChild(el('circle', {
                 class: 'ofl-astro-badge-bg ofl-astro-accent-stroke',
                 cx: topDotX.toFixed(2),
                 cy: topDotY.toFixed(2),
-                r: '3.2'
+                r: '3.4'
             }));
 
-            // Bottom bracket (90° to 113°)
+            // Bottom bracket (+87° to +104°)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 282, 90, 113, 1)
+                d: arcPath(RING_CX, RING_CY, 328, 87, 104, 1)
             }));
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 266, 91, 111, 1)
+                d: arcPath(RING_CX, RING_CY, 314, 88.5, 102, 1)
             }));
-            const [botAccentX, botAccentY] = polar(RING_CX, RING_CY, 266, 105.5);
+            const [botAccentX, botAccentY] = polar(RING_CX, RING_CY, 314, 98);
             bracketsLayer.appendChild(el('circle', {
                 class: 'ofl-astro-accent-fill',
                 cx: botAccentX.toFixed(2),
                 cy: botAccentY.toFixed(2),
-                r: '4.5'
+                r: '4.6'
             }));
-            const [botInkX, botInkY] = polar(RING_CX, RING_CY, 282, 102);
+            const [botInkX, botInkY] = polar(RING_CX, RING_CY, 328, 95);
             bracketsLayer.appendChild(el('circle', {
                 class: 'ofl-astro-badge-bg ofl-astro-accent-stroke',
                 cx: botInkX.toFixed(2),
                 cy: botInkY.toFixed(2),
-                r: '2.8'
+                r: '3.0'
             }));
         }
 
-        // 4. 8 Short Connector Arc Segments bridging between the 9 right-side icons (-80° to +80°, step 20°)
+        // 4. 8 Crisp Arc Connector Segments bridging between the 9 right-side icons (-76° to +76°, step 19°)
         if (connectorsLayer && !connectorsLayer.childNodes.length) {
-            const iconAngles = [-80, -60, -40, -20, 0, 20, 40, 60, 80];
-            const trimDeg = 6.4;
-            for (let i = 0; i < iconAngles.length - 1; i++) {
-                const a1 = iconAngles[i] + trimDeg;
-                const a2 = iconAngles[i + 1] - trimDeg;
+            const trimDeg = 6.2;
+            for (let i = 0; i < ICON_BASE_ANGLES.length - 1; i++) {
+                const a1 = ICON_BASE_ANGLES[i] + trimDeg;
+                const a2 = ICON_BASE_ANGLES[i + 1] - trimDeg;
                 connectorsLayer.appendChild(el('path', {
                     class: 'ofl-astro-icon-connector',
-                    d: arcPath(RING_CX, RING_CY, 276, a1, a2, 1)
+                    d: arcPath(RING_CX, RING_CY, OUTER_PLANET_R, a1, a2, 1)
                 }));
             }
         }
@@ -273,7 +290,7 @@ function initOrbitalEmblem() {
             rotor.setAttribute('transform', `rotate(0 ${RING_CX} ${RING_CY})`);
         }
 
-        // Counter-rotating concentric astrolabe rings
+        // Planetary counter-rotating concentric astrolabe rings (Rings 1..5)
         if (innerTicksLayer) {
             innerTicksLayer.setAttribute('transform', `rotate(${innerTickAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
         }
@@ -283,8 +300,28 @@ function initOrbitalEmblem() {
         if (dashedOrbitLayer) {
             dashedOrbitLayer.setAttribute('transform', `rotate(${dashedAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
         }
+        if (calibrationLayer) {
+            calibrationLayer.setAttribute('transform', `rotate(${calibrationAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
+        }
         if (outerDashLayer) {
             outerDashLayer.setAttribute('transform', `rotate(${outerDashAngle.toFixed(2)} ${RING_CX} ${RING_CY})`);
+        }
+
+        // Ring 6: Outer Planetary Ring (Text + Brackets + Connectors + 9 Upright-Orbiting Icons)
+        const planetRot = `rotate(${outerPlanetAngle.toFixed(2)} ${RING_CX} ${RING_CY})`;
+        if (bracketsLayer) bracketsLayer.setAttribute('transform', planetRot);
+        if (connectorsLayer) connectorsLayer.setAttribute('transform', planetRot);
+        const arcWordmark = heroSvg.querySelector('#ofl-hero-arc-wordmark');
+        if (arcWordmark) arcWordmark.setAttribute('transform', planetRot);
+
+        if (iconBubbles.length) {
+            for (let i = 0; i < iconBubbles.length && i < ICON_BASE_ANGLES.length; i++) {
+                const aRad = degToRad(ICON_BASE_ANGLES[i] + outerPlanetAngle);
+                const leftPct = 50 + OUTER_PLANET_PCT * Math.cos(aRad);
+                const topPct = 50 + OUTER_PLANET_PCT * Math.sin(aRad);
+                iconBubbles[i].style.left = `${leftPct.toFixed(3)}%`;
+                iconBubbles[i].style.top = `${topPct.toFixed(3)}%`;
+            }
         }
     }
 
@@ -300,7 +337,7 @@ function initOrbitalEmblem() {
         }
     }
 
-    function spawnRippleFromOrb(accentColor, maxRadius = 230, strokeW = 3, duration = 760) {
+    function spawnRippleFromOrb(accentColor, maxRadius = 265, strokeW = 3, duration = 780) {
         if (!rippleLayer || reducedMotion) return;
         const [ox, oy] = computeOrbXY(orbitDeg);
         const circle = el('circle', {
@@ -335,7 +372,7 @@ function initOrbitalEmblem() {
 
         boostOmega = Math.min(300, boostOmega + 155 * strength);
         gapExtraDeg = Math.min(6, gapExtraDeg + 3.4 * strength);
-        spawnRippleFromOrb(accent, 215 + strength * 35, 3, 760);
+        spawnRippleFromOrb(accent, 245 + strength * 40, 3, 780);
 
         if (typeof window.OFLPulseArcWordmark === 'function') {
             window.OFLPulseArcWordmark(accent);
@@ -382,27 +419,31 @@ function initOrbitalEmblem() {
         });
     }
 
-    // Subtle telemetry pulse when clicking any of the 9 right-arc icons
-    if (heroContainer) {
-        heroContainer.querySelectorAll('.idea-bubble').forEach((bubble) => {
-            bubble.addEventListener('click', (e) => {
-                e.stopPropagation();
-                triggerOrbitalSurge(0.45);
-            });
+    // Hovering any icon smoothly slows the outer planetary ring so tooltips are easy to read & click
+    iconBubbles.forEach((bubble) => {
+        bubble.addEventListener('mouseenter', () => {
+            isHoveringIcon = true;
         });
-    }
+        bubble.addEventListener('mouseleave', () => {
+            isHoveringIcon = false;
+        });
+        bubble.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerOrbitalSurge(0.45);
+        });
+    });
 
     // Cursor proximity gently widens magnetic repulsion gap & eases orbit pace
     if (heroContainer && heroSvg) {
         heroContainer.addEventListener('mousemove', (e) => {
             const rect = heroSvg.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
-            const svgX = ((e.clientX - rect.left) / rect.width) * 640;
-            const svgY = ((e.clientY - rect.top) / rect.height) * 640;
+            const svgX = ((e.clientX - rect.left) / rect.width) * VIEWBOX_SIZE;
+            const svgY = ((e.clientY - rect.top) / rect.height) * VIEWBOX_SIZE;
             const [ox, oy] = computeOrbXY(orbitDeg);
             const dist = Math.hypot(svgX - ox, svgY - oy);
-            if (dist < 145) {
-                const closeness = 1 - dist / 145;
+            if (dist < 155) {
+                const closeness = 1 - dist / 155;
                 cursorGravityBoost = closeness * 38;
                 gapExtraDeg = Math.max(gapExtraDeg, closeness * 3.6);
             } else {
@@ -412,6 +453,7 @@ function initOrbitalEmblem() {
 
         heroContainer.addEventListener('mouseleave', () => {
             cursorGravityBoost = 0;
+            isHoveringIcon = false;
         });
     }
 
@@ -432,16 +474,22 @@ function initOrbitalEmblem() {
             lastTime = now;
 
             const omega = BASE_OMEGA_DEG + boostOmega + cursorGravityBoost;
-            const ringBoost = boostOmega * 0.09;
+            const ringBoost = boostOmega * 0.085;
 
             orbitDeg = (orbitDeg + omega * dt) % 360;
             navOrbitDeg = (navOrbitDeg + (BASE_OMEGA_DEG * 1.15 + boostOmega * 0.55) * dt) % 360;
 
-            // Gentle counter-rotating astrolabe telemetry rings
-            innerTickAngle = (innerTickAngle + (3.2 + ringBoost) * dt) % 360;
-            medallionAngle = (medallionAngle - (2.3 + ringBoost * 0.8) * dt) % 360;
-            dashedAngle = (dashedAngle + (1.5 + ringBoost * 0.5) * dt) % 360;
-            outerDashAngle = (outerDashAngle - (0.9 + ringBoost * 0.3) * dt) % 360;
+            // Smooth planetary counter-rotation across all 6 concentric tracks
+            innerTickAngle = (innerTickAngle + (4.8 + ringBoost) * dt) % 360;
+            medallionAngle = (medallionAngle - (3.4 + ringBoost * 0.8) * dt) % 360;
+            dashedAngle = (dashedAngle + (2.4 + ringBoost * 0.55) * dt) % 360;
+            calibrationAngle = (calibrationAngle - (1.5 + ringBoost * 0.4) * dt) % 360;
+            outerDashAngle = (outerDashAngle + (1.8 + ringBoost * 0.45) * dt) % 360;
+
+            // Outer planetary ring (OPEN FRONTIER LABS + brackets + 9 icons) slows smoothly when hovering an icon
+            const targetScale = isHoveringIcon ? 0.12 : 1;
+            outerPlanetSpeedScale += (targetScale - outerPlanetSpeedScale) * Math.min(1, dt * 6);
+            outerPlanetAngle = (outerPlanetAngle + (3.2 * outerPlanetSpeedScale + ringBoost * 0.35) * dt) % 360;
 
             boostOmega *= Math.exp(-dt * 2.7);
             if (boostOmega < 0.2) boostOmega = 0;
@@ -459,8 +507,10 @@ function initOrbitalEmblem() {
     window.__oflPivotDebug = () => {
         const [ox, oy] = computeOrbXY(orbitDeg);
         return {
-            mode: 'astrolabe-orbital-magnetic-repulsion',
+            mode: 'planetary-astrolabe-orbital-system',
+            viewBox: VIEWBOX_SIZE,
             orbitDeg: Number(orbitDeg.toFixed(2)),
+            outerPlanetAngle: Number(outerPlanetAngle.toFixed(2)),
             navOrbitDeg: Number(navOrbitDeg.toFixed(2)),
             orb: [Number(ox.toFixed(2)), Number(oy.toFixed(2))],
             ringCenter: [RING_CX, RING_CY],
