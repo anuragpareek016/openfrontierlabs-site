@@ -903,6 +903,23 @@ html body .exec-company {
     line-height: 1.24 !important;
 }
 
+/* Preserve .exec-company heading contrast on card hover in both Light & Dark modes */
+html body:not(.light-mode) .exec-card .exec-company,
+html body:not(.light-mode) .exec-card:hover .exec-company,
+html body:not(.light-mode) .exec-card.ofl-card-float .exec-company,
+html body:not(.light-mode) .timeline-item:hover .exec-company {
+    color: #f5f2eb !important;
+    text-shadow: none !important;
+}
+
+html body.light-mode .exec-card .exec-company,
+html body.light-mode .exec-card:hover .exec-company,
+html body.light-mode .exec-card.ofl-card-float .exec-company,
+html body.light-mode .timeline-item:hover .exec-company {
+    color: #141413 !important;
+    text-shadow: none !important;
+}
+
 html body .btn {
     font-family: var(--ofl-ed-font-sans) !important;
     text-transform: none !important;
@@ -1871,7 +1888,7 @@ body.light-mode .ofl-principle-copy p {
    ========================================================================== */
 .ofl-bento-card {
     display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.24fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.12fr);
     align-items: center;
     gap: 32px;
     padding: 40px 44px;
@@ -1931,8 +1948,15 @@ body.light-mode .ofl-bento-copy {
 
 .ofl-bento-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ofl-bento-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 html body .ofl-bento-card button.ofl-bento-tab,
@@ -1943,10 +1967,12 @@ html body .ofl-bento-card button.ofl-bento-tab:active {
     border-color: transparent !important;
     outline: none !important;
     border-radius: 999px !important;
-    padding: 8px 14px !important;
+    padding: 7px 11px !important;
     font-family: var(--ofl-ed-font-mono) !important;
-    font-size: 0.74rem !important;
+    font-size: 0.69rem !important;
     font-weight: 500 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
     cursor: pointer;
     background: rgba(255, 255, 255, 0.08) !important;
     color: rgba(245, 242, 235, 0.72) !important;

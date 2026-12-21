@@ -496,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="ofl-horizon-svg-wrap" aria-hidden="true">
                     <svg class="ofl-horizon-svg" viewBox="0 0 1440 60" preserveAspectRatio="xMidYMax slice">
                         <path id="ofl-horizon-orbit-path" class="ofl-horizon-arc-main" d="M -30 56 Q 720 4 1470 56"></path>
-                        <path id="ofl-horizon-inner-path" class="ofl-horizon-arc-inner" d="M 40 60 Q 720 14 1400 60"></path>
+                        <path id="ofl-horizon-inner-path" class="ofl-horizon-arc-inner" d="M -30 66 Q 720 14 1470 66"></path>
                         <circle id="ofl-orbit-halo" class="ofl-orbit-beacon-halo" cx="720" cy="30" r="10"></circle>
                         <circle id="ofl-orbit-dot" class="ofl-orbit-beacon-core" cx="720" cy="30" r="3.4"></circle>
                         <circle id="ofl-orbit-subdot" class="ofl-orbit-subdot" cx="420" cy="36" r="2.2"></circle>
