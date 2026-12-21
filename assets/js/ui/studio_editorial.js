@@ -805,16 +805,16 @@ document.addEventListener('DOMContentLoaded', () => {
     mountTactileFasteners();
     setTimeout(mountTactileFasteners, 60);
 
-    // 9c. Hero Orbital Emblem Left-Arc Wordmark ("OPENFRONTIER LABS" mirrored opposite 9 icons)
+    // 9c. Hero Astrolabe Left-Arc Wordmark ("OPEN FRONTIER LABS" concentric with 5 telemetry rings & 9 icons)
     function mountHeroArcWordmark() {
         const heroContainer = document.getElementById('hero-profile-container');
         const heroSvg = document.getElementById('ofl-hero-mark');
         if (!heroContainer || !heroSvg) return;
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
-        const WORD = 'OPENFRONTIER LABS';
-        const RING_CX = 200;
-        const RING_CY = 200;
+        const WORD = 'OPEN FRONTIER LABS';
+        const RING_CX = 320;
+        const RING_CY = 320;
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         let arcGroup = heroSvg.querySelector('#ofl-hero-arc-wordmark');
@@ -831,11 +831,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let letterEntries = [];
 
         function layoutArcWordmark() {
-            const isCompactMobile = window.innerWidth <= 768;
-            // Match exact concentric orbit circle of the 9 right-side icons (R=324 in 400x400 SVG == 283.5px around 175,175)
-            const rArc = isCompactMobile ? 242 : 324;
-            // Span 124 deg (+118 deg bottom-left -> +242 deg top-left) so top 'S' and bottom 'O' share an equal ~38 deg gap to icons
-            const targetSpanRad = isCompactMobile ? (98 * Math.PI / 180) : (124 * Math.PI / 180);
+            // Exact concentric outer track (R=276 inside 640x640 viewBox) matching the 9 right-side icons & brackets
+            const rArc = 276;
+            // Span 118 deg (+121 deg bottom-left 'O' -> +239 deg top-left 'S') cleanly framed by top/bottom brackets
+            const targetSpanRad = (118 * Math.PI) / 180;
 
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');
@@ -867,12 +866,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         centers.push({ ch: WORD[i], mid });
                         fallbackCursor = ext.x + ext.width;
                     } catch (_) {
-                        centers.push({ ch: WORD[i], mid: fallbackCursor + 14 });
-                        fallbackCursor += 28;
+                        centers.push({ ch: WORD[i], mid: fallbackCursor + 13 });
+                        fallbackCursor += 26;
                     }
                 }
             } else {
-                const step = 28;
+                const step = 26;
                 totalWidth = WORD.length * step;
                 for (let i = 0; i < WORD.length; i++) {
                     centers.push({ ch: WORD[i], mid: i * step + step * 0.5 });
@@ -886,7 +885,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const safeTotal = Math.max(1, totalWidth);
             centers.forEach((item, idx) => {
                 if (item.ch === ' ') return;
-                // Map normalized glyph center across the full target angular span so OPENFRONTIER LABS + 9 icons form one 360-deg circle
                 const norm = (item.mid / safeTotal) - 0.5;
                 const angle = Math.PI + norm * targetSpanRad;
                 const x = RING_CX + rArc * Math.cos(angle);
@@ -941,19 +939,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // Track on document with an orbital-perimeter gate because the R=308 arc (OP / LABS)
-            // extends vertically above and below .hero-visual's 350px layout box.
             document.addEventListener('pointermove', (e) => {
                 if (e.pointerType === 'touch' || !letterEntries.length) return;
                 const svgRect = heroSvg.getBoundingClientRect();
                 if (!svgRect.width || !svgRect.height) return;
-                const scale = svgRect.width / 400;
+                const scale = svgRect.width / 640;
                 const cx = svgRect.left + RING_CX * scale;
                 const cy = svgRect.top + RING_CY * scale;
-                const rArcPx = (window.innerWidth <= 768 ? 242 : 308) * scale;
+                const rArcPx = 276 * scale;
                 const px = e.clientX;
                 const py = e.clientY;
-                if (Math.hypot(px - cx, py - cy) > rArcPx + 180) {
+                if (Math.hypot(px - cx, py - cy) > rArcPx + 120) {
                     resetArcLetters();
                     return;
                 }
@@ -965,11 +961,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     const r = txt.getBoundingClientRect();
                     if (!r.width && !r.height) return;
                     const dist = Math.hypot(px - (r.left + r.width * 0.5), py - (r.top + r.height * 0.5));
-                    const influence = Math.exp(-(dist * dist) / (72 * 72));
+                    const influence = Math.exp(-(dist * dist) / (68 * 68));
                     if (influence > 0.04) {
                         anyActive = true;
-                        const lift = (-9 * influence).toFixed(2);
-                        const scl = (1 + 0.075 * influence).toFixed(3);
+                        const lift = (-7.5 * influence).toFixed(2);
+                        const scl = (1 + 0.08 * influence).toFixed(3);
                         motion.style.transform = `translateY(${lift}px) scale(${scl})`;
                     } else {
                         motion.style.transform = '';
@@ -978,8 +974,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         anyActive = true;
                         txt.style.fill = isLight ? '#c25937' : '#d97757';
                         txt.style.filter = isLight
-                            ? `drop-shadow(0 4px 10px rgba(194, 89, 55, ${(influence * 0.25).toFixed(2)}))`
-                            : `drop-shadow(0 4px 12px rgba(217, 119, 87, ${(influence * 0.42).toFixed(2)}))`;
+                            ? `drop-shadow(0 3px 8px rgba(194, 89, 55, ${(influence * 0.25).toFixed(2)}))`
+                            : `drop-shadow(0 3px 10px rgba(217, 119, 87, ${(influence * 0.42).toFixed(2)}))`;
                     } else {
                         txt.style.fill = '';
                         txt.style.filter = '';
@@ -999,10 +995,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 motion.animate(
                     [
                         { transform: 'translateY(0px) scale(1)' },
-                        { transform: 'translateY(-7px) scale(1.06)' },
+                        { transform: 'translateY(-6px) scale(1.07)' },
                         { transform: 'translateY(0px) scale(1)' }
                     ],
-                    { duration: 520, delay: idx * 20, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    { duration: 500, delay: idx * 18, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
                 );
                 txt.animate(
                     [
@@ -1010,7 +1006,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         { filter: `drop-shadow(0 0 8px ${col})` },
                         { filter: 'none' }
                     ],
-                    { duration: 520, delay: idx * 20, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    { duration: 500, delay: idx * 18, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
                 );
             });
         };

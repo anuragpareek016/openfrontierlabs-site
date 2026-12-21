@@ -3593,7 +3593,180 @@ html body.light-mode .ofl-footer-legal-links a {
     }
 }
 
-/* Hero Orbital Left-Arc Display Wordmark (mirrors Footer Wordmark Style) */
+/* ==========================================================================
+   HERO ASTROLABE EMBLEM STAGE (5 CONCENTRIC TELEMETRY RINGS + OPEN FRONTIER LABS + 9 CONNECTED ICONS)
+   Matches reference PNG proportions with pixel-locked concentric percentage
+   coordinates across desktop, tablet, and mobile viewports.
+   ========================================================================== */
+html body .hero-visual .floating-wrapper {
+    margin-left: 0 !important;
+    animation: oflAstroFloat 7s ease-in-out infinite !important;
+}
+
+@keyframes oflAstroFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-9px); }
+}
+
+html body #hero-profile-container.ofl-astrolabe-stage,
+html body.light-mode #hero-profile-container.ofl-astrolabe-stage {
+    --ofl-astro-ink: #f5f2eb;
+    --ofl-astro-ink-soft: rgba(245, 242, 235, 0.56);
+    --ofl-astro-accent: #d97757;
+    --ofl-astro-paper: #151412;
+    width: clamp(340px, 37vw, 520px) !important;
+    height: clamp(340px, 37vw, 520px) !important;
+    margin: 0 auto !important;
+    position: relative !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html body.light-mode #hero-profile-container.ofl-astrolabe-stage {
+    --ofl-astro-ink: #141413;
+    --ofl-astro-ink-soft: rgba(20, 20, 19, 0.52);
+    --ofl-astro-accent: #c25937;
+    --ofl-astro-paper: #f7f4ec;
+}
+
+.ofl-astrolabe-svg {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    overflow: visible !important;
+    transform: translateZ(18px);
+}
+
+/* Astrolabe Concentric Ring Strokes */
+.ofl-astro-ring {
+    fill: none;
+    stroke: var(--ofl-astro-ink);
+    vector-effect: non-scaling-stroke;
+}
+
+.ofl-astro-ring--inner {
+    stroke-width: 1.35;
+    opacity: 0.88;
+}
+
+.ofl-astro-ring--mid {
+    stroke-width: 1.2;
+    opacity: 0.86;
+}
+
+.ofl-astro-ring--dashed {
+    stroke-width: 1.05;
+    stroke-dasharray: 5 6;
+    opacity: 0.62;
+}
+
+.ofl-astro-ring--calibration {
+    stroke-width: 1.5;
+    opacity: 0.92;
+}
+
+.ofl-astro-ring--outer-dash {
+    stroke-width: 0.95;
+    stroke-dasharray: 3.5 5.5;
+    opacity: 0.48;
+}
+
+.ofl-astro-badge-bg {
+    fill: var(--ofl-astro-paper);
+    stroke: var(--ofl-astro-ink);
+    stroke-width: 1.25;
+}
+
+.ofl-astro-ink-stroke {
+    fill: none;
+    stroke: var(--ofl-astro-ink);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ofl-astro-ink-fill {
+    fill: var(--ofl-astro-ink);
+    stroke: none;
+}
+
+.ofl-astro-accent-stroke {
+    fill: none;
+    stroke: var(--ofl-astro-accent) !important;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+}
+
+.ofl-astro-accent-fill {
+    fill: var(--ofl-astro-accent);
+    stroke: none;
+}
+
+.ofl-astro-constellation-ring {
+    fill: var(--ofl-astro-paper);
+    stroke: var(--ofl-astro-accent);
+    stroke-width: 1.15;
+}
+
+.ofl-astro-dotted-accent {
+    fill: none;
+    stroke: var(--ofl-astro-accent);
+    stroke-width: 1.3;
+    stroke-dasharray: 1.8 4.2;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+.ofl-astro-tick {
+    stroke: var(--ofl-astro-accent);
+    stroke-linecap: round;
+}
+
+.ofl-astro-stipple {
+    fill: var(--ofl-astro-accent);
+}
+
+.ofl-astro-bracket-ink {
+    fill: none;
+    stroke: var(--ofl-astro-ink);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+.ofl-astro-bracket-accent {
+    fill: none;
+    stroke: var(--ofl-astro-accent);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+.ofl-astro-icon-connector {
+    fill: none;
+    stroke: var(--ofl-astro-ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: 0.86;
+}
+
+@keyframes oflBeaconPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+.ofl-astro-beacon {
+    animation: oflBeaconPulse 3.2s ease-in-out infinite;
+}
+
+/* Center Pivot Guide Origin for 640x640 viewBox */
+.ofl-astrolabe-stage .ofl-pivot-guide,
+.ofl-astrolabe-stage .ofl-pivot-charge-ring {
+    transform-origin: 320px 234px;
+}
+
+/* Hero Orbital Left-Arc Display Wordmark ("OPEN FRONTIER LABS") */
 .ofl-hero-arc-wordmark {
     pointer-events: none;
     user-select: none;
@@ -3601,7 +3774,7 @@ html body.light-mode .ofl-footer-legal-links a {
 
 .ofl-arc-ch-motion {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
     transition:
         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.55s ease;
@@ -3622,22 +3795,122 @@ html body.light-mode .ofl-footer-legal-links a {
 .ofl-arc-ch {
     font-family: var(--ofl-ed-font-sans);
     font-variation-settings: 'opsz' 40;
-    font-size: 40px;
+    font-size: 27px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    fill: rgba(245, 242, 235, 0.90);
+    letter-spacing: 0.1em;
+    fill: var(--ofl-astro-ink, rgba(245, 242, 235, 0.94));
     transition: fill 0.18s ease, filter 0.18s ease;
 }
 
-@media (max-width: 768px) {
-    .ofl-arc-ch {
-        font-size: 31px;
-        letter-spacing: 0.02em;
+/* 9 Connected Monochrome Icons Locked Exactly to R = 276/640 (43.125%) Right Arc */
+html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble {
+    position: absolute !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 38px !important;
+    height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    animation: none !important;
+    transform: translate(-50%, -50%) translateZ(26px) !important;
+    cursor: pointer !important;
+    z-index: 12 !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble:hover {
+    transform: translate(-50%, -50%) translateZ(34px) scale(1.16) !important;
+    z-index: 30 !important;
+}
+
+html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble i {
+    font-size: clamp(1.15rem, 1.95vw, 1.62rem) !important;
+    color: var(--ofl-astro-ink) !important;
+    line-height: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    transition: color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble:hover i {
+    color: var(--ofl-astro-accent) !important;
+    transform: none !important;
+}
+
+/* Hover Capability Tooltip Pill on Each of the 9 Icons */
+html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%) translateY(4px);
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--ofl-astro-ink);
+    color: var(--ofl-astro-paper);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Exact Trigonometric Coordinates for R = 43.125% at [-80, -60, -40, -20, 0, +20, +40, +60, +80] deg */
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-1 { left: 57.49% !important; top:  7.53% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-2 { left: 71.56% !important; top: 12.65% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-3 { left: 83.04% !important; top: 22.28% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-4 { left: 90.52% !important; top: 35.25% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-5 { left: 93.13% !important; top: 50.00% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-6 { left: 90.52% !important; top: 64.75% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-7 { left: 83.04% !important; top: 77.72% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-8 { left: 71.56% !important; top: 87.35% !important; }
+html body #hero-profile-container.ofl-astrolabe-stage .bubble-9 { left: 57.49% !important; top: 92.47% !important; }
+
+@media (max-width: 1080px) {
+    html body #hero-profile-container.ofl-astrolabe-stage,
+    html body.light-mode #hero-profile-container.ofl-astrolabe-stage {
+        width: clamp(310px, 42vw, 420px) !important;
+        height: clamp(310px, 42vw, 420px) !important;
     }
 }
 
-body.light-mode .ofl-arc-ch {
-    fill: rgba(20, 20, 19, 0.88);
+@media (max-width: 768px) {
+    html body #hero-profile-container.ofl-astrolabe-stage,
+    html body.light-mode #hero-profile-container.ofl-astrolabe-stage {
+        width: clamp(280px, 84vw, 360px) !important;
+        height: clamp(280px, 84vw, 360px) !important;
+        margin: 4px auto 10px !important;
+    }
+
+    html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble i {
+        font-size: clamp(0.92rem, 3.8vw, 1.22rem) !important;
+    }
+
+    html body #hero-profile-container.ofl-astrolabe-stage .idea-bubble::after {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body .hero-visual .floating-wrapper,
+    .ofl-astro-beacon {
+        animation: none !important;
+    }
 }
 
 /* ==========================================================================
