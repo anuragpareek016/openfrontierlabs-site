@@ -180,22 +180,22 @@
     ];
 
     const ART_DIMS = {
-        about: [892, 578],
+        about: [965, 825],
         assembly: [597, 784],
         benchmarks: [718, 708],
         engine: [765, 664],
         fitcall: [810, 709],
         journal: [840, 484],
         matrix: [620, 754],
-        principles: [583, 727],
+        principles: [816, 1075],
         privacy: [800, 765],
-        process: [534, 768],
+        process: [879, 766],
         relay: [545, 788],
-        research: [920, 377],
+        research: [1017, 747],
         services: [820, 624],
         terms: [852, 711],
         vault: [718, 632],
-        vision: [355, 604],
+        vision: [987, 722],
         'workflow-before': [1120, 414],
         'workflow-pipeline': [1120, 452],
         'workflow-after': [1120, 343],
@@ -209,8 +209,8 @@
         const dimAttrs = dims ? ` width="${dims[0]}" height="${dims[1]}"` : '';
         return `
             <figure class="ofl-art-plate${cls}">
-                <img src="assets/images/editorial/art-${name}-light.webp?v=2" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light"${dimAttrs} loading="eager" decoding="async">
-                <img src="assets/images/editorial/art-${name}-dark.webp?v=2" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark"${dimAttrs} loading="eager" decoding="async">
+                <img src="assets/images/editorial/art-${name}-light.webp?v=3" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light"${dimAttrs} loading="eager" decoding="async">
+                <img src="assets/images/editorial/art-${name}-dark.webp?v=3" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark"${dimAttrs} loading="eager" decoding="async">
             </figure>
         `;
     }

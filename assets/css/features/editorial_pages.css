@@ -1225,7 +1225,7 @@ body.light-mode .ofl-founder-profile-banner {
 /* Subhero Floating Editorial Artwork & Legal Document Sheets */
 .ofl-subhero-art {
     width: 100%;
-    max-width: 500px;
+    max-width: 540px;
     margin: 0 auto;
     padding: 0 !important;
     background: transparent !important;
@@ -1237,10 +1237,11 @@ body.light-mode .ofl-founder-profile-banner {
 }
 
 .ofl-subhero-art .ofl-art-img {
-    width: auto;
-    max-width: 100%;
-    max-height: 400px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 430px;
     height: auto;
+    object-fit: contain;
 }
 
 .ofl-legal-card {

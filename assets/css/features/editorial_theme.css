@@ -4753,11 +4753,20 @@ html body .ofl-note-read {
     object-fit: contain;
 }
 
+.ofl-art-plate--principles .ofl-art-img {
+    width: 100%;
+    max-width: 540px;
+    max-height: 660px;
+    height: auto;
+    object-fit: contain;
+}
+
 @media (max-width: 1020px) {
     .ofl-notes-split {
         grid-template-columns: 1fr;
     }
-    .ofl-notes-art-pane .ofl-art-plate--tall .ofl-art-img {
+    .ofl-notes-art-pane .ofl-art-plate--tall .ofl-art-img,
+    .ofl-art-plate--principles .ofl-art-img {
         max-height: 540px;
     }
 }
