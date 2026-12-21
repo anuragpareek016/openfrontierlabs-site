@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `<button type="button" class="ofl-filter-pill" data-filter="core">Core Flagship (${coreServices.length})</button>`,
             ...PRACTICES.map((p) => {
                 const cnt = activeServices.filter((s) => s.practice === p.id).length;
-                const shortLabel = p.code.split('//')[1]?.trim() || p.id;
+                const shortLabel = p.code.split(/·|\/\//)[1]?.trim() || p.id;
                 return `<button type="button" class="ofl-filter-pill" data-filter="${p.id}">${shortLabel} (${cnt})</button>`;
             })
         ];
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="container">
                         <div class="ofl-practice-header">
                             <div>
-                                <span class="ofl-practice-code">01 // FIVE CORE SPECIALIST SERVICES</span>
+                                <span class="ofl-practice-code">01 · FIVE CORE SPECIALIST SERVICES</span>
                                 <h2 class="ofl-practice-title">Core Flagship <em>Tracks</em></h2>
                             </div>
                             <p class="ofl-practice-sub">
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="container">
                             <div class="ofl-practice-header">
                                 <div>
-                                    <span class="ofl-practice-code">02 // ALSO AVAILABLE · SPECIALIZED CAPABILITIES</span>
+                                    <span class="ofl-practice-code">02 · ALSO AVAILABLE · SPECIALIZED CAPABILITIES</span>
                                     <h2 class="ofl-practice-title">Secondary &amp; <em>Adjacent Workflows</em></h2>
                                 </div>
                                 <p class="ofl-practice-sub">

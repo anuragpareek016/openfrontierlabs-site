@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="container">
                         <div class="ofl-practice-header">
                             <div>
-                                <span class="ofl-practice-code">02 // DATED FIELD NOTES &amp; CITATIONS</span>
+                                <span class="ofl-practice-code">02 · DATED FIELD NOTES &amp; CITATIONS</span>
                                 <h2 class="ofl-practice-title">${headingTitle}</h2>
                             </div>
                             <p class="ofl-practice-sub">

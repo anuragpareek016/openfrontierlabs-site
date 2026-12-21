@@ -80,10 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Render Core Engineering Pillars on glowing timeline
     const formatSplitBadge = (rawRole) => {
         const text = String(rawRole || '').trim();
-        const sepIdx = text.indexOf('//');
-        if (sepIdx > 0) {
-            const idx = text.slice(0, sepIdx).trim();
-            const lbl = text.slice(sepIdx + 2).trim();
+        const match = text.match(/^(.+?)\s*(?:·|\/\/)\s*(.+)$/);
+        if (match) {
+            const idx = match[1].trim();
+            const lbl = match[2].trim();
             return `<span class="exec-badge ofl-split-tag"><span class="ofl-split-idx">${escapeHTML(idx)}</span><span class="ofl-split-lbl">${escapeHTML(lbl)}</span></span>`;
         }
         return `<span class="exec-badge">${escapeHTML(text)}</span>`;
@@ -335,7 +335,7 @@ window.addEventListener('scroll', () => {
     }
 }, { passive: true });
 
-// Theme Eclipse Switcher (cleanly mounted inside footer & mobile menu instead of floating corner overlay)
+// Theme Eclipse Switcher (top-right floating button on desktop, mobile drawer button on <=850px)
 (function () {
     const savedTheme = localStorage.getItem('studio-theme-preference') || 'light';
     if (savedTheme === 'light') document.body.classList.add('light-mode');
@@ -349,6 +349,11 @@ window.addEventListener('scroll', () => {
             const labelEl = btn.querySelector('.ofl-theme-toggle-text');
             if (labelEl) labelEl.textContent = nextLabel;
         });
+        const floatingBtn = document.getElementById('theme-toggle-btn');
+        if (floatingBtn) {
+            floatingBtn.setAttribute('aria-pressed', String(!isLight));
+            floatingBtn.setAttribute('title', nextLabel);
+        }
     }
 
     window.OFLToggleTheme = function (anchorEl) {
@@ -377,8 +382,44 @@ window.addEventListener('scroll', () => {
     };
 
     document.addEventListener('DOMContentLoaded', () => {
-        // Remove any legacy floating toggle if cached
-        document.getElementById('theme-toggle-btn')?.remove();
+        if (!document.getElementById('theme-toggle-btn')) {
+            const themeBtn = document.createElement('button');
+            themeBtn.type = 'button';
+            themeBtn.id = 'theme-toggle-btn';
+            themeBtn.className = 'theme-toggle-btn';
+            themeBtn.setAttribute('aria-label', 'Toggle light/dark theme');
+            themeBtn.innerHTML = `
+                <svg class="theme-toggle-svg" viewBox="-6 -6 36 36" width="38" height="38" aria-hidden="true">
+                    <circle class="sun-corona" cx="12" cy="12" r="5" />
+                    <mask id="moon-mask-icon">
+                        <rect x="0" y="0" width="24" height="24" fill="white" />
+                        <circle class="moon-cutter" cx="17" cy="7" r="6" fill="black" />
+                    </mask>
+                    <g class="sun-rays">
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </g>
+                    <circle class="sun-body" cx="12" cy="12" r="6" mask="url(#moon-mask-icon)" />
+                </svg>
+            `;
+            document.body.appendChild(themeBtn);
+
+            themeBtn.addEventListener('click', () => {
+                if (themeBtn.classList.contains('animating')) return;
+                themeBtn.classList.add('animating');
+                setTimeout(() => {
+                    window.OFLToggleTheme(themeBtn);
+                    setTimeout(() => themeBtn.classList.remove('animating'), 100);
+                }, 150);
+            });
+        }
+
         syncThemeLabels();
         document.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-ofl-theme-toggle="1"]');

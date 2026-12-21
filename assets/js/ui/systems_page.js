@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="container">
                         <div class="ofl-practice-header">
                             <div>
-                                <span class="ofl-practice-code">02 // SEQUENTIAL ARCHIVE (ORDERED 01–07)</span>
+                                <span class="ofl-practice-code">02 · SEQUENTIAL ARCHIVE (ORDERED 01–07)</span>
                                 <h2 class="ofl-practice-title">${headingTitle}</h2>
                             </div>
                             <p class="ofl-practice-sub">

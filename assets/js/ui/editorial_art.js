@@ -158,22 +158,22 @@
 
     const STACK_MATRIX = [
         {
-            code: '01 // AI & BACKEND APIS',
+            code: '01 · AI & BACKEND APIS',
             sla: 'Cited Answers · FastAPI',
             tags: ['Python', 'FastAPI', 'AI & Search (RAG)', 'Docker', 'Telegram / Bots', 'API Testing']
         },
         {
-            code: '02 // DATA & SECURE DATABASES',
+            code: '02 · DATA & SECURE DATABASES',
             sla: '400x Faster PDF Parsing',
             tags: ['PostgreSQL Security', 'Pandas & NumPy', 'SQL / MySQL', 'Forecasting ML']
         },
         {
-            code: '03 // EXECUTIVE DASHBOARDS & APPS',
+            code: '03 · EXECUTIVE DASHBOARDS & APPS',
             sla: '50K+ Rows · +25% Accuracy',
             tags: ['Power BI', 'Tableau', 'React Web Apps', 'Flutter Mobile']
         },
         {
-            code: '04 // OFFLINE VISION & SECURITY',
+            code: '04 · OFFLINE VISION & SECURITY',
             sla: '-40% Counting Errors · Offline',
             tags: ['Offline Vision AI', 'Git / GitHub', 'Automated Tests', 'Desktop Apps']
         }

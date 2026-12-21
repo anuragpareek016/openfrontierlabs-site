@@ -387,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const openProject = (e) => {
                 if (e.target.closest('a.project-corner-repo')) return;
                 openEditorialModal({
-                    kicker: `${proj.typeLabel ? proj.typeLabel.toUpperCase() : 'SYSTEM CARD'} // ${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
+                    kicker: `${proj.typeLabel ? proj.typeLabel.toUpperCase() : 'SYSTEM CARD'} · ${(proj.stack || []).slice(0, 2).join(' · ').toUpperCase()}`,
                     title: proj.title,
                     lead: proj.desc,
                     metrics: (proj.stack || []),
@@ -465,10 +465,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p class="ofl-footer-thesis">
                         AI automation, data systems, and software studio based in Guwahati, Assam, India. We build reliable backends, financial document tools, business dashboards, and vision systems · 4+ hrs daily US Eastern Time overlap.
                     </p>
-                    <button type="button" class="ofl-footer-theme-btn" id="ofl-footer-theme-toggle" data-ofl-theme-toggle="1" aria-label="Toggle studio color theme">
-                        <span class="ofl-theme-swatch" aria-hidden="true"></span>
-                        <span class="ofl-theme-toggle-text">Switch Theme</span>
-                    </button>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Studio Index</h4>
@@ -624,105 +620,69 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 9b. Tactile Studio Fasteners (7 distinct designs distributed organically across Cards & Ledgers)
+    // 9b. Tactile Studio Fasteners (clean 3-piece set: Tape, Staple, and Corner Pin Dot)
     function mountTactileFasteners() {
-        const CLIP_SVG = `
-            <svg class="ofl-clip-svg" viewBox="0 0 36 74" fill="none" aria-hidden="true">
-                <path d="M 10 18 L 10 52 C 10 61, 26 61, 26 52 L 26 14 C 26 6, 13 6, 13 14 L 13 46 C 13 51, 21 51, 21 46 L 21 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-        `;
-
-        const BINDER_SVG = `
-            <svg viewBox="0 0 34 36" fill="none" aria-hidden="true">
-                <path d="M 11 16 C 9 6, 16 2, 17 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-                <path d="M 23 16 C 25 6, 18 2, 17 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-                <rect x="4" y="16" width="26" height="17" rx="3.5" fill="currentColor"></rect>
-                <line x1="8" y1="22" x2="26" y2="22" stroke="rgba(255,255,255,0.35)" stroke-width="1.4" stroke-linecap="round"></line>
-            </svg>
-        `;
-
-        const SEAL_SVG = `
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <path d="M16 2.2 L19.4 4.1 L23.2 3.8 L25 7.2 L28.4 9 L28.1 12.8 L30 16 L28.1 19.2 L28.4 23 L25 24.8 L23.2 28.2 L19.4 27.9 L16 29.8 L12.6 27.9 L8.8 28.2 L7 24.8 L3.6 23 L3.9 19.2 L2 16 L3.9 12.8 L3.6 9 L7 7.2 L8.8 3.8 L12.6 4.1 Z" fill="#c96544"></path>
-                <circle cx="16" cy="16" r="8.6" stroke="rgba(255,244,228,0.72)" stroke-width="1.3"></circle>
-                <circle cx="11.2" cy="16" r="2.2" fill="rgba(255,244,228,0.85)"></circle>
-            </svg>
-        `;
-
         const FASTENER_CLASSES = [
             'ofl-taped',
-            'ofl-clipped',
-            'ofl-nailed',
-            'ofl-binder-clipped',
             'ofl-stapled',
-            'ofl-sealed',
             'ofl-tack-pinned'
         ];
 
-        const tagFastener = (el, kind, single = false) => {
+        const tagFastener = (el, kind) => {
             if (!el) return;
             if (FASTENER_CLASSES.some((cls) => el.classList.contains(cls))) {
                 return;
             }
             el.classList.add(kind);
-            if (single && kind === 'ofl-nailed') el.classList.add('ofl-nailed--single');
         };
 
-        // Core Ledger Panels · distinct hardware on each standalone panel
-        tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-nailed');
+        // Core Ledger Panels
+        tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-tack-pinned');
         tagFastener(document.querySelector('#workflow .ofl-bento-card'), 'ofl-stapled');
-        tagFastener(document.querySelector('#team .exec-card, #founder .exec-card'), 'ofl-sealed');
-        tagFastener(document.querySelector('#contact .audit-card'), 'ofl-binder-clipped');
-        tagFastener(document.querySelector('.ofl-founder-profile-banner'), 'ofl-binder-clipped');
+        tagFastener(document.querySelector('#team .exec-card, #founder .exec-card'), 'ofl-tack-pinned');
+        tagFastener(document.querySelector('#contact .audit-card'), 'ofl-tack-pinned');
+        tagFastener(document.querySelector('.ofl-founder-profile-banner'), 'ofl-taped');
 
-        // Home Benchmarks (4 cards): Tape, Binder Clip, Steel Staple, Flat Tack
-        const benchCycle = ['ofl-taped', 'ofl-binder-clipped', 'ofl-stapled', 'ofl-tack-pinned'];
+        // Home Benchmarks (4 cards)
+        const benchCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
         document.querySelectorAll('#benchmarks .about-card').forEach((card, i) => {
             tagFastener(card, benchCycle[i % benchCycle.length]);
         });
 
-        // Home Core Pillars (4 timeline cards): Seal, Nail, Clip, Staple
-        const pillarCycle = ['ofl-sealed', 'ofl-nailed', 'ofl-clipped', 'ofl-stapled'];
+        // Home Core Pillars (4 timeline cards)
+        const pillarCycle = ['ofl-tack-pinned', 'ofl-stapled', 'ofl-taped'];
         document.querySelectorAll('#pillars .timeline-content').forEach((card, i) => {
             tagFastener(card, pillarCycle[i % pillarCycle.length]);
         });
 
-        // Home Shipped Systems (6 pastel cards): varied across all safe high-contrast fasteners
-        const projectCycle = ['ofl-clipped', 'ofl-taped', 'ofl-tack-pinned', 'ofl-binder-clipped', 'ofl-stapled', 'ofl-nailed'];
+        // Home Shipped Systems (pastel cards)
+        const projectCycle = ['ofl-taped', 'ofl-tack-pinned', 'ofl-stapled'];
         document.querySelectorAll('#projects-container > .ofl-system-card').forEach((card, i) => {
-            tagFastener(card, projectCycle[i % projectCycle.length], true);
+            tagFastener(card, projectCycle[i % projectCycle.length]);
         });
 
-        // Home Engagement Tiers (3 cards): Tape, Binder Clip, Embossed Wax Seal
-        const tierCycle = ['ofl-taped', 'ofl-binder-clipped', 'ofl-sealed'];
+        // Home Engagement Tiers (3 cards)
+        const tierCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
         document.querySelectorAll('#engagements .about-card').forEach((card, i) => {
             tagFastener(card, tierCycle[i % tierCycle.length]);
         });
 
         // Process & Research Cadence / Invariant Cards
-        const cadenceCycle = ['ofl-stapled', 'ofl-taped', 'ofl-tack-pinned', 'ofl-sealed'];
+        const cadenceCycle = ['ofl-stapled', 'ofl-taped', 'ofl-tack-pinned'];
         document.querySelectorAll('.ofl-cadence-card').forEach((card, i) => {
             tagFastener(card, cadenceCycle[i % cadenceCycle.length]);
         });
 
-        // Multi-page Service, System Case, Dispatch & About Track Cards (7-way variety with page offset)
+        // Multi-page Service, System Case, Dispatch & About Track Cards
         const pathSeed = Array.from(window.location.pathname || 'page').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-        const multiCycle = [
-            'ofl-binder-clipped',
-            'ofl-taped',
-            'ofl-stapled',
-            'ofl-sealed',
-            'ofl-clipped',
-            'ofl-tack-pinned',
-            'ofl-nailed'
-        ];
+        const multiCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
         document.querySelectorAll('.ofl-service-card').forEach((card, i) => {
-            const kind = multiCycle[(i * 3 + pathSeed) % multiCycle.length];
-            tagFastener(card, kind, true);
+            const kind = multiCycle[(i + pathSeed) % multiCycle.length];
+            tagFastener(card, kind);
         });
 
         // Legal / Fit comparison tables
-        const fitCycle = ['ofl-stapled', 'ofl-binder-clipped', 'ofl-nailed'];
+        const fitCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
         document.querySelectorAll('.ofl-fit-card').forEach((card, i) => {
             tagFastener(card, fitCycle[i % fitCycle.length]);
         });
@@ -732,48 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const tapeL = document.createElement('span');
             tapeL.className = 'ofl-tape-strip ofl-tape-strip--left';
             tapeL.setAttribute('aria-hidden', 'true');
-            const tapeR = document.createElement('span');
-            tapeR.className = 'ofl-tape-strip ofl-tape-strip--right';
-            tapeR.setAttribute('aria-hidden', 'true');
             el.appendChild(tapeL);
-            el.appendChild(tapeR);
-        });
-
-        document.querySelectorAll('.ofl-clipped').forEach((el) => {
-            if (el.querySelector(':scope > .ofl-clip-pin')) return;
-            const clip = document.createElement('span');
-            clip.className = 'ofl-clip-pin';
-            clip.setAttribute('aria-hidden', 'true');
-            clip.innerHTML = CLIP_SVG;
-            el.appendChild(clip);
-        });
-
-        document.querySelectorAll('.ofl-nailed').forEach((el) => {
-            if (el.querySelector(':scope > .ofl-nail-pin')) return;
-            if (el.classList.contains('ofl-nailed--single')) {
-                const pin = document.createElement('span');
-                pin.className = 'ofl-nail-pin ofl-nail-pin--center';
-                pin.setAttribute('aria-hidden', 'true');
-                el.appendChild(pin);
-            } else {
-                const pinL = document.createElement('span');
-                pinL.className = 'ofl-nail-pin ofl-nail-pin--left';
-                pinL.setAttribute('aria-hidden', 'true');
-                const pinR = document.createElement('span');
-                pinR.className = 'ofl-nail-pin ofl-nail-pin--right';
-                pinR.setAttribute('aria-hidden', 'true');
-                el.appendChild(pinL);
-                el.appendChild(pinR);
-            }
-        });
-
-        document.querySelectorAll('.ofl-binder-clipped').forEach((el) => {
-            if (el.querySelector(':scope > .ofl-binder-pin')) return;
-            const pin = document.createElement('span');
-            pin.className = 'ofl-binder-pin';
-            pin.setAttribute('aria-hidden', 'true');
-            pin.innerHTML = BINDER_SVG;
-            el.appendChild(pin);
         });
 
         document.querySelectorAll('.ofl-stapled').forEach((el) => {
@@ -781,15 +700,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const pin = document.createElement('span');
             pin.className = 'ofl-staple-pin';
             pin.setAttribute('aria-hidden', 'true');
-            el.appendChild(pin);
-        });
-
-        document.querySelectorAll('.ofl-sealed').forEach((el) => {
-            if (el.querySelector(':scope > .ofl-seal-pin')) return;
-            const pin = document.createElement('span');
-            pin.className = 'ofl-seal-pin';
-            pin.setAttribute('aria-hidden', 'true');
-            pin.innerHTML = SEAL_SVG;
             el.appendChild(pin);
         });
 

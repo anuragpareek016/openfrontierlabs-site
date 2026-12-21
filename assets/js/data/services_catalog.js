@@ -8,35 +8,35 @@
     const PRACTICES = [
         {
             id: 'ai-agents',
-            code: '01 // RELIABLE AI & SMART SEARCH',
+            code: '01 · RELIABLE AI & SMART SEARCH',
             title: 'AI Agents & <em>Semantic Search</em>',
             subtitle: 'AI where unstructured language judgment helps; reliable Python and fast vector search where accuracy and citations matter.',
             tone: 'cream'
         },
         {
             id: 'doc-fintech',
-            code: '02 // DOCUMENT & LEDGER PIPELINES',
+            code: '02 · DOCUMENT & LEDGER PIPELINES',
             title: 'Financial PDF & <em>Extraction Engines</em>',
             subtitle: 'High-speed layout parsers turning multi-page bank statements and invoices into balance-checked QuickBooks, CSV, and JSON records.',
             tone: 'ink'
         },
         {
             id: 'backends-rescue',
-            code: '03 // DATABASE SECURITY & AI RESCUE',
+            code: '03 · DATABASE SECURITY & AI RESCUE',
             title: 'Customer Isolation & <em>AI Rescue</em>',
             subtitle: 'Database-level PostgreSQL security plus speed and cost refactors for slow, expensive, or hallucinating AI apps.',
             tone: 'cream'
         },
         {
             id: 'data-bi',
-            code: '04 // FORECASTING, SQL & DASHBOARDS',
+            code: '04 · FORECASTING, SQL & DASHBOARDS',
             title: 'Forecasting & <em>Executive Dashboards</em>',
             subtitle: 'Leak-free demand forecasting, optimized SQL queries, and automated Power BI and Tableau executive dashboards.',
             tone: 'sand'
         },
         {
             id: 'vision-native',
-            code: '05 // OFFLINE VISION AI',
+            code: '05 · OFFLINE VISION AI',
             title: 'Offline Mobile Vision <em>Prototypes</em>',
             subtitle: 'On-device mobile vision tools built to count and inspect items on warehouse floors without relying on cloud Wi-Fi.',
             tone: 'cream'
