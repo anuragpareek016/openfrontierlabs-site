@@ -743,8 +743,8 @@ document.addEventListener('DOMContentLoaded', () => {
         function layoutArcWordmark() {
             // Exact concentric outer planetary channel (R=296 inside 720x720 chronometer bezel)
             const rArc = 296;
-            // Span 106 deg (-53 deg top-right 'O' -> +53 deg bottom-right 'S'), matching Option 1 dial layout
-            const targetSpanRad = (106 * Math.PI) / 180;
+            // Span 92 deg (-46 deg top-right 'O' -> +46 deg bottom-right 'S'), leaving 16+ deg clear of brackets
+            const targetSpanRad = (92 * Math.PI) / 180;
 
             const probe = document.createElementNS(SVG_NS, 'text');
             probe.setAttribute('class', 'ofl-arc-ch');

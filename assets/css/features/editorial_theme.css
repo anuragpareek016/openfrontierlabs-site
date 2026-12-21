@@ -3294,9 +3294,9 @@ html body.light-mode #ofl-pivot-core {
 
 .ofl-chrono-micro {
     font-family: var(--ofl-ed-font-sans);
-    font-size: 9.5px;
+    font-size: 8.2px;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     fill: var(--ofl-chrono-gold);
     opacity: 0.82;
     user-select: none;

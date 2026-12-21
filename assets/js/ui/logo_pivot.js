@@ -384,68 +384,74 @@ function initOrbitalEmblem() {
         }
 
         // 5. Outer Channel Decorative Double-Arc Brackets + Bottom CHRONOMETER Micro-Engraving
+        //    Mathematically separated angular zones:
+        //    - OPEN FRONTIER LABS: -46° .. +46°
+        //    - Top-right bracket:  -76° .. -62° (16° clear of 'O', 14° clear of '</>' at -90°)
+        //    - Bottom-right bracket: +61° .. +71° (15° clear of 'S', 6.5°+ clear of PRECISION)
+        //    - 6 o'clock micro text: PRECISION (+82°) | divider (+90°) | CHRONOMETER (+99°) at r=308
+        //    - Bottom-left bracket:  +108° .. +116° (clear of CHRONOMETER & Brain at 124°)
         if (bracketsLayer && !bracketsLayer.childNodes.length) {
-            // Top-right double-arc bracket (-74° to -59°)
+            // Top-right double-arc bracket (-76° to -62°)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 303, -74, -59, 1)
+                d: arcPath(RING_CX, RING_CY, 302, -76, -62, 1)
             }));
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 291, -72.5, -60, 1)
+                d: arcPath(RING_CX, RING_CY, 290, -74.5, -63.5, 1)
             }));
-            const [tr1x, tr1y] = polar(RING_CX, RING_CY, 303, -67);
+            const [tr1x, tr1y] = polar(RING_CX, RING_CY, 302, -69);
             bracketsLayer.appendChild(el('circle', {
                 class: 'ofl-astro-ink-fill',
                 cx: tr1x.toFixed(2),
                 cy: tr1y.toFixed(2),
-                r: '3.6'
+                r: '3.5'
             }));
-            const [tr2x, tr2y] = polar(RING_CX, RING_CY, 291, -65);
+            const [tr2x, tr2y] = polar(RING_CX, RING_CY, 290, -67);
             bracketsLayer.appendChild(el('circle', {
                 class: 'ofl-astro-accent-fill',
                 cx: tr2x.toFixed(2),
                 cy: tr2y.toFixed(2),
-                r: '4.1'
+                r: '4.0'
             }));
 
-            // Bottom-right double-arc bracket (+62° to +78°)
+            // Bottom-right double-arc bracket (+61° to +71°, safely clear of 'S' and PRECISION)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 303, 62, 78, 1)
+                d: arcPath(RING_CX, RING_CY, 296, 61, 71, 1)
             }));
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 291, 63.5, 76.5, 1)
+                d: arcPath(RING_CX, RING_CY, 285, 62, 70, 1)
             }));
-            const [brx, bry] = polar(RING_CX, RING_CY, 291, 70);
+            const [brx, bry] = polar(RING_CX, RING_CY, 285, 66);
             bracketsLayer.appendChild(el('circle', {
                 class: 'ofl-astro-accent-fill',
                 cx: brx.toFixed(2),
                 cy: bry.toFixed(2),
-                r: '4.2'
+                r: '3.8'
             }));
 
-            // Bottom-left single accent bracket (+98° to +112°)
+            // Bottom-left double-arc bracket (+108° to +116°, safely clear of CHRONOMETER and Brain)
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 303, 98, 111, 1)
+                d: arcPath(RING_CX, RING_CY, 296, 108, 116, 1)
             }));
             bracketsLayer.appendChild(el('path', {
                 class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 291, 99.5, 109.5, 1)
+                d: arcPath(RING_CX, RING_CY, 285, 109, 115, 1)
             }));
-            const [blx, bly] = polar(RING_CX, RING_CY, 291, 109.5);
+            const [blx, bly] = polar(RING_CX, RING_CY, 285, 115);
             bracketsLayer.appendChild(el('circle', {
                 class: 'ofl-astro-badge-bg ofl-astro-accent-stroke',
                 cx: blx.toFixed(2),
                 cy: bly.toFixed(2),
-                r: '3.3'
+                r: '3.1'
             }));
 
-            // 6 o'clock radial divider + subtle CHRONOMETER / OPENFRONTIER micro-inscription
-            const [d1x, d1y] = polar(RING_CX, RING_CY, 281, 90);
-            const [d2x, d2y] = polar(RING_CX, RING_CY, 313, 90);
+            // 6 o'clock radial divider + clean CHRONOMETER / PRECISION micro-inscription
+            const [d1x, d1y] = polar(RING_CX, RING_CY, 282, 90);
+            const [d2x, d2y] = polar(RING_CX, RING_CY, 314, 90);
             bracketsLayer.appendChild(el('line', {
                 class: 'ofl-astro-bracket-ink',
                 x1: d1x.toFixed(2),
@@ -454,26 +460,26 @@ function initOrbitalEmblem() {
                 y2: d2y.toFixed(2)
             }));
 
-            const [cLx, cLy] = polar(RING_CX, RING_CY, 311, 101);
+            const [cLx, cLy] = polar(RING_CX, RING_CY, 308, 99);
             const microL = el('text', {
                 class: 'ofl-chrono-micro',
                 x: cLx.toFixed(2),
                 y: cLy.toFixed(2),
                 'text-anchor': 'middle',
                 'dominant-baseline': 'central',
-                transform: `rotate(11 ${cLx.toFixed(2)} ${cLy.toFixed(2)})`
+                transform: `rotate(9 ${cLx.toFixed(2)} ${cLy.toFixed(2)})`
             });
             microL.textContent = 'CHRONOMETER';
             bracketsLayer.appendChild(microL);
 
-            const [cRx, cRy] = polar(RING_CX, RING_CY, 311, 79);
+            const [cRx, cRy] = polar(RING_CX, RING_CY, 308, 82);
             const microR = el('text', {
                 class: 'ofl-chrono-micro',
                 x: cRx.toFixed(2),
                 y: cRy.toFixed(2),
                 'text-anchor': 'middle',
                 'dominant-baseline': 'central',
-                transform: `rotate(-11 ${cRx.toFixed(2)} ${cRy.toFixed(2)})`
+                transform: `rotate(-8 ${cRx.toFixed(2)} ${cRy.toFixed(2)})`
             });
             microR.textContent = 'PRECISION';
             bracketsLayer.appendChild(microR);
