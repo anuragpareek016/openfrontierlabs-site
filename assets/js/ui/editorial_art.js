@@ -209,8 +209,8 @@
         const dimAttrs = dims ? ` width="${dims[0]}" height="${dims[1]}"` : '';
         return `
             <figure class="ofl-art-plate${cls}">
-                <img src="assets/images/editorial/art-${name}-light.webp" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light"${dimAttrs} loading="lazy" decoding="async">
-                <img src="assets/images/editorial/art-${name}-dark.webp" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark"${dimAttrs} loading="lazy" decoding="async">
+                <img src="assets/images/editorial/art-${name}-light.webp?v=2" alt="${safeAlt}" class="ofl-art-img ofl-art-img--light"${dimAttrs} loading="eager" decoding="async">
+                <img src="assets/images/editorial/art-${name}-dark.webp?v=2" alt="${safeAlt}" class="ofl-art-img ofl-art-img--dark"${dimAttrs} loading="eager" decoding="async">
             </figure>
         `;
     }
