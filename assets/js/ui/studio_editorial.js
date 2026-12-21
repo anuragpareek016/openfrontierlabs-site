@@ -480,14 +480,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="${basePrefix}privacy.html">Privacy Policy</a>
                     <a href="${basePrefix}terms.html">Terms of Engagement</a>
                     <a href="${basePrefix}security.html">Security &amp; NDA Posture</a>
-                    <a href="${basePrefix}sitemap.xml">XML Sitemap</a>
                     <a href="${legalSubPrefix}#principles">Engineering Principles</a>
                     <a href="${legalSubPrefix}#notes">Field Notes</a>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Direct Channels</h4>
                     <a href="mailto:anuragpareek@openfrontierlabs.tech">anuragpareek@openfrontierlabs.tech</a>
-                    <a href="https://www.linkedin.com/company/openfrontier-labs/" target="_blank" rel="noopener noreferrer">Studio LinkedIn ↗</a>
+                    <a href="https://www.linkedin.com/in/anuragpareek016/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                     <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     <a href="${basePrefix}index.html#contact">Book 20-Min Fit Call →</a>
                 </div>

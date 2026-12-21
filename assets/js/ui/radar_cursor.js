@@ -1,7 +1,8 @@
 /* ==========================================================================
    ORIGAMI TWO-TONE CHEVRON CURSOR (OPTION 14)
    Folded geometric pointer split matte ink/cream + champagne gold + terracotta apex.
-   Zero-lag 1:1 tracking with crisp Light/Dark mode adaptation and I-beam text caret.
+   Zero-lag 1:1 tracking, zoom-proof (Cmd+/- and trackpad pinch-zoom),
+   Light/Dark mode adaptive, and I-beam text caret.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -20,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
     document.body.classList.add('custom-cursor-enabled');
 
-    // Mount Origami Two-Tone Chevron cursor container
+    // Mount directly on <html> so body overflow-x: clip / stacking contexts never clip or hide on zoom
     const wrapper = document.createElement('div');
     wrapper.id = 'radar-cursor-container';
     wrapper.className = isSnake ? 'ofl-origami-cursor cursor-snake-mode' : 'ofl-origami-cursor';
@@ -42,11 +43,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="ofl-origami-caret" aria-hidden="true"></div>
         </div>
     `;
-    document.body.appendChild(wrapper);
+    (document.documentElement || document.body).appendChild(wrapper);
 
     const coreEl = document.getElementById('liquid-cursor-core');
 
     let isVisible = false;
+    let lastX = -999;
+    let lastY = -999;
 
     const actionSelectors = 'a, button, [role="button"], [onclick], .btn, .preset-btn, .ide-tab, .project-corner-repo, .hero-brand-link, .category-list li, .theme-toggle-btn, .hud-audio-pill, .nav-links a, .social-link, .ofl-bento-tab, .ofl-note-row, .ofl-system-card, .ofl-track-trigger, .ofl-track-option, #hero-profile-container.ofl-astrolabe-stage';
     const cardSelectors = '.card, .about-card, .project-card, .certificate-card, .cert-card, .game-card, .article-card, .timeline-content, .exec-card, .ide-hero-card';
@@ -78,8 +81,22 @@ document.addEventListener('DOMContentLoaded', () => {
         coreEl.classList.toggle('is-disabled', isDisabled);
     }
 
+    function applyCursorTransform() {
+        if (lastX < -500 || lastY < -500) return;
+        const vv = window.visualViewport;
+        const invScale = (vv && vv.scale && vv.scale > 1.01) ? (1 / vv.scale) : 1;
+        if (invScale !== 1) {
+            coreEl.style.transform = `translate(${lastX}px, ${lastY}px) scale(${invScale.toFixed(4)})`;
+        } else {
+            coreEl.style.transform = `translate(${lastX}px, ${lastY}px)`;
+        }
+    }
+
     function moveCursor(x, y) {
-        coreEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+        lastX = x;
+        lastY = y;
+        applyCursorTransform();
         if (!isVisible) {
             isVisible = true;
             wrapper.style.opacity = '1';
@@ -92,11 +109,32 @@ document.addEventListener('DOMContentLoaded', () => {
         setStateClasses(e.target);
     }, { passive: true });
 
+    // Fallback mousemove for browsers where pointermove pauses briefly during zoom
+    document.addEventListener('mousemove', (e) => {
+        moveCursor(e.clientX, e.clientY);
+    }, { passive: true });
+
+    // Keep cursor synced during trackpad pinch-zoom / wheel zoom
+    window.addEventListener('wheel', (e) => {
+        if (Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) {
+            moveCursor(e.clientX, e.clientY);
+        }
+    }, { passive: true });
+
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', applyCursorTransform, { passive: true });
+        window.visualViewport.addEventListener('scroll', applyCursorTransform, { passive: true });
+    }
+    window.addEventListener('resize', applyCursorTransform, { passive: true });
+
     document.addEventListener('mouseover', (e) => {
         setStateClasses(e.target);
     }, { passive: true });
 
-    document.addEventListener('mouseleave', () => {
+    document.addEventListener('mouseleave', (e) => {
+        // Ignore spurious mouseleave events triggered by browser zoom popups while pointer is inside viewport
+        const inside = e.clientX > 0 && e.clientY > 0 && e.clientX < window.innerWidth && e.clientY < window.innerHeight;
+        if (inside) return;
         isVisible = false;
         wrapper.style.opacity = '0';
     });

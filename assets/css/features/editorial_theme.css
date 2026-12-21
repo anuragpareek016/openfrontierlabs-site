@@ -106,30 +106,38 @@ body.light-mode #reactive-grid-canvas {
 }
 
 /* Origami Two-Tone Chevron Cursor (Option 14 — Folded Ink/Cream + Champagne Gold + Terracotta Apex) */
-html body #radar-cursor-container.ofl-origami-cursor {
-    position: fixed !important;
-    inset: 0 !important;
-    pointer-events: none !important;
-    z-index: 10000005 !important;
-    transition: opacity 0.16s ease !important;
-}
-
-html body #radar-cursor-container .liquid-cursor-lens {
-    display: none !important;
-    opacity: 0 !important;
-}
-
-html body #radar-cursor-container .ofl-origami-core {
+html #radar-cursor-container.ofl-origami-cursor,
+html #radar-cursor-container.ofl-origami-cursor {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     width: 0 !important;
     height: 0 !important;
+    overflow: visible !important;
     pointer-events: none !important;
-    will-change: transform !important;
+    z-index: 2147483647 !important;
+    transition: opacity 0.12s ease !important;
 }
 
-html body #radar-cursor-container .ofl-origami-svg {
+html #radar-cursor-container .liquid-cursor-lens,
+html #radar-cursor-container .liquid-cursor-lens {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+html #radar-cursor-container .ofl-origami-core,
+html #radar-cursor-container .ofl-origami-core {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 28px !important;
+    height: 28px !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    transform-origin: 0 0 !important;
+}
+
+html #radar-cursor-container .ofl-origami-svg {
     display: block !important;
     width: 26px !important;
     height: 26px !important;
@@ -142,29 +150,29 @@ html body #radar-cursor-container .ofl-origami-svg {
 }
 
 /* Dark Mode Palette: Alabaster Cream left wing + Brushed Champagne Gold right wing + Terracotta apex */
-html body #radar-cursor-container .ofl-origami-wing-primary {
+html #radar-cursor-container .ofl-origami-wing-primary {
     fill: #f5f2eb !important;
 }
 
-html body #radar-cursor-container .ofl-origami-wing-gold {
+html #radar-cursor-container .ofl-origami-wing-gold {
     fill: #cfc0a2 !important;
 }
 
-html body #radar-cursor-container .ofl-origami-tip-left {
+html #radar-cursor-container .ofl-origami-tip-left {
     fill: #d97757 !important;
 }
 
-html body #radar-cursor-container .ofl-origami-tip-right {
+html #radar-cursor-container .ofl-origami-tip-right {
     fill: #e78f70 !important;
 }
 
-html body #radar-cursor-container .ofl-origami-crease {
+html #radar-cursor-container .ofl-origami-crease {
     stroke: rgba(20, 20, 19, 0.28) !important;
     stroke-width: 0.75 !important;
     stroke-linecap: round !important;
 }
 
-html body #radar-cursor-container .ofl-origami-outline {
+html #radar-cursor-container .ofl-origami-outline {
     fill: none !important;
     stroke: rgba(20, 20, 19, 0.36) !important;
     stroke-width: 0.7 !important;
@@ -172,53 +180,53 @@ html body #radar-cursor-container .ofl-origami-outline {
 }
 
 /* Light Mode Palette: Matte Ink left wing + Warm Champagne Gold right wing + Rich Terracotta apex */
-html body.light-mode #radar-cursor-container .ofl-origami-svg {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-svg {
     filter: drop-shadow(0 2px 4px rgba(20, 20, 19, 0.22)) !important;
 }
 
-html body.light-mode #radar-cursor-container .ofl-origami-wing-primary {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-wing-primary {
     fill: #141413 !important;
 }
 
-html body.light-mode #radar-cursor-container .ofl-origami-wing-gold {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-wing-gold {
     fill: #cbb792 !important;
 }
 
-html body.light-mode #radar-cursor-container .ofl-origami-tip-left {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-tip-left {
     fill: #c25937 !important;
 }
 
-html body.light-mode #radar-cursor-container .ofl-origami-tip-right {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-tip-right {
     fill: #d97757 !important;
 }
 
-html body.light-mode #radar-cursor-container .ofl-origami-crease {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-crease {
     stroke: rgba(247, 244, 236, 0.36) !important;
 }
 
-html body.light-mode #radar-cursor-container .ofl-origami-outline {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-outline {
     stroke: rgba(247, 244, 236, 0.52) !important;
 }
 
 /* Interactive States */
-html body #radar-cursor-container .ofl-origami-core.is-action .ofl-origami-svg {
+html #radar-cursor-container .ofl-origami-core.is-action .ofl-origami-svg {
     transform: scale(1.12) rotate(-4deg) !important;
 }
 
-html body #radar-cursor-container .ofl-origami-core.is-card .ofl-origami-svg {
+html #radar-cursor-container .ofl-origami-core.is-card .ofl-origami-svg {
     transform: scale(1.04) !important;
 }
 
-html body #radar-cursor-container .ofl-origami-core.is-pressed .ofl-origami-svg {
+html #radar-cursor-container .ofl-origami-core.is-pressed .ofl-origami-svg {
     transform: scale(0.88) rotate(-2deg) !important;
 }
 
-html body #radar-cursor-container .ofl-origami-core.is-disabled .ofl-origami-svg {
+html #radar-cursor-container .ofl-origami-core.is-disabled .ofl-origami-svg {
     opacity: 0.42 !important;
 }
 
 /* Clean I-Beam Caret when hovering text inputs */
-html body #radar-cursor-container .ofl-origami-caret {
+html #radar-cursor-container .ofl-origami-caret {
     position: absolute !important;
     top: -9px !important;
     left: -1px !important;
@@ -232,24 +240,24 @@ html body #radar-cursor-container .ofl-origami-caret {
     transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-html body.light-mode #radar-cursor-container .ofl-origami-caret {
+html body.light-mode ~ #radar-cursor-container, html body.light-mode #radar-cursor-container .ofl-origami-caret {
     background: #c25937 !important;
     box-shadow: 0 0 0 1px rgba(247, 244, 236, 0.65) !important;
 }
 
-html body #radar-cursor-container .ofl-origami-core.is-text .ofl-origami-svg {
+html #radar-cursor-container .ofl-origami-core.is-text .ofl-origami-svg {
     opacity: 0 !important;
     transform: scale(0.65) !important;
 }
 
-html body #radar-cursor-container .ofl-origami-core.is-text .ofl-origami-caret {
+html #radar-cursor-container .ofl-origami-core.is-text .ofl-origami-caret {
     opacity: 1 !important;
     transform: scaleY(1) !important;
 }
 
 /* Snake Arcade Accent */
-html body #radar-cursor-container.cursor-snake-mode .ofl-origami-tip-left,
-html body #radar-cursor-container.cursor-snake-mode .ofl-origami-tip-right {
+html #radar-cursor-container.cursor-snake-mode .ofl-origami-tip-left,
+html #radar-cursor-container.cursor-snake-mode .ofl-origami-tip-right {
     fill: #00ff66 !important;
 }
 
