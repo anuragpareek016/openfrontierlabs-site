@@ -3502,6 +3502,30 @@ html body.light-mode #ofl-pivot-core {
     opacity: 0.78;
 }
 
+.ofl-astro-icon-tick {
+    fill: none;
+    stroke: var(--ofl-astro-ink);
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    opacity: 0.72;
+}
+
+.ofl-chrono-caliber-pip {
+    fill: var(--ofl-astro-accent);
+    stroke: none;
+    opacity: 0.94;
+}
+
+.ofl-chrono-caliber-text {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 8.6px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    fill: var(--ofl-astro-ink);
+    opacity: 0.84;
+    user-select: none;
+}
+
 @keyframes oflBeaconPulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.45; }

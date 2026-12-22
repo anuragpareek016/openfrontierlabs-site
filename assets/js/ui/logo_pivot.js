@@ -442,8 +442,51 @@ function initOrbitalEmblem() {
             }
         }
 
-        // 5. Bottom CHRONOMETER | PRECISION Micro-Engraving
+        // 5. Option 2: Micro-Caliber Index ("CAL. 01" + Terracotta Index Pips) & CHRONOMETER | PRECISION
         if (bracketsLayer && !bracketsLayer.childNodes.length) {
+            const appendTrianglePip = (deg, rBase = 286, rTip = 292.5, halfSpanDeg = 0.68) => {
+                const [tx, ty] = polar(RING_CX, RING_CY, rTip, deg);
+                const [b1x, b1y] = polar(RING_CX, RING_CY, rBase, deg - halfSpanDeg);
+                const [b2x, b2y] = polar(RING_CX, RING_CY, rBase, deg + halfSpanDeg);
+                bracketsLayer.appendChild(el('polygon', {
+                    class: 'ofl-chrono-caliber-pip',
+                    points: `${tx.toFixed(2)},${ty.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}`
+                }));
+            };
+
+            // Upper-left gap (-69°): Terracotta triangular index pip + flanking radial micro-notches
+            appendTrianglePip(-69);
+            [-73.5, -64.5].forEach((tDeg) => {
+                const [x1, y1] = polar(RING_CX, RING_CY, 288, tDeg);
+                const [x2, y2] = polar(RING_CX, RING_CY, 296, tDeg);
+                bracketsLayer.appendChild(el('line', {
+                    class: 'ofl-astro-icon-tick',
+                    x1: x1.toFixed(2),
+                    y1: y1.toFixed(2),
+                    x2: x2.toFixed(2),
+                    y2: y2.toFixed(2),
+                    'stroke-width': '1.15',
+                    opacity: '0.62'
+                }));
+            });
+
+            // Bottom-right gap beside PRECISION: Terracotta index pip (57°) + engraved "CAL. 01" (67°)
+            appendTrianglePip(57);
+            const [calX, calY] = polar(RING_CX, RING_CY, 307, 67);
+            const calTxt = el('text', {
+                class: 'ofl-chrono-caliber-text',
+                x: calX.toFixed(2),
+                y: calY.toFixed(2),
+                'text-anchor': 'middle',
+                'dominant-baseline': 'central',
+                transform: `rotate(-23 ${calX.toFixed(2)} ${calY.toFixed(2)})`
+            });
+            calTxt.textContent = 'CAL. 01';
+            bracketsLayer.appendChild(calTxt);
+
+            // Bottom-left gap after CHRONOMETER (112°): Symmetrical terracotta index pip
+            appendTrianglePip(112);
+
             const [d1x, d1y] = polar(RING_CX, RING_CY, 282, 90);
             const [d2x, d2y] = polar(RING_CX, RING_CY, 314, 90);
             bracketsLayer.appendChild(el('line', {
@@ -479,15 +522,18 @@ function initOrbitalEmblem() {
             bracketsLayer.appendChild(microR);
         }
 
-        // 6. 8 Crisp Arc Connector Segments bridging the 9 left-to-top capability icons
+        // 6. Option 2: 8 Crisp Radial Tick-Mark Notches between the 9 capability icons
         if (connectorsLayer && !connectorsLayer.childNodes.length) {
-            const trimDeg = 6.0;
             for (let i = 0; i < ICON_BASE_ANGLES.length - 1; i++) {
-                const a1 = ICON_BASE_ANGLES[i] + trimDeg;
-                const a2 = ICON_BASE_ANGLES[i + 1] - trimDeg;
-                connectorsLayer.appendChild(el('path', {
-                    class: 'ofl-astro-icon-connector',
-                    d: arcPath(RING_CX, RING_CY, OUTER_PLANET_R, a1, a2, 1)
+                const midDeg = (ICON_BASE_ANGLES[i] + ICON_BASE_ANGLES[i + 1]) * 0.5;
+                const [x1, y1] = polar(RING_CX, RING_CY, 287, midDeg);
+                const [x2, y2] = polar(RING_CX, RING_CY, 304, midDeg);
+                connectorsLayer.appendChild(el('line', {
+                    class: 'ofl-astro-icon-tick',
+                    x1: x1.toFixed(2),
+                    y1: y1.toFixed(2),
+                    x2: x2.toFixed(2),
+                    y2: y2.toFixed(2)
                 }));
             }
         }
