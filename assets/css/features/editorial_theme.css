@@ -5765,3 +5765,167 @@ html body.light-mode #principles .ofl-pd-caption {
         padding: 28px 18px 40px !important;
     }
 }
+
+/* ==========================================================================
+   SHIPPED SYSTEMS (#projects) — OPTION 4: BLUEPRINT CROSSHAIR GRID
+   1:1 match: Warm-cream hairline drafting grid with '+' crosshairs at every
+   gutter intersection on the dark charcoal band, fasteners removed on all 7
+   pastel cards, 4-corner dark-ink L-crop brackets, '01 ·'-'07 ·' numbered
+   pills, and a crisp hairline footer rule aligning stack tags left and
+   'System Card ↗' right.
+   ========================================================================== */
+#projects.ofl-projects-blueprint-ready {
+    position: relative;
+}
+
+#projects.ofl-projects-blueprint-ready > .container {
+    position: relative;
+    z-index: 2;
+}
+
+#projects .ofl-proj-blueprint-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+#projects .ofl-proj-blueprint-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    shape-rendering: geometricPrecision;
+}
+
+#projects .ofl-bp-subline {
+    stroke: rgba(245, 242, 235, 0.032);
+    stroke-width: 0.75;
+    fill: none;
+}
+
+#projects .ofl-bp-line {
+    stroke: rgba(245, 242, 235, 0.095);
+    stroke-width: 0.85;
+    fill: none;
+}
+
+#projects .ofl-bp-cross {
+    stroke: rgba(245, 242, 235, 0.42);
+    stroke-width: 0.95;
+    stroke-linecap: round;
+    fill: none;
+}
+
+/* Clean grid spacing without legacy fastener top padding */
+#projects.ofl-projects-blueprint-ready .about-grid {
+    padding-top: 0 !important;
+}
+
+/* Remove legacy tape, staple, and corner pin fasteners on #projects cards */
+#projects .about-card .ofl-tape-strip,
+#projects .about-card .ofl-staple-pin,
+#projects .about-card .ofl-tack-pin {
+    display: none !important;
+}
+
+/* Suppress inner solid border ::after so 4-corner dark-ink L-crop brackets own the frame */
+html body #projects .about-card.ofl-proj-blueprint-card::after,
+html body.light-mode #projects .about-card.ofl-proj-blueprint-card::after,
+html body:not(.light-mode) #projects .about-card.ofl-proj-blueprint-card::after,
+html body #projects .about-card.ofl-proj-blueprint-card.ofl-card-float::after,
+html body.light-mode #projects .about-card.ofl-proj-blueprint-card.ofl-card-float::after,
+html body:not(.light-mode) #projects .about-card.ofl-proj-blueprint-card.ofl-card-float::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* 4-Corner Crisp Dark-Ink Hairline L-Crop Brackets inside each pastel card */
+#projects .ofl-proj-crops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+#projects .ofl-proj-crop {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(20, 20, 19, 0.42);
+    border-style: solid;
+    border-width: 0;
+    transition: border-color 0.25s ease;
+}
+
+#projects .ofl-proj-crop--tl {
+    top: 10px;
+    left: 10px;
+    border-top-width: 1.15px;
+    border-left-width: 1.15px;
+}
+
+#projects .ofl-proj-crop--tr {
+    top: 10px;
+    right: 10px;
+    border-top-width: 1.15px;
+    border-right-width: 1.15px;
+}
+
+#projects .ofl-proj-crop--bl {
+    bottom: 10px;
+    left: 10px;
+    border-bottom-width: 1.15px;
+    border-left-width: 1.15px;
+}
+
+#projects .ofl-proj-crop--br {
+    bottom: 10px;
+    right: 10px;
+    border-bottom-width: 1.15px;
+    border-right-width: 1.15px;
+}
+
+#projects .about-card.ofl-card-float .ofl-proj-crop {
+    border-color: rgba(20, 20, 19, 0.78);
+}
+
+/* Numbered pill ('01 · STUDIO PRODUCT') */
+#projects .ofl-proj-pill-idx {
+    font-weight: 700;
+    opacity: 0.92;
+}
+
+#projects .ofl-proj-pill-dot {
+    opacity: 0.55;
+    margin: 0 2px;
+}
+
+/* Crisp Bottom Hairline Footer Rule: Stack Tags Left, 'System Card ↗' Right */
+#projects .about-card.ofl-proj-blueprint-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+#projects .about-card.ofl-proj-blueprint-card .project-card-bottom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    margin-top: 18px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid rgba(20, 20, 19, 0.22) !important;
+    width: 100% !important;
+}
+
+#projects .about-card.ofl-proj-blueprint-card .project-card-bottom .exec-tags {
+    margin: 0 !important;
+    justify-content: flex-start !important;
+}
+
+#projects .about-card.ofl-proj-blueprint-card .ofl-system-cue {
+    margin-left: auto;
+    white-space: nowrap;
+}
