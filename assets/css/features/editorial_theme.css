@@ -4915,3 +4915,349 @@ html body.light-mode .ide-hero-card .ide-run-btn,
 html body.light-mode .game-btn {
     border-radius: 999px !important;
 }
+
+/* ==========================================================================
+   CORE PILLARS (#pillars) — PRECISION HARDWARE INSTRUMENT & MICRO-TELEMETRY
+   1:1 match: Left 0-200mm vernier scale + terracotta CH01-CH04 caliper marks,
+   4-corner slotted antique-brass micro-screws, etched card micro-waveforms,
+   and far-right vertical specification ruler (01-11 + rotated spec labels).
+   ========================================================================== */
+#pillars {
+    position: relative;
+}
+
+#pillars .timeline {
+    overflow: visible !important;
+}
+
+#pillars .timeline-content.ofl-pillar-chassis-card {
+    overflow: visible !important;
+}
+
+/* Hide legacy single top-left tack pin on #pillars cards so 4-corner brass screws sit cleanly */
+#pillars .timeline-content.ofl-pillar-chassis-card .ofl-tack-pin {
+    display: none !important;
+}
+
+/* Keep Card 2 staple cleanly beside top-left brass screw */
+#pillars .timeline-content.ofl-pillar-chassis-card .ofl-staple-pin {
+    top: 6px;
+    left: 25px;
+}
+
+/* 1. Left 0-200mm Caliper Ruler Scale aligned flush to #pillars .timeline::before (left: 11px) */
+#pillars .ofl-left-mm-ruler {
+    position: absolute;
+    top: 0;
+    left: -45px;
+    width: 58px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+}
+
+#pillars .ofl-ruler-svg,
+#pillars .ofl-right-ruler-svg {
+    display: block;
+    overflow: visible;
+    shape-rendering: geometricPrecision;
+}
+
+#pillars .ofl-mm-tick {
+    stroke: rgba(245, 242, 235, 0.34);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    fill: none;
+}
+
+#pillars .ofl-mm-tick--mid {
+    stroke: rgba(245, 242, 235, 0.5);
+    stroke-width: 0.85;
+}
+
+#pillars .ofl-mm-tick--major {
+    stroke: rgba(245, 242, 235, 0.72);
+    stroke-width: 1;
+}
+
+#pillars .ofl-mm-num {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    fill: rgba(245, 242, 235, 0.56);
+    user-select: none;
+}
+
+#pillars .ofl-mm-caliper {
+    fill: none;
+    stroke: #d97757;
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.88;
+}
+
+#pillars .ofl-mm-ch-tag {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 6.2px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: #d97757;
+    opacity: 0.88;
+    user-select: none;
+}
+
+html body.light-mode #pillars .ofl-mm-tick {
+    stroke: rgba(20, 20, 19, 0.28);
+}
+
+html body.light-mode #pillars .ofl-mm-tick--mid {
+    stroke: rgba(20, 20, 19, 0.44);
+}
+
+html body.light-mode #pillars .ofl-mm-tick--major {
+    stroke: rgba(20, 20, 19, 0.66);
+}
+
+html body.light-mode #pillars .ofl-mm-num {
+    fill: rgba(20, 20, 19, 0.58);
+}
+
+html body.light-mode #pillars .ofl-mm-caliper {
+    stroke: #c25937;
+}
+
+html body.light-mode #pillars .ofl-mm-ch-tag {
+    fill: #c25937;
+}
+
+/* 2. 4-Corner Slotted Antique-Brass Micro-Screws */
+#pillars .ofl-screw-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+#pillars .ofl-brass-screw {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    display: block;
+    line-height: 0;
+    pointer-events: none;
+}
+
+#pillars .ofl-brass-screw--tl { top: 10px; left: 10px; }
+#pillars .ofl-brass-screw--tr { top: 10px; right: 10px; }
+#pillars .ofl-brass-screw--bl { bottom: 10px; left: 10px; }
+#pillars .ofl-brass-screw--br { bottom: 10px; right: 10px; }
+
+#pillars .ofl-brass-screw svg,
+#pillars .exec-card:hover .ofl-brass-screw svg {
+    width: 10px !important;
+    height: 10px !important;
+    display: block !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: drop-shadow(0 1px 1.2px rgba(0, 0, 0, 0.34)) !important;
+}
+
+html body.light-mode #pillars .ofl-brass-screw svg,
+html body.light-mode #pillars .exec-card:hover .ofl-brass-screw svg {
+    filter: drop-shadow(0 1px 1px rgba(20, 20, 19, 0.24)) !important;
+}
+
+#pillars .ofl-screw-well {
+    fill: rgba(0, 0, 0, 0.36);
+    stroke: rgba(255, 245, 220, 0.14);
+    stroke-width: 0.45;
+}
+
+html body.light-mode #pillars .ofl-screw-well {
+    fill: rgba(20, 20, 19, 0.18);
+    stroke: rgba(255, 255, 255, 0.65);
+    stroke-width: 0.5;
+}
+
+#pillars .ofl-screw-head {
+    stroke: rgba(74, 52, 16, 0.65);
+    stroke-width: 0.45;
+}
+
+#pillars .ofl-screw-slot-dark {
+    stroke: #3f2b0c;
+    stroke-width: 1.05;
+    stroke-linecap: round;
+}
+
+#pillars .ofl-screw-slot-light {
+    stroke: rgba(255, 244, 210, 0.62);
+    stroke-width: 0.48;
+    stroke-linecap: round;
+}
+
+/* 3. Etched Micro-Waveform Telemetry Strip under each card's metric badge */
+#pillars .ofl-pillar-telem-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+#pillars .ofl-pillar-waveform {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    padding-right: 4px;
+    pointer-events: none;
+    user-select: none;
+}
+
+#pillars .ofl-telem-svg,
+#pillars .exec-card:hover .ofl-telem-svg {
+    display: block !important;
+    width: 118px !important;
+    height: 18px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+
+#pillars .ofl-telem-svg path,
+#pillars .exec-card:hover .ofl-telem-svg path,
+#pillars .ofl-telem-svg line,
+#pillars .exec-card:hover .ofl-telem-svg line,
+#pillars .ofl-telem-svg circle,
+#pillars .exec-card:hover .ofl-telem-svg circle {
+    transform: none !important;
+}
+
+#pillars .ofl-telem-axis {
+    stroke: rgba(245, 242, 235, 0.18) !important;
+    stroke-width: 0.65 !important;
+    fill: none !important;
+}
+
+#pillars .ofl-telem-axis--dashed {
+    stroke-dasharray: 2 2.4;
+}
+
+#pillars .ofl-telem-wave {
+    fill: none !important;
+    stroke: rgba(245, 242, 235, 0.46) !important;
+    stroke-width: 0.95 !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#pillars .ofl-telem-bar {
+    stroke: rgba(245, 242, 235, 0.44) !important;
+    stroke-width: 0.85 !important;
+    stroke-linecap: round;
+}
+
+#pillars .ofl-telem-bar--peak {
+    stroke: #d97757 !important;
+}
+
+#pillars .ofl-telem-dot {
+    fill: #d97757 !important;
+    stroke: none !important;
+}
+
+#pillars .ofl-telem-caption {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    color: rgba(245, 242, 235, 0.48);
+}
+
+html body.light-mode #pillars .ofl-telem-axis {
+    stroke: rgba(20, 20, 19, 0.16) !important;
+}
+
+html body.light-mode #pillars .ofl-telem-wave {
+    stroke: rgba(20, 20, 19, 0.42) !important;
+}
+
+html body.light-mode #pillars .ofl-telem-bar {
+    stroke: rgba(20, 20, 19, 0.4) !important;
+}
+
+html body.light-mode #pillars .ofl-telem-bar--peak {
+    stroke: #c25937 !important;
+}
+
+html body.light-mode #pillars .ofl-telem-dot {
+    fill: #c25937 !important;
+}
+
+html body.light-mode #pillars .ofl-telem-caption {
+    color: rgba(20, 20, 19, 0.52);
+}
+
+/* 4. Far-Right Margin Vertical Specification Ruler (01-11 + Rotated Labels) */
+#pillars .ofl-right-spec-ruler {
+    position: absolute;
+    top: 64px;
+    right: 16px;
+    width: 54px;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+}
+
+#pillars .ofl-spec-spine {
+    stroke: rgba(245, 242, 235, 0.24);
+    stroke-width: 0.85;
+    fill: none;
+}
+
+#pillars .ofl-spec-rot-label {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 7.2px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    fill: rgba(245, 242, 235, 0.46);
+    user-select: none;
+}
+
+html body.light-mode #pillars .ofl-spec-spine {
+    stroke: rgba(20, 20, 19, 0.22);
+}
+
+html body.light-mode #pillars .ofl-spec-rot-label {
+    fill: rgba(20, 20, 19, 0.48);
+}
+
+/* Responsive safeguards */
+@media (max-width: 1240px) {
+    #pillars .ofl-right-spec-ruler {
+        display: none !important;
+    }
+}
+
+@media (max-width: 960px) {
+    #pillars .ofl-left-mm-ruler {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #pillars .ofl-pillar-telem-col {
+        align-items: flex-start;
+    }
+    #pillars .ofl-pillar-waveform {
+        align-items: flex-start;
+        padding-right: 0;
+    }
+}
