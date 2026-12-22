@@ -364,36 +364,23 @@ window.addEventListener('scroll', () => {
             themeBtn.setAttribute('aria-label', 'Toggle light and dark theme');
             themeBtn.innerHTML = `
                 <span class="ofl-pill-track" aria-hidden="true">
-                    <span class="ofl-pill-glass-sheen"></span>
-                    <span class="ofl-pill-thumb">
-                        <span class="ofl-pill-thumb-face"></span>
-                        <span class="ofl-pill-dot"></span>
-                        <svg class="ofl-pill-slit-svg" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
-                            <path class="ofl-pill-slit-glow" d="M 23.2 9.4 A 10.9 10.9 0 0 1 23.2 16.6" fill="none" stroke="#d97757" stroke-width="1.45" stroke-linecap="round"></path>
-                            <path class="ofl-pill-slit-core" d="M 23.2 9.8 A 10.9 10.9 0 0 1 23.2 16.2" fill="none" stroke="#ffad87" stroke-width="0.7" stroke-linecap="round"></path>
+                    <span class="ofl-pill-thumb"></span>
+                    <span class="ofl-pill-slot ofl-pill-slot--sun">
+                        <svg class="ofl-pill-glyph ofl-pill-glyph--sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <line x1="12" y1="2.5" x2="12" y2="5"></line>
+                            <line x1="12" y1="19" x2="12" y2="21.5"></line>
+                            <line x1="2.5" y1="12" x2="5" y2="12"></line>
+                            <line x1="19" y1="12" x2="21.5" y2="12"></line>
+                            <line x1="5.3" y1="5.3" x2="7.1" y2="7.1"></line>
+                            <line x1="16.9" y1="16.9" x2="18.7" y2="18.7"></line>
+                            <line x1="5.3" y1="18.7" x2="7.1" y2="16.9"></line>
+                            <line x1="16.9" y1="7.1" x2="18.7" y2="5.3"></line>
                         </svg>
-                        <svg class="ofl-pill-glyph ofl-pill-glyph--sun" viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="3.9"></circle>
-                            <line x1="12" y1="2.8" x2="12" y2="5.1"></line>
-                            <line x1="12" y1="18.9" x2="12" y2="21.2"></line>
-                            <line x1="2.8" y1="12" x2="5.1" y2="12"></line>
-                            <line x1="18.9" y1="12" x2="21.2" y2="12"></line>
-                            <line x1="5.5" y1="5.5" x2="7.15" y2="7.15"></line>
-                            <line x1="16.85" y1="16.85" x2="18.5" y2="18.5"></line>
-                            <line x1="5.5" y1="18.5" x2="7.15" y2="16.85"></line>
-                            <line x1="16.85" y1="7.15" x2="18.5" y2="5.5"></line>
-                        </svg>
-                        <svg class="ofl-pill-glyph ofl-pill-glyph--moon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="ofl-moon-gold-grad" x1="12%" y1="8%" x2="88%" y2="92%">
-                                    <stop offset="0%" stop-color="#fbf0d6"></stop>
-                                    <stop offset="30%" stop-color="#e5cfa0"></stop>
-                                    <stop offset="62%" stop-color="#b7965d"></stop>
-                                    <stop offset="85%" stop-color="#eedbb4"></stop>
-                                    <stop offset="100%" stop-color="#9b7b48"></stop>
-                                </linearGradient>
-                            </defs>
-                            <path class="ofl-moon-crescent" fill="url(#ofl-moon-gold-grad)" d="M19.8 14.2A8.1 8.1 0 0 1 9.8 4.2a8.2 8.2 0 1 0 10.0 10.0Z"></path>
+                    </span>
+                    <span class="ofl-pill-slot ofl-pill-slot--moon">
+                        <svg class="ofl-pill-glyph ofl-pill-glyph--moon" viewBox="0 0 24 24" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.4 14.6A8.4 8.4 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11Z"></path>
                         </svg>
                     </span>
                 </span>
