@@ -194,6 +194,16 @@
         });
     }
 
+    function getOffsetTopWithin(el, ancestor) {
+        let y = 0;
+        let curr = el;
+        while (curr && curr !== ancestor) {
+            y += curr.offsetTop || 0;
+            curr = curr.offsetParent;
+        }
+        return y;
+    }
+
     function renderLeftRuler(timeline) {
         let host = timeline.querySelector('.ofl-left-mm-ruler');
         if (!host) {
@@ -204,11 +214,21 @@
         }
 
         const totalH = Math.max(400, Math.round(timeline.scrollHeight));
-        const padTop = 18;
-        const padBot = 14;
-        const usableH = Math.max(200, totalH - padTop - padBot);
-        const W = 58;
-        const spineX = 56; // Aligns flush against .timeline::before (left: 11px)
+
+        // Compute transform-immune vertical centers for every .timeline-dot-connector
+        // (avoids 30px shift from .scroll-reveal translateY before cards reveal)
+        const dots = Array.from(timeline.querySelectorAll('.timeline-dot-connector'));
+        const dotCenters = dots
+            .map((dot) => getOffsetTopWithin(dot, timeline) + (dot.offsetHeight || 14) / 2)
+            .filter((y) => Number.isFinite(y) && y >= 0 && y <= totalH);
+
+        // Anchor 0 dead-center on Card 1's dot and 200 dead-center on .timeline::after bottom dot (16px tall at bottom:0 -> center at totalH - 8)
+        const startY = dotCenters.length > 0 ? dotCenters[0] : 35;
+        const endY = Math.max(startY + 200, totalH - 8);
+        const usableH = endY - startY;
+
+        const W = 62;
+        const rulerSpineX = 43; // Dedicated hairline spine left of timeline rail (zero overlap with dots/ticks)
 
         const svg = elSvg('svg', {
             class: 'ofl-ruler-svg',
@@ -218,13 +238,24 @@
             'aria-hidden': 'true'
         });
 
-        // 0 to 200 millimeter scale ticks extending left from spineX
+        // Dedicated millimeter ruler hairline spine from 0 to 200
+        svg.appendChild(
+            elSvg('line', {
+                x1: rulerSpineX.toFixed(1),
+                y1: startY.toFixed(1),
+                x2: rulerSpineX.toFixed(1),
+                y2: endY.toFixed(1),
+                class: 'ofl-mm-spine'
+            })
+        );
+
+        // 0 to 200 millimeter scale ticks extending leftward from rulerSpineX
         const maxUnits = 200;
         for (let u = 0; u <= maxUnits; u++) {
-            const y = padTop + (u / maxUnits) * usableH;
+            const y = startY + (u / maxUnits) * usableH;
             const isMajor = u % 10 === 0;
             const isMid = !isMajor && u % 5 === 0;
-            const tickLen = isMajor ? 14 : isMid ? 9 : 4.8;
+            const tickLen = isMajor ? 12.5 : isMid ? 8 : 4.2;
             const cls = isMajor
                 ? 'ofl-mm-tick ofl-mm-tick--major'
                 : isMid
@@ -233,9 +264,9 @@
 
             svg.appendChild(
                 elSvg('line', {
-                    x1: (spineX - tickLen).toFixed(1),
+                    x1: (rulerSpineX - tickLen).toFixed(1),
                     y1: y.toFixed(1),
-                    x2: spineX.toFixed(1),
+                    x2: rulerSpineX.toFixed(1),
                     y2: y.toFixed(1),
                     class: cls
                 })
@@ -243,8 +274,8 @@
 
             if (isMajor) {
                 const label = elSvg('text', {
-                    x: (spineX - 18).toFixed(1),
-                    y: (y + 2.8).toFixed(1),
+                    x: (rulerSpineX - 15.5).toFixed(1),
+                    y: (y + 2.6).toFixed(1),
                     'text-anchor': 'end',
                     class: 'ofl-mm-num'
                 });
@@ -253,41 +284,41 @@
             }
         }
 
-        // Terracotta micro-caliper brackets aligned exactly with each .timeline-dot-connector
-        const timelineRect = timeline.getBoundingClientRect();
-        const dots = timeline.querySelectorAll('.timeline-dot-connector');
-        dots.forEach((dot, idx) => {
-            const dRect = dot.getBoundingClientRect();
-            const dotCenterY = dRect.top - timelineRect.top + dRect.height / 2;
-            if (!Number.isFinite(dotCenterY) || dotCenterY < 0 || dotCenterY > totalH) return;
-
-            const bracketX = spineX - 7.5;
-            const halfH = 12;
-            svg.appendChild(
-                elSvg('path', {
-                    d: `M ${bracketX + 3.5} ${(dotCenterY - halfH).toFixed(1)} H ${bracketX} V ${(dotCenterY + halfH).toFixed(1)} H ${bracketX + 3.5}`,
-                    class: 'ofl-mm-caliper'
-                })
-            );
-            svg.appendChild(
-                elSvg('line', {
-                    x1: (bracketX - 3.5).toFixed(1),
-                    y1: dotCenterY.toFixed(1),
-                    x2: (bracketX + 2.5).toFixed(1),
-                    y2: dotCenterY.toFixed(1),
-                    class: 'ofl-mm-caliper'
-                })
-            );
+        // Terracotta micro-caliper brackets & CH01-CH04 labels in dedicated right channel (x = 48..61)
+        // Aligned dead-center with each .timeline-dot-connector's exact layout Y
+        dotCenters.forEach((dotCenterY, idx) => {
+            const textX = 50.5;
+            const bracketX = 56.5;
+            const halfH = 11;
 
             const code = elSvg('text', {
-                x: (bracketX - 5.5).toFixed(1),
+                x: textX.toFixed(1),
                 y: dotCenterY.toFixed(1),
                 'text-anchor': 'middle',
-                transform: `rotate(-90 ${(bracketX - 5.5).toFixed(1)} ${dotCenterY.toFixed(1)})`,
+                'dominant-baseline': 'central',
+                transform: `rotate(-90 ${textX.toFixed(1)} ${dotCenterY.toFixed(1)})`,
                 class: 'ofl-mm-ch-tag'
             });
             code.textContent = CARD_TELEMETRY[idx % CARD_TELEMETRY.length].id;
             svg.appendChild(code);
+
+            // Caliper bracket facing the timeline dot
+            svg.appendChild(
+                elSvg('path', {
+                    d: `M ${(bracketX - 2.5).toFixed(1)} ${(dotCenterY - halfH).toFixed(1)} H ${bracketX.toFixed(1)} V ${(dotCenterY + halfH).toFixed(1)} H ${(bracketX - 2.5).toFixed(1)}`,
+                    class: 'ofl-mm-caliper'
+                })
+            );
+            // Center pointer tick aiming straight at the dot center
+            svg.appendChild(
+                elSvg('line', {
+                    x1: bracketX.toFixed(1),
+                    y1: dotCenterY.toFixed(1),
+                    x2: (W - 1).toFixed(1),
+                    y2: dotCenterY.toFixed(1),
+                    class: 'ofl-mm-caliper'
+                })
+            );
         });
 
         host.innerHTML = '';

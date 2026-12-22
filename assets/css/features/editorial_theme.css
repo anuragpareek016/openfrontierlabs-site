@@ -4945,12 +4945,12 @@ html body.light-mode .game-btn {
     left: 25px;
 }
 
-/* 1. Left 0-200mm Caliper Ruler Scale aligned flush to #pillars .timeline::before (left: 11px) */
+/* 1. Left 0-200mm Caliper Ruler Scale in dedicated lane cleanly left of #pillars .timeline::before */
 #pillars .ofl-left-mm-ruler {
     position: absolute;
     top: 0;
-    left: -45px;
-    width: 58px;
+    left: -62px;
+    width: 62px;
     height: 100%;
     pointer-events: none;
     z-index: 2;
@@ -4962,6 +4962,12 @@ html body.light-mode .game-btn {
     display: block;
     overflow: visible;
     shape-rendering: geometricPrecision;
+}
+
+#pillars .ofl-mm-spine {
+    stroke: rgba(245, 242, 235, 0.28);
+    stroke-width: 0.85;
+    fill: none;
 }
 
 #pillars .ofl-mm-tick {
@@ -5001,12 +5007,16 @@ html body.light-mode .game-btn {
 
 #pillars .ofl-mm-ch-tag {
     font-family: var(--ofl-ed-font-mono);
-    font-size: 6.2px;
+    font-size: 6px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     fill: #d97757;
-    opacity: 0.88;
+    opacity: 0.9;
     user-select: none;
+}
+
+html body.light-mode #pillars .ofl-mm-spine {
+    stroke: rgba(20, 20, 19, 0.24);
 }
 
 html body.light-mode #pillars .ofl-mm-tick {
