@@ -179,6 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Inject Anthropic "Engineering Principles" section + Full Right-Side Risograph Art Plate after #benchmarks
     const benchmarksSec = document.getElementById('benchmarks');
     if (benchmarksSec && data.PRINCIPLES && data.SPOT_ART) {
+        const PRINCIPLE_TAGS = ['DETERMINISTIC', 'RLS_LOCKED', 'VERIFIED', 'DIRECT_ET'];
         const principlesArt = data.renderArtPlate
             ? data.renderArtPlate(
                 'principles',
@@ -189,7 +190,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const principlesSec = document.createElement('section');
         principlesSec.id = 'principles';
-        principlesSec.className = 'section ofl-editorial-section';
+        principlesSec.className = 'section ofl-editorial-section ofl-principles-spec-sheet';
+        const totalPrinciples = data.PRINCIPLES.length;
         principlesSec.innerHTML = `
             <div class="container">
                 <div class="pinned-section-wrapper">
@@ -200,17 +202,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="section-content">
                         <div class="ofl-editorial-split ofl-principles-split">
                             <div class="ofl-principles-list">
-                                ${data.PRINCIPLES.map((p) => `
+                                ${data.PRINCIPLES.map((p, idx) => `
                                     <div class="ofl-principle-row">
-                                        <span class="ofl-principle-num">${p.num}</span>
+                                        <span class="ofl-pr-cross ofl-pr-cross--tl" aria-hidden="true"></span>
+                                        <span class="ofl-pr-cross ofl-pr-cross--tr" aria-hidden="true"></span>
+                                        ${idx === totalPrinciples - 1 ? '<span class="ofl-pr-cross ofl-pr-cross--bl" aria-hidden="true"></span><span class="ofl-pr-cross ofl-pr-cross--br" aria-hidden="true"></span>' : ''}
+                                        <span class="ofl-principle-num">[${p.num}]</span>
                                         <div class="ofl-principle-copy">
-                                            <h3>${p.title}</h3>
+                                            <div class="ofl-principle-head">
+                                                <h3>${p.title}</h3>
+                                                <span class="ofl-principle-tag">${PRINCIPLE_TAGS[idx] || ''}</span>
+                                            </div>
                                             <p>${p.desc}</p>
                                         </div>
                                     </div>
                                 `).join('')}
                             </div>
                             <div class="ofl-art-pane ofl-principles-art-pane ofl-art-pane--floating" aria-label="Engineering principles studio illustration">
+                                <svg class="ofl-principles-draft-svg" viewBox="0 0 520 560" aria-hidden="true"></svg>
                                 ${principlesArt}
                             </div>
                         </div>
@@ -219,6 +228,94 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
         benchmarksSec.parentNode.insertBefore(principlesSec, benchmarksSec.nextSibling);
+
+        // Render Option 1 Architectural Drafting Protractor Ring, Axis Crosshairs, 4-Corner + Marks & Figure Caption
+        const draftSvg = principlesSec.querySelector('.ofl-principles-draft-svg');
+        if (draftSvg) {
+            const SVG_NS = 'http://www.w3.org/2000/svg';
+            const mk = (tag, attrs) => {
+                const n = document.createElementNS(SVG_NS, tag);
+                Object.keys(attrs).forEach((k) => n.setAttribute(k, String(attrs[k])));
+                return n;
+            };
+
+            const cx = 260;
+            const cy = 200;
+            const rOuter = 148;
+            const rInner = 136;
+
+            // Subtle orthogonal drafting axes behind illustration
+            draftSvg.appendChild(mk('line', { x1: cx, y1: 38, x2: cx, y2: 514, class: 'ofl-pd-axis' }));
+            draftSvg.appendChild(mk('line', { x1: 42, y1: cy, x2: 478, y2: cy, class: 'ofl-pd-axis' }));
+
+            // Concentric protractor rings
+            draftSvg.appendChild(mk('circle', { cx, cy, r: rOuter, class: 'ofl-pd-ring' }));
+            draftSvg.appendChild(mk('circle', { cx, cy, r: rInner, class: 'ofl-pd-ring ofl-pd-ring--inner' }));
+
+            // 120 fine radial degree ticks (every 3 deg)
+            for (let deg = 0; deg < 360; deg += 3) {
+                const rad = ((deg - 90) * Math.PI) / 180;
+                const isCard = deg % 90 === 0;
+                const isMid = !isCard && deg % 15 === 0;
+                const len = isCard ? 12 : isMid ? 8.5 : 4.5;
+                const r1 = rOuter - len;
+                const x1 = cx + r1 * Math.cos(rad);
+                const y1 = cy + r1 * Math.sin(rad);
+                const x2 = cx + rOuter * Math.cos(rad);
+                const y2 = cy + rOuter * Math.sin(rad);
+                const cls = isCard
+                    ? 'ofl-pd-tick ofl-pd-tick--major'
+                    : isMid
+                    ? 'ofl-pd-tick ofl-pd-tick--mid'
+                    : 'ofl-pd-tick';
+                draftSvg.appendChild(mk('line', {
+                    x1: x1.toFixed(2),
+                    y1: y1.toFixed(2),
+                    x2: x2.toFixed(2),
+                    y2: y2.toFixed(2),
+                    class: cls
+                }));
+            }
+
+            // Cardinal degree numerals (0°, 90°, 270°) cleanly outside protractor rim
+            const degLabels = [
+                { text: '0°', x: cx, y: cy - rOuter - 12, anchor: 'middle' },
+                { text: '90°', x: cx + rOuter + 14, y: cy + 3, anchor: 'start' },
+                { text: '270°', x: cx - rOuter - 14, y: cy + 3, anchor: 'end' }
+            ];
+            degLabels.forEach((lbl) => {
+                const t = mk('text', {
+                    x: lbl.x.toFixed(1),
+                    y: lbl.y.toFixed(1),
+                    'text-anchor': lbl.anchor,
+                    class: 'ofl-pd-deg'
+                });
+                t.textContent = lbl.text;
+                draftSvg.appendChild(t);
+            });
+
+            // 4-corner outer '+' registration crosshairs
+            const corners = [
+                [18, 22],
+                [502, 22],
+                [18, 540],
+                [502, 540]
+            ];
+            corners.forEach(([px, py]) => {
+                draftSvg.appendChild(mk('line', { x1: px - 5.5, y1: py, x2: px + 5.5, y2: py, class: 'ofl-pd-cross' }));
+                draftSvg.appendChild(mk('line', { x1: px, y1: py - 5.5, x2: px, y2: py + 5.5, class: 'ofl-pd-cross' }));
+            });
+
+            // Bottom monospace figure caption centered between bottom '+' marks
+            const cap = mk('text', {
+                x: cx,
+                y: 543,
+                'text-anchor': 'middle',
+                class: 'ofl-pd-caption'
+            });
+            cap.textContent = 'FIG. 01 // ENGINEERING AXIOMS';
+            draftSvg.appendChild(cap);
+        }
     }
 
     // 6. Inject Interactive "Before -> Pipeline -> After" Bento + "Field Notes" section after #pillars

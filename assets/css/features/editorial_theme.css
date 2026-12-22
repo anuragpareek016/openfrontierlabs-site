@@ -5536,3 +5536,232 @@ html body.light-mode #benchmarks .ofl-bench-scale-tick--major {
 html body.light-mode #benchmarks .ofl-bench-scale-num {
     fill: rgba(20, 20, 19, 0.54);
 }
+
+/* ==========================================================================
+   OUR PRINCIPLES (#principles) — OPTION 1: ARCHITECTURAL DRAFTING SPEC SHEET
+   1:1 match: Terracotta [01]-[04] bracket indices, right-aligned status tags
+   (DETERMINISTIC, RLS_LOCKED, VERIFIED, DIRECT_ET), hairline '+' ticks at
+   both ends of every horizontal rule, and behind the right illustration:
+   0-270 deg protractor ring, axis hairlines, 4-corner '+' marks & FIG. 01.
+   ========================================================================== */
+#principles.ofl-principles-spec-sheet .ofl-principle-row {
+    position: relative;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 2px;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principle-num {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #d97757;
+    padding-top: 3px;
+    white-space: nowrap;
+}
+
+html body.light-mode #principles.ofl-principles-spec-sheet .ofl-principle-num {
+    color: #c25937;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principle-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principle-head h3 {
+    margin: 0 !important;
+    min-width: 0;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principle-tag {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.48);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+html body.light-mode #principles.ofl-principles-spec-sheet .ofl-principle-tag {
+    color: rgba(20, 20, 19, 0.48);
+}
+
+/* Hairline '+' registration ticks at both ends of all 5 horizontal rules */
+#principles.ofl-principles-spec-sheet .ofl-pr-cross {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-pr-cross::before,
+#principles.ofl-principles-spec-sheet .ofl-pr-cross::after {
+    content: '';
+    position: absolute;
+    background: rgba(245, 242, 235, 0.42);
+}
+
+#principles.ofl-principles-spec-sheet .ofl-pr-cross::before {
+    top: 4px;
+    left: 0;
+    width: 9px;
+    height: 1px;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-pr-cross::after {
+    left: 4px;
+    top: 0;
+    width: 1px;
+    height: 9px;
+}
+
+html body.light-mode #principles.ofl-principles-spec-sheet .ofl-pr-cross::before,
+html body.light-mode #principles.ofl-principles-spec-sheet .ofl-pr-cross::after {
+    background: rgba(20, 20, 19, 0.36);
+}
+
+#principles.ofl-principles-spec-sheet .ofl-pr-cross--tl { top: -5px; left: -4px; }
+#principles.ofl-principles-spec-sheet .ofl-pr-cross--tr { top: -5px; right: -4px; }
+#principles.ofl-principles-spec-sheet .ofl-pr-cross--bl { bottom: -5px; left: -4px; }
+#principles.ofl-principles-spec-sheet .ofl-pr-cross--br { bottom: -5px; right: -4px; }
+
+/* Right-Side Architectural Drafting Protractor & Frame behind Illustration */
+#principles.ofl-principles-spec-sheet .ofl-principles-art-pane {
+    position: relative !important;
+    padding: 36px 26px 46px !important;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-art-plate--principles {
+    position: relative;
+    z-index: 2;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principles-draft-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+    shape-rendering: geometricPrecision;
+}
+
+#principles .ofl-pd-axis {
+    stroke: rgba(245, 242, 235, 0.14);
+    stroke-width: 0.75;
+    fill: none;
+}
+
+#principles .ofl-pd-ring {
+    stroke: rgba(245, 242, 235, 0.28);
+    stroke-width: 0.85;
+    fill: none;
+}
+
+#principles .ofl-pd-ring--inner {
+    stroke: rgba(245, 242, 235, 0.14);
+    stroke-width: 0.65;
+}
+
+#principles .ofl-pd-tick {
+    stroke: rgba(245, 242, 235, 0.24);
+    stroke-width: 0.65;
+    stroke-linecap: round;
+    fill: none;
+}
+
+#principles .ofl-pd-tick--mid {
+    stroke: rgba(245, 242, 235, 0.40);
+    stroke-width: 0.8;
+}
+
+#principles .ofl-pd-tick--major {
+    stroke: #d97757;
+    stroke-width: 1.0;
+}
+
+#principles .ofl-pd-deg {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    fill: rgba(245, 242, 235, 0.56);
+    user-select: none;
+}
+
+#principles .ofl-pd-cross {
+    stroke: rgba(245, 242, 235, 0.42);
+    stroke-width: 0.9;
+    fill: none;
+}
+
+#principles .ofl-pd-caption {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 9.2px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    fill: rgba(245, 242, 235, 0.54);
+    user-select: none;
+}
+
+html body.light-mode #principles .ofl-pd-axis {
+    stroke: rgba(20, 20, 19, 0.12);
+}
+
+html body.light-mode #principles .ofl-pd-ring {
+    stroke: rgba(20, 20, 19, 0.26);
+}
+
+html body.light-mode #principles .ofl-pd-ring--inner {
+    stroke: rgba(20, 20, 19, 0.13);
+}
+
+html body.light-mode #principles .ofl-pd-tick {
+    stroke: rgba(20, 20, 19, 0.22);
+}
+
+html body.light-mode #principles .ofl-pd-tick--mid {
+    stroke: rgba(20, 20, 19, 0.38);
+}
+
+html body.light-mode #principles .ofl-pd-tick--major {
+    stroke: #c25937;
+}
+
+html body.light-mode #principles .ofl-pd-deg {
+    fill: rgba(20, 20, 19, 0.56);
+}
+
+html body.light-mode #principles .ofl-pd-cross {
+    stroke: rgba(20, 20, 19, 0.36);
+}
+
+html body.light-mode #principles .ofl-pd-caption {
+    fill: rgba(20, 20, 19, 0.54);
+}
+
+@media (max-width: 768px) {
+    #principles.ofl-principles-spec-sheet .ofl-principle-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 18px 2px;
+    }
+
+    #principles.ofl-principles-spec-sheet .ofl-principle-head {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    #principles.ofl-principles-spec-sheet .ofl-principles-art-pane {
+        padding: 28px 18px 40px !important;
+    }
+}
