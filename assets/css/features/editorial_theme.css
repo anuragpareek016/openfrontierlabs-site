@@ -5929,3 +5929,317 @@ html body:not(.light-mode) #projects .about-card.ofl-proj-blueprint-card.ofl-car
     margin-left: auto;
     white-space: nowrap;
 }
+
+/* ==========================================================================
+   ENGAGEMENT TIERS (#engagements) & CORE STACK (#skills) — OPTION 1:
+   CALIBRATED PRICING CHASSIS & SPEC MATRIX
+   ========================================================================== */
+
+/* Part A: Engagement Tiers (#engagements) */
+#engagements.ofl-tiers-chassis-ready .about-card .ofl-tape-strip,
+#engagements.ofl-tiers-chassis-ready .about-card .ofl-staple-pin,
+#engagements.ofl-tiers-chassis-ready .about-card .ofl-tack-pin {
+    display: none !important;
+}
+
+html body #engagements .about-card.ofl-tier-chassis-card::after,
+html body.light-mode #engagements .about-card.ofl-tier-chassis-card::after,
+html body #engagements .about-card.ofl-tier-chassis-card.ofl-card-float::after,
+html body.light-mode #engagements .about-card.ofl-tier-chassis-card.ofl-card-float::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* Horizontal step connector rail (01 ──●── 02 ──●── 03) dead-center above the 3 tier cards */
+#engagements .ofl-tier-step-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 14px;
+    pointer-events: none;
+    user-select: none;
+}
+
+#engagements .ofl-tier-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+}
+
+#engagements .ofl-tier-step-node {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#engagements .ofl-tier-step-num {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(245, 242, 235, 0.72);
+}
+
+html body.light-mode #engagements .ofl-tier-step-num {
+    color: rgba(20, 20, 19, 0.72);
+}
+
+#engagements .ofl-tier-step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d97757;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+html body.light-mode #engagements .ofl-tier-step-dot {
+    background: #c25937;
+}
+
+/* Crisp horizontal hairline connecting 01● -> 02 and 02● -> 03 */
+#engagements .ofl-tier-step--1::after,
+#engagements .ofl-tier-step--2::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 22px);
+    width: calc(100% + 20px - 44px);
+    height: 1px;
+    background: rgba(245, 242, 235, 0.24);
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+html body.light-mode #engagements .ofl-tier-step--1::after,
+html body.light-mode #engagements .ofl-tier-step--2::after {
+    background: rgba(20, 20, 19, 0.22);
+}
+
+/* 4-corner crisp hairline L-crop registration brackets inside all 3 tier cards */
+#engagements .ofl-tier-crops,
+#skills .ofl-stack-crops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+#engagements .ofl-tier-crop,
+#skills .ofl-stack-crop {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(245, 242, 235, 0.30);
+    border-style: solid;
+    border-width: 0;
+    transition: border-color 0.25s ease;
+}
+
+#engagements .ofl-tier-crop--tl,
+#skills .ofl-stack-crop--tl {
+    top: 10px;
+    left: 10px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+}
+
+#engagements .ofl-tier-crop--tr,
+#skills .ofl-stack-crop--tr {
+    top: 10px;
+    right: 10px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+}
+
+#engagements .ofl-tier-crop--bl,
+#skills .ofl-stack-crop--bl {
+    bottom: 10px;
+    left: 10px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+#engagements .ofl-tier-crop--br,
+#skills .ofl-stack-crop--br {
+    bottom: 10px;
+    right: 10px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+}
+
+html body.light-mode #engagements .ofl-tier-crop,
+html body.light-mode #skills .ofl-stack-crop {
+    border-color: rgba(20, 20, 19, 0.28);
+}
+
+#engagements .about-card.ofl-card-float .ofl-tier-crop {
+    border-color: rgba(217, 119, 87, 0.68);
+}
+
+html body.light-mode #engagements .about-card.ofl-card-float .ofl-tier-crop {
+    border-color: rgba(194, 89, 55, 0.66);
+}
+
+/* Top monospace tier strip inside each tier card */
+#engagements .ofl-tier-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.56);
+    pointer-events: none;
+    user-select: none;
+}
+
+html body.light-mode #engagements .ofl-tier-strip {
+    color: rgba(20, 20, 19, 0.54);
+}
+
+#engagements .ofl-tier-strip-sep {
+    opacity: 0.55;
+}
+
+#engagements .ofl-tier-strip-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d97757;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+html body.light-mode #engagements .ofl-tier-strip-dot {
+    background: #c25937;
+}
+
+/* Highlighted Tier 02 Primary CTA Button with subtle terracotta outer ring */
+html body #engagements .about-card.ofl-tier-chassis-card--popular .btn.primary {
+    background: #f5f2eb !important;
+    color: #141413 !important;
+    box-shadow: 0 0 0 1.5px rgba(217, 119, 87, 0.68), 0 4px 14px rgba(0, 0, 0, 0.30) !important;
+}
+
+html body.light-mode #engagements .about-card.ofl-tier-chassis-card--popular .btn.primary {
+    background: #141413 !important;
+    color: #f7f4ec !important;
+    box-shadow: 0 0 0 1.5px rgba(217, 119, 87, 0.60), 0 4px 14px rgba(20, 20, 19, 0.14) !important;
+}
+
+html body #engagements .about-card.ofl-tier-chassis-card--popular .btn.primary:hover {
+    box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.90), 0 6px 18px rgba(0, 0, 0, 0.36) !important;
+}
+
+html body.light-mode #engagements .about-card.ofl-tier-chassis-card--popular .btn.primary:hover {
+    box-shadow: 0 0 0 2px rgba(194, 89, 55, 0.85), 0 6px 18px rgba(20, 20, 19, 0.20) !important;
+}
+
+/* Part B: Core Stack (#skills) */
+#skills.ofl-stack-chassis-ready .ofl-spec-matrix .ofl-tack-pin,
+#skills.ofl-stack-chassis-ready .ofl-spec-matrix .ofl-tape-strip,
+#skills.ofl-stack-chassis-ready .ofl-spec-matrix .ofl-staple-pin {
+    display: none !important;
+}
+
+#skills .ofl-spec-matrix.ofl-stack-chassis-panel {
+    position: relative !important;
+    padding: 18px 28px 12px !important;
+}
+
+/* Slim top monospace header bar inside #skills .ofl-spec-matrix */
+#skills .ofl-stack-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 0 12px;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.13);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.56);
+    pointer-events: none;
+    user-select: none;
+}
+
+html body.light-mode #skills .ofl-stack-header-bar {
+    border-bottom-color: rgba(20, 20, 19, 0.12);
+    color: rgba(20, 20, 19, 0.54);
+}
+
+/* Hairline '+' registration marks at left & right ends of every row divider */
+#skills .ofl-spec-matrix.ofl-stack-chassis-panel .ofl-spec-row {
+    position: relative;
+}
+
+#skills .ofl-stack-cross {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#skills .ofl-stack-cross::before,
+#skills .ofl-stack-cross::after {
+    content: '';
+    position: absolute;
+    background: rgba(245, 242, 235, 0.42);
+}
+
+#skills .ofl-stack-cross::before {
+    top: 4px;
+    left: 0;
+    width: 9px;
+    height: 1px;
+}
+
+#skills .ofl-stack-cross::after {
+    left: 4px;
+    top: 0;
+    width: 1px;
+    height: 9px;
+}
+
+html body.light-mode #skills .ofl-stack-cross::before,
+html body.light-mode #skills .ofl-stack-cross::after {
+    background: rgba(20, 20, 19, 0.36);
+}
+
+#skills .ofl-stack-cross--bl {
+    bottom: -5px;
+    left: -4px;
+}
+
+#skills .ofl-stack-cross--br {
+    bottom: -5px;
+    right: -4px;
+}
+
+@media (max-width: 768px) {
+    #engagements .ofl-tier-step-rail {
+        display: none !important;
+    }
+
+    #skills .ofl-spec-matrix.ofl-stack-chassis-panel {
+        padding: 18px 18px 10px !important;
+    }
+
+    #skills .ofl-stack-header-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
