@@ -1400,3 +1400,116 @@ body.light-mode .ofl-note-article-card li {
         padding: 22px 18px;
     }
 }
+
+/* ==========================================================================
+   SUBPAGES MINIMAL PRECISION POLISH (HARMONIZED WITH HOME SPECIMEN SYSTEM)
+   ========================================================================== */
+
+/* 1. Subpage Hero Metrics: subtle '+' end-ticks & desktop column dividers */
+.ofl-subhero-metrics {
+    position: relative;
+}
+
+.ofl-subhero-metrics::before,
+.ofl-subhero-metrics::after {
+    content: '+';
+    position: absolute;
+    top: -8px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.72rem;
+    line-height: 1;
+    color: rgba(245, 242, 235, 0.38);
+    pointer-events: none;
+}
+
+.ofl-subhero-metrics::before { left: -3px; }
+.ofl-subhero-metrics::after { right: -3px; }
+
+html body.light-mode .ofl-subhero-metrics::before,
+html body.light-mode .ofl-subhero-metrics::after {
+    color: rgba(20, 20, 19, 0.34);
+}
+
+@media (min-width: 961px) {
+    .ofl-stat-cell:not(:first-child) {
+        padding-left: 16px;
+        border-left: 1px solid rgba(245, 242, 235, 0.11);
+    }
+
+    html body.light-mode .ofl-stat-cell:not(:first-child) {
+        border-left-color: rgba(20, 20, 19, 0.10);
+    }
+}
+
+/* 2. Subpage Hero Floating Artwork subtle 4-corner '+' registration framing */
+.ofl-subhero-art-framed {
+    position: relative;
+    padding: 18px !important;
+}
+
+/* 3. Filter Bar subtle '+' end-ticks */
+.ofl-filter-bar {
+    position: relative;
+}
+
+.ofl-filter-bar::before,
+.ofl-filter-bar::after {
+    content: '+';
+    position: absolute;
+    bottom: -7px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.7rem;
+    line-height: 1;
+    color: rgba(245, 242, 235, 0.36);
+    pointer-events: none;
+}
+
+.ofl-filter-bar::before { left: -3px; }
+.ofl-filter-bar::after { right: -3px; }
+
+html body.light-mode .ofl-filter-bar::before,
+html body.light-mode .ofl-filter-bar::after {
+    color: rgba(20, 20, 19, 0.32);
+}
+
+/* 4. Dark Practice Bands: faint architectural dot-grid echoing Home #projects */
+.ofl-practice-band--ink {
+    background-image: radial-gradient(rgba(245, 242, 235, 0.085) 1px, transparent 1px) !important;
+    background-size: 28px 28px !important;
+}
+
+/* 5. FAQ Accordion: subtle monospace index + terracotta open state accent */
+.ofl-faq-item {
+    border-left: 2px solid transparent;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ofl-faq-item[open] {
+    border-left-color: #d97757;
+}
+
+html body.light-mode .ofl-faq-item[open] {
+    border-left-color: #c25937;
+}
+
+.ofl-faq-summary {
+    justify-content: flex-start;
+}
+
+.ofl-faq-idx {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #d97757 !important;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+html body.light-mode .ofl-faq-idx {
+    color: #c25937 !important;
+}
+
+.ofl-faq-icon {
+    margin-left: auto;
+}

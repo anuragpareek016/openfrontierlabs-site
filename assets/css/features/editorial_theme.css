@@ -6243,3 +6243,246 @@ html body.light-mode #skills .ofl-stack-cross::after {
         gap: 6px;
     }
 }
+
+/* ==========================================================================
+   SITE-WIDE MINIMAL PRECISION LAYER (HOME REMAINING SECTIONS + ALL SUBPAGES)
+   Unified 4-corner hairline L-crop brackets, '+' divider crosshairs, subtle
+   mono headers & Risograph registration framing across light and dark modes.
+   ========================================================================== */
+.ofl-min-cropped {
+    position: relative !important;
+}
+
+/* Suppress solid inner ::after frame on precision-cropped panels so L-crops stay clean */
+html body .ofl-min-cropped::after,
+html body.light-mode .ofl-min-cropped::after,
+html body .ofl-min-cropped:hover::after,
+html body.light-mode .ofl-min-cropped:hover::after,
+html body .ofl-min-cropped.ofl-card-float::after,
+html body.light-mode .ofl-min-cropped.ofl-card-float::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+.ofl-min-crops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.ofl-min-crop {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(245, 242, 235, 0.28);
+    border-style: solid;
+    border-width: 0;
+    transition: border-color 0.25s ease;
+}
+
+.ofl-min-crop--tl {
+    top: 10px;
+    left: 10px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+}
+
+.ofl-min-crop--tr {
+    top: 10px;
+    right: 10px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+}
+
+.ofl-min-crop--bl {
+    bottom: 10px;
+    left: 10px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+.ofl-min-crop--br {
+    bottom: 10px;
+    right: 10px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+}
+
+html body.light-mode .ofl-min-cropped:not(.ofl-min-cropped--dark) .ofl-min-crop {
+    border-color: rgba(20, 20, 19, 0.24);
+}
+
+.ofl-min-cropped.ofl-min-cropped--dark .ofl-min-crop {
+    border-color: rgba(245, 242, 235, 0.34);
+}
+
+.ofl-min-cropped:hover > .ofl-min-crops .ofl-min-crop,
+.ofl-min-cropped.ofl-card-float > .ofl-min-crops .ofl-min-crop {
+    border-color: rgba(217, 119, 87, 0.68);
+}
+
+html body.light-mode .ofl-min-cropped:not(.ofl-min-cropped--dark):hover > .ofl-min-crops .ofl-min-crop,
+html body.light-mode .ofl-min-cropped:not(.ofl-min-cropped--dark).ofl-card-float > .ofl-min-crops .ofl-min-crop {
+    border-color: rgba(194, 89, 55, 0.64);
+}
+
+/* Hairline '+' registration ticks at divider ends (Field Notes, Fit & Legal tables) */
+.ofl-row-crossed {
+    position: relative;
+}
+
+.ofl-row-cross {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ofl-row-cross::before,
+.ofl-row-cross::after {
+    content: '';
+    position: absolute;
+    background: rgba(245, 242, 235, 0.38);
+}
+
+.ofl-row-cross::before {
+    top: 4px;
+    left: 0;
+    width: 9px;
+    height: 1px;
+}
+
+.ofl-row-cross::after {
+    left: 4px;
+    top: 0;
+    width: 1px;
+    height: 9px;
+}
+
+html body.light-mode .ofl-row-cross::before,
+html body.light-mode .ofl-row-cross::after {
+    background: rgba(20, 20, 19, 0.32);
+}
+
+.ofl-row-cross--tl { top: -5px; left: -4px; }
+.ofl-row-cross--tr { top: -5px; right: -4px; }
+.ofl-row-cross--bl { bottom: -5px; left: -4px; }
+.ofl-row-cross--br { bottom: -5px; right: -4px; }
+
+/* Home #workflow Bento subtle top-right spec code */
+#workflow .ofl-bento-spec-tag {
+    position: absolute;
+    top: 16px;
+    right: 26px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgba(245, 242, 235, 0.48);
+    pointer-events: none;
+    user-select: none;
+}
+
+html body.light-mode #workflow .ofl-bento-spec-tag {
+    color: rgba(20, 20, 19, 0.46);
+}
+
+/* Home #notes right Risograph framing + FIG. 02 caption */
+#notes .ofl-notes-art-framed {
+    position: relative !important;
+    flex-direction: column;
+    padding: 24px 20px 36px !important;
+}
+
+.ofl-art-cross {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ofl-art-cross::before,
+.ofl-art-cross::after {
+    content: '';
+    position: absolute;
+    background: rgba(245, 242, 235, 0.36);
+}
+
+.ofl-art-cross::before {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+}
+
+.ofl-art-cross::after {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 11px;
+}
+
+html body.light-mode .ofl-art-cross::before,
+html body.light-mode .ofl-art-cross::after {
+    background: rgba(20, 20, 19, 0.30);
+}
+
+.ofl-art-cross--tl { top: 4px; left: 4px; }
+.ofl-art-cross--tr { top: 4px; right: 4px; }
+.ofl-art-cross--bl { bottom: 4px; left: 4px; }
+.ofl-art-cross--br { bottom: 4px; right: 4px; }
+
+.ofl-art-fig-caption {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.50);
+    user-select: none;
+}
+
+html body.light-mode .ofl-art-fig-caption {
+    color: rgba(20, 20, 19, 0.50);
+}
+
+/* Home #team Engineering Team slim monospace header strip */
+#team .ofl-team-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 0 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.54);
+    pointer-events: none;
+    user-select: none;
+}
+
+html body.light-mode #team .ofl-team-header-bar {
+    border-bottom-color: rgba(20, 20, 19, 0.11);
+    color: rgba(20, 20, 19, 0.52);
+}
+
+@media (max-width: 768px) {
+    #workflow .ofl-bento-spec-tag {
+        display: none;
+    }
+
+    #team .ofl-team-header-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
