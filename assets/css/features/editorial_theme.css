@@ -5271,3 +5271,268 @@ html body.light-mode #pillars .ofl-spec-rot-label {
         padding-right: 0;
     }
 }
+
+/* ==========================================================================
+   MEASURED RESULTS (#benchmarks) — OPTION 1: CALIBRATED TELEMETRY SPECIMEN
+   1:1 match: 4-corner hairline L-crop registration brackets, top-left
+   BENCH_01-04 monospace codes, top-right etched micro-sparklines & impulse
+   bar-gauges with terracotta peak dot, fasteners removed, and a calibrated
+   horizontal millimeter baseline scale (0.00-1.00) beneath the 2x2 grid.
+   ========================================================================== */
+#benchmarks .about-card.ofl-bench-specimen {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+/* Remove legacy tactile fasteners inside #benchmarks */
+#benchmarks .about-card .ofl-tape-strip,
+#benchmarks .about-card .ofl-staple-pin,
+#benchmarks .about-card .ofl-tack-pin {
+    display: none !important;
+}
+
+/* Replace inner hairline ::after frame on #benchmarks cards so 4-corner L-crop brackets own the perimeter cleanly */
+html body #benchmarks .about-card.ofl-bench-specimen::after,
+html body.light-mode #benchmarks .about-card.ofl-bench-specimen::after,
+html body #benchmarks .about-card.ofl-bench-specimen.ofl-card-float::after,
+html body.light-mode #benchmarks .about-card.ofl-bench-specimen.ofl-card-float::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* 1. 4-Corner Crisp Hairline L-Crop Registration Brackets */
+#benchmarks .ofl-bench-crops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+#benchmarks .ofl-crop {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(245, 242, 235, 0.30);
+    border-style: solid;
+    border-width: 0;
+    transition: border-color 0.25s ease;
+}
+
+#benchmarks .ofl-crop--tl {
+    top: 10px;
+    left: 10px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+}
+
+#benchmarks .ofl-crop--tr {
+    top: 10px;
+    right: 10px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+}
+
+#benchmarks .ofl-crop--bl {
+    bottom: 10px;
+    left: 10px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+#benchmarks .ofl-crop--br {
+    bottom: 10px;
+    right: 10px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+}
+
+html body.light-mode #benchmarks .ofl-crop {
+    border-color: rgba(20, 20, 19, 0.26);
+}
+
+#benchmarks .about-card.ofl-card-float .ofl-crop {
+    border-color: rgba(217, 119, 87, 0.68);
+}
+
+html body.light-mode #benchmarks .about-card.ofl-card-float .ofl-crop {
+    border-color: rgba(194, 89, 55, 0.65);
+}
+
+/* 2. Top-Left BENCH_01-04 Code + Top-Right Etched Micro-Telemetry */
+#benchmarks .ofl-bench-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    pointer-events: none;
+    user-select: none;
+}
+
+#benchmarks .ofl-bench-code {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: rgba(245, 242, 235, 0.52);
+}
+
+html body.light-mode #benchmarks .ofl-bench-code {
+    color: rgba(20, 20, 19, 0.50);
+}
+
+#benchmarks .ofl-bench-telem-wrap {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+}
+
+#benchmarks .ofl-bench-telem-svg,
+#benchmarks .about-card:hover .ofl-bench-telem-svg {
+    display: block !important;
+    width: 72px !important;
+    height: 18px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+
+#benchmarks .ofl-bench-telem-svg path,
+#benchmarks .about-card:hover .ofl-bench-telem-svg path,
+#benchmarks .ofl-bench-telem-svg line,
+#benchmarks .about-card:hover .ofl-bench-telem-svg line,
+#benchmarks .ofl-bench-telem-svg circle,
+#benchmarks .about-card:hover .ofl-bench-telem-svg circle {
+    transform: none !important;
+}
+
+#benchmarks .ofl-bench-axis {
+    stroke: rgba(245, 242, 235, 0.18) !important;
+    stroke-width: 0.7 !important;
+    fill: none !important;
+}
+
+#benchmarks .ofl-bench-wave {
+    fill: none !important;
+    stroke: rgba(245, 242, 235, 0.50) !important;
+    stroke-width: 1.05 !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#benchmarks .ofl-bench-drop {
+    stroke: rgba(217, 119, 87, 0.38) !important;
+    stroke-width: 0.7 !important;
+    stroke-dasharray: 1.5 1.8;
+    fill: none !important;
+}
+
+#benchmarks .ofl-bench-bar {
+    stroke: rgba(245, 242, 235, 0.44) !important;
+    stroke-width: 1.15 !important;
+    stroke-linecap: round;
+}
+
+#benchmarks .ofl-bench-bar--peak {
+    stroke: #d97757 !important;
+}
+
+#benchmarks .ofl-bench-peak-dot {
+    fill: #d97757 !important;
+    stroke: none !important;
+}
+
+html body.light-mode #benchmarks .ofl-bench-axis {
+    stroke: rgba(20, 20, 19, 0.16) !important;
+}
+
+html body.light-mode #benchmarks .ofl-bench-wave {
+    stroke: rgba(20, 20, 19, 0.44) !important;
+}
+
+html body.light-mode #benchmarks .ofl-bench-drop {
+    stroke: rgba(194, 89, 55, 0.36) !important;
+}
+
+html body.light-mode #benchmarks .ofl-bench-bar {
+    stroke: rgba(20, 20, 19, 0.38) !important;
+}
+
+html body.light-mode #benchmarks .ofl-bench-bar--peak {
+    stroke: #c25937 !important;
+}
+
+html body.light-mode #benchmarks .ofl-bench-peak-dot {
+    fill: #c25937 !important;
+}
+
+/* 3. Bottom Horizontal Calibrated Millimeter Baseline Scale (0.00 - 1.00) */
+#benchmarks .ofl-bench-baseline-scale {
+    width: 100%;
+    margin-top: 22px;
+    pointer-events: none;
+    user-select: none;
+    overflow: visible;
+}
+
+#benchmarks .ofl-bench-scale-svg {
+    display: block;
+    width: 100%;
+    height: 30px;
+    overflow: visible;
+    shape-rendering: geometricPrecision;
+}
+
+#benchmarks .ofl-bench-scale-line {
+    stroke: rgba(245, 242, 235, 0.24);
+    stroke-width: 0.85;
+    fill: none;
+}
+
+#benchmarks .ofl-bench-scale-tick {
+    stroke: rgba(245, 242, 235, 0.30);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    fill: none;
+}
+
+#benchmarks .ofl-bench-scale-tick--mid {
+    stroke: rgba(245, 242, 235, 0.46);
+    stroke-width: 0.8;
+}
+
+#benchmarks .ofl-bench-scale-tick--major {
+    stroke: rgba(245, 242, 235, 0.68);
+    stroke-width: 0.95;
+}
+
+#benchmarks .ofl-bench-scale-num {
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    fill: rgba(245, 242, 235, 0.54);
+}
+
+html body.light-mode #benchmarks .ofl-bench-scale-line {
+    stroke: rgba(20, 20, 19, 0.22);
+}
+
+html body.light-mode #benchmarks .ofl-bench-scale-tick {
+    stroke: rgba(20, 20, 19, 0.26);
+}
+
+html body.light-mode #benchmarks .ofl-bench-scale-tick--mid {
+    stroke: rgba(20, 20, 19, 0.42);
+}
+
+html body.light-mode #benchmarks .ofl-bench-scale-tick--major {
+    stroke: rgba(20, 20, 19, 0.64);
+}
+
+html body.light-mode #benchmarks .ofl-bench-scale-num {
+    fill: rgba(20, 20, 19, 0.54);
+}
