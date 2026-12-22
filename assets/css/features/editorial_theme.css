@@ -4390,24 +4390,35 @@ html body .ofl-note-read {
 }
 
 /* ==========================================================================
-   EDITORIAL DUAL-ICON SEGMENTED THEME PILL SWITCH (#theme-toggle-btn)
-   High-contrast, navbar-matched capsule (74x36px) with always-visible Sun &
-   Moon slots and a crisp sliding obsidian/alabaster active pill thumb.
+   OPTION 1: CELESTIAL SUN-MOON ENGRAVING DIAL (#theme-toggle-btn)
+   Drawn directly over the canvas (zero card box): woodcut Sun/Moon split
+   disc, hairline 24-tick degree bezel, 4-corner '+' registration marks,
+   terracotta 12:00 meridian pointer, and curved clockwise rotation arrows.
+   Physically rotates 180 deg clockwise on click.
    ========================================================================== */
-html body #theme-toggle-btn.ofl-monolith-pill-toggle,
-html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle,
-html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
+html body #theme-toggle-btn.ofl-celestial-dial-toggle,
+html body:not(.light-mode) #theme-toggle-btn.ofl-celestial-dial-toggle,
+html body.light-mode #theme-toggle-btn.ofl-celestial-dial-toggle {
+    --ofl-cd-ink: #f5f2eb;
+    --ofl-cd-ink-soft: rgba(245, 242, 235, 0.56);
+    --ofl-cd-ink-faint: rgba(245, 242, 235, 0.28);
+    --ofl-cd-accent: #d97757;
+    --ofl-cd-day-wash: rgba(217, 119, 87, 0.08);
+    --ofl-cd-night-wash: rgba(245, 242, 235, 0.09);
+    --ofl-cd-moon: #e6d5b8;
+    --ofl-cd-pivot-bg: #151412;
     position: fixed !important;
-    top: 28px !important;
-    right: 28px !important;
-    width: 74px !important;
-    height: 36px !important;
-    padding: 3px !important;
-    box-sizing: border-box !important;
-    border-radius: 999px !important;
-    border: 1px solid rgba(245, 242, 235, 0.14) !important;
-    background: #111110 !important;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44) !important;
+    top: 22px !important;
+    right: 24px !important;
+    width: 64px !important;
+    height: 64px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     display: inline-flex !important;
@@ -4417,135 +4428,223 @@ html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
     z-index: 10000 !important;
     outline: none !important;
     transform: none !important;
-    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, transform 0.16s ease !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
 }
 
-html body:not(.light-mode) #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
-    border-color: rgba(217, 119, 87, 0.55) !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), 0 0 0 3px rgba(217, 119, 87, 0.14) !important;
-    transform: translateY(-1px) !important;
+html body.light-mode #theme-toggle-btn.ofl-celestial-dial-toggle {
+    --ofl-cd-ink: #1c1a17;
+    --ofl-cd-ink-soft: rgba(28, 26, 23, 0.56);
+    --ofl-cd-ink-faint: rgba(28, 26, 23, 0.28);
+    --ofl-cd-accent: #c25937;
+    --ofl-cd-day-wash: rgba(194, 89, 55, 0.08);
+    --ofl-cd-night-wash: rgba(28, 26, 23, 0.09);
+    --ofl-cd-moon: #1c1a17;
+    --ofl-cd-pivot-bg: #f7f4ec;
 }
 
-html body #theme-toggle-btn.ofl-monolith-pill-toggle:active {
-    transform: scale(0.96) !important;
-}
-
-html body #theme-toggle-btn.ofl-monolith-pill-toggle:focus-visible {
-    outline: 2px solid #d97757 !important;
-    outline-offset: 3px !important;
-}
-
-/* Light Mode: Crisp Pure White Capsule matching Navbar Pill */
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle,
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
-    border: 1px solid rgba(20, 20, 19, 0.12) !important;
-    background: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(20, 20, 19, 0.08), 0 1px 2px rgba(20, 20, 19, 0.04) !important;
-    transform: none !important;
-}
-
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle:hover {
-    border-color: rgba(194, 89, 55, 0.48) !important;
-    box-shadow: 0 6px 18px rgba(20, 20, 19, 0.11), 0 0 0 3px rgba(194, 89, 55, 0.10) !important;
-    transform: translateY(-1px) !important;
-}
-
-/* Inner Dual-Slot Track */
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-track {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 999px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+html body #theme-toggle-btn.ofl-celestial-dial-toggle:hover {
     background: transparent !important;
-    box-shadow: none !important;
-    overflow: visible;
-}
-
-/* Sliding Active Pill Thumb (exact 50% width so Sun & Moon are pixel-centered) */
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50%;
-    height: 100%;
-    border-radius: 999px;
     border: none !important;
-    background: #f5f2eb !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36) !important;
-    transform: translate3d(100%, 0, 0);
-    transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.22s ease,
-        box-shadow 0.22s ease;
-    will-change: transform;
-    z-index: 1;
+    box-shadow: none !important;
+    transform: scale(1.045) !important;
 }
 
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-thumb {
-    background: #141413 !important;
-    box-shadow: 0 2px 8px rgba(20, 20, 19, 0.24) !important;
-    transform: translate3d(0, 0, 0);
+html body #theme-toggle-btn.ofl-celestial-dial-toggle:active {
+    transform: scale(0.95) !important;
 }
 
-/* Dual Icon Slots (Sun Left, Moon Right) */
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-slot {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+html body #theme-toggle-btn.ofl-celestial-dial-toggle:focus-visible {
+    outline: 1.5px dashed var(--ofl-cd-accent) !important;
+    outline-offset: 4px !important;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-celestial-dial-svg {
+    width: 64px !important;
+    height: 64px !important;
+    display: block !important;
+    overflow: visible !important;
+    shape-rendering: geometricPrecision;
     pointer-events: none;
 }
 
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-glyph {
-    display: block;
-    transition: color 0.22s ease, stroke 0.22s ease, opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+/* 4-Corner '+' Registration Marks */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-reg-marks path {
+    stroke: var(--ofl-cd-ink-soft);
+    stroke-width: 0.95;
+    stroke-linecap: round;
+    fill: none;
+    transition: stroke 0.22s ease;
 }
 
-/* Dark Mode Icon Colors: Moon active (dark ink on cream thumb), Sun inactive (muted cream) */
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-glyph--sun {
-    color: rgba(245, 242, 235, 0.46) !important;
-    stroke: rgba(245, 242, 235, 0.46) !important;
-    transform: scale(0.94);
+#theme-toggle-btn.ofl-celestial-dial-toggle:hover .ofl-cd-reg-marks path {
+    stroke: var(--ofl-cd-accent);
 }
 
-#theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-glyph--moon {
-    color: #141413 !important;
-    stroke: #141413 !important;
-    transform: scale(1);
+/* Curved Clockwise Rotation Cue Arrows */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-rot-cue path {
+    stroke: var(--ofl-cd-ink-soft);
+    stroke-width: 0.95;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    opacity: 0.72;
+    transition: stroke 0.22s ease, opacity 0.22s ease;
 }
 
-#theme-toggle-btn.ofl-monolith-pill-toggle:hover .ofl-pill-glyph--sun {
-    color: rgba(245, 242, 235, 0.82) !important;
-    stroke: rgba(245, 242, 235, 0.82) !important;
+#theme-toggle-btn.ofl-celestial-dial-toggle:hover .ofl-cd-rot-cue path {
+    stroke: var(--ofl-cd-accent);
+    opacity: 1;
 }
 
-/* Light Mode Icon Colors: Sun active (warm cream on obsidian thumb), Moon inactive (muted charcoal) */
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-glyph--sun {
-    color: #f7f4ec !important;
-    stroke: #f7f4ec !important;
-    transform: scale(1);
+/* Degree Bezel & Radial Ticks */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-bezel-outer {
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 1.05;
+    fill: none;
+    opacity: 0.78;
 }
 
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle .ofl-pill-glyph--moon {
-    color: rgba(20, 20, 19, 0.42) !important;
-    stroke: rgba(20, 20, 19, 0.42) !important;
-    transform: scale(0.94);
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-bezel-inner {
+    stroke: var(--ofl-cd-ink-soft);
+    stroke-width: 0.75;
+    fill: none;
 }
 
-html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle:hover .ofl-pill-glyph--moon {
-    color: rgba(20, 20, 19, 0.82) !important;
-    stroke: rgba(20, 20, 19, 0.82) !important;
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-tick {
+    stroke: var(--ofl-cd-ink-faint);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-tick--major {
+    stroke: var(--ofl-cd-ink-soft);
+    stroke-width: 0.85;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-tick--cardinal {
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 1.1;
+}
+
+/* Rotating Inner Sun-Moon Split Disc */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-rotor {
+    transform-origin: 48px 48px;
+    transform: rotate(var(--ofl-dial-rot, 0deg));
+    transition: transform 0.68s cubic-bezier(0.34, 1.38, 0.44, 1);
+    will-change: transform;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle:hover .ofl-cd-rotor {
+    transform: rotate(calc(var(--ofl-dial-rot, 0deg) + 14deg));
+}
+
+/* Day Hemisphere (Sun Woodcut) */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-day-field {
+    fill: var(--ofl-cd-day-wash);
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-sky-arc {
+    stroke: var(--ofl-cd-ink-faint);
+    stroke-width: 0.6;
+    stroke-dasharray: 2 2.4;
+    fill: none;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-sun-ray {
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    opacity: 0.72;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-sun-ray--long {
+    stroke: var(--ofl-cd-accent);
+    stroke-width: 1.05;
+    opacity: 0.92;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-sun-disc {
+    fill: var(--ofl-cd-accent);
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 1.05;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-sun-inner {
+    fill: none;
+    stroke: var(--ofl-cd-pivot-bg);
+    stroke-width: 0.75;
+    opacity: 0.85;
+}
+
+/* Night Hemisphere (Moon & Stars Woodcut) */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-night-field {
+    fill: var(--ofl-cd-night-wash);
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-night-hatch line {
+    stroke: var(--ofl-cd-ink-faint);
+    stroke-width: 0.55;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-moon-body {
+    fill: var(--ofl-cd-moon);
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 0.95;
+    stroke-linejoin: round;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-star,
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-star-dot {
+    fill: var(--ofl-cd-moon);
+    stroke: none;
+}
+
+/* Equatorial Horizon Divider, Disc Rim & Central Pivot Pin */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-horizon {
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 1.15;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-disc-rim {
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 1.15;
+    fill: none;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-pivot-ring {
+    fill: var(--ofl-cd-pivot-bg);
+    stroke: var(--ofl-cd-ink);
+    stroke-width: 1.05;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-pivot-core {
+    fill: var(--ofl-cd-accent);
+    stroke: none;
+}
+
+/* Static Terracotta 12:00 Meridian Index Pointer */
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-meridian-stem {
+    stroke: var(--ofl-cd-accent);
+    stroke-width: 1.05;
+    stroke-linecap: round;
+}
+
+#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-meridian-ptr {
+    fill: var(--ofl-cd-accent);
+    stroke: var(--ofl-cd-pivot-bg);
+    stroke-width: 0.65;
+    stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-rotor {
+        transition: none !important;
+    }
 }
 
 @media (max-width: 850px) {
-    html body #theme-toggle-btn.ofl-monolith-pill-toggle,
-    html body.light-mode #theme-toggle-btn.ofl-monolith-pill-toggle {
+    html body #theme-toggle-btn.ofl-celestial-dial-toggle,
+    html body.light-mode #theme-toggle-btn.ofl-celestial-dial-toggle {
         display: none !important;
     }
 }

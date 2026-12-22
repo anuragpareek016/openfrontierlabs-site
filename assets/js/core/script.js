@@ -308,11 +308,31 @@ window.addEventListener('scroll', () => {
     }
 }, { passive: true });
 
-// Theme Eclipse Switcher (top-right floating button on desktop, mobile drawer button on <=850px)
+// Theme Celestial Engraving Dial Switcher (top-right floating artwork on desktop, mobile drawer button on <=850px)
 (function () {
     const savedTheme = localStorage.getItem('studio-theme-preference') || 'light';
     if (savedTheme === 'light') document.body.classList.add('light-mode');
     else document.body.classList.remove('light-mode');
+
+    let dialAngle = savedTheme === 'light' ? 0 : 180;
+
+    function syncDialRotation(forceStep) {
+        const isLight = document.body.classList.contains('light-mode');
+        const floatingBtn = document.getElementById('theme-toggle-btn');
+        if (!floatingBtn) return;
+
+        if (forceStep) {
+            dialAngle += 180;
+        }
+        // Keep phase locked: even multiples of 180 = Light (Sun top), odd = Dark (Moon top)
+        const expectedParity = isLight ? 0 : 1;
+        const currentParity = Math.abs(Math.round(dialAngle / 180)) % 2;
+        if (currentParity !== expectedParity) {
+            dialAngle += 180;
+        }
+
+        floatingBtn.style.setProperty('--ofl-dial-rot', `${dialAngle}deg`);
+    }
 
     function syncThemeLabels() {
         const isLight = document.body.classList.contains('light-mode');
@@ -348,43 +368,134 @@ window.addEventListener('scroll', () => {
         }
 
         if (document.startViewTransition && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-            document.startViewTransition(performSwap);
+            const vt = document.startViewTransition(performSwap);
+            if (vt && vt.ready) {
+                vt.ready.then(() => {
+                    requestAnimationFrame(() => syncDialRotation(true));
+                }).catch(() => syncDialRotation(true));
+            } else {
+                requestAnimationFrame(() => syncDialRotation(true));
+            }
         } else {
             performSwap();
+            syncDialRotation(true);
         }
     };
+
+    function buildCelestialDialSVG() {
+        let ticks = '';
+        for (let i = 0; i < 24; i++) {
+            const deg = i * 15;
+            const rad = ((deg - 90) * Math.PI) / 180;
+            const isCardinal = deg % 90 === 0;
+            const isMajor = deg % 45 === 0;
+            const r1 = isCardinal ? 29.2 : (isMajor ? 30.2 : 31.4);
+            const r2 = isCardinal ? 35.8 : 35.0;
+            const x1 = (48 + r1 * Math.cos(rad)).toFixed(2);
+            const y1 = (48 + r1 * Math.sin(rad)).toFixed(2);
+            const x2 = (48 + r2 * Math.cos(rad)).toFixed(2);
+            const y2 = (48 + r2 * Math.sin(rad)).toFixed(2);
+            const cls = isCardinal ? 'ofl-cd-tick ofl-cd-tick--cardinal' : (isMajor ? 'ofl-cd-tick ofl-cd-tick--major' : 'ofl-cd-tick');
+            ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
+        }
+
+        let sunRays = '';
+        for (let i = 0; i < 12; i++) {
+            const rad = ((i * 30 - 90) * Math.PI) / 180;
+            const isLong = i % 2 === 0;
+            const r1 = 7.4;
+            const r2 = isLong ? 12.6 : 10.3;
+            const x1 = (48 + r1 * Math.cos(rad)).toFixed(2);
+            const y1 = (34 + r1 * Math.sin(rad)).toFixed(2);
+            const x2 = (48 + r2 * Math.cos(rad)).toFixed(2);
+            const y2 = (34 + r2 * Math.sin(rad)).toFixed(2);
+            sunRays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ofl-cd-sun-ray${isLong ? ' ofl-cd-sun-ray--long' : ''}"/>`;
+        }
+
+        return `
+            <svg class="ofl-celestial-dial-svg" viewBox="0 0 96 96" width="64" height="64" fill="none" aria-hidden="true">
+                <defs>
+                    <clipPath id="ofl-cd-disc-clip">
+                        <circle cx="48" cy="48" r="27.2" />
+                    </clipPath>
+                </defs>
+
+                <!-- 4-Corner Hairline '+' Registration Marks -->
+                <g class="ofl-cd-reg-marks">
+                    <path d="M 6.5 10 H 13.5 M 10 6.5 V 13.5" />
+                    <path d="M 82.5 10 H 89.5 M 86 6.5 V 13.5" />
+                    <path d="M 6.5 86 H 13.5 M 10 82.5 V 89.5" />
+                    <path d="M 82.5 86 H 89.5 M 86 82.5 V 89.5" />
+                </g>
+
+                <!-- Subtle Curved Clockwise Rotation Cue Arrows -->
+                <g class="ofl-cd-rot-cue">
+                    <path d="M 73.55 15.30 A 41.5 41.5 0 0 1 88.27 37.96" />
+                    <path d="M 85.4 35.1 L 88.35 38.15 L 90.4 34.25" />
+                    <path d="M 22.45 80.70 A 41.5 41.5 0 0 1 7.73 58.04" />
+                    <path d="M 10.6 60.9 L 7.65 57.85 L 5.6 61.75" />
+                </g>
+
+                <!-- Hairline Degree Bezel & 24 Radial Ticks -->
+                <circle cx="48" cy="48" r="35" class="ofl-cd-bezel-outer" />
+                <circle cx="48" cy="48" r="30.5" class="ofl-cd-bezel-inner" />
+                <g class="ofl-cd-ticks">${ticks}</g>
+
+                <!-- Rotating Split Woodcut Sun-Moon Engraving Disc -->
+                <g class="ofl-cd-rotor">
+                    <g clip-path="url(#ofl-cd-disc-clip)">
+                        <!-- Upper Hemisphere: Sun Woodcut Engraving -->
+                        <rect x="20" y="20" width="56" height="28" class="ofl-cd-day-field" />
+                        <circle cx="48" cy="34" r="15.8" class="ofl-cd-sky-arc" />
+                        <circle cx="48" cy="34" r="20.4" class="ofl-cd-sky-arc" />
+                        <g class="ofl-cd-sun-rays">${sunRays}</g>
+                        <circle cx="48" cy="34" r="5.5" class="ofl-cd-sun-disc" />
+                        <circle cx="48" cy="34" r="2.2" class="ofl-cd-sun-inner" />
+
+                        <!-- Lower Hemisphere: Moon & Stars Woodcut Engraving -->
+                        <rect x="20" y="48" width="56" height="28" class="ofl-cd-night-field" />
+                        <g class="ofl-cd-night-hatch">
+                            <line x1="21" y1="52.5" x2="75" y2="52.5" />
+                            <line x1="21" y1="56.5" x2="75" y2="56.5" />
+                            <line x1="21" y1="60.5" x2="75" y2="60.5" />
+                            <line x1="21" y1="64.5" x2="75" y2="64.5" />
+                            <line x1="21" y1="68.5" x2="75" y2="68.5" />
+                            <line x1="21" y1="72.5" x2="75" y2="72.5" />
+                        </g>
+                        <!-- Crescent Moon (upright when rotated 180 deg to top) -->
+                        <path d="M 52.8 57.2 A 6.4 6.4 0 1 0 52.8 67.2 A 4.9 4.9 0 1 1 52.8 57.2 Z" class="ofl-cd-moon-body" />
+                        <!-- Engraved 4-Point Stars & Pinprick Star Dots -->
+                        <path d="M 35 55.2 L 35.7 57.3 L 37.8 58 L 35.7 58.7 L 35 60.8 L 34.3 58.7 L 32.2 58 L 34.3 57.3 Z" class="ofl-cd-star" />
+                        <path d="M 61.5 60.4 L 62.05 62.05 L 63.7 62.6 L 62.05 63.15 L 61.5 64.8 L 60.95 63.15 L 59.3 62.6 L 60.95 62.05 Z" class="ofl-cd-star" />
+                        <circle cx="39.2" cy="67.2" r="0.95" class="ofl-cd-star-dot" />
+                        <circle cx="58.4" cy="54.8" r="0.9" class="ofl-cd-star-dot" />
+                        <circle cx="29.8" cy="63.6" r="0.8" class="ofl-cd-star-dot" />
+                    </g>
+
+                    <!-- Equatorial Horizon Divider, Disc Rim & Central Pivot Pin -->
+                    <line x1="20.8" y1="48" x2="75.2" y2="48" class="ofl-cd-horizon" />
+                    <circle cx="48" cy="48" r="27.2" class="ofl-cd-disc-rim" />
+                    <circle cx="48" cy="48" r="3.4" class="ofl-cd-pivot-ring" />
+                    <circle cx="48" cy="48" r="1.35" class="ofl-cd-pivot-core" />
+                </g>
+
+                <!-- Static Terracotta 12:00 Meridian Pointer (marks active hemisphere) -->
+                <line x1="48" y1="6.4" x2="48" y2="11.2" class="ofl-cd-meridian-stem" />
+                <polygon points="48,18.4 44.5,11.6 51.5,11.6" class="ofl-cd-meridian-ptr" />
+            </svg>
+        `;
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
         if (!document.getElementById('theme-toggle-btn')) {
             const themeBtn = document.createElement('button');
             themeBtn.type = 'button';
             themeBtn.id = 'theme-toggle-btn';
-            themeBtn.className = 'theme-toggle-btn ofl-monolith-pill-toggle';
+            themeBtn.className = 'theme-toggle-btn ofl-celestial-dial-toggle';
             themeBtn.setAttribute('role', 'switch');
             themeBtn.setAttribute('aria-label', 'Toggle light and dark theme');
-            themeBtn.innerHTML = `
-                <span class="ofl-pill-track" aria-hidden="true">
-                    <span class="ofl-pill-thumb"></span>
-                    <span class="ofl-pill-slot ofl-pill-slot--sun">
-                        <svg class="ofl-pill-glyph ofl-pill-glyph--sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <line x1="12" y1="2.5" x2="12" y2="5"></line>
-                            <line x1="12" y1="19" x2="12" y2="21.5"></line>
-                            <line x1="2.5" y1="12" x2="5" y2="12"></line>
-                            <line x1="19" y1="12" x2="21.5" y2="12"></line>
-                            <line x1="5.3" y1="5.3" x2="7.1" y2="7.1"></line>
-                            <line x1="16.9" y1="16.9" x2="18.7" y2="18.7"></line>
-                            <line x1="5.3" y1="18.7" x2="7.1" y2="16.9"></line>
-                            <line x1="16.9" y1="7.1" x2="18.7" y2="5.3"></line>
-                        </svg>
-                    </span>
-                    <span class="ofl-pill-slot ofl-pill-slot--moon">
-                        <svg class="ofl-pill-glyph ofl-pill-glyph--moon" viewBox="0 0 24 24" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M20.4 14.6A8.4 8.4 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11Z"></path>
-                        </svg>
-                    </span>
-                </span>
-            `;
+            themeBtn.style.setProperty('--ofl-dial-rot', `${dialAngle}deg`);
+            themeBtn.innerHTML = buildCelestialDialSVG();
             document.body.appendChild(themeBtn);
 
             themeBtn.addEventListener('click', () => {
@@ -394,11 +505,12 @@ window.addEventListener('scroll', () => {
                     window.CyberSound.playDetentTick(0.85);
                 }
                 window.OFLToggleTheme(themeBtn);
-                setTimeout(() => themeBtn.classList.remove('animating'), 260);
+                setTimeout(() => themeBtn.classList.remove('animating'), 420);
             });
         }
 
         syncThemeLabels();
+        syncDialRotation(false);
         document.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-ofl-theme-toggle="1"]');
             if (btn) window.OFLToggleTheme(btn);
