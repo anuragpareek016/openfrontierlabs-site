@@ -4915,3 +4915,243 @@ html body.light-mode .ide-hero-card .ide-run-btn,
 html body.light-mode .game-btn {
     border-radius: 999px !important;
 }
+
+/* ==========================================================================
+   GALLERY-GRADE TRANSPARENT ATELIER ARTWORK PLATES (HOME SECTIONS)
+   ========================================================================== */
+.ofl-atelier-host {
+    position: relative !important;
+    overflow-x: clip;
+}
+
+.ofl-atelier-host > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.ofl-atelier-plate {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+}
+
+.ofl-atelier-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: transparent !important;
+}
+
+/* Specific Plate Positioning & Proportions (Matching Generated Previews) */
+.ofl-plate-caliper {
+    left: 6px;
+    width: 148px;
+    opacity: 0.9;
+}
+
+.ofl-plate-hourglass {
+    right: 18px;
+    width: 240px;
+    opacity: 0.94;
+}
+
+.ofl-plate-isometric {
+    right: 12px;
+    width: 270px;
+    opacity: 0.9;
+}
+
+.ofl-plate-oscilloscope {
+    right: 16px;
+    width: 245px;
+    opacity: 0.88;
+}
+
+.ofl-plate-compass {
+    right: 14px;
+    width: 248px;
+    opacity: 0.88;
+}
+
+body:not(.light-mode) .ofl-atelier-plate {
+    opacity: 0.84;
+}
+
+/* Crisp Editorial Section Sub-Tag */
+.ofl-atelier-subtag {
+    display: block;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(210, 188, 149, 0.78);
+    text-align: right;
+}
+
+html body.light-mode .ofl-atelier-subtag {
+    color: rgba(122, 106, 82, 0.85);
+}
+
+/* Letterpress Double-Hairline Rule with Terracotta Diamonds */
+.ofl-atelier-rule {
+    position: absolute;
+    top: 10px;
+    left: 36px;
+    right: 36px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.68;
+}
+
+.ofl-atelier-rule .r-bar {
+    flex: 1;
+    height: 3px;
+    border-top: 1px solid rgba(210, 188, 149, 0.35);
+    border-bottom: 1px solid rgba(210, 188, 149, 0.35);
+}
+
+html body.light-mode .ofl-atelier-rule .r-bar {
+    border-top-color: rgba(142, 122, 91, 0.38);
+    border-bottom-color: rgba(142, 122, 91, 0.38);
+}
+
+.ofl-atelier-rule .r-dia {
+    width: 5.5px;
+    height: 5.5px;
+    background: #d97757;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+html body.light-mode .ofl-atelier-rule .r-dia {
+    background: #c25937;
+}
+
+.ofl-atelier-rule .r-plus {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1;
+    color: rgba(210, 188, 149, 0.7);
+}
+
+html body.light-mode .ofl-atelier-rule .r-plus {
+    color: rgba(142, 122, 91, 0.72);
+}
+
+/* Architectural L-Shaped Crop Marks */
+.ofl-atelier-crop-frame {
+    position: absolute;
+    inset: 22px 26px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ofl-atelier-crop-frame i {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-style: solid;
+    border-width: 0;
+    border-color: rgba(210, 188, 149, 0.45);
+}
+
+html body.light-mode .ofl-atelier-crop-frame i {
+    border-color: rgba(142, 122, 91, 0.5);
+}
+
+.ofl-atelier-crop-frame .tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.ofl-atelier-crop-frame .tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.ofl-atelier-crop-frame .bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.ofl-atelier-crop-frame .br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* Card + Registration Crosshairs (#benchmarks) */
+.ofl-has-ch {
+    position: relative !important;
+}
+
+.ofl-ch-corners {
+    position: absolute;
+    inset: 8px 10px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ofl-ch-corners i {
+    position: absolute;
+    font-style: normal;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    line-height: 1;
+    color: rgba(210, 188, 149, 0.55);
+}
+
+html body.light-mode .ofl-ch-corners i {
+    color: rgba(122, 106, 82, 0.55);
+}
+
+.ofl-ch-corners .tl { top: 0; left: 0; }
+.ofl-ch-corners .tr { top: 0; right: 0; }
+.ofl-ch-corners .bl { bottom: 0; left: 0; }
+.ofl-ch-corners .br { bottom: 0; right: 0; }
+
+/* Archival Dossier Tabs (#pillars) */
+.ofl-has-doc-tab {
+    position: relative !important;
+}
+
+.ofl-doc-tab {
+    position: absolute;
+    top: -10px;
+    right: 26px;
+    padding: 2px 8px;
+    border-radius: 4px 4px 0 0;
+    border: 1px solid rgba(210, 188, 149, 0.42);
+    border-bottom: none;
+    background: #1d1c19;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgba(210, 188, 149, 0.85);
+    pointer-events: none;
+    z-index: 4;
+}
+
+html body.light-mode .ofl-doc-tab {
+    border-color: rgba(142, 122, 91, 0.42);
+    background: #f7f4ec;
+    color: rgba(112, 96, 72, 0.9);
+}
+
+/* Responsive: Graceful scaling & clean hide before any overlap with cards */
+@media (max-width: 1560px) {
+    .ofl-plate-caliper { width: 120px; left: 0; }
+    .ofl-plate-hourglass,
+    .ofl-plate-oscilloscope,
+    .ofl-plate-compass { width: 196px; right: 8px; }
+    .ofl-plate-isometric { width: 215px; right: 6px; }
+}
+
+@media (max-width: 1340px) {
+    .ofl-atelier-plate {
+        display: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .ofl-atelier-subtag {
+        text-align: left;
+    }
+    .ofl-atelier-crop-frame {
+        display: none !important;
+    }
+}
