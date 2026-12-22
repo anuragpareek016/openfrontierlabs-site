@@ -413,28 +413,12 @@ window.addEventListener('scroll', () => {
         }
 
         return `
-            <svg class="ofl-celestial-dial-svg" viewBox="0 0 96 96" width="64" height="64" fill="none" aria-hidden="true">
+            <svg class="ofl-celestial-dial-svg" viewBox="6 5 84 84" width="58" height="58" fill="none" aria-hidden="true">
                 <defs>
                     <clipPath id="ofl-cd-disc-clip">
                         <circle cx="48" cy="48" r="27.2" />
                     </clipPath>
                 </defs>
-
-                <!-- 4-Corner Hairline '+' Registration Marks -->
-                <g class="ofl-cd-reg-marks">
-                    <path d="M 6.5 10 H 13.5 M 10 6.5 V 13.5" />
-                    <path d="M 82.5 10 H 89.5 M 86 6.5 V 13.5" />
-                    <path d="M 6.5 86 H 13.5 M 10 82.5 V 89.5" />
-                    <path d="M 82.5 86 H 89.5 M 86 82.5 V 89.5" />
-                </g>
-
-                <!-- Subtle Curved Clockwise Rotation Cue Arrows -->
-                <g class="ofl-cd-rot-cue">
-                    <path d="M 73.55 15.30 A 41.5 41.5 0 0 1 88.27 37.96" />
-                    <path d="M 85.4 35.1 L 88.35 38.15 L 90.4 34.25" />
-                    <path d="M 22.45 80.70 A 41.5 41.5 0 0 1 7.73 58.04" />
-                    <path d="M 10.6 60.9 L 7.65 57.85 L 5.6 61.75" />
-                </g>
 
                 <!-- Hairline Degree Bezel & 24 Radial Ticks -->
                 <circle cx="48" cy="48" r="35" class="ofl-cd-bezel-outer" />

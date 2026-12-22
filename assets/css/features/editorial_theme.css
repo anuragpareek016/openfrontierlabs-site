@@ -4408,10 +4408,10 @@ html body.light-mode #theme-toggle-btn.ofl-celestial-dial-toggle {
     --ofl-cd-moon: #e6d5b8;
     --ofl-cd-pivot-bg: #151412;
     position: fixed !important;
-    top: 22px !important;
-    right: 24px !important;
-    width: 64px !important;
-    height: 64px !important;
+    top: 25px !important;
+    right: 26px !important;
+    width: 58px !important;
+    height: 58px !important;
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
@@ -4459,41 +4459,12 @@ html body #theme-toggle-btn.ofl-celestial-dial-toggle:focus-visible {
 }
 
 #theme-toggle-btn.ofl-celestial-dial-toggle .ofl-celestial-dial-svg {
-    width: 64px !important;
-    height: 64px !important;
+    width: 58px !important;
+    height: 58px !important;
     display: block !important;
     overflow: visible !important;
     shape-rendering: geometricPrecision;
     pointer-events: none;
-}
-
-/* 4-Corner '+' Registration Marks */
-#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-reg-marks path {
-    stroke: var(--ofl-cd-ink-soft);
-    stroke-width: 0.95;
-    stroke-linecap: round;
-    fill: none;
-    transition: stroke 0.22s ease;
-}
-
-#theme-toggle-btn.ofl-celestial-dial-toggle:hover .ofl-cd-reg-marks path {
-    stroke: var(--ofl-cd-accent);
-}
-
-/* Curved Clockwise Rotation Cue Arrows */
-#theme-toggle-btn.ofl-celestial-dial-toggle .ofl-cd-rot-cue path {
-    stroke: var(--ofl-cd-ink-soft);
-    stroke-width: 0.95;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-    opacity: 0.72;
-    transition: stroke 0.22s ease, opacity 0.22s ease;
-}
-
-#theme-toggle-btn.ofl-celestial-dial-toggle:hover .ofl-cd-rot-cue path {
-    stroke: var(--ofl-cd-accent);
-    opacity: 1;
 }
 
 /* Degree Bezel & Radial Ticks */
