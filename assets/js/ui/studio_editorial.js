@@ -732,8 +732,72 @@ document.addEventListener('DOMContentLoaded', () => {
             el.classList.add(kind);
         };
 
-        // Preserve contact card fastener; precision L-crops handle all other editorial panels
+        // Core Ledger Panels
+        tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-tack-pinned');
+        tagFastener(document.querySelector('#workflow .ofl-bento-card'), 'ofl-stapled');
+        tagFastener(document.querySelector('#team .exec-card, #founder .exec-card'), 'ofl-tack-pinned');
         tagFastener(document.querySelector('#contact .audit-card'), 'ofl-tack-pinned');
+        tagFastener(document.querySelector('.ofl-founder-profile-banner'), 'ofl-taped');
+
+        // Home Benchmarks (4 cards)
+        const benchCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
+        document.querySelectorAll('#benchmarks .about-card').forEach((card, i) => {
+            tagFastener(card, benchCycle[i % benchCycle.length]);
+        });
+
+        // Home Core Pillars (4 timeline cards)
+        const pillarCycle = ['ofl-tack-pinned', 'ofl-stapled', 'ofl-taped'];
+        document.querySelectorAll('#pillars .timeline-content').forEach((card, i) => {
+            tagFastener(card, pillarCycle[i % pillarCycle.length]);
+        });
+
+        // Home Shipped Systems (pastel cards)
+        const projectCycle = ['ofl-taped', 'ofl-tack-pinned', 'ofl-stapled'];
+        document.querySelectorAll('#projects-container > .ofl-system-card').forEach((card, i) => {
+            tagFastener(card, projectCycle[i % projectCycle.length]);
+        });
+
+        // Home Engagement Tiers (3 cards)
+        const tierCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
+        document.querySelectorAll('#engagements .about-card').forEach((card, i) => {
+            tagFastener(card, tierCycle[i % tierCycle.length]);
+        });
+
+        // Process & Research Cadence / Invariant Cards
+        const cadenceCycle = ['ofl-stapled', 'ofl-taped', 'ofl-tack-pinned'];
+        document.querySelectorAll('.ofl-cadence-card').forEach((card, i) => {
+            tagFastener(card, cadenceCycle[i % cadenceCycle.length]);
+        });
+
+        // Multi-page Service, System Case, Dispatch & About Track Cards
+        const pathSeed = Array.from(window.location.pathname || 'page').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const multiCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
+        document.querySelectorAll('.ofl-service-card').forEach((card, i) => {
+            const kind = multiCycle[(i + pathSeed) % multiCycle.length];
+            tagFastener(card, kind);
+        });
+
+        // Legal / Fit comparison tables
+        const fitCycle = ['ofl-taped', 'ofl-stapled', 'ofl-tack-pinned'];
+        document.querySelectorAll('.ofl-fit-card').forEach((card, i) => {
+            tagFastener(card, fitCycle[i % fitCycle.length]);
+        });
+
+        document.querySelectorAll('.ofl-taped').forEach((el) => {
+            if (el.querySelector(':scope > .ofl-tape-strip')) return;
+            const tapeL = document.createElement('span');
+            tapeL.className = 'ofl-tape-strip ofl-tape-strip--left';
+            tapeL.setAttribute('aria-hidden', 'true');
+            el.appendChild(tapeL);
+        });
+
+        document.querySelectorAll('.ofl-stapled').forEach((el) => {
+            if (el.querySelector(':scope > .ofl-staple-pin')) return;
+            const pin = document.createElement('span');
+            pin.className = 'ofl-staple-pin';
+            pin.setAttribute('aria-hidden', 'true');
+            el.appendChild(pin);
+        });
 
         document.querySelectorAll('.ofl-tack-pinned').forEach((el) => {
             if (el.querySelector(':scope > .ofl-tack-pin')) return;
@@ -742,144 +806,10 @@ document.addEventListener('DOMContentLoaded', () => {
             pin.setAttribute('aria-hidden', 'true');
             el.appendChild(pin);
         });
-
-        mountMinimalPrecisionLayer();
     }
-
-    // 9b-2. Site-Wide Minimal Precision Layer (Home remaining sections + all subpages)
-    function mountMinimalPrecisionLayer() {
-        const addCrops = (el, variantClass) => {
-            if (!el) return;
-            el.classList.add('ofl-min-cropped');
-            if (variantClass) el.classList.add(variantClass);
-            if (el.querySelector(':scope > .ofl-min-crops')) return;
-            const crops = document.createElement('div');
-            crops.className = 'ofl-min-crops';
-            crops.setAttribute('aria-hidden', 'true');
-            crops.innerHTML = `
-                <span class="ofl-min-crop ofl-min-crop--tl"></span>
-                <span class="ofl-min-crop ofl-min-crop--tr"></span>
-                <span class="ofl-min-crop ofl-min-crop--bl"></span>
-                <span class="ofl-min-crop ofl-min-crop--br"></span>
-            `;
-            el.appendChild(crops);
-        };
-
-        const addRowCrosses = (rows, includeBottomOnLast) => {
-            const arr = Array.from(rows || []);
-            arr.forEach((row, idx) => {
-                if (row.querySelector(':scope > .ofl-row-cross')) return;
-                row.classList.add('ofl-row-crossed');
-                const isLast = idx === arr.length - 1;
-                const mk = (pos) => {
-                    const s = document.createElement('span');
-                    s.className = `ofl-row-cross ofl-row-cross--${pos}`;
-                    s.setAttribute('aria-hidden', 'true');
-                    return s;
-                };
-                if (includeBottomOnLast) {
-                    row.appendChild(mk('tl'));
-                    row.appendChild(mk('tr'));
-                    if (isLast) {
-                        row.appendChild(mk('bl'));
-                        row.appendChild(mk('br'));
-                    }
-                } else if (!isLast) {
-                    row.appendChild(mk('bl'));
-                    row.appendChild(mk('br'));
-                }
-            });
-        };
-
-        // A. Home #workflow Bento Card
-        const bentoCard = document.querySelector('#workflow .ofl-bento-card');
-        if (bentoCard) {
-            addCrops(bentoCard);
-            if (!bentoCard.querySelector(':scope > .ofl-bento-spec-tag')) {
-                const tag = document.createElement('span');
-                tag.className = 'ofl-bento-spec-tag';
-                tag.setAttribute('aria-hidden', 'true');
-                tag.textContent = 'FLOW // 01 → 03';
-                bentoCard.appendChild(tag);
-            }
-        }
-
-        // B. Home #notes Field Notes rows + right Risograph frame
-        const noteRows = document.querySelectorAll('#notes .ofl-note-row');
-        if (noteRows.length) {
-            addRowCrosses(noteRows, true);
-        }
-        const notesArtPane = document.querySelector('#notes .ofl-notes-art-pane');
-        if (notesArtPane && !notesArtPane.dataset.oflFramed) {
-            notesArtPane.dataset.oflFramed = '1';
-            notesArtPane.classList.add('ofl-notes-art-framed');
-            ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
-                const c = document.createElement('span');
-                c.className = `ofl-art-cross ofl-art-cross--${pos}`;
-                c.setAttribute('aria-hidden', 'true');
-                notesArtPane.appendChild(c);
-            });
-            const cap = document.createElement('span');
-            cap.className = 'ofl-art-fig-caption';
-            cap.setAttribute('aria-hidden', 'true');
-            cap.textContent = 'FIG. 02 // FIELD DISPATCHES';
-            notesArtPane.appendChild(cap);
-        }
-
-        // C. Home #team Engineering Team Card
-        const teamCard = document.querySelector('#team .exec-card');
-        if (teamCard) {
-            addCrops(teamCard);
-            if (!teamCard.querySelector(':scope > .ofl-team-header-bar')) {
-                const bar = document.createElement('div');
-                bar.className = 'ofl-team-header-bar';
-                bar.setAttribute('aria-hidden', 'true');
-                bar.innerHTML = '<span>TEAM // DIRECT ENGINEERING</span><span>4+ HRS US ET OVERLAP</span>';
-                teamCard.insertBefore(bar, teamCard.firstChild);
-            }
-        }
-
-        // D. Subpages: Unified 4-corner L-crops across all cards, banners, articles & CTA bands
-        document.querySelectorAll('.ofl-service-card, .ofl-cadence-card, .ofl-fit-card, .ofl-founder-profile-banner, .ofl-matcher-box, .ofl-note-article-card').forEach((card) => {
-            addCrops(card);
-        });
-        document.querySelectorAll('.ofl-cta-band').forEach((band) => {
-            addCrops(band, 'ofl-min-cropped--dark');
-        });
-
-        // E. Subpages: '+' registration ticks on hero artwork, fit/legal rows & FAQ numbering
-        document.querySelectorAll('.ofl-subhero-aside .ofl-subhero-art').forEach((art) => {
-            if (art.dataset.oflFramed === '1') return;
-            art.dataset.oflFramed = '1';
-            art.classList.add('ofl-subhero-art-framed');
-            ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
-                const c = document.createElement('span');
-                c.className = `ofl-art-cross ofl-art-cross--${pos}`;
-                c.setAttribute('aria-hidden', 'true');
-                art.appendChild(c);
-            });
-        });
-
-        document.querySelectorAll('.ofl-fit-card').forEach((card) => {
-            addRowCrosses(card.querySelectorAll(':scope > .ofl-fit-row'), false);
-        });
-
-        document.querySelectorAll('.ofl-faq-list').forEach((list) => {
-            list.querySelectorAll(':scope > .ofl-faq-item').forEach((item, idx) => {
-                const summary = item.querySelector(':scope > .ofl-faq-summary');
-                if (!summary || summary.querySelector('.ofl-faq-idx')) return;
-                const idxSpan = document.createElement('span');
-                idxSpan.className = 'ofl-faq-idx';
-                idxSpan.textContent = String(idx + 1).padStart(2, '0');
-                summary.insertBefore(idxSpan, summary.firstChild);
-            });
-        });
-    }
-
     window.OFLMountFasteners = mountTactileFasteners;
     mountTactileFasteners();
-    setTimeout(mountTactileFasteners, 80);
-    setTimeout(mountMinimalPrecisionLayer, 320);
+    setTimeout(mountTactileFasteners, 60);
 
     // 9c. Hero Astrolabe Left-Arc Wordmark ("OPEN FRONTIER LABS" on 720x720 outer planetary ring)
     function mountHeroArcWordmark() {
