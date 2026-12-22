@@ -6243,3 +6243,309 @@ html body.light-mode #skills .ofl-stack-cross::after {
         gap: 6px;
     }
 }
+
+/* ==========================================================================
+   CONTACT SECTION (#contact) — OPTION 1: SPLIT ATELIER DESK
+   2-column split: left heading + vertical ink bar + brief caption + '+'
+   framed art-fitcall Risograph plate + FIG. 02 caption; right matte obsidian
+   audit card with 4-corner L-crop brackets & numbered monospace labels.
+   ========================================================================== */
+#contact.ofl-contact-atelier-ready .pinned-section-wrapper.ofl-contact-atelier-split {
+    display: grid !important;
+    grid-template-columns: minmax(250px, 0.44fr) minmax(0, 1fr) !important;
+    gap: clamp(28px, 4vw, 52px) !important;
+    align-items: center !important;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-atelier-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-heading-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-heading-row .section-title {
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    font-size: clamp(1.95rem, 2.9vw, 2.45rem) !important;
+    line-height: 1.1 !important;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-heading-row .section-title::after {
+    display: none !important;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-title-bar {
+    display: inline-block;
+    width: 2px;
+    height: 30px;
+    border-radius: 2px;
+    background: rgba(245, 242, 235, 0.85);
+    flex-shrink: 0;
+}
+
+html body.light-mode #contact.ofl-contact-atelier-ready .ofl-contact-title-bar {
+    background: #141413;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-atelier-sub {
+    margin: 0 0 26px 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: rgba(245, 242, 235, 0.72);
+    max-width: 310px;
+}
+
+html body.light-mode #contact.ofl-contact-atelier-ready .ofl-contact-atelier-sub {
+    color: #4a4742;
+}
+
+/* Framed Risograph Art Plate with 4-corner '+' registration marks */
+#contact.ofl-contact-atelier-ready .ofl-contact-art-frame {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    padding: 20px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-art-plate--fitcall {
+    width: 100%;
+    max-width: 248px;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-art-plate--fitcall .ofl-art-img {
+    width: 100%;
+    max-width: 248px;
+    max-height: 248px;
+    height: auto;
+    object-fit: contain;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-cross {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-cross::before,
+#contact.ofl-contact-atelier-ready .ofl-contact-cross::after {
+    content: '';
+    position: absolute;
+    background: rgba(245, 242, 235, 0.36);
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-cross::before {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-cross::after {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 11px;
+}
+
+html body.light-mode #contact.ofl-contact-atelier-ready .ofl-contact-cross::before,
+html body.light-mode #contact.ofl-contact-atelier-ready .ofl-contact-cross::after {
+    background: rgba(20, 20, 19, 0.32);
+}
+
+#contact.ofl-contact-atelier-ready .ofl-contact-cross--tl { top: 0; left: 0; }
+#contact.ofl-contact-atelier-ready .ofl-contact-cross--tr { top: 0; right: 0; }
+#contact.ofl-contact-atelier-ready .ofl-contact-cross--bl { bottom: 0; left: 0; }
+#contact.ofl-contact-atelier-ready .ofl-contact-cross--br { bottom: 0; right: 0; }
+
+#contact.ofl-contact-atelier-ready .ofl-contact-fig-caption {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 12px;
+    text-align: center;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.52);
+    user-select: none;
+}
+
+html body.light-mode #contact.ofl-contact-atelier-ready .ofl-contact-fig-caption {
+    color: rgba(20, 20, 19, 0.54);
+}
+
+/* Matte Obsidian Audit Card: suppress ::after inner border & mount 4-corner warm-cream L-crops */
+html body #contact.ofl-contact-atelier-ready .audit-card::after,
+html body.light-mode #contact.ofl-contact-atelier-ready .audit-card::after,
+html body #contact.ofl-contact-atelier-ready .audit-card:hover::after,
+html body.light-mode #contact.ofl-contact-atelier-ready .audit-card:hover::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+#contact.ofl-contact-atelier-ready .audit-card .ofl-tack-pin {
+    display: none !important;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-audit-crops {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-audit-crop {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-color: rgba(245, 242, 235, 0.42);
+    border-style: solid;
+    border-width: 0;
+    transition: border-color 0.25s ease;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-audit-crop--tl {
+    top: 12px;
+    left: 12px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-audit-crop--tr {
+    top: 12px;
+    right: 12px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-audit-crop--bl {
+    bottom: 12px;
+    left: 12px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+#contact.ofl-contact-atelier-ready .ofl-audit-crop--br {
+    bottom: 12px;
+    right: 12px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+}
+
+#contact.ofl-contact-atelier-ready .audit-card:hover .ofl-audit-crop {
+    border-color: rgba(217, 119, 87, 0.72);
+}
+
+#contact.ofl-contact-atelier-ready .audit-card label .ofl-field-idx {
+    font-family: var(--ofl-ed-font-mono);
+    font-weight: 600;
+    color: rgba(245, 242, 235, 0.56);
+    margin-right: 2px;
+}
+
+@media (max-width: 960px) {
+    #contact.ofl-contact-atelier-ready .pinned-section-wrapper.ofl-contact-atelier-split {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+    }
+
+    #contact.ofl-contact-atelier-ready .ofl-contact-atelier-aside {
+        align-items: center;
+        text-align: center;
+    }
+
+    #contact.ofl-contact-atelier-ready .ofl-contact-atelier-sub {
+        max-width: 460px;
+        margin-bottom: 18px;
+    }
+
+    #contact.ofl-contact-atelier-ready .ofl-contact-art-frame {
+        max-width: 240px;
+        padding: 14px;
+    }
+}
+
+/* ==========================================================================
+   EDITORIAL COLOPHON FOOTER — OPTION 5: FAR-RIGHT RISOGRAPH VIGNETTE
+   Preserves the existing concentric orbital horizon curves 100% untouched.
+   ========================================================================== */
+.ofl-footer-grid--legal {
+    grid-template-columns: 1.35fr 0.92fr 0.88fr 1.1fr minmax(140px, 180px) !important;
+    align-items: start;
+}
+
+.ofl-footer-vignette {
+    align-self: end;
+    justify-self: end;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: 176px;
+    pointer-events: none;
+    user-select: none;
+    margin-bottom: -6px;
+}
+
+.ofl-footer-vignette-plate {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.ofl-footer-vignette-img {
+    width: 100%;
+    max-width: 172px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    opacity: 0.92;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.36));
+}
+
+html body.light-mode .ofl-footer-vignette-img {
+    opacity: 0.94;
+    filter: drop-shadow(0 10px 18px rgba(20, 20, 19, 0.14));
+}
+
+@media (max-width: 1080px) {
+    .ofl-footer-grid--legal {
+        grid-template-columns: 1.3fr 1fr 0.9fr 1.1fr !important;
+    }
+
+    .ofl-footer-vignette {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1020px) {
+    .ofl-footer-grid--legal {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .ofl-footer-grid--legal {
+        grid-template-columns: 1fr !important;
+    }
+}

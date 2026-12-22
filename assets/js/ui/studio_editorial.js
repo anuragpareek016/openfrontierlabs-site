@@ -587,6 +587,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     <a href="${basePrefix}index.html#contact">Book 20-Min Fit Call →</a>
                 </div>
+                <div class="ofl-footer-vignette" aria-hidden="true">
+                    <figure class="ofl-footer-vignette-plate">
+                        <img src="${basePrefix}assets/images/editorial/art-fitcall-light.webp" alt="" class="ofl-footer-vignette-img ofl-art-img--light" loading="lazy" decoding="async">
+                        <img src="${basePrefix}assets/images/editorial/art-fitcall-dark.webp" alt="" class="ofl-footer-vignette-img ofl-art-img--dark" loading="lazy" decoding="async">
+                    </figure>
+                </div>
             </div>
             <div class="ofl-footer-horizon-stage">
                 <div class="ofl-horizon-svg-wrap" aria-hidden="true">
@@ -736,7 +742,6 @@ document.addEventListener('DOMContentLoaded', () => {
         tagFastener(document.querySelector('#skills .ofl-spec-matrix, #skills-container'), 'ofl-tack-pinned');
         tagFastener(document.querySelector('#workflow .ofl-bento-card'), 'ofl-stapled');
         tagFastener(document.querySelector('#team .exec-card, #founder .exec-card'), 'ofl-tack-pinned');
-        tagFastener(document.querySelector('#contact .audit-card'), 'ofl-tack-pinned');
         tagFastener(document.querySelector('.ofl-founder-profile-banner'), 'ofl-taped');
 
         // Home Benchmarks (4 cards)
@@ -810,6 +815,80 @@ document.addEventListener('DOMContentLoaded', () => {
     window.OFLMountFasteners = mountTactileFasteners;
     mountTactileFasteners();
     setTimeout(mountTactileFasteners, 60);
+
+    // 9b-2. Contact Section (#contact) — Option 1: Split Atelier Desk
+    function mountContactAtelierDesk() {
+        const contactSec = document.getElementById('contact');
+        if (!contactSec || contactSec.dataset.oflAtelierReady === '1') return;
+        const wrapper = contactSec.querySelector('.pinned-section-wrapper');
+        const auditCard = contactSec.querySelector('.audit-card');
+        if (!wrapper || !auditCard) return;
+
+        contactSec.dataset.oflAtelierReady = '1';
+        contactSec.classList.add('ofl-contact-atelier-ready');
+        wrapper.classList.add('ofl-contact-atelier-split');
+
+        const basePrefix = document.body.dataset.oflAbs === '1' ? '/' : (window.location.pathname.includes('/notes/') ? '../' : '');
+        if (!wrapper.querySelector('.ofl-contact-atelier-aside')) {
+            const aside = document.createElement('div');
+            aside.className = 'ofl-contact-atelier-aside';
+            aside.innerHTML = `
+                <div class="ofl-contact-heading-row">
+                    <h2 class="section-title">Book Fit Call</h2>
+                    <span class="ofl-contact-title-bar" aria-hidden="true"></span>
+                </div>
+                <p class="ofl-contact-atelier-sub">
+                    Schedule a free technical briefing with our engineering desk. Reply within 24 hours · concrete technical plan within 48 hours.
+                </p>
+                <div class="ofl-contact-art-frame" aria-label="Architecture fit call illustration">
+                    <span class="ofl-contact-cross ofl-contact-cross--tl" aria-hidden="true"></span>
+                    <span class="ofl-contact-cross ofl-contact-cross--tr" aria-hidden="true"></span>
+                    <span class="ofl-contact-cross ofl-contact-cross--bl" aria-hidden="true"></span>
+                    <span class="ofl-contact-cross ofl-contact-cross--br" aria-hidden="true"></span>
+                    <figure class="ofl-art-plate ofl-art-plate--fitcall">
+                        <img src="${basePrefix}assets/images/editorial/art-fitcall-light.webp" alt="Editorial ink illustration of architectural hands drafting a bridge blueprint with a fountain pen" class="ofl-art-img ofl-art-img--light" loading="lazy" decoding="async">
+                        <img src="${basePrefix}assets/images/editorial/art-fitcall-dark.webp" alt="Editorial ink illustration of architectural hands drafting a bridge blueprint with a fountain pen" class="ofl-art-img ofl-art-img--dark" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+                <span class="ofl-contact-fig-caption">FIG. 02 // ARCHITECTURE FIT CALL</span>
+            `;
+            wrapper.insertBefore(aside, wrapper.firstChild);
+        }
+
+        // Remove legacy pin dot and add 4-corner crisp hairline L-crop registration brackets
+        auditCard.classList.remove('ofl-tack-pinned');
+        auditCard.querySelectorAll(':scope > .ofl-tack-pin').forEach((el) => el.remove());
+        if (!auditCard.querySelector(':scope > .ofl-audit-crops')) {
+            const crops = document.createElement('div');
+            crops.className = 'ofl-audit-crops';
+            crops.setAttribute('aria-hidden', 'true');
+            crops.innerHTML = `
+                <span class="ofl-audit-crop ofl-audit-crop--tl"></span>
+                <span class="ofl-audit-crop ofl-audit-crop--tr"></span>
+                <span class="ofl-audit-crop ofl-audit-crop--bl"></span>
+                <span class="ofl-audit-crop ofl-audit-crop--br"></span>
+            `;
+            auditCard.appendChild(crops);
+        }
+
+        // Upgrade the 4 form labels with numbered monospace prefixes (01 // .. 04 //)
+        const labelPrefixes = {
+            name: '01 //',
+            email: '02 //',
+            track: '03 //',
+            message: '04 //'
+        };
+        Object.entries(labelPrefixes).forEach(([forId, prefix]) => {
+            const lbl = auditCard.querySelector(`label[for="${forId}"]`);
+            if (!lbl || lbl.querySelector('.ofl-field-idx')) return;
+            const idxSpan = document.createElement('span');
+            idxSpan.className = 'ofl-field-idx';
+            idxSpan.textContent = prefix;
+            lbl.insertBefore(document.createTextNode(' '), lbl.firstChild);
+            lbl.insertBefore(idxSpan, lbl.firstChild);
+        });
+    }
+    mountContactAtelierDesk();
 
     // 9c. Hero Astrolabe Left-Arc Wordmark ("OPEN FRONTIER LABS" on 720x720 outer planetary ring)
     function mountHeroArcWordmark() {
