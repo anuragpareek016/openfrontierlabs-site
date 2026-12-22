@@ -34,6 +34,9 @@ function initOrbitalEmblem() {
     const outerDashLayer = document.getElementById('ofl-astro-outer-dashed');
     const bracketsLayer = document.getElementById('ofl-astro-brackets');
     const connectorsLayer = document.getElementById('ofl-astro-icon-connectors');
+    const draftingSvg = document.getElementById('ofl-hero-drafting-backdrop');
+    const dragCueEl = document.getElementById('ofl-dial-drag-cue');
+    const draftingGears = [];
 
     const navSvg = document.getElementById('ofl-nav-mark');
     const navRotor = document.getElementById('ofl-nav-rotor');
@@ -539,6 +542,287 @@ function initOrbitalEmblem() {
         }
     }
 
+    // =========================================================================
+    // CONCEPT 2: ATELIER ARCHITECTURAL WATCHMAKER DRAFTING BACKDROP (1040x1040)
+    // 1:1 SVG unit scale with 720x720 dial (center = 520,520; outer rim r = 356)
+    // =========================================================================
+    function buildAtelierDraftingBackdrop() {
+        if (!draftingSvg || draftingSvg.childNodes.length) return;
+
+        const CX = 520;
+        const CY = 520;
+        const DIAL_R = 356;
+
+        function createGearGroup(cfg) {
+            const { cx, cy, teeth, rOuter, rRoot, rInnerRim, rHub, spokes, strokeClass, accentInner, ratio } = cfg;
+            const g = el('g', {
+                class: 'ofl-draft-gear',
+                transform: `translate(${cx} ${cy}) rotate(0)`
+            });
+
+            const step = (Math.PI * 2) / teeth;
+            const pts = [];
+            for (let i = 0; i < teeth; i++) {
+                const a0 = i * step;
+                const a1 = a0 + step * 0.17;
+                const a2 = a0 + step * 0.30;
+                const a3 = a0 + step * 0.54;
+                const a4 = a0 + step * 0.67;
+                pts.push(
+                    `${(rRoot * Math.cos(a0)).toFixed(2)},${(rRoot * Math.sin(a0)).toFixed(2)}`,
+                    `${(rRoot * Math.cos(a1)).toFixed(2)},${(rRoot * Math.sin(a1)).toFixed(2)}`,
+                    `${(rOuter * Math.cos(a2)).toFixed(2)},${(rOuter * Math.sin(a2)).toFixed(2)}`,
+                    `${(rOuter * Math.cos(a3)).toFixed(2)},${(rOuter * Math.sin(a3)).toFixed(2)}`,
+                    `${(rRoot * Math.cos(a4)).toFixed(2)},${(rRoot * Math.sin(a4)).toFixed(2)}`
+                );
+            }
+
+            g.appendChild(el('polygon', {
+                class: `ofl-draft-line ${strokeClass || ''}`.trim(),
+                points: pts.join(' '),
+                fill: 'none'
+            }));
+
+            g.appendChild(el('circle', {
+                class: 'ofl-draft-line ofl-draft-line--faint',
+                cx: '0',
+                cy: '0',
+                r: ((rOuter + rRoot) * 0.5).toFixed(2),
+                'stroke-dasharray': '3 4'
+            }));
+
+            g.appendChild(el('circle', {
+                class: `ofl-draft-line ${strokeClass || ''}`.trim(),
+                cx: '0',
+                cy: '0',
+                r: rInnerRim.toFixed(2)
+            }));
+
+            g.appendChild(el('circle', {
+                class: accentInner ? 'ofl-draft-line ofl-draft-line--accent' : 'ofl-draft-line ofl-draft-line--soft',
+                cx: '0',
+                cy: '0',
+                r: (rInnerRim - 5.5).toFixed(2)
+            }));
+
+            const spokeSpan = (Math.PI * 2) / spokes;
+            const halfInnerW = Math.max(2.2, rHub * 0.22);
+            const halfOuterW = Math.max(1.8, rInnerRim * 0.048);
+            for (let s = 0; s < spokes; s++) {
+                const ang = s * spokeSpan;
+                const cosA = Math.cos(ang);
+                const sinA = Math.sin(ang);
+                const perpX = -sinA;
+                const perpY = cosA;
+                const rStart = rHub;
+                const rEnd = rInnerRim - 5.5;
+                const x1a = rStart * cosA + perpX * halfInnerW;
+                const y1a = rStart * sinA + perpY * halfInnerW;
+                const x2a = rEnd * cosA + perpX * halfOuterW;
+                const y2a = rEnd * sinA + perpY * halfOuterW;
+                const x1b = rStart * cosA - perpX * halfInnerW;
+                const y1b = rStart * sinA - perpY * halfInnerW;
+                const x2b = rEnd * cosA - perpX * halfOuterW;
+                const y2b = rEnd * sinA - perpY * halfOuterW;
+
+                g.appendChild(el('line', {
+                    class: `ofl-draft-line ${strokeClass || ''}`.trim(),
+                    x1: x1a.toFixed(2), y1: y1a.toFixed(2),
+                    x2: x2a.toFixed(2), y2: y2a.toFixed(2)
+                }));
+                g.appendChild(el('line', {
+                    class: `ofl-draft-line ${strokeClass || ''}`.trim(),
+                    x1: x1b.toFixed(2), y1: y1b.toFixed(2),
+                    x2: x2b.toFixed(2), y2: y2b.toFixed(2)
+                }));
+            }
+
+            g.appendChild(el('circle', {
+                class: `ofl-draft-line ${strokeClass || ''}`.trim(),
+                cx: '0', cy: '0', r: rHub.toFixed(2)
+            }));
+            g.appendChild(el('circle', {
+                class: 'ofl-draft-line ofl-draft-line--accent',
+                cx: '0', cy: '0', r: (rHub * 0.44).toFixed(2)
+            }));
+            g.appendChild(el('circle', {
+                class: 'ofl-draft-dot',
+                cx: '0', cy: '0', r: '1.8'
+            }));
+
+            draftingGears.push({ node: g, cx, cy, ratio });
+            return g;
+        }
+
+        function appendArrowHead(parent, x, y, angleDeg, size = 6.5, cls = 'ofl-draft-line') {
+            const rad = degToRad(angleDeg);
+            const spread = degToRad(26);
+            const x1 = x - size * Math.cos(rad - spread);
+            const y1 = y - size * Math.sin(rad - spread);
+            const x2 = x - size * Math.cos(rad + spread);
+            const y2 = y - size * Math.sin(rad + spread);
+            parent.appendChild(el('path', {
+                class: cls,
+                d: `M ${x1.toFixed(2)} ${y1.toFixed(2)} L ${x.toFixed(2)} ${y.toFixed(2)} L ${x2.toFixed(2)} ${y2.toFixed(2)}`,
+                fill: 'none'
+            }));
+        }
+
+        function appendArcHatching(parent, rIn, rOut, startDeg, endDeg, stepDeg, cls = 'ofl-draft-line ofl-draft-line--faint') {
+            for (let d = startDeg; d <= endDeg; d += stepDeg) {
+                const [x1, y1] = polar(CX, CY, rIn, d);
+                const [x2, y2] = polar(CX, CY, rOut, d + 4.5);
+                parent.appendChild(el('line', {
+                    class: cls,
+                    x1: x1.toFixed(2), y1: y1.toFixed(2),
+                    x2: x2.toFixed(2), y2: y2.toFixed(2)
+                }));
+            }
+        }
+
+        const layerBack = el('g', { class: 'ofl-draft-layer-back' });
+        const layerGears = el('g', { class: 'ofl-draft-layer-gears' });
+        const layerDim = el('g', { class: 'ofl-draft-layer-dimensions' });
+
+        const compassArcs = [
+            { r: 382, s: -115, e: 245, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { r: 406, s: -108, e: 128, cls: 'ofl-draft-line ofl-draft-line--soft' },
+            { r: 444, s: -92, e: 118, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { r: 382, s: 138, e: 214, cls: 'ofl-draft-line ofl-draft-line--soft' },
+            { r: 404, s: 158, e: 208, cls: 'ofl-draft-line ofl-draft-line--accent' },
+            { r: 468, s: -90, e: -52, cls: 'ofl-draft-line' },
+            { r: 466, s: 68, e: 116, cls: 'ofl-draft-line' }
+        ];
+        compassArcs.forEach(({ r, s, e, cls }) => {
+            layerBack.appendChild(el('path', {
+                class: cls,
+                d: arcPath(CX, CY, r, s, e, 1)
+            }));
+        });
+
+        const dimArcEnds = [
+            { r: 468, deg: -90, dir: -180 },
+            { r: 468, deg: -52, dir: 38 },
+            { r: 466, deg: 68, dir: -22 },
+            { r: 466, deg: 116, dir: 206 },
+            { r: 404, deg: 208, dir: 298, cls: 'ofl-draft-line ofl-draft-line--accent' }
+        ];
+        dimArcEnds.forEach(({ r, deg, dir, cls }) => {
+            const [ax, ay] = polar(CX, CY, r, deg);
+            appendArrowHead(layerDim, ax, ay, dir, 6.2, cls || 'ofl-draft-line');
+        });
+
+        appendArcHatching(layerBack, 360, 404, -106, -90, 2.6);
+        appendArcHatching(layerBack, 360, 398, -72, -52, 2.8);
+        appendArcHatching(layerBack, 360, 404, 68, 92, 2.7);
+
+        layerBack.appendChild(el('circle', {
+            class: 'ofl-draft-line ofl-draft-line--faint',
+            cx: '776', cy: '314', r: '124'
+        }));
+        layerBack.appendChild(el('circle', {
+            class: 'ofl-draft-line ofl-draft-line--faint',
+            cx: '254', cy: '776', r: '122'
+        }));
+        layerBack.appendChild(el('circle', {
+            class: 'ofl-draft-line ofl-draft-line--faint',
+            cx: '790', cy: '768', r: '132',
+            'stroke-dasharray': '5 5'
+        }));
+
+        const radialRays = [
+            { deg: -90, r1: DIAL_R, r2: 492, cls: 'ofl-draft-line' },
+            { deg: -52, r1: DIAL_R, r2: 490, cls: 'ofl-draft-line' },
+            { deg: -108, r1: DIAL_R, r2: 422, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { deg: 0, r1: DIAL_R, r2: 446, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { deg: 26, r1: DIAL_R, r2: 472, cls: 'ofl-draft-line ofl-draft-line--soft' },
+            { deg: 44, r1: DIAL_R, r2: 492, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { deg: 68, r1: DIAL_R, r2: 486, cls: 'ofl-draft-line' },
+            { deg: 90, r1: DIAL_R, r2: 498, cls: 'ofl-draft-line' },
+            { deg: 116, r1: DIAL_R, r2: 486, cls: 'ofl-draft-line ofl-draft-line--soft' },
+            { deg: 138, r1: DIAL_R, r2: 470, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { deg: 180, r1: DIAL_R, r2: 446, cls: 'ofl-draft-line ofl-draft-line--faint' }
+        ];
+        radialRays.forEach(({ deg, r1, r2, cls }) => {
+            const [x1, y1] = polar(CX, CY, r1, deg);
+            const [x2, y2] = polar(CX, CY, r2, deg);
+            layerDim.appendChild(el('line', {
+                class: cls,
+                x1: x1.toFixed(2), y1: y1.toFixed(2),
+                x2: x2.toFixed(2), y2: y2.toFixed(2)
+            }));
+        });
+
+        const tangentLines = [
+            { x1: 118, y1: 876, x2: 534, y2: 876, cls: 'ofl-draft-line ofl-draft-line--soft' },
+            { x1: 68, y1: 656, x2: 204, y2: 656, cls: 'ofl-draft-line ofl-draft-line--soft' },
+            { x1: 84, y1: 584, x2: 176, y2: 584, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { x1: 82, y1: 656, x2: 196, y2: 544, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { x1: 916, y1: 374, x2: 916, y2: 686, cls: 'ofl-draft-line ofl-draft-line--soft' },
+            { x1: 904, y1: 422, x2: 928, y2: 422, cls: 'ofl-draft-line' },
+            { x1: 904, y1: 644, x2: 928, y2: 644, cls: 'ofl-draft-line' },
+            { x1: 776, y1: 314, x2: 926, y2: 176, cls: 'ofl-draft-line ofl-draft-line--faint' },
+            { x1: 790, y1: 768, x2: 938, y2: 906, cls: 'ofl-draft-line ofl-draft-line--faint' }
+        ];
+        tangentLines.forEach((l) => {
+            layerDim.appendChild(el('line', {
+                class: l.cls,
+                x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2
+            }));
+        });
+
+        const pips = [
+            [520, 52],
+            [808, 151],
+            [916, 422],
+            [916, 644],
+            [520, 986],
+            [134, 876]
+        ];
+        pips.forEach(([px, py]) => {
+            layerDim.appendChild(el('circle', {
+                class: 'ofl-draft-pip',
+                cx: px, cy: py, r: '2.4'
+            }));
+        });
+
+        layerGears.appendChild(createGearGroup({
+            cx: 776, cy: 314,
+            teeth: 20, rOuter: 60, rRoot: 50, rInnerRim: 41, rHub: 15, spokes: 5,
+            strokeClass: 'ofl-draft-line--gear',
+            accentInner: false,
+            ratio: -0.75
+        }));
+
+        layerGears.appendChild(createGearGroup({
+            cx: 846, cy: 576,
+            teeth: 24, rOuter: 66, rRoot: 56, rInnerRim: 47, rHub: 16, spokes: 6,
+            strokeClass: 'ofl-draft-line--soft',
+            accentInner: false,
+            ratio: 0.62
+        }));
+
+        layerGears.appendChild(createGearGroup({
+            cx: 790, cy: 768,
+            teeth: 26, rOuter: 102, rRoot: 88, rInnerRim: 74, rHub: 23, spokes: 6,
+            strokeClass: 'ofl-draft-line--gear-hero',
+            accentInner: true,
+            ratio: -0.48
+        }));
+
+        layerGears.appendChild(createGearGroup({
+            cx: 254, cy: 776,
+            teeth: 22, rOuter: 64, rRoot: 54, rInnerRim: 44, rHub: 15, spokes: 5,
+            strokeClass: 'ofl-draft-line--gear',
+            accentInner: false,
+            ratio: 0.68
+        }));
+
+        draftingSvg.appendChild(layerBack);
+        draftingSvg.appendChild(layerGears);
+        draftingSvg.appendChild(layerDim);
+    }
+
     function currentAccent() {
         return ACCENTS[accentIdx % ACCENTS.length];
     }
@@ -635,6 +919,15 @@ function initOrbitalEmblem() {
         const planetRot = `rotate(${outerPlanetAngle.toFixed(3)} ${RING_CX} ${RING_CY})`;
         if (bracketsLayer) bracketsLayer.setAttribute('transform', planetRot);
         if (connectorsLayer) connectorsLayer.setAttribute('transform', planetRot);
+
+        // Concept 2 Atelier Drafting Gears: gently counter-rotate in mechanical harmony with the dial
+        if (draftingGears.length) {
+            for (let i = 0; i < draftingGears.length; i++) {
+                const g = draftingGears[i];
+                const rot = (outerPlanetAngle * g.ratio).toFixed(2);
+                g.node.setAttribute('transform', `translate(${g.cx} ${g.cy}) rotate(${rot})`);
+            }
+        }
         if (!cachedArcWordmark || !cachedArcWordmark.isConnected) {
             cachedArcWordmark = heroSvg.querySelector('#ofl-hero-arc-wordmark');
         }
@@ -750,6 +1043,7 @@ function initOrbitalEmblem() {
             lastDetentBucket = Math.floor(outerPlanetAngle / DETENT_STEP_DEG);
 
             heroContainer.classList.add('is-dragging');
+            if (dragCueEl) dragCueEl.classList.add('is-interacted');
             try {
                 heroContainer.setPointerCapture(e.pointerId);
             } catch (_) {}
@@ -875,6 +1169,7 @@ function initOrbitalEmblem() {
 
     measureStage();
     buildChronometerDetails();
+    buildAtelierDraftingBackdrop();
     renderHeroGeometry();
     renderNavGeometry();
 
