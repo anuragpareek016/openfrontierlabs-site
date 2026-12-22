@@ -442,63 +442,8 @@ function initOrbitalEmblem() {
             }
         }
 
-        // 5. Outer Channel Decorative Double-Arc Brackets + Bottom CHRONOMETER Micro-Engraving
+        // 5. Bottom CHRONOMETER | PRECISION Micro-Engraving
         if (bracketsLayer && !bracketsLayer.childNodes.length) {
-            bracketsLayer.appendChild(el('path', {
-                class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 302, -76, -62, 1)
-            }));
-            bracketsLayer.appendChild(el('path', {
-                class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 290, -74.5, -63.5, 1)
-            }));
-            const [tr1x, tr1y] = polar(RING_CX, RING_CY, 302, -69);
-            bracketsLayer.appendChild(el('circle', {
-                class: 'ofl-astro-ink-fill',
-                cx: tr1x.toFixed(2),
-                cy: tr1y.toFixed(2),
-                r: '3.5'
-            }));
-            const [tr2x, tr2y] = polar(RING_CX, RING_CY, 290, -67);
-            bracketsLayer.appendChild(el('circle', {
-                class: 'ofl-astro-accent-fill',
-                cx: tr2x.toFixed(2),
-                cy: tr2y.toFixed(2),
-                r: '4.0'
-            }));
-
-            bracketsLayer.appendChild(el('path', {
-                class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 296, 61, 71, 1)
-            }));
-            bracketsLayer.appendChild(el('path', {
-                class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 285, 62, 70, 1)
-            }));
-            const [brx, bry] = polar(RING_CX, RING_CY, 285, 66);
-            bracketsLayer.appendChild(el('circle', {
-                class: 'ofl-astro-accent-fill',
-                cx: brx.toFixed(2),
-                cy: bry.toFixed(2),
-                r: '3.8'
-            }));
-
-            bracketsLayer.appendChild(el('path', {
-                class: 'ofl-astro-bracket-ink',
-                d: arcPath(RING_CX, RING_CY, 296, 108, 116, 1)
-            }));
-            bracketsLayer.appendChild(el('path', {
-                class: 'ofl-astro-bracket-accent',
-                d: arcPath(RING_CX, RING_CY, 285, 109, 115, 1)
-            }));
-            const [blx, bly] = polar(RING_CX, RING_CY, 285, 115);
-            bracketsLayer.appendChild(el('circle', {
-                class: 'ofl-astro-badge-bg ofl-astro-accent-stroke',
-                cx: blx.toFixed(2),
-                cy: bly.toFixed(2),
-                r: '3.1'
-            }));
-
             const [d1x, d1y] = polar(RING_CX, RING_CY, 282, 90);
             const [d2x, d2y] = polar(RING_CX, RING_CY, 314, 90);
             bracketsLayer.appendChild(el('line', {
