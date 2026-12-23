@@ -277,13 +277,33 @@ document.addEventListener('DOMContentLoaded', () => {
             window.open(`https://wa.me/916900438634?text=${text}`, '_blank', 'noopener,noreferrer');
         });
     }
+    async function tryEndpointDispatch(payload) {
+        const endpoint = (briefForm?.getAttribute('data-endpoint') || '').trim();
+        if (!endpoint) return false;
+        try {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            return res.ok;
+        } catch (_) {
+            return false;
+        }
+    }
+
     if (sendEmailBtn && briefForm) {
-        sendEmailBtn.addEventListener('click', () => {
+        sendEmailBtn.addEventListener('click', async () => {
             if (!briefForm.reportValidity()) return;
             const name = (document.getElementById('name')?.value || '').trim();
             const email = (document.getElementById('email')?.value || '').trim();
             const track = (document.getElementById('track')?.value || '20-Min Fit Call').trim();
             const message = (document.getElementById('message')?.value || '').trim();
+            const sentDirectly = await tryEndpointDispatch({ name, email, track, message });
+            if (sentDirectly) {
+                renderIntakeConfirmation({ channel: 'Direct Form Submission', name, email, track, message });
+                return;
+            }
             const studioEmail = 'anuragpareek@openfrontierlabs.tech';
             const subject = encodeURIComponent(`[OpenFrontier Labs] ${track} - ${name}`);
             const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTrack: ${track}\n\nBottleneck / Scope:\n${message}\n`);
@@ -294,6 +314,25 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(a);
             a.click();
             a.remove();
+        });
+    }
+
+    const copyBriefBtn = document.getElementById('studio-copy-brief');
+    if (copyBriefBtn && briefForm) {
+        copyBriefBtn.addEventListener('click', async () => {
+            if (!briefForm.reportValidity()) return;
+            const name = (document.getElementById('name')?.value || '').trim();
+            const email = (document.getElementById('email')?.value || '').trim();
+            const track = (document.getElementById('track')?.value || '20-Min Fit Call').trim();
+            const message = (document.getElementById('message')?.value || '').trim();
+            const briefText = `To: anuragpareek@openfrontierlabs.tech\nSubject: [OpenFrontier Labs] ${track} - ${name}\n\nName: ${name}\nEmail: ${email}\nTrack: ${track}\n\nBottleneck / Scope:\n${message}`;
+            try {
+                await navigator.clipboard.writeText(briefText);
+            } catch (_) {}
+            const prevHtml = copyBriefBtn.innerHTML;
+            copyBriefBtn.innerHTML = '<i class="fa-solid fa-check"></i> Brief Copied';
+            setTimeout(() => { copyBriefBtn.innerHTML = prevHtml; }, 1800);
+            renderIntakeConfirmation({ channel: 'Clipboard Brief', name, email, track, message });
         });
     }
 });

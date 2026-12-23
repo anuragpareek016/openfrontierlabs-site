@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="../assets/css/core/style.css?v=2">
     <link rel="stylesheet" href="../assets/css/features/intense_pack.css?v=3">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="../assets/css/core/cyber_theme.css?v=30">
     <link rel="stylesheet" href="../assets/css/features/identity.css?v=5">
     <link rel="stylesheet" href="../assets/css/features/studio_overrides.css?v=16">
@@ -49,11 +50,13 @@
     <meta property="og:url" content="https://openfrontierlabs.tech/notes/postgres-engine-rls.html">
     <meta property="og:title" content="PostgreSQL Engine-Level FORCE RLS | OpenFrontier Labs">
     <meta property="og:description" content="Replacing brittle ORM .filter(org_id=...) conventions with transaction-scoped SET LOCAL and PostgreSQL FORCE ROW LEVEL SECURITY tested by Pytest intrusion fixtures.">
-    <meta property="og:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
+    <meta property="og:image" content="https://openfrontierlabs.tech/assets/images/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PostgreSQL Engine-Level FORCE RLS | OpenFrontier Labs">
     <meta name="twitter:description" content="Replacing brittle ORM .filter(org_id=...) conventions with transaction-scoped SET LOCAL and PostgreSQL FORCE ROW LEVEL SECURITY tested by Pytest intrusion fixtures.">
-    <meta name="twitter:image" content="https://openfrontierlabs.tech/assets/images/openfrontier-logo.png">
+    <meta name="twitter:image" content="https://openfrontierlabs.tech/assets/images/og-cover.png">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,11 +192,10 @@ CREATE POLICY tenant_lock ON ledgers
     <footer></footer>
 
     <script src="../assets/js/core/script.js?v=26" defer></script>
-    <script src="../assets/js/core/particles.js?v=8" defer></script>
     <script src="../assets/js/ui/studio_editorial.js?v=40" defer></script>
     <script src="../assets/js/ui/notch_navbar.js?v=6" defer></script>
     <script src="../assets/js/ui/reactive_grid.js?v=26" defer></script>
-    <script src="../assets/js/ui/logo_pivot.js?v=5" defer></script>
+    <script src="../assets/js/ui/logo_pivot.js?v=15" defer></script>
 </body>
 
 </html>

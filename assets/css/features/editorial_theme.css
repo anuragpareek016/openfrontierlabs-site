@@ -5591,6 +5591,156 @@ html body.light-mode #principles.ofl-principles-spec-sheet .ofl-pr-cross::after 
     padding: 36px 26px 46px !important;
 }
 
+#principles.ofl-principles-spec-sheet .ofl-principles-art-pane.ofl-principles-3d-active .ofl-art-plate--principles {
+    display: none !important;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principles-3d-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 540px;
+    height: 540px;
+    margin: 0 auto;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principles-3d-stage.is-dragging {
+    cursor: grabbing;
+}
+
+#principles.ofl-principles-spec-sheet .ofl-principles-3d-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    background: transparent !important;
+}
+
+/* Workflow Bento (#workflow) — 3D PDF-to-Ledger Pipeline Machine Stage */
+#workflow .ofl-bento-visual.ofl-workflow-3d-active {
+    position: relative;
+    overflow: visible;
+    min-height: 330px;
+}
+
+#workflow .ofl-bento-visual.ofl-workflow-3d-active .ofl-bento-plate,
+#workflow .ofl-bento-visual.ofl-workflow-3d-active .ofl-bento-svg {
+    display: none !important;
+}
+
+#workflow .ofl-workflow-3d-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 375px;
+    margin: -22px -12px -22px -16px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: visible;
+}
+
+#workflow .ofl-workflow-3d-stage.is-dragging {
+    cursor: grabbing;
+}
+
+#workflow .ofl-workflow-3d-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    background: transparent !important;
+}
+
+@media (max-width: 960px) {
+    #workflow .ofl-workflow-3d-stage {
+        height: 300px;
+        margin: -8px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    #workflow .ofl-bento-visual.ofl-workflow-3d-active {
+        min-height: 260px;
+    }
+
+    #workflow .ofl-workflow-3d-stage {
+        height: 260px;
+        margin: 0;
+    }
+}
+
+/* Field Notes (#notes) — 3D Semantic Vector Space Constellation Stage */
+#notes {
+    overflow-x: clip;
+}
+
+#notes .ofl-notes-split,
+#notes .ofl-notes-art-pane {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+#notes .ofl-notes-art-pane {
+    min-height: 620px;
+}
+
+#notes .ofl-notes-art-pane.ofl-notes-3d-active .ofl-art-plate--journal {
+    display: none !important;
+}
+
+#notes .ofl-notes-3d-stage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-45%, -50%);
+    z-index: 2;
+    width: min(840px, 56vw);
+    height: min(640px, 42.5vw);
+    max-width: none;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: visible;
+}
+
+#notes .ofl-notes-3d-stage.is-dragging {
+    cursor: grabbing;
+}
+
+#notes .ofl-notes-3d-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    background: transparent !important;
+}
+
+@media (max-width: 1020px) {
+    #notes .ofl-notes-art-pane {
+        min-height: 0;
+    }
+
+    #notes .ofl-notes-3d-stage {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        height: 460px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    #notes .ofl-notes-3d-stage {
+        height: 390px;
+    }
+}
+
 #principles.ofl-principles-spec-sheet .ofl-art-plate--principles {
     position: relative;
     z-index: 2;
@@ -5715,6 +5865,10 @@ html body.light-mode #principles .ofl-pd-caption {
 
     #principles.ofl-principles-spec-sheet .ofl-principles-art-pane {
         padding: 28px 18px 40px !important;
+    }
+
+    #principles.ofl-principles-spec-sheet .ofl-principles-3d-stage {
+        height: 410px;
     }
 }
 

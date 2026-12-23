@@ -1175,7 +1175,14 @@ function initOrbitalEmblem() {
 
     if (!reducedMotion) {
         let lastTime = performance.now();
+        let orbitRafId = 0;
+        let isTabActive = !document.hidden;
+
         function animateOrbit(now) {
+            if (!isTabActive) {
+                orbitRafId = 0;
+                return;
+            }
             const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
             lastTime = now;
 
@@ -1219,9 +1226,23 @@ function initOrbitalEmblem() {
 
             renderHeroGeometry();
             renderNavGeometry();
-            requestAnimationFrame(animateOrbit);
+            orbitRafId = requestAnimationFrame(animateOrbit);
         }
-        requestAnimationFrame(animateOrbit);
+
+        document.addEventListener('visibilitychange', () => {
+            isTabActive = !document.hidden;
+            if (isTabActive && !orbitRafId) {
+                lastTime = performance.now();
+                orbitRafId = requestAnimationFrame(animateOrbit);
+            } else if (!isTabActive && orbitRafId) {
+                cancelAnimationFrame(orbitRafId);
+                orbitRafId = 0;
+            }
+        });
+
+        if (isTabActive) {
+            orbitRafId = requestAnimationFrame(animateOrbit);
+        }
     }
 
     window.__oflPivotDebug = () => {
