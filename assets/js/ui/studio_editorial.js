@@ -376,10 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!step) return;
                 bKicker.textContent = step.kicker;
                 bCopy.textContent = step.copy;
-                if (!bVis.classList.contains('ofl-workflow-3d-active')) {
-                    bVis.innerHTML = step.svg;
-                }
-                workflowSec.dispatchEvent(new CustomEvent('ofl:workflow-step', { detail: { step: tab.dataset.step } }));
+                bVis.innerHTML = step.svg;
             });
         });
 
