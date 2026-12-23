@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.clarity.ms https://*.clarity.ms; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.clarity.ms https://*.clarity.ms https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="theme-color" content="#f7f4ec">
@@ -191,11 +191,12 @@
 
                             <div class="ofl-fit-row ofl-legal-row">
                                 <div>
-                                    <div class="ofl-fit-tier">02 · Browser Storage &amp; Static Assets</div>
-                                    <span class="ofl-fit-entry">No Advertising Cookies</span>
+                                    <div class="ofl-fit-tier">02 · Browser Storage, Analytics &amp; Static Assets</div>
+                                    <span class="ofl-fit-entry">No Advertising Trackers</span>
                                 </div>
                                 <div class="ofl-legal-body">
-                                    <p>This static website stores only your optional appearance preference inside your browser's localStorage (specifically <code>studio-theme-preference</code> for Cream Paper vs. Obsidian Night theme). You can toggle it anytime in the footer/menu or clear it in browser settings.</p>
+                                    <p>This static website stores your optional appearance preference inside your browser's localStorage (specifically <code>studio-theme-preference</code> for Cream Paper vs. Obsidian Night theme). You can toggle it anytime or clear it in browser settings.</p>
+                                    <p>To understand which pages and case studies are useful, this site supports privacy-respecting aggregate analytics (such as Cloudflare Web Analytics, Google Analytics 4 with IP anonymization, and Microsoft Clarity UX heatmaps when enabled). We never run advertising networks, sell visitor data, or link anonymous page telemetry to personal identities.</p>
                                     <p>Public fonts, icons, and static pages are served via GitHub Pages and Google Fonts / Cloudflare CDNJS. Standard edge server request logs (IP address, user-agent, timestamp) are governed by GitHub Pages infrastructure policies for security and uptime.</p>
                                 </div>
                             </div>
@@ -206,7 +207,7 @@
                                     <span class="ofl-fit-entry">Engineering Studio · India</span>
                                 </div>
                                 <div class="ofl-legal-body">
-                                    <p><strong>OpenFrontier Labs</strong> is an engineering &amp; AI systems studio based in Guwahati, Assam, India. Because this site is pure static HTML/CSS/JavaScript with client-side theme storage only, no third-party analytics SDKs or advertising pixels inspect your visit.</p>
+                                    <p><strong>OpenFrontier Labs</strong> is an engineering &amp; AI systems studio based in Guwahati, Assam, India. We never embed third-party ad networks or retargeting pixels, and any enabled aggregate analytics is used strictly to improve site clarity, performance, and technical documentation.</p>
                                 </div>
                             </div>
 
@@ -266,6 +267,7 @@
     <script src="assets/js/ui/notch_navbar.js?v=6" defer></script>
     <script src="assets/js/ui/reactive_grid.js?v=26" defer></script>
     <script src="assets/js/ui/logo_pivot.js?v=15" defer></script>
+    <script src="assets/js/core/analytics.js?v=1" defer></script>
 </body>
 
 </html>
