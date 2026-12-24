@@ -1,38 +1,38 @@
 const experienceData = [
     {
-        role: "01 · AI AGENTS & SMART SEARCH",
-        company: "Reliable AI Backends & Search",
-        year: "Cited & Tested Outputs",
-        tags: ["FastAPI", "Semantic Search", "Telegram Bots", "AI Tools", "Docker", "Automated Tests"],
-        badge: "pillar-ai",
-        icon: "fa-solid fa-robot",
-        desc: "AI handles unstructured text and routing, while strict Python rules and automated tests guarantee accurate, cited answers without slow framework bloat."
-    },
-    {
-        role: "02 · FINANCIAL PDF AUTOMATION",
-        company: "High-Speed Statement & Invoice Pipelines",
+        role: "01 · FINANCIAL & PROCUREMENT AUTOMATION",
+        company: "Ledger, PO & Contract Engines",
         year: "400x Faster PDF Parsing",
-        tags: ["Bulk PDF Extraction", "Database Isolation", "QBO / CSV / JSON", "~45ms API", "Smart OCR"],
+        tags: ["Bank Reconciliation", "PO Variance", "Landed Cost", "PostgreSQL RLS", "QBO / ERP"],
         badge: "pillar-pdf",
         icon: "fa-solid fa-file-invoice-dollar",
-        desc: "Layout-based extraction converts multi-page bank statements and vendor PDFs into balance-checked QuickBooks, CSV, and JSON files with per-company database isolation."
+        desc: "Layout-aware extraction and deterministic accounting rules turn bank statements, vendor POs, and renewal contracts into balance-checked exception queues and ERP exports."
     },
     {
-        role: "03 · DATA ANALYTICS & DASHBOARDS",
-        company: "Forecasting, SQL Speedups & BI",
+        role: "02 · CITED KNOWLEDGE & PROPOSAL AI",
+        company: "RFP, Bid & Revenue Evidence APIs",
+        year: "<30ms Local Retrieval",
+        tags: ["FastAPI", "Cited Search", "RFP Automation", "MCP Connectors", "Pytest"],
+        badge: "pillar-ai",
+        icon: "fa-solid fa-robot",
+        desc: "AI handles unstructured text synthesis while strict Python rules and page citations keep enterprise RFP drafts, renewal briefs, and SOP answers accurate and audit-ready."
+    },
+    {
+        role: "03 · LOGISTICS, SQL & EXECUTIVE BI",
+        company: "Carrier Audits, Forecasting & BI",
         year: "50K+ Rows · +25% Accuracy",
-        tags: ["Power BI", "Tableau", "SQL Optimization", "Demand Forecasting", "Clean ETL"],
+        tags: ["Carrier Billing Audits", "Power BI", "SQL Optimization", "Demand Forecasting", "Clean ETL"],
         badge: "pillar-bi",
         icon: "fa-solid fa-chart-line",
-        desc: "Time-series demand forecasting and optimized SQL reporting (proved on 50,000+ logistics records: +25% fleet allocation accuracy and -15% projected fuel cost) wired into live dashboards."
+        desc: "Freight surcharge and detention audits, leak-free demand forecasting (proved on 50,000+ logistics shipments), and indexed PostgreSQL views wired into live Power BI dashboards."
     },
     {
-        role: "04 · OFFLINE VISION & DESKTOP TOOLS",
-        company: "On-Device Vision AI & Custom Apps",
-        year: "-40% Counting Errors (Lab Test)",
-        tags: ["Flutter Mobile", "Offline Vision AI", "React Web", "Desktop Apps", "Android"],
+        role: "04 · MULTI-TENANT SECURITY & AI RESCUE",
+        company: "PostgreSQL RLS, Billing QA & Cost Cuts",
+        year: "DB Isolation + Lower AI Spend",
+        tags: ["PostgreSQL RLS", "Usage Billing QA", "Schema Imports", "AI Refactor", "Pytest"],
         badge: "pillar-edge",
-        icon: "fa-solid fa-microchip",
-        desc: "Offline mobile vision tools that count stacked cartons without Wi-Fi (-40% counting errors in lab tests), native 3D PDF readers, and custom desktop utilities."
+        icon: "fa-solid fa-shield-halved",
+        desc: "Database-enforced tenant isolation, metered-billing reconciliation, and clean Python refactors that strip out slow, expensive LLM wrappers hurting SaaS margins."
     }
 ];

@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (filterTabs) {
         const tabsHTML = [
-            `<button type="button" class="ofl-filter-pill is-active" data-filter="all">5 Core + ${secondaryServices.length} Also Available</button>`,
+            `<button type="button" class="ofl-filter-pill is-active" data-filter="all">${coreServices.length} Core + ${secondaryServices.length} Specialized</button>`,
             `<button type="button" class="ofl-filter-pill" data-filter="core">Core Flagship (${coreServices.length})</button>`,
             ...PRACTICES.map((p) => {
                 const cnt = activeServices.filter((s) => s.practice === p.id).length;
@@ -111,8 +111,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="container">
                         <div class="ofl-practice-header">
                             <div>
-                                <span class="ofl-practice-code">01 · FIVE CORE SPECIALIST SERVICES</span>
-                                <h2 class="ofl-practice-title">Core Flagship <em>Tracks</em></h2>
+                                <span class="ofl-practice-code">01 · FOUR CORE FLAGSHIP TRACKS</span>
+                                <h2 class="ofl-practice-title">Core Flagship <em>Engines</em></h2>
                             </div>
                             <p class="ofl-practice-sub">
                                 Every capability below backs one strict thesis: AI handles unstructured reasoning; deterministic Python, schemas, and PostgreSQL enforce correctness. Start with a free 20-min fit call.
@@ -132,11 +132,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="container">
                             <div class="ofl-practice-header">
                                 <div>
-                                    <span class="ofl-practice-code">02 · ALSO AVAILABLE · SPECIALIZED CAPABILITIES</span>
-                                    <h2 class="ofl-practice-title">Secondary &amp; <em>Adjacent Workflows</em></h2>
+                                    <span class="ofl-practice-code">02 · SPECIALIZED B2B WORKFLOW MODULES</span>
+                                    <h2 class="ofl-practice-title">Vertical &amp; <em>Audit Workflows</em></h2>
                                 </div>
                                 <p class="ofl-practice-sub">
-                                    Proven integrations and domain modules frequently bundled into core FastAPI, PDF, or BI sprints when client teams need end-to-end continuity.
+                                    High-ROI procurement, freight, compliance, and SaaS billing modules built on the same deterministic Python + cited AI core engine.
                                 </p>
                             </div>
                             <div class="ofl-services-grid ofl-services-grid--triple">
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (filterCount) {
             filterCount.textContent = currentPractice === 'all'
-                ? `Showing ${coreServices.length} Core Flagship + ${secondaryServices.length} Also Available`
+                ? `Showing ${coreServices.length} Core Flagship + ${secondaryServices.length} Specialized Modules`
                 : `Showing ${totalShown} service${totalShown === 1 ? '' : 's'}`;
         }
         if (typeof window.OFLMountFasteners === 'function') {

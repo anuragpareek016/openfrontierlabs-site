@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? filtered.filter((s) => !s.featured)
                 : filtered;
             const headingTitle = currentDomain === 'all'
-                ? 'Remaining Systems &amp; <em>Case Studies (03–07)</em>'
+                ? 'R&amp;D Prototypes &amp; <em>Benchmarks (03–04)</em>'
                 : `${DOMAINS.find((d) => d.id === currentDomain)?.label || 'Domain'} <em>Systems</em>`;
 
             catalogRoot.innerHTML = `
@@ -110,11 +110,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="container">
                         <div class="ofl-practice-header">
                             <div>
-                                <span class="ofl-practice-code">02 · SEQUENTIAL ARCHIVE (ORDERED 01–07)</span>
+                                <span class="ofl-practice-code">02 · ARCHITECTURE BENCHMARKS &amp; R&amp;D (03–04)</span>
                                 <h2 class="ofl-practice-title">${headingTitle}</h2>
                             </div>
                             <p class="ofl-practice-sub">
-                                Transparent provenance: Studio builds, personal educational APIs, open-source desktop tools, and verified 2025 prior industry engagements listed separately with exact methods.
+                                Transparent provenance: studio R&amp;D prototypes and open-source retrieval benchmarks paired with exact test baselines and reproducible code.
                             </p>
                         </div>
                         <div class="ofl-services-grid">
