@@ -1,0 +1,1154 @@
+/* ==========================================================================
+   OPENFRONTIER LABS — 100K LUXURY HOROLOGY & ARCHITECTURAL STUDIO DESIGN SYSTEM
+   Site-wide master layer matching approved 01–05 studio design renders across
+   Home (index.html) and every subpage (services, systems, process, research,
+   about, legal, 404, and field notes).
+   ========================================================================== */
+
+:root {
+    --ofl-lux-bg: #0e0d0c;
+    --ofl-lux-bg-deep: #0a0908;
+    --ofl-lux-card: #151412;
+    --ofl-lux-card-top: #1a1815;
+    --ofl-lux-card-bot: #100f0d;
+    --ofl-lux-border: rgba(224, 196, 146, 0.16);
+    --ofl-lux-border-strong: rgba(224, 196, 146, 0.34);
+    --ofl-lux-gold: #f0d3a2;
+    --ofl-lux-gold-bright: #fae3b8;
+    --ofl-lux-gold-muted: rgba(232, 200, 148, 0.62);
+    --ofl-lux-copper: #d97757;
+    --ofl-lux-ink: #f5f1e8;
+    --ofl-lux-ink-soft: rgba(245, 241, 232, 0.68);
+    --ofl-lux-ink-faint: rgba(245, 241, 232, 0.44);
+}
+
+/* ==========================================================================
+   1. GLOBAL MATTE WARM-OBSIDIAN STUDIO WALL & AMBIENT LIGHTING (ALL PAGES)
+   ========================================================================== */
+html body:not(.light-mode) {
+    background: var(--ofl-lux-bg) !important;
+    background-color: var(--ofl-lux-bg) !important;
+    color: var(--ofl-lux-ink) !important;
+}
+
+.background-glow,
+#particle-canvas {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+.ofl-studio-wall-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -3 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    background:
+        radial-gradient(ellipse 74% 58% at 68% 12%, rgba(212, 170, 108, 0.085) 0%, rgba(120, 88, 52, 0.028) 48%, transparent 78%),
+        radial-gradient(ellipse 88% 70% at 24% 85%, rgba(36, 31, 26, 0.42) 0%, transparent 70%),
+        linear-gradient(180deg, #12110f 0%, #0e0d0c 46%, #0b0a09 100%) !important;
+}
+
+body.light-mode .ofl-studio-wall-backdrop {
+    background:
+        radial-gradient(ellipse 72% 52% at 68% 12%, rgba(217, 156, 98, 0.10) 0%, transparent 72%),
+        linear-gradient(180deg, #f7f4ec 0%, #f2ede2 100%) !important;
+}
+
+.ofl-wall-pool {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(110px);
+}
+
+.ofl-wall-pool--overhead {
+    top: -18vh;
+    left: 44%;
+    width: 58vw;
+    height: 46vh;
+    background: radial-gradient(circle, rgba(235, 194, 128, 0.13) 0%, rgba(196, 146, 82, 0.04) 52%, transparent 75%);
+    animation: oflStudioBreath 9s ease-in-out infinite;
+}
+
+.ofl-wall-pool--ambient-right {
+    top: 26vh;
+    right: -10vw;
+    width: 44vw;
+    height: 48vh;
+    background: radial-gradient(circle, rgba(217, 146, 90, 0.065) 0%, transparent 72%);
+}
+
+.ofl-wall-pool--floor {
+    bottom: -22vh;
+    left: 20%;
+    width: 60vw;
+    height: 36vh;
+    background: radial-gradient(circle, rgba(226, 176, 108, 0.075) 0%, transparent 74%);
+}
+
+body.light-mode .ofl-wall-pool--overhead {
+    background: radial-gradient(circle, rgba(217, 152, 92, 0.14) 0%, transparent 72%);
+}
+
+@keyframes oflStudioBreath {
+    0%, 100% { opacity: 0.86; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.04); }
+}
+
+.ofl-studio-plaster-grain {
+    opacity: 0.16 !important;
+    mix-blend-mode: overlay !important;
+    background-size: 150px 150px !important;
+}
+
+body.light-mode .ofl-studio-plaster-grain {
+    opacity: 0.08 !important;
+    mix-blend-mode: multiply !important;
+}
+
+/* Remove legacy distracting fasteners site-wide */
+.ofl-tape-strip,
+.ofl-staple-pin,
+.ofl-tack-pin {
+    display: none !important;
+}
+
+/* Subtle luxury sheen on floating pill navbar */
+@media (min-width: 851px) {
+    html body:not(.light-mode) .ofl-nav-notch-path {
+        fill: rgba(14, 13, 12, 0.94) !important;
+        stroke: rgba(232, 200, 148, 0.14) !important;
+        stroke-width: 1px !important;
+    }
+
+    html body:not(.light-mode) .ofl-nav-orb {
+        background: #141311 !important;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(242, 214, 162, 0.22) !important;
+    }
+}
+
+/* ==========================================================================
+   2. HERO SECTION — OPTION 02 HANGING PENDANT LAMP + VOLUMETRIC LIGHT
+   ========================================================================== */
+html body header#home.hero {
+    position: relative !important;
+    overflow: hidden !important;
+    min-height: 100vh !important;
+    padding-bottom: 84px !important;
+}
+
+.ofl-pendant-light-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.ofl-pendant-wall-pool {
+    position: absolute;
+    left: var(--pendant-x, 66%);
+    top: var(--pendant-bulb-y, 240px);
+    width: var(--pendant-pool-w, 820px);
+    height: var(--pendant-pool-h, 760px);
+    transform: translate(-50%, -18%);
+    background: radial-gradient(
+        ellipse 56% 52% at 50% 24%,
+        rgba(255, 224, 164, 0.34) 0%,
+        rgba(232, 182, 110, 0.17) 32%,
+        rgba(176, 122, 62, 0.065) 58%,
+        transparent 78%
+    );
+    mix-blend-mode: screen;
+    filter: blur(18px);
+    will-change: transform, opacity;
+}
+
+.ofl-pendant-cone {
+    position: absolute;
+    left: var(--pendant-x, 66%);
+    top: var(--pendant-bulb-y, 240px);
+    width: var(--pendant-cone-w, 660px);
+    height: var(--pendant-cone-h, 640px);
+    transform-origin: 50% 0%;
+    transform: translate(-50%, -6px) rotate(var(--pendant-sway, 0deg));
+    background: radial-gradient(
+        ellipse 62% 76% at 50% 4%,
+        rgba(255, 232, 178, 0.42) 0%,
+        rgba(236, 188, 114, 0.20) 34%,
+        rgba(196, 142, 76, 0.07) 64%,
+        transparent 88%
+    );
+    clip-path: polygon(43% 0%, 57% 0%, 100% 100%, 0% 100%);
+    mix-blend-mode: screen;
+    filter: blur(22px);
+    opacity: 0.92;
+    will-change: transform;
+}
+
+.ofl-pendant-bulb-glow {
+    position: absolute;
+    left: var(--pendant-x, 66%);
+    top: var(--pendant-bulb-y, 240px);
+    width: 148px;
+    height: 52px;
+    transform: translate(-50%, -44%);
+    background: radial-gradient(
+        ellipse 50% 50% at 50% 50%,
+        rgba(255, 244, 214, 0.92) 0%,
+        rgba(248, 206, 134, 0.48) 46%,
+        transparent 80%
+    );
+    mix-blend-mode: screen;
+    filter: blur(6px);
+}
+
+body.light-mode .ofl-pendant-wall-pool,
+body.light-mode .ofl-pendant-cone,
+body.light-mode .ofl-pendant-bulb-glow {
+    opacity: 0.28;
+    mix-blend-mode: multiply;
+}
+
+/* Photoreal Hanging Pendant Fixture anchored at y = 0 of header#home.hero */
+.ofl-pendant-rig {
+    position: absolute;
+    top: 0;
+    left: var(--pendant-x, 66%);
+    height: var(--pendant-rig-h, 240px);
+    width: auto;
+    transform-origin: 50% 0%;
+    transform: translateX(-50%) rotate(var(--pendant-sway, 0deg));
+    z-index: 6;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+}
+
+.ofl-pendant-img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.72));
+}
+
+body.light-mode .ofl-pendant-img {
+    filter: drop-shadow(0 12px 18px rgba(20, 20, 19, 0.22));
+}
+
+/* Live Brass Bezel Top Specular Sheen + Interactive Ray-Projected Cursor Shadow */
+.ofl-pendant-bezel-sheen {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 14;
+    background: conic-gradient(
+        from var(--bezel-sheen-angle, -18deg) at 50% 50%,
+        rgba(255, 244, 214, 0.78) 0deg,
+        rgba(244, 206, 140, 0.34) 22deg,
+        transparent 62deg,
+        transparent 298deg,
+        rgba(244, 206, 140, 0.32) 338deg,
+        rgba(255, 244, 214, 0.78) 360deg
+    );
+    -webkit-mask: radial-gradient(circle closest-side, transparent 92.5%, #000 94.5%, #000 99.5%, transparent 100%);
+    mask: radial-gradient(circle closest-side, transparent 92.5%, #000 94.5%, #000 99.5%, transparent 100%);
+    mix-blend-mode: screen;
+    opacity: 0.88;
+}
+
+body.light-mode .ofl-pendant-bezel-sheen {
+    opacity: 0.35;
+}
+
+.ofl-pendant-cursor-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 118px;
+    height: 118px;
+    margin-left: -59px;
+    margin-top: -59px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    background: radial-gradient(
+        ellipse 52% 42% at 50% 50%,
+        rgba(0, 0, 0, 0.62) 0%,
+        rgba(0, 0, 0, 0.28) 46%,
+        transparent 76%
+    );
+    filter: blur(10px);
+    transition: opacity 0.25s ease;
+    will-change: transform, opacity;
+}
+
+/* Deep Grounded 3D Dial Wall Shadow matching PNG 02 */
+html body:not(.light-mode) #hero-profile-container.ofl-astrolabe-stage::before {
+    content: '';
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 46% 42%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.44) 54%, transparent 76%);
+    transform: translate(var(--dial-shadow-x, 22px), var(--dial-shadow-y, 38px)) scale(1.06);
+    filter: blur(26px);
+}
+
+/* Ensure Hero content sits cleanly above light layer */
+header#home.hero .hero-content,
+header#home.hero .hero-visual {
+    position: relative;
+    z-index: 5;
+}
+
+/* Clean Bottom Hero Telemetry Bar matching PNG 02 */
+.ofl-hero-telemetry-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    padding: 16px 24px;
+    border-top: 1px solid rgba(232, 200, 148, 0.10);
+    background: linear-gradient(180deg, rgba(14, 13, 12, 0) 0%, rgba(10, 9, 8, 0.76) 100%);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(240, 228, 206, 0.56);
+    pointer-events: none;
+    user-select: none;
+}
+
+.ofl-hero-telemetry-bar .ofl-ht-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(232, 194, 132, 0.46);
+    display: inline-block;
+}
+
+body.light-mode .ofl-hero-telemetry-bar {
+    border-top-color: rgba(20, 20, 19, 0.09);
+    background: linear-gradient(180deg, rgba(247, 244, 236, 0) 0%, rgba(242, 237, 226, 0.85) 100%);
+    color: rgba(20, 20, 19, 0.56);
+}
+
+@media (max-width: 900px) {
+    .ofl-pendant-rig,
+    .ofl-pendant-cone,
+    .ofl-pendant-wall-pool,
+    .ofl-pendant-bulb-glow,
+    .ofl-pendant-cursor-shadow {
+        display: none !important;
+    }
+
+    html body header#home.hero {
+        padding-bottom: 64px !important;
+    }
+
+    .ofl-hero-telemetry-bar {
+        font-size: 0.60rem;
+        gap: 8px 14px;
+        padding: 12px 16px;
+    }
+}
+
+/* ==========================================================================
+   3. SECTION 01 / MEASURED RESULTS (#benchmarks) — EXACT PNG 03 ARCHITECTURE
+   ========================================================================== */
+html body #benchmarks .pinned-section-wrapper,
+html body #pillars .pinned-section-wrapper {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+}
+
+html body #benchmarks .pinned-heading,
+html body #pillars .pinned-heading {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    text-align: left !important;
+    padding: 0 0 24px 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+html body #benchmarks .pinned-heading::after,
+html body #pillars .pinned-heading::after,
+html body #benchmarks .pinned-heading .section-title::after,
+html body #pillars .pinned-heading .section-title::after {
+    display: none !important;
+    content: none !important;
+}
+
+.ofl-100k-sec-title {
+    font-family: var(--ofl-ed-font-sans) !important;
+    font-size: clamp(1.38rem, 2.2vw, 1.75rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: var(--ofl-lux-ink) !important;
+    margin: 0 0 6px 0 !important;
+    line-height: 1.15 !important;
+}
+
+.ofl-100k-sec-sub {
+    display: block;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.68rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: var(--ofl-lux-ink-faint) !important;
+}
+
+body.light-mode .ofl-100k-sec-title {
+    color: #141413 !important;
+}
+
+body.light-mode .ofl-100k-sec-sub {
+    color: #6b665e !important;
+}
+
+/* 4-Column Machined Obsidian Grid */
+html body #benchmarks .about-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+}
+
+@media (max-width: 1120px) {
+    html body #benchmarks .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 620px) {
+    html body #benchmarks .about-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Hide legacy cartoon icons, old crops, old meta row, old bottom millimeter ruler */
+#benchmarks .ofl-badge-wrap,
+#benchmarks .ofl-bench-crops,
+#benchmarks .ofl-bench-meta-row,
+#benchmarks .ofl-bench-baseline-scale {
+    display: none !important;
+}
+
+html body:not(.light-mode) #benchmarks .about-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 24px 22px 18px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(180deg, #171513 0%, #100f0d 100%) !important;
+    border: 1px solid var(--ofl-lux-border) !important;
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(242, 214, 162, 0.14) !important;
+    overflow: hidden !important;
+}
+
+html body:not(.light-mode) #benchmarks .about-card:hover,
+html body:not(.light-mode) #benchmarks .about-card.ofl-card-float {
+    border-color: var(--ofl-lux-border-strong) !important;
+    background: linear-gradient(180deg, #1b1815 0%, #12100e 100%) !important;
+    box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(248, 222, 174, 0.24) !important;
+}
+
+/* 4-Corner Machined Brass Micro-Screws (Shared across Benchmarks & Pillars) */
+.ofl-100k-screws {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.ofl-100k-screw {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e8cfa0 0%, #8c744c 58%, #3c301c 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 245, 224, 0.35), 0 1px 2px rgba(0, 0, 0, 0.72);
+    opacity: 0.72;
+}
+
+.ofl-100k-screw::after {
+    content: '';
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    top: 50%;
+    height: 1px;
+    background: rgba(24, 18, 10, 0.78);
+    transform: translateY(-50%) rotate(-32deg);
+}
+
+.ofl-100k-screw--tl { top: 9px; left: 9px; }
+.ofl-100k-screw--tr { top: 9px; right: 9px; }
+.ofl-100k-screw--bl { bottom: 9px; left: 9px; }
+.ofl-100k-screw--br { bottom: 9px; right: 9px; }
+
+.ofl-100k-bench-code {
+    display: block;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    color: rgba(232, 200, 148, 0.66);
+    margin-bottom: 12px;
+}
+
+.ofl-100k-bench-stat {
+    display: block;
+    font-family: var(--ofl-ed-font-sans);
+    font-size: clamp(2.35rem, 3.3vw, 3.05rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    margin-bottom: 10px;
+    background: linear-gradient(180deg, #fff4dc 0%, #f0cfa0 58%, #c99d62 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(240, 204, 142, 0.20));
+}
+
+body.light-mode .ofl-100k-bench-stat {
+    background: none;
+    -webkit-text-fill-color: #141413;
+    color: #141413;
+    filter: none;
+}
+
+html body #benchmarks .about-card h3 {
+    font-size: 0.96rem !important;
+    font-weight: 600 !important;
+    color: var(--ofl-lux-ink) !important;
+    margin: 0 0 8px 0 !important;
+}
+
+html body #benchmarks .about-card p {
+    font-size: 0.78rem !important;
+    line-height: 1.54 !important;
+    color: var(--ofl-lux-ink-soft) !important;
+    margin: 0 0 16px 0 !important;
+}
+
+body.light-mode #benchmarks .about-card h3 {
+    color: #141413 !important;
+}
+
+body.light-mode #benchmarks .about-card p {
+    color: #4a4742 !important;
+}
+
+/* Full-width bottom etched oscilloscope panel inside Benchmark cards */
+.ofl-100k-scope-box {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(232, 200, 148, 0.10);
+}
+
+.ofl-100k-scope-svg {
+    display: block;
+    width: 100%;
+    height: 52px;
+    overflow: visible;
+}
+
+.ofl-100k-scope-grid {
+    stroke: rgba(232, 200, 148, 0.08);
+    stroke-width: 0.75;
+}
+
+.ofl-100k-scope-line {
+    fill: none;
+    stroke: #e8be82;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 5px rgba(232, 190, 130, 0.40));
+}
+
+.ofl-100k-scope-line--copper {
+    stroke: #df825f;
+    filter: drop-shadow(0 0 5px rgba(223, 130, 95, 0.42));
+}
+
+.ofl-100k-scope-bar {
+    stroke: rgba(232, 190, 130, 0.62);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+}
+
+.ofl-100k-scope-bar--peak {
+    stroke: #e4845e;
+}
+
+.ofl-100k-scope-dot {
+    fill: #fae2b8;
+    filter: drop-shadow(0 0 4px rgba(250, 226, 184, 0.85));
+}
+
+.ofl-100k-scope-meta {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.10em;
+    color: rgba(232, 200, 148, 0.46);
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. SECTION 02 / CORE PILLARS (#pillars) — ANODIZED RACK MODULES (PNG 03)
+   ========================================================================== */
+#pillars .timeline::before,
+#pillars .timeline-dot-connector,
+#pillars .ofl-left-mm-ruler,
+#pillars .ofl-right-spec-ruler,
+#pillars .ofl-screw-layer,
+#pillars .exec-icon,
+#pillars .ofl-pillar-telem-col {
+    display: none !important;
+}
+
+html body #pillars .timeline {
+    padding-left: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+html body #pillars .timeline-item {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body:not(.light-mode) #pillars .timeline-content.exec-card {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 236px !important;
+    align-items: center !important;
+    gap: 24px !important;
+    padding: 20px 26px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(180deg, #171513 0%, #100f0d 100%) !important;
+    border: 1px solid var(--ofl-lux-border) !important;
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.44),
+        inset 0 1px 0 rgba(242, 214, 162, 0.12) !important;
+    overflow: hidden !important;
+}
+
+html body:not(.light-mode) #pillars .timeline-content.exec-card:hover,
+html body:not(.light-mode) #pillars .timeline-content.exec-card.ofl-card-float {
+    border-color: var(--ofl-lux-border-strong) !important;
+    transform: translateY(-2px) !important;
+    box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(248, 222, 174, 0.22) !important;
+}
+
+@media (max-width: 920px) {
+    html body:not(.light-mode) #pillars .timeline-content.exec-card {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.ofl-100k-pillar-left {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ofl-100k-pillar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(232, 200, 148, 0.68);
+}
+
+.ofl-100k-pillar-metric {
+    color: var(--ofl-lux-gold);
+    font-weight: 600;
+}
+
+.ofl-100k-pillar-body {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.85fr) minmax(0, 1.35fr);
+    align-items: baseline;
+    gap: 18px;
+}
+
+@media (max-width: 780px) {
+    .ofl-100k-pillar-body {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}
+
+.ofl-100k-pillar-body h3 {
+    margin: 0 !important;
+    font-size: 1.12rem !important;
+    font-weight: 600 !important;
+    color: var(--ofl-lux-ink) !important;
+}
+
+.ofl-100k-pillar-body p {
+    margin: 0 !important;
+    font-size: 0.83rem !important;
+    line-height: 1.52 !important;
+    color: var(--ofl-lux-ink-soft) !important;
+}
+
+#pillars .exec-tags {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    margin: 2px 0 0 0 !important;
+}
+
+html body:not(.light-mode) #pillars .exec-tag {
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    padding: 4px 10px !important;
+    border-radius: 5px !important;
+    background: rgba(245, 241, 232, 0.05) !important;
+    border: 1px solid rgba(232, 200, 148, 0.14) !important;
+    color: rgba(245, 241, 232, 0.72) !important;
+}
+
+.ofl-100k-pillar-scope {
+    padding: 10px 12px 8px;
+    border-radius: 8px;
+    background: rgba(8, 7, 6, 0.56);
+    border: 1px solid rgba(232, 200, 148, 0.10);
+}
+
+/* ==========================================================================
+   5. SHIPPED SYSTEMS (#projects) — SMOKED-OBSIDIAN ARCHITECTURAL GLASS (PNG 04)
+   ========================================================================== */
+html body:not(.light-mode) #projects {
+    background:
+        radial-gradient(ellipse 68% 48% at 50% 0%, rgba(232, 190, 126, 0.07) 0%, transparent 70%),
+        #100f0d !important;
+    border: 1px solid rgba(232, 200, 148, 0.12) !important;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55) !important;
+}
+
+html body:not(.light-mode) #projects .ofl-bp-line {
+    stroke: rgba(232, 200, 148, 0.08) !important;
+}
+
+html body:not(.light-mode) #projects .ofl-bp-cross {
+    stroke: rgba(232, 200, 148, 0.36) !important;
+}
+
+/* Completely replace jarring bright pastel cards with dark smoked-obsidian glass */
+html body:not(.light-mode) #projects .about-card,
+html body:not(.light-mode) #projects .about-card.wispr-apricot,
+html body:not(.light-mode) #projects .about-card.wispr-coral,
+html body:not(.light-mode) #projects .about-card.wispr-lavender,
+html body:not(.light-mode) #projects .about-card.wispr-mint,
+html body:not(.light-mode) #projects .about-card.wispr-sand,
+html body:not(.light-mode) #projects .about-card.wispr-sky {
+    background: linear-gradient(155deg, rgba(24, 22, 19, 0.96) 0%, rgba(15, 14, 12, 0.98) 100%) !important;
+    background-color: #141311 !important;
+    color: var(--ofl-lux-ink) !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--ofl-lux-border) !important;
+    box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(242, 214, 162, 0.12) !important;
+    padding: 22px 24px 18px !important;
+}
+
+html body:not(.light-mode) #projects .about-card.ofl-card-float,
+html body:not(.light-mode) #projects .about-card:hover {
+    border-color: var(--ofl-lux-border-strong) !important;
+    transform: translateY(-4px) !important;
+    box-shadow:
+        0 28px 58px rgba(0, 0, 0, 0.64),
+        inset 0 1px 0 rgba(248, 222, 174, 0.22) !important;
+}
+
+html body:not(.light-mode) #projects .ofl-proj-crop {
+    border-color: rgba(232, 200, 148, 0.42) !important;
+}
+
+html body:not(.light-mode) #projects .about-card.ofl-card-float .ofl-proj-crop {
+    border-color: var(--ofl-lux-gold) !important;
+}
+
+html body:not(.light-mode) #projects .about-card h3 {
+    color: var(--ofl-lux-ink) !important;
+    font-size: 1.06rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+}
+
+html body:not(.light-mode) #projects .about-card p {
+    color: var(--ofl-lux-ink-soft) !important;
+    font-size: 0.80rem !important;
+    line-height: 1.54 !important;
+}
+
+html body:not(.light-mode) #projects .ofl-proj-kind-pill {
+    background: transparent !important;
+    color: rgba(232, 200, 148, 0.72) !important;
+    padding: 0 !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0.11em !important;
+    margin-bottom: 10px !important;
+}
+
+html body:not(.light-mode) #projects .about-card .exec-tag {
+    background: rgba(245, 241, 232, 0.055) !important;
+    color: rgba(245, 241, 232, 0.74) !important;
+    border: 1px solid rgba(232, 200, 148, 0.14) !important;
+    border-radius: 5px !important;
+    font-family: var(--ofl-ed-font-mono) !important;
+    font-size: 0.60rem !important;
+    padding: 3px 8px !important;
+}
+
+html body:not(.light-mode) #projects .about-card .project-corner-repo {
+    background: rgba(245, 241, 232, 0.08) !important;
+    color: var(--ofl-lux-ink) !important;
+    border: 1px solid rgba(232, 200, 148, 0.16) !important;
+    top: 16px !important;
+    right: 16px !important;
+}
+
+html body:not(.light-mode) #projects .about-card .project-corner-repo i {
+    color: var(--ofl-lux-ink) !important;
+}
+
+html body:not(.light-mode) #projects .about-card.ofl-proj-blueprint-card .project-card-bottom {
+    border-top: 1px solid rgba(232, 200, 148, 0.12) !important;
+    margin-top: 16px !important;
+    padding-top: 12px !important;
+}
+
+html body:not(.light-mode) #projects .ofl-system-cue {
+    color: var(--ofl-lux-gold) !important;
+}
+
+/* 2-Column Split Inside Each Shipped Systems Card (Copy Left + Blueprint Wireframe Right) */
+.ofl-100k-sys-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(156px, 0.85fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+@media (max-width: 1180px) {
+    .ofl-100k-sys-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ofl-100k-sys-diagram {
+    border-radius: 9px;
+    background: linear-gradient(180deg, rgba(10, 9, 8, 0.86) 0%, rgba(14, 13, 11, 0.72) 100%);
+    border: 1px solid rgba(232, 200, 148, 0.14);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 152px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ofl-100k-sys-diagram svg {
+    width: 100%;
+    height: 100%;
+    max-height: 154px;
+    display: block;
+    overflow: visible;
+}
+
+body.light-mode .ofl-100k-sys-diagram {
+    background: rgba(20, 20, 19, 0.06);
+    border-color: rgba(20, 20, 19, 0.14);
+}
+
+/* ==========================================================================
+   6. ENGAGEMENT TIERS (#engagements) — MONOCHROME OBSIDIAN + POPULAR SPOTLIGHT
+   ========================================================================== */
+#engagements .ofl-badge-wrap,
+#engagements .ofl-tier-step-rail,
+#engagements .ofl-tier-crops,
+#engagements .ofl-tier-strip {
+    display: none !important;
+}
+
+html body #engagements .about-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+}
+
+@media (max-width: 980px) {
+    html body #engagements .about-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+html body:not(.light-mode) #engagements .about-card {
+    position: relative !important;
+    border-radius: 14px !important;
+    padding: 24px 24px 22px !important;
+    background: linear-gradient(180deg, #161412 0%, #100f0d 100%) !important;
+    border: 1px solid var(--ofl-lux-border) !important;
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(242, 214, 162, 0.10) !important;
+    overflow: hidden !important;
+}
+
+/* Warm Champagne-Gold Top Spotlight Rim Glow on Popular Middle Card (PNG 04) */
+html body:not(.light-mode) #engagements .about-card.ofl-100k-tier--popular {
+    border-color: rgba(240, 204, 142, 0.44) !important;
+    background:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(245, 206, 138, 0.16) 0%, transparent 72%),
+        linear-gradient(180deg, #1b1814 0%, #11100d 100%) !important;
+    box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.62),
+        0 -2px 24px rgba(240, 204, 142, 0.10),
+        inset 0 1px 0 rgba(255, 232, 186, 0.58) !important;
+}
+
+html body:not(.light-mode) #engagements .about-card.ofl-100k-tier--popular::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #fae2b4 50%, transparent 100%);
+    box-shadow: 0 0 18px rgba(250, 224, 174, 0.72);
+    pointer-events: none;
+}
+
+.ofl-100k-tier-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(232, 200, 148, 0.10);
+    font-family: var(--ofl-ed-font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(232, 200, 148, 0.66);
+}
+
+.ofl-100k-tier-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f0be74;
+    box-shadow: 0 0 10px rgba(240, 190, 116, 0.85);
+}
+
+.ofl-100k-tier-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.ofl-100k-tier-name {
+    font-family: var(--ofl-ed-font-sans);
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--ofl-lux-ink);
+    margin: 0;
+}
+
+.ofl-100k-tier-price {
+    font-family: var(--ofl-ed-font-sans);
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: var(--ofl-lux-gold-bright);
+    white-space: nowrap;
+}
+
+body.light-mode .ofl-100k-tier-name,
+body.light-mode .ofl-100k-tier-price {
+    color: #141413;
+}
+
+html body:not(.light-mode) #engagements .about-card .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+    margin-top: 18px !important;
+    font-size: 0.84rem !important;
+    padding: 11px 16px !important;
+}
+
+html body:not(.light-mode) #engagements .about-card .btn.secondary {
+    background: rgba(245, 241, 232, 0.05) !important;
+    border: 1px solid rgba(232, 200, 148, 0.16) !important;
+    color: var(--ofl-lux-ink) !important;
+}
+
+html body:not(.light-mode) #engagements .about-card.ofl-100k-tier--popular .btn.primary {
+    background: linear-gradient(180deg, rgba(212, 166, 98, 0.24) 0%, rgba(164, 120, 62, 0.18) 100%) !important;
+    color: #fae3b8 !important;
+    border: 1px solid rgba(240, 204, 142, 0.44) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 234, 192, 0.24) !important;
+}
+
+/* ==========================================================================
+   7. CONTACT DESK & RADIANT ORBITAL HORIZON FOOTER (PNG 05)
+   ========================================================================== */
+html body:not(.light-mode) #contact {
+    position: relative;
+}
+
+html body:not(.light-mode) #contact::before {
+    content: '';
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    width: min(760px, 92vw);
+    height: 220px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse 60% 70% at 50% 10%, rgba(242, 202, 134, 0.16) 0%, rgba(217, 152, 92, 0.05) 52%, transparent 76%);
+    filter: blur(24px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+html body:not(.light-mode) #contact .audit-card {
+    position: relative !important;
+    z-index: 2 !important;
+    background:
+        radial-gradient(ellipse 68% 36% at 50% 0%, rgba(240, 200, 132, 0.08) 0%, transparent 72%),
+        linear-gradient(180deg, #161412 0%, #100f0d 100%) !important;
+    border: 1px solid rgba(232, 200, 148, 0.16) !important;
+    border-radius: 22px !important;
+    box-shadow:
+        0 30px 72px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(248, 220, 168, 0.24) !important;
+}
+
+html body:not(.light-mode) footer.ofl-editorial-footer .ofl-footer-horizon-stage {
+    padding-top: 22px !important;
+    background:
+        radial-gradient(56% 110% at 50% 42%, rgba(242, 196, 124, 0.22) 0%, rgba(217, 146, 86, 0.08) 44%, transparent 74%) !important;
+}
+
+html body:not(.light-mode) footer.ofl-editorial-footer .ofl-horizon-arc-main {
+    stroke: rgba(246, 212, 154, 0.56) !important;
+    stroke-width: 1.65 !important;
+    filter: drop-shadow(0 0 8px rgba(246, 208, 142, 0.55));
+}
+
+html body:not(.light-mode) footer.ofl-editorial-footer .ofl-horizon-arc-inner {
+    stroke: rgba(226, 154, 102, 0.44) !important;
+}
+
+html body:not(.light-mode) footer.ofl-editorial-footer .ofl-wm-ch {
+    color: rgba(245, 240, 230, 0.92) !important;
+}
+
+/* ==========================================================================
+   8. SITE-WIDE SUBPAGE COHESION (SERVICES, SYSTEMS, PROCESS, RESEARCH, ABOUT, LEGAL, NOTES)
+   ========================================================================== */
+html body:not(.light-mode) .ofl-subhero-metrics,
+html body:not(.light-mode) .ofl-matcher-box,
+html body:not(.light-mode) .ofl-service-card,
+html body:not(.light-mode) .ofl-cadence-card,
+html body:not(.light-mode) .ofl-fit-card,
+html body:not(.light-mode) .ofl-cta-band,
+html body:not(.light-mode) .ofl-bento-card,
+html body:not(.light-mode) .ofl-founder-profile-banner,
+html body:not(.light-mode) #skills .ofl-spec-matrix,
+html body:not(.light-mode) #team .exec-card {
+    background: linear-gradient(180deg, rgba(23, 21, 19, 0.94) 0%, rgba(15, 14, 12, 0.96) 100%) !important;
+    border: 1px solid var(--ofl-lux-border) !important;
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(242, 214, 162, 0.12) !important;
+}
+
+html body:not(.light-mode) .ofl-practice-band--ink {
+    background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(232, 190, 126, 0.06) 0%, transparent 70%),
+        #100f0d !important;
+    border-top: 1px solid rgba(232, 200, 148, 0.10) !important;
+    border-bottom: 1px solid rgba(232, 200, 148, 0.10) !important;
+}
+
+html body:not(.light-mode) .ofl-stat-val {
+    color: var(--ofl-lux-gold-bright) !important;
+}
+
+html body:not(.light-mode) .ofl-subhero-title em,
+html body:not(.light-mode) .ofl-cta-band h2 em {
+    color: var(--ofl-lux-gold) !important;
+}
+
+/* Smooth SVG Waveform Dash Pulse Animation */
+@keyframes oflWaveFlow {
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -48; }
+}
+
+.ofl-100k-wave-anim {
+    stroke-dasharray: 4 0;
+}
+
+.ofl-100k-pulse-dash {
+    stroke-dasharray: 4 4;
+    animation: oflWaveFlow 3.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ofl-wall-pool--overhead,
+    .ofl-100k-pulse-dash {
+        animation: none !important;
+    }
+}

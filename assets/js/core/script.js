@@ -349,7 +349,7 @@ window.addEventListener('scroll', () => {
 
 // Theme Celestial Engraving Dial Switcher (top-right floating artwork on desktop, mobile drawer button on <=850px)
 (function () {
-    const savedTheme = localStorage.getItem('studio-theme-preference') || 'light';
+    const savedTheme = localStorage.getItem('studio-theme-preference') || 'dark';
     if (savedTheme === 'light') document.body.classList.add('light-mode');
     else document.body.classList.remove('light-mode');
 
