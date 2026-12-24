@@ -7,7 +7,7 @@
 
 (function () {
     const KEY = 'studio-theme-preference';
-    const saved = localStorage.getItem(KEY) || 'dark';
+    const saved = localStorage.getItem(KEY) || 'light';
     if (saved === 'light') {
         document.body.classList.add('light-mode');
     } else {
