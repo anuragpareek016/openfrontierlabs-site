@@ -136,23 +136,23 @@
     const PRINCIPLES = [
         {
             num: '01',
-            title: 'AI for language, reliable code for math and rules',
-            desc: 'AI handles unstructured text and judgment; strict Python and SQL rules enforce financial math, formatting, and business logic without guesswork.'
+            title: 'Zero-hallucination guardrails built into every workflow',
+            desc: 'AI handles unstructured text, triage, and synthesis while deterministic code enforces math, approvals, and business rules, so your automation never invents numbers or embarrasses your brand.'
         },
         {
             num: '02',
-            title: 'Customer data isolation built into the database',
-            desc: 'Multi-tenant security is enforced directly inside PostgreSQL itself — never left to a single app filter that one missed query could bypass.'
+            title: 'Private, bank-grade data boundaries by default',
+            desc: 'Your company data stays isolated inside your own secure infrastructure and never trains public models. Access controls are enforced at the database layer, never fragile prompts.'
         },
         {
             num: '03',
-            title: 'Honest benchmarks and clear project labels',
-            desc: 'Every performance number explains what it was compared against, how it was tested, and whether it is a studio product, client engagement, or R&D prototype.'
+            title: 'From first AI setup to advanced agents under one roof',
+            desc: 'Start with a quick workflow automation setup and scale into 24/7 autonomous AI agents and custom production systems without switching agencies or rebuilding from scratch.'
         },
         {
             num: '04',
-            title: 'Direct engineering team with 4+ hrs US Eastern overlap',
-            desc: 'Start with a free 20-minute fit call, then work directly with the engineers building your system. Reply within 24 hours, written technical plan in 48 hours.'
+            title: '100% IP ownership and direct senior engineers',
+            desc: 'No black-box retainers or account managers. Work directly with the engineers building your AI stack, get a clear roadmap within 48 hours, and own 100% of your code and workflows.'
         }
     ];
 

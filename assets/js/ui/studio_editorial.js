@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Inject Anthropic "Engineering Principles" section + Full Right-Side Risograph Art Plate after #benchmarks
     const benchmarksSec = document.getElementById('benchmarks');
     if (benchmarksSec && data.PRINCIPLES && data.SPOT_ART) {
-        const PRINCIPLE_TAGS = ['DETERMINISTIC', 'RLS_LOCKED', 'VERIFIED', 'DIRECT_ET'];
+        const PRINCIPLE_TAGS = ['GUARDRAILED', 'PRIVATE_DATA', 'SETUP_TO_SCALE', '100%_IP_OWNED'];
         const principlesArt = data.renderArtPlate
             ? data.renderArtPlate(
                 'principles',
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="pinned-section-wrapper">
                     <div class="pinned-heading ofl-principles-aside">
                         <h2 class="section-title">Our <em>Principles</em></h2>
-                        <p class="ofl-pinned-sub">Four practical engineering rules we follow on every project.</p>
+                        <p class="ofl-pinned-sub">Four guarantees that make AI safe, private, and profitable in production.</p>
                     </div>
                     <div class="section-content">
                         <div class="ofl-editorial-split ofl-principles-split">
