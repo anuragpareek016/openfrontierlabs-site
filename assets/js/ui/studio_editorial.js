@@ -25,9 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const editorialHeader = document.createElement('div');
         editorialHeader.className = 'editorial-hero-header';
         editorialHeader.innerHTML = `
-            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> OPENFRONTIER LABS · AI &amp; DATA STUDIO</span>
+            <span class="editorial-eyebrow"><span class="editorial-eyebrow-dot" aria-hidden="true"></span> OPENFRONTIER LABS · END-TO-END AI AUTOMATION</span>
             <h1 class="editorial-hero-title">
-                Deterministic systems,<br><em>engineered to scale.</em>
+                Automate your company,<br><em>from setup to scale.</em>
             </h1>
         `;
         identityEl.parentNode.replaceChild(editorialHeader, identityEl);
