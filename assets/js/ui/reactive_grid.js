@@ -1,56 +1,48 @@
 /* ==========================================================================
-   OPENFRONTIER FLUID NEON MESH + ORGANIC WAVE CONTOUR & FILM GRAIN ENGINE
-   Pairs layered CSS radial ribbons (blur 82px–114px) + matte noise overlay
-   with transparent WebGL flowing wave contours, liquid comet trail, rounded
-   prism hover plates, optical click ripples, eclipse orb halo & mood sync.
+   OPENFRONTIER LABS · MATTE DARK PLASTER STUDIO WALL & LANTERN ENGINE
+   Renders a photographic matte warm-obsidian Venetian plaster wall with
+   organic multi-scale stucco grain, subtle overhead warm falloff, smooth
+   cursor-reactive golden lantern sheen, and delicate floating dust motes.
+   Zero diagonal stripes, zero neon blobs. Clean alabaster Light Mode preserved.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-    const isSnake = window.location.pathname.includes('snake');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Inject Layered Heavily Blurred Fluid Mesh Backdrop (filter: blur(82px..114px))
+    // 1. Matte Architectural Wall Base Layer (replaces old neon ribbon blobs)
     const backdrop = document.createElement('div');
-    backdrop.className = 'fluid-mesh-backdrop';
+    backdrop.className = 'fluid-mesh-backdrop ofl-studio-plaster-base';
     backdrop.setAttribute('aria-hidden', 'true');
-    backdrop.innerHTML = `
-        <div class="fluid-ribbon periwinkle-left"></div>
-        <div class="fluid-ribbon violet-bottom-left"></div>
-        <div class="fluid-ribbon navy-anchor-top"></div>
-        <div class="fluid-ribbon navy-anchor-bottom"></div>
-        <div class="fluid-ribbon luminous-arc-1"></div>
-        <div class="fluid-ribbon luminous-arc-2"></div>
-        <div class="fluid-ribbon magenta-right"></div>
-        <div class="fluid-ribbon neon-pink-right"></div>
-    `;
     document.body.insertBefore(backdrop, document.body.firstChild);
 
-    // 2. Inject Subtle Fine-Grain Matte Noise Overlay
+    // 2. Fine Photographic Plaster Grain Overlay (multi-scale organic matte texture)
     const grainEl = document.createElement('div');
-    grainEl.className = 'fluid-grain-overlay';
+    grainEl.className = 'fluid-grain-overlay ofl-studio-plaster-grain';
     grainEl.setAttribute('aria-hidden', 'true');
     try {
+        const size = 256;
         const gTile = document.createElement('canvas');
-        gTile.width = 160;
-        gTile.height = 160;
+        gTile.width = size;
+        gTile.height = size;
         const gCtx = gTile.getContext('2d');
-        const gImg = gCtx.createImageData(160, 160);
-        for (let i = 0; i < gImg.data.length; i += 4) {
-            // Triangular-PDF fine matte grain centered around neutral gray 128
+        const gImg = gCtx.createImageData(size, size);
+        const data = gImg.data;
+        for (let i = 0; i < data.length; i += 4) {
+            // Warm neutral fine stucco grain (triangular PDF around 128)
             const n = Math.floor(((Math.random() + Math.random()) * 0.5) * 255);
-            gImg.data[i] = n;
-            gImg.data[i + 1] = n;
-            gImg.data[i + 2] = n;
-            gImg.data[i + 3] = 255;
+            data[i] = Math.min(255, n + 3);
+            data[i + 1] = n;
+            data[i + 2] = Math.max(0, n - 4);
+            data[i + 3] = 255;
         }
         gCtx.putImageData(gImg, 0, 0);
         grainEl.style.backgroundImage = `url(${gTile.toDataURL('image/png')})`;
     } catch (_) {
-        // Fallback if canvas data URL restricted
+        // Fallback if canvas data URL is restricted
     }
     document.body.insertBefore(grainEl, backdrop.nextSibling);
 
-    // 3. Transparent Interactive Wave-Contour & Prism WebGL Canvas Layer (between mesh & grain)
+    // 3. Full-Viewport WebGL Matte Plaster & Warm Cursor Lantern Canvas
     const canvas = document.createElement('canvas');
     canvas.id = 'reactive-grid-canvas';
     Object.assign(canvas.style, {
@@ -71,81 +63,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let height = window.innerHeight || 1;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Pointer & comet ribbon state
-    let targetMouseX = 0.56;
-    let targetMouseY = 0.48;
-    let currentMouseX = 0.56;
-    let currentMouseY = 0.48;
-    let rawVelX = 0.0;
-    let rawVelY = 0.0;
-    let smoothVelX = 0.0;
-    let smoothVelY = 0.0;
-    let hoverGlowFactor = 0.0;
-
-    const TRAIL_LEN = 6;
-    const trail = Array.from({ length: TRAIL_LEN }, () => [0.56, 0.48]);
-    let trailEnergy = 0.0;
-
-    // Hover rectangle prism plate (cx, cy, hw, hh)
-    let hoverRectTarget = [0.5, 0.5, 0.12, 0.08];
-    let hoverRectCurrent = [0.5, 0.5, 0.12, 0.08];
-    let hoverBoxIntensityTarget = 0.0;
-    let hoverBoxIntensityCurrent = 0.0;
-
-    // Portrait / OFL Orb tracking (cx, cy, radiusY_uv, active)
-    let orbCurrent = [0.75, 0.50, 0.16, 0.0];
-    let orbHoverTarget = 0.0;
-    let orbHoverCurrent = 0.0;
-
-    // Tech-icon discipline mood color sync
-    let moodColorTarget = [0.52, 0.72, 1.0];
-    let moodColorCurrent = [0.52, 0.72, 1.0];
-    let moodMixTarget = 0.0;
-    let moodMixCurrent = 0.0;
-
-    const MAX_RIPPLES = 4;
-    const ripples = Array.from({ length: MAX_RIPPLES }, () => [-10.0, -10.0, -999.0, 0.0]);
-    let rippleWriteIdx = 0;
-
-    let pulseTarget = 0.0;
-    let pulseCurrent = 0.0;
-    let sweepStartSec = -99.0;
-    let audioActive = 0.0;
-
-    let currentScrollNorm = 0.0;
+    let targetMouseX = 0.68;
+    let targetMouseY = 0.58;
+    let currentMouseX = 0.68;
+    let currentMouseY = 0.58;
+    let pointerActive = 0.0;
     let targetScrollNorm = 0.0;
+    let currentScrollNorm = 0.0;
 
     const startTime = performance.now();
-    function nowSec() {
-        return prefersReducedMotion ? 0.0 : (performance.now() - startTime) * 0.001;
-    }
-
-    const MOOD_MAP = [
-        ['fa-brain', [0.64, 0.36, 1.00]],
-        ['fa-chart-line', [0.45, 0.78, 1.00]],
-        ['fa-robot', [0.98, 0.35, 0.88]],
-        ['fa-network-wired', [0.38, 0.56, 1.00]],
-        ['fa-database', [0.74, 0.45, 1.00]],
-        ['fa-python', [0.52, 0.76, 1.00]],
-        ['fa-cloud', [0.22, 0.86, 1.00]],
-        ['fa-terminal', [0.18, 0.94, 0.70]],
-        ['fa-code', [1.00, 0.34, 0.72]]
-    ];
-
-    function detectIconMood(el) {
-        const icon = el.querySelector('i');
-        if (!icon) return null;
-        const cls = icon.className || '';
-        for (const [key, rgb] of MOOD_MAP) {
-            if (cls.includes(key)) return rgb;
-        }
-        return null;
-    }
-
-    function measureOrb() {
-        // Keep full-circle WebGL halo disabled behind the hero emblem
-        orbCurrent[3] = 0.0;
-    }
 
     window.updateGridTheme = function () {
         targetLight = document.body.classList.contains('light-mode') ? 1.0 : 0.0;
@@ -158,35 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function pushPointer(clientX, clientY) {
         if (!width || !height) return;
-        const nx = clientX / width;
-        const ny = 1.0 - (clientY / height);
-        const dx = nx - targetMouseX;
-        const dy = ny - targetMouseY;
-        const stepDist = Math.hypot(dx, dy);
-        rawVelX = Math.max(-0.28, Math.min(0.28, rawVelX + dx * 2.4));
-        rawVelY = Math.max(-0.28, Math.min(0.28, rawVelY + dy * 2.4));
-        targetMouseX = nx;
-        targetMouseY = ny;
-        hoverGlowFactor = 1.0;
-        trailEnergy = Math.min(1.0, trailEnergy + stepDist * 9.5);
-    }
-
-    function spawnRipple(clientX, clientY, strength = 1.0) {
-        if (!width || !height || prefersReducedMotion) return;
-        ripples[rippleWriteIdx] = [
-            clientX / width,
-            1.0 - (clientY / height),
-            nowSec(),
-            strength
-        ];
-        rippleWriteIdx = (rippleWriteIdx + 1) % MAX_RIPPLES;
-    }
-
-    function triggerSweep() {
-        if (!prefersReducedMotion) {
-            sweepStartSec = nowSec();
-            pulseTarget = 1.0;
-        }
+        targetMouseX = Math.max(0, Math.min(1, clientX / width));
+        targetMouseY = Math.max(0, Math.min(1, 1.0 - (clientY / height)));
+        pointerActive = 1.0;
     }
 
     document.addEventListener('mousemove', (e) => pushPointer(e.clientX, e.clientY), { passive: true });
@@ -196,68 +96,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
 
-    document.addEventListener('pointerdown', (e) => {
-        pushPointer(e.clientX, e.clientY);
-    }, { passive: true });
-
-    document.addEventListener('mouseover', (e) => {
-        const bubble = e.target.closest('.idea-bubble');
-        if (bubble) {
-            const mood = detectIconMood(bubble);
-            if (mood) {
-                moodColorTarget = mood;
-                moodMixTarget = 0.90;
-            }
-        }
-        // Soft ambient pulse when hovering identity without drawing any rectangle around the name
-        if (e.target.closest('.hero-identity-wrapper')) {
-            pulseTarget = Math.max(pulseTarget, 0.65);
-        }
-        hoverBoxIntensityTarget = 0.0;
-    }, { passive: true });
-
-    document.addEventListener('mouseout', (e) => {
-        if (e.target.closest('.idea-bubble') && !(e.relatedTarget && e.relatedTarget.closest('.idea-bubble'))) {
-            moodMixTarget = 0.0;
-        }
-        if (e.target.closest('#hero-profile-container, .profile-img, .idea-bubble') &&
-            !(e.relatedTarget && e.relatedTarget.closest('#hero-profile-container, .profile-img, .idea-bubble'))) {
-            orbHoverTarget = 0.0;
-        }
-        hoverBoxIntensityTarget = 0.0;
-    }, { passive: true });
-
-    document.addEventListener('click', (e) => {
-        const audioBtn = e.target.closest('.hud-audio-pill');
-        if (audioBtn) {
-            setTimeout(() => {
-                audioActive = audioBtn.classList.contains('enabled') ? 1.0 : 0.0;
-            }, 40);
-        }
-    }, { passive: true });
-
     window.addEventListener('scroll', () => {
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         targetScrollNorm = Math.min(1, Math.max(0, window.scrollY / docH));
-        measureOrb();
     }, { passive: true });
 
     const gl = canvas.getContext('webgl', {
         alpha: true,
         premultipliedAlpha: true,
-        antialias: true,
+        antialias: false,
         depth: false,
         stencil: false,
         powerPreference: 'low-power',
         preserveDrawingBuffer: false
     });
-
-    if (gl) {
-        initWebGL(gl);
-    } else {
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-    }
 
     function resizeCanvas() {
         width = window.innerWidth || 1;
@@ -268,402 +120,237 @@ document.addEventListener('DOMContentLoaded', () => {
         if (gl) {
             gl.viewport(0, 0, canvas.width, canvas.height);
         }
-        measureOrb();
     }
 
-    function initWebGL(glCtx) {
-        const vertSrc = `
-            attribute vec2 a_pos;
-            void main() {
-                gl_Position = vec4(a_pos, 0.0, 1.0);
-            }
-        `;
-
-        const fragSrc = `
-            precision highp float;
-
-            uniform vec2 u_res;
-            uniform vec2 u_mouse;
-            uniform vec2 u_vel;
-            uniform float u_pointerActive;
-            uniform float u_time;
-            uniform float u_light;
-            uniform float u_scroll;
-            uniform float u_snake;
-            uniform float u_pulse;
-            uniform float u_sweepAge;
-            uniform float u_audioOn;
-            uniform vec4 u_hoverRect;
-            uniform float u_hoverIntensity;
-            uniform vec4 u_orb;
-            uniform float u_orbHover;
-            uniform vec3 u_moodColor;
-            uniform float u_moodMix;
-            uniform vec4 u_ripples[4];
-            uniform vec2 u_trail[6];
-            uniform float u_trailEnergy;
-
-            float sdBox(vec2 p, vec2 b) {
-                float r = min(0.018, min(b.x, b.y) * 0.45);
-                vec2 q = abs(p) - (b - vec2(r));
-                return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-            }
-
-            float sdSegment(vec2 p, vec2 a, vec2 b) {
-                vec2 pa = p - a;
-                vec2 ba = b - a;
-                float h = clamp(dot(pa, ba) / max(0.00001, dot(ba, ba)), 0.0, 1.0);
-                return length(pa - ba * h);
-            }
-
-            vec3 prismHue(float x) {
-                return 0.5 + 0.5 * cos(6.2831853 * (x + vec3(0.00, 0.33, 0.67)));
-            }
-
-            void main() {
-                vec2 uv = gl_FragCoord.xy / u_res.xy;
-                float aspect = u_res.x / max(1.0, u_res.y);
-                float t = u_time;
-
-                // ----------------------------------------------------------
-                // 1) Interactive Ripples, Comet Trail & Diagonal Wave Field
-                // ----------------------------------------------------------
-                vec2 uvInteractive = uv;
-                float rippleGlow = 0.0;
-                float ripplePrism = 0.0;
-                float rippleCrest = 0.0;
-
-                for (int i = 0; i < 4; i++) {
-                    vec4 rp = u_ripples[i];
-                    if (rp.w > 0.01) {
-                        float age = t - rp.z;
-                        if (age >= 0.0 && age < 2.2) {
-                            vec2 rd = uv - rp.xy;
-                            rd.x *= aspect;
-                            float rLen = max(0.0001, length(rd));
-                            float front = age * 0.56;
-                            float ring = exp(-pow((rLen - front) / 0.072, 2.0));
-                            float edgeRing = exp(-pow((rLen - front - 0.016) / 0.018, 2.0));
-                            float fade = (1.0 - smoothstep(0.0, 2.2, age)) * rp.w;
-                            float wave = sin((rLen - front) * 28.0) * ring * fade;
-                            uvInteractive += (rd / rLen) * wave * 0.024;
-                            rippleGlow += ring * fade * 0.25;
-                            ripplePrism += edgeRing * fade * 0.42;
-                            rippleCrest += ring * fade;
-                        }
-                    }
-                }
-
-                // Liquid Comet Ribbon (explicit unroll for WebGL1 compatibility)
-                vec2 pAspect = vec2(uv.x * aspect, uv.y);
-                float cometMask = 0.0;
-                vec2 cometWarp = vec2(0.0);
-                {
-                    vec2 t0 = vec2(u_trail[0].x * aspect, u_trail[0].y);
-                    vec2 t1 = vec2(u_trail[1].x * aspect, u_trail[1].y);
-                    vec2 t2 = vec2(u_trail[2].x * aspect, u_trail[2].y);
-                    vec2 t3 = vec2(u_trail[3].x * aspect, u_trail[3].y);
-                    vec2 t4 = vec2(u_trail[4].x * aspect, u_trail[4].y);
-                    vec2 t5 = vec2(u_trail[5].x * aspect, u_trail[5].y);
-
-                    float g0 = exp(-pow(sdSegment(pAspect, t0, t1) / 0.032, 2.0)) * 1.00;
-                    float g1 = exp(-pow(sdSegment(pAspect, t1, t2) / 0.026, 2.0)) * 0.84;
-                    float g2 = exp(-pow(sdSegment(pAspect, t2, t3) / 0.020, 2.0)) * 0.68;
-                    float g3 = exp(-pow(sdSegment(pAspect, t3, t4) / 0.015, 2.0)) * 0.52;
-                    float g4 = exp(-pow(sdSegment(pAspect, t4, t5) / 0.010, 2.0)) * 0.36;
-
-                    cometMask = max(max(max(g0, g1), max(g2, g3)), g4) * u_trailEnergy;
-                    cometWarp = ((t1 - t0) * g0 + (t2 - t1) * g1 + (t3 - t2) * g2 + (t4 - t3) * g3 + (t5 - t4) * g4) * 0.55;
-                }
-
-                vec2 md = uvInteractive - u_mouse;
-                vec2 mdAspect = vec2(md.x * aspect, md.y);
-                float mDist = length(mdAspect);
-                float mFalloff = exp(-mDist * mDist * 20.0);
-                float velMag = length(u_vel);
-                vec2 perp = vec2(-mdAspect.y, mdAspect.x);
-                vec2 cursorWarp = (-u_vel * 1.15 + perp * velMag * 1.45 - mdAspect * 0.22) * mFalloff
-                                + cometWarp * u_trailEnergy;
-
-                // Action shockwave sweep
-                float sweepBand = 0.0;
-                if (u_sweepAge >= 0.0 && u_sweepAge < 1.35) {
-                    float diagPos = (uv.x * 0.72 + uv.y * 0.28);
-                    float sweepFront = u_sweepAge * 1.18 - 0.12;
-                    sweepBand = exp(-pow((diagPos - sweepFront) / 0.11, 2.0))
-                              * (1.0 - smoothstep(0.0, 1.35, u_sweepAge));
-                    uvInteractive += vec2(0.015, 0.010) * sweepBand;
-                }
-
-                // ----------------------------------------------------------
-                // 2) Organic Flowing Wave Contours Across the Fluid Mesh
-                // ----------------------------------------------------------
-                vec2 pw = vec2(uvInteractive.x * aspect, uvInteractive.y) + cursorWarp
-                        + vec2(0.0, (u_scroll - 0.5) * 0.14);
-                float audioBoost = 1.0 + u_audioOn * 0.35 * sin(t * 2.2);
-
-                // Smooth organic diagonal flowing contour field
-                float wavePhase = pw.x * 2.6 - pw.y * 2.1
-                                + sin(pw.y * 3.8 + t * 0.28 * audioBoost) * 0.42
-                                + cos(pw.x * 3.1 - t * 0.22) * 0.36
-                                + length(pw - vec2(aspect * 0.5, 0.5)) * 1.8;
-                float contourRaw = abs(fract(wavePhase) - 0.5);
-                float ambientContour = smoothstep(0.042, 0.008, contourRaw);
-
-                // Ambient contour softly visible everywhere, intensifies inside compact cursor torch / ripples / trail
-                float torchZone = clamp(
-                    exp(-mDist * mDist * 24.0) * (0.35 + 0.65 * u_pointerActive) +
-                    cometMask * 0.65 +
-                    rippleCrest * 0.90 +
-                    sweepBand * 0.75,
-                    0.0, 1.0
-                );
-                float contourAlpha = ambientContour * mix(0.038, 0.24, torchZone);
-
-                // Harmonized warm terracotta / amethyst-ivory ribbon tint matched to editorial canvas
-                vec3 terracottaTone = vec3(0.90, 0.48, 0.35);
-                vec3 periwinkleTone = vec3(0.56, 0.68, 1.00);
-                vec3 violetTone     = vec3(0.68, 0.48, 0.98);
-                vec3 amberTone      = vec3(0.98, 0.74, 0.48);
-                vec3 contourHue = mix(mix(violetTone, periwinkleTone, uv.y), terracottaTone, smoothstep(0.28, 0.78, uv.x));
-                if (u_snake > 0.5) contourHue = vec3(0.15, 0.95, 0.55);
-                contourHue = mix(contourHue, u_moodColor, u_moodMix * 0.75);
-
-                // ----------------------------------------------------------
-                // 3) Hover Nameplate / Card Rounded Prism Plate + Specular
-                // ----------------------------------------------------------
-                vec2 hbDiff = uv - u_hoverRect.xy;
-                hbDiff.x *= aspect;
-                vec2 hbSize = vec2(u_hoverRect.z * aspect, u_hoverRect.w);
-                float boxSigned = sdBox(hbDiff, hbSize);
-                float boxD = max(0.0, boxSigned);
-
-                float hoverPlate = exp(-boxD * boxD * 105.0) * u_hoverIntensity * 0.24;
-                float insideMask = smoothstep(0.015, -0.022, boxSigned) * u_hoverIntensity;
-                float specBeam = exp(-mDist * mDist * 28.0) * insideMask * 0.22;
-                float boxRimBand = exp(-pow(abs(boxSigned - 0.002) / 0.009, 2.0)) * u_hoverIntensity;
-                float prismAngle = atan(hbDiff.y, hbDiff.x) * 0.45 + t * 0.22;
-                vec3 prismSpec = prismHue(prismAngle + mDist * 0.8);
-
-                // ----------------------------------------------------------
-                // 4) Portrait / OFL Orb Halo Disabled (clean transparent mark)
-                // ----------------------------------------------------------
-                float eclipseRing = 0.0;
-                float orbMoodGlow = 0.0;
-
-                // Whisper-subtle atmospheric cursor shimmer that never washes out text contrast
-                float pointerPresence = 0.45 + 0.55 * u_pointerActive;
-                float broadRoshni = exp(-mDist * mDist * 28.0) * (0.045 + min(0.04, velMag * 0.35));
-                float coreRoshni  = exp(-mDist * mDist * 75.0) * (0.055 + min(0.05, velMag * 0.45));
-                float cursorLens  = (broadRoshni + coreRoshni) * pointerPresence;
-                float cometGlow   = cometMask * 0.10;
-
-                // Combine transparent optical effects in premultiplied RGBA
-                vec3 effectRgb = vec3(0.0);
-                float effectA = 0.0;
-
-                vec3 darkLensCol = mix(terracottaTone, mix(periwinkleTone, amberTone, 0.45), smoothstep(0.2, 0.85, u_mouse.x));
-                darkLensCol = mix(darkLensCol, vec3(0.92, 0.64, 0.50), clamp(coreRoshni * 0.50, 0.0, 0.25));
-                vec3 lightLensCol = mix(vec3(0.92, 0.47, 0.31), vec3(0.98, 0.70, 0.40), smoothstep(0.15, 0.85, u_mouse.y));
-                vec3 lensCol = mix(darkLensCol, lightLensCol, u_light);
-                lensCol = mix(lensCol, u_moodColor, u_moodMix * 0.75);
-
-                float lightAtten = mix(1.0, 0.40, u_light);
-                float softGlowA = clamp((cursorLens + cometGlow + hoverPlate + specBeam + rippleGlow * 0.75 + sweepBand * 0.16 + orbMoodGlow + u_pulse * 0.06) * lightAtten, 0.0, 0.14);
-                effectRgb += lensCol * softGlowA;
-                effectA = max(effectA, softGlowA);
-
-                float rimA = clamp(boxRimBand * 0.26 + ripplePrism * 0.34 + sweepBand * 0.14, 0.0, 0.55);
-                effectRgb += prismSpec * rimA;
-                effectA = max(effectA, rimA);
-
-                float ecA = clamp(eclipseRing * 0.52, 0.0, 0.65);
-                effectRgb += mix(lensCol, prismSpec, 0.35) * ecA;
-                effectA = max(effectA, ecA);
-
-                vec3 cCol = mix(contourHue, contourHue * 0.42, u_light);
-                effectRgb += cCol * contourAlpha;
-                effectA = clamp(max(effectA, contourAlpha), 0.0, 0.78);
-
-                vec3 outRgb = effectA > 0.0001 ? clamp(effectRgb / max(effectA, 0.001), 0.0, 1.0) : vec3(0.0);
-                gl_FragColor = vec4(outRgb * effectA, effectA);
-            }
-        `;
-
-        function compile(type, src) {
-            const sh = glCtx.createShader(type);
-            glCtx.shaderSource(sh, src);
-            glCtx.compileShader(sh);
-            if (!glCtx.getShaderParameter(sh, glCtx.COMPILE_STATUS)) return null;
-            return sh;
-        }
-
-        const vs = compile(glCtx.VERTEX_SHADER, vertSrc);
-        const fs = compile(glCtx.FRAGMENT_SHADER, fragSrc);
-        if (!vs || !fs) {
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-            return;
-        }
-
-        const prog = glCtx.createProgram();
-        glCtx.attachShader(prog, vs);
-        glCtx.attachShader(prog, fs);
-        glCtx.linkProgram(prog);
-        if (!glCtx.getProgramParameter(prog, glCtx.LINK_STATUS)) {
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-            return;
-        }
-        glCtx.useProgram(prog);
-        glCtx.clearColor(0, 0, 0, 0);
-
-        const buf = glCtx.createBuffer();
-        glCtx.bindBuffer(glCtx.ARRAY_BUFFER, buf);
-        glCtx.bufferData(glCtx.ARRAY_BUFFER, new Float32Array([
-            -1, -1, 1, -1, -1, 1,
-            -1, 1, 1, -1, 1, 1
-        ]), glCtx.STATIC_DRAW);
-
-        const posLoc = glCtx.getAttribLocation(prog, 'a_pos');
-        glCtx.enableVertexAttribArray(posLoc);
-        glCtx.vertexAttribPointer(posLoc, 2, glCtx.FLOAT, false, 0, 0);
-
-        const uRes = glCtx.getUniformLocation(prog, 'u_res');
-        const uMouse = glCtx.getUniformLocation(prog, 'u_mouse');
-        const uVel = glCtx.getUniformLocation(prog, 'u_vel');
-        const uPointerActive = glCtx.getUniformLocation(prog, 'u_pointerActive');
-        const uTime = glCtx.getUniformLocation(prog, 'u_time');
-        const uLight = glCtx.getUniformLocation(prog, 'u_light');
-        const uScroll = glCtx.getUniformLocation(prog, 'u_scroll');
-        const uSnake = glCtx.getUniformLocation(prog, 'u_snake');
-        const uPulse = glCtx.getUniformLocation(prog, 'u_pulse');
-        const uSweepAge = glCtx.getUniformLocation(prog, 'u_sweepAge');
-        const uAudioOn = glCtx.getUniformLocation(prog, 'u_audioOn');
-        const uHoverRect = glCtx.getUniformLocation(prog, 'u_hoverRect');
-        const uHoverIntensity = glCtx.getUniformLocation(prog, 'u_hoverIntensity');
-        const uOrb = glCtx.getUniformLocation(prog, 'u_orb');
-        const uOrbHover = glCtx.getUniformLocation(prog, 'u_orbHover');
-        const uMoodColor = glCtx.getUniformLocation(prog, 'u_moodColor');
-        const uMoodMix = glCtx.getUniformLocation(prog, 'u_moodMix');
-        const uTrailEnergy = glCtx.getUniformLocation(prog, 'u_trailEnergy');
-
-        const uRipples = Array.from({ length: MAX_RIPPLES }, (_, i) => glCtx.getUniformLocation(prog, `u_ripples[${i}]`));
-        const uTrail = Array.from({ length: TRAIL_LEN }, (_, i) => glCtx.getUniformLocation(prog, `u_trail[${i}]`));
-
+    if (!gl) {
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
-        setTimeout(measureOrb, 350);
+        return;
+    }
 
-        let rafId = null;
-        let lastFrameTime = performance.now();
+    const vertSrc = `
+        attribute vec2 a_pos;
+        void main() {
+            gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+    `;
 
-        function drawFrame(now) {
-            const dt = Math.min(0.1, Math.max(0.001, (now - lastFrameTime) * 0.001));
-            lastFrameTime = now;
-            const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
+    const fragSrc = `
+        precision highp float;
 
-            const themeK = 1 - Math.exp(-dt * 14.0);
-            const mouseK = 1 - Math.exp(-dt * 11.0);
-            const boxK = 1 - Math.exp(-dt * 9.5);
-            const velDecay = Math.exp(-dt * 6.5);
+        uniform vec2 u_res;
+        uniform vec2 u_mouse;
+        uniform float u_pointerActive;
+        uniform float u_time;
+        uniform float u_light;
+        uniform float u_scroll;
 
-            currentLight += (targetLight - currentLight) * themeK;
-            if (Math.abs(targetLight - currentLight) < 0.002) currentLight = targetLight;
-
-            currentMouseX += (targetMouseX - currentMouseX) * mouseK;
-            currentMouseY += (targetMouseY - currentMouseY) * mouseK;
-            currentScrollNorm += (targetScrollNorm - currentScrollNorm) * mouseK;
-
-            // Smooth pointer parallax on layered CSS blurred mesh ribbons
-            backdrop.style.setProperty('--mx', `${((currentMouseX - 0.5) * 44).toFixed(1)}px`);
-            backdrop.style.setProperty('--my', `${((0.5 - currentMouseY) * 34).toFixed(1)}px`);
-
-            trail[0][0] += (targetMouseX - trail[0][0]) * (1 - Math.exp(-dt * 24.0));
-            trail[0][1] += (targetMouseY - trail[0][1]) * (1 - Math.exp(-dt * 24.0));
-            for (let i = 1; i < TRAIL_LEN; i++) {
-                const segK = 1 - Math.exp(-dt * (20.0 - i * 2.4));
-                trail[i][0] += (trail[i - 1][0] - trail[i][0]) * segK;
-                trail[i][1] += (trail[i - 1][1] - trail[i][1]) * segK;
-            }
-            trailEnergy *= Math.exp(-dt * 1.45);
-
-            smoothVelX += (rawVelX - smoothVelX) * mouseK;
-            smoothVelY += (rawVelY - smoothVelY) * mouseK;
-            rawVelX *= velDecay;
-            rawVelY *= velDecay;
-            hoverGlowFactor *= Math.exp(-dt * 0.28);
-
-            for (let i = 0; i < 4; i++) {
-                hoverRectCurrent[i] += (hoverRectTarget[i] - hoverRectCurrent[i]) * boxK;
-            }
-            hoverBoxIntensityCurrent += (hoverBoxIntensityTarget - hoverBoxIntensityCurrent) * boxK;
-
-            orbHoverCurrent += (orbHoverTarget - orbHoverCurrent) * boxK;
-            moodMixCurrent += (moodMixTarget - moodMixCurrent) * boxK;
-            for (let i = 0; i < 3; i++) {
-                moodColorCurrent[i] += (moodColorTarget[i] - moodColorCurrent[i]) * boxK;
-            }
-
-            pulseCurrent += (pulseTarget - pulseCurrent) * (1 - Math.exp(-dt * 12.0));
-            pulseTarget *= Math.exp(-dt * 3.0);
-
-            if (orbCurrent[3] < 0.5) measureOrb();
-
-            glCtx.clear(glCtx.COLOR_BUFFER_BIT);
-            glCtx.uniform2f(uRes, canvas.width, canvas.height);
-            glCtx.uniform2f(uMouse, currentMouseX, currentMouseY);
-            glCtx.uniform2f(uVel, smoothVelX, smoothVelY);
-            glCtx.uniform1f(uPointerActive, hoverGlowFactor);
-            glCtx.uniform1f(uTime, elapsed);
-            glCtx.uniform1f(uLight, currentLight);
-            glCtx.uniform1f(uScroll, currentScrollNorm);
-            glCtx.uniform1f(uSnake, isSnake ? 1.0 : 0.0);
-            glCtx.uniform1f(uPulse, pulseCurrent);
-            glCtx.uniform1f(uSweepAge, sweepStartSec < -50 ? 99.0 : Math.max(0.0, elapsed - sweepStartSec));
-            glCtx.uniform1f(uAudioOn, audioActive);
-            glCtx.uniform4f(uHoverRect, hoverRectCurrent[0], hoverRectCurrent[1], hoverRectCurrent[2], hoverRectCurrent[3]);
-            glCtx.uniform1f(uHoverIntensity, hoverBoxIntensityCurrent);
-            glCtx.uniform4f(uOrb, orbCurrent[0], orbCurrent[1], orbCurrent[2], orbCurrent[3]);
-            glCtx.uniform1f(uOrbHover, orbHoverCurrent);
-            glCtx.uniform3f(uMoodColor, moodColorCurrent[0], moodColorCurrent[1], moodColorCurrent[2]);
-            glCtx.uniform1f(uMoodMix, moodMixCurrent);
-            glCtx.uniform1f(uTrailEnergy, trailEnergy);
-
-            for (let i = 0; i < MAX_RIPPLES; i++) {
-                const r = ripples[i];
-                glCtx.uniform4f(uRipples[i], r[0], r[1], r[2], r[3]);
-            }
-            for (let i = 0; i < TRAIL_LEN; i++) {
-                glCtx.uniform2f(uTrail[i], trail[i][0], trail[i][1]);
-            }
-
-            glCtx.drawArrays(glCtx.TRIANGLES, 0, 6);
-
-            if (!prefersReducedMotion && !document.hidden) {
-                rafId = requestAnimationFrame(drawFrame);
-            } else {
-                rafId = null;
-            }
+        float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
         }
 
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && !rafId && !prefersReducedMotion) {
-                lastFrameTime = performance.now();
-                rafId = requestAnimationFrame(drawFrame);
-            }
-        });
+        float valueNoise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+        }
 
-        const origUpdate = window.updateGridTheme;
-        window.updateGridTheme = function () {
-            origUpdate();
-            triggerSweep();
-            if (!rafId) {
-                currentLight = targetLight;
-                drawFrame(performance.now());
+        float fbm(vec2 p) {
+            float v = 0.0;
+            float amp = 0.5;
+            mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+            for (int i = 0; i < 4; i++) {
+                v += amp * valueNoise(p);
+                p = rot * p * 2.04 + vec2(11.7, 7.3);
+                amp *= 0.5;
             }
-        };
+            return v;
+        }
 
-        rafId = requestAnimationFrame(drawFrame);
+        void main() {
+            vec2 uv = gl_FragCoord.xy / u_res.xy;
+            float aspect = u_res.x / max(1.0, u_res.y);
+            vec2 p = vec2(uv.x * aspect, uv.y);
+
+            // Subtle scroll-linked plaster wall travel so texture feels physical
+            vec2 wallP = p + vec2(0.0, -u_scroll * 0.45);
+
+            // Multi-scale Venetian plaster cloud & fine stucco tooth
+            float macroCloud = fbm(wallP * 2.25);
+            float midTrowel  = fbm(wallP * 6.4 + vec2(macroCloud * 0.55));
+            float fineTooth  = valueNoise(wallP * 38.0);
+            float microPore  = hash21(floor(gl_FragCoord.xy * 0.75));
+
+            // Organic plaster height variation (0..1)
+            float plaster = macroCloud * 0.52 + midTrowel * 0.30 + fineTooth * 0.12 + microPore * 0.06;
+
+            // Soft vignette framing the dark studio wall
+            vec2 vc = uv - vec2(0.50, 0.52);
+            float vignette = smoothstep(0.92, 0.16, length(vc * vec2(1.05, 1.15)));
+
+            // Warm dark obsidian charcoal plaster palette
+            vec3 darkDeep = vec3(0.055, 0.051, 0.047);   // #0e0d0c
+            vec3 darkMid  = vec3(0.094, 0.088, 0.080);   // #181614
+            vec3 darkWarm = vec3(0.125, 0.114, 0.100);   // #201d19
+            vec3 darkBase = mix(darkDeep, darkMid, vignette * 0.78 + 0.18);
+            darkBase = mix(darkBase, darkWarm, smoothstep(0.32, 0.76, plaster) * 0.62);
+
+            // Light mode: warm alabaster archival paper
+            vec3 lightDeep = vec3(0.925, 0.906, 0.867);
+            vec3 lightHigh = vec3(0.973, 0.961, 0.933);
+            vec3 lightBase = mix(lightDeep, lightHigh, 0.55 + (plaster - 0.5) * 0.24);
+
+            vec3 wallCol = mix(darkBase, lightBase, u_light);
+
+            // Subtle cursor-reactive warm lantern sheen gliding over the plaster texture
+            vec2 md = uv - u_mouse;
+            vec2 mdA = vec2(md.x * aspect, md.y);
+            float mDist = length(mdA);
+            float lanternBroad = exp(-mDist * mDist * 5.2) * (0.38 + 0.62 * u_pointerActive);
+            float lanternCore  = exp(-mDist * mDist * 22.0) * u_pointerActive;
+
+            // Specular catch on raised plaster micro-texture under cursor light
+            float plasterCatch = smoothstep(0.38, 0.78, plaster);
+            vec3 warmGold = vec3(0.84, 0.63, 0.36);
+            vec3 lightWarm = vec3(0.85, 0.47, 0.34);
+
+            vec3 darkLightAdd = warmGold * (lanternBroad * 0.075 + lanternCore * 0.055) * (0.72 + 0.48 * plasterCatch);
+            vec3 lightTintAdd = (lightWarm - wallCol) * (lanternBroad * 0.025);
+
+            wallCol += mix(darkLightAdd, lightTintAdd, u_light);
+
+            // Ultra-delicate drifting warm dust motes (dark mode only, very restrained)
+            if (u_light < 0.95) {
+                float dust = 0.0;
+                for (int i = 0; i < 6; i++) {
+                    float fi = float(i);
+                    vec2 seed = vec2(0.18 + fract(fi * 0.37) * 0.72, 0.15 + fract(fi * 0.61) * 0.75);
+                    vec2 drift = vec2(
+                        sin(u_time * (0.14 + fi * 0.02) + fi * 2.1) * 0.035,
+                        cos(u_time * (0.11 + fi * 0.015) + fi * 1.7) * 0.045
+                    );
+                    vec2 dpos = seed + drift;
+                    vec2 dd = uv - dpos;
+                    dd.x *= aspect;
+                    float speck = exp(-dot(dd, dd) * 42000.0);
+                    // Motes catch light primarily near the cursor or right-side hero lamp zone
+                    float nearLamp = exp(-dot(dpos - vec2(0.68, 0.66), dpos - vec2(0.68, 0.66)) * 6.0);
+                    float nearCursor = exp(-dot(dpos - u_mouse, dpos - u_mouse) * 10.0) * u_pointerActive;
+                    dust += speck * (0.12 + 0.55 * max(nearLamp, nearCursor));
+                }
+                wallCol += vec3(0.96, 0.80, 0.52) * dust * (1.0 - u_light) * 0.42;
+            }
+
+            gl_FragColor = vec4(wallCol, 1.0);
+        }
+    `;
+
+    function compile(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+        return sh;
     }
+
+    const vs = compile(gl.VERTEX_SHADER, vertSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) {
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        return;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        return;
+    }
+
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1, -1, 1, -1, -1, 1,
+        -1, 1, 1, -1, 1, 1
+    ]), gl.STATIC_DRAW);
+
+    const posLoc = gl.getAttribLocation(prog, 'a_pos');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+    const uPointerActive = gl.getUniformLocation(prog, 'u_pointerActive');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uLight = gl.getUniformLocation(prog, 'u_light');
+    const uScroll = gl.getUniformLocation(prog, 'u_scroll');
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let rafId = null;
+    let lastFrameTime = performance.now();
+
+    function drawFrame(now) {
+        const dt = Math.min(0.1, Math.max(0.001, (now - lastFrameTime) * 0.001));
+        lastFrameTime = now;
+        const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
+
+        const themeK = 1 - Math.exp(-dt * 12.0);
+        const mouseK = 1 - Math.exp(-dt * 7.5);
+
+        currentLight += (targetLight - currentLight) * themeK;
+        if (Math.abs(targetLight - currentLight) < 0.002) currentLight = targetLight;
+
+        currentMouseX += (targetMouseX - currentMouseX) * mouseK;
+        currentMouseY += (targetMouseY - currentMouseY) * mouseK;
+        currentScrollNorm += (targetScrollNorm - currentScrollNorm) * mouseK;
+        pointerActive *= Math.exp(-dt * 0.32);
+
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform2f(uMouse, currentMouseX, currentMouseY);
+        gl.uniform1f(uPointerActive, pointerActive);
+        gl.uniform1f(uTime, elapsed);
+        gl.uniform1f(uLight, currentLight);
+        gl.uniform1f(uScroll, currentScrollNorm);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        if (!prefersReducedMotion && !document.hidden) {
+            rafId = requestAnimationFrame(drawFrame);
+        } else {
+            rafId = null;
+        }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !rafId && !prefersReducedMotion) {
+            lastFrameTime = performance.now();
+            rafId = requestAnimationFrame(drawFrame);
+        }
+    });
+
+    const origUpdate = window.updateGridTheme;
+    window.updateGridTheme = function () {
+        origUpdate();
+        if (!rafId) {
+            currentLight = targetLight;
+            drawFrame(performance.now());
+        }
+    };
+
+    rafId = requestAnimationFrame(drawFrame);
 });

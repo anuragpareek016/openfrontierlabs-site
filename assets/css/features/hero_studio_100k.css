@@ -1,0 +1,445 @@
+/* ==========================================================================
+   OPENFRONTIER LABS · STEP 1: $100K LUXURY STUDIO PLASTER WALL & OPTION 02 HERO
+   Scoped strictly to:
+     1) Global Matte Obsidian Plaster Wall & Ambient Noise Harmony
+     2) Floating Dark Obsidian Navbar Harmony
+     3) Hero Option 02: Hanging Matte-Black & Brass Pendant Lamp, Volumetric
+        Warm Golden Wall Pool, Top-Bezel Specular Sheen, Cursor-Reactive
+        Grounded Cast Shadow, Brushed Champagne-Gold Dial Emblem & Bottom
+        Telemetry Strip.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL MATTE DARK PLASTER WALL HARMONY (ZERO NEON / ZERO STREAKS)
+   -------------------------------------------------------------------------- */
+html body:not(.light-mode) {
+    background: #121110 !important;
+    background-color: #121110 !important;
+    color: #f5f2eb !important;
+}
+
+.background-glow {
+    display: none !important;
+}
+
+#particle-canvas {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+html body:not(.light-mode) .fluid-mesh-backdrop,
+html body:not(.light-mode) .ofl-studio-plaster-base {
+    background: radial-gradient(120% 100% at 62% 24%, #1b1916 0%, #121110 52%, #0b0a09 100%) !important;
+}
+
+html body:not(.light-mode) #reactive-grid-canvas {
+    opacity: 1 !important;
+}
+
+html body:not(.light-mode) .fluid-grain-overlay.ofl-studio-plaster-grain {
+    opacity: 0.145 !important;
+    mix-blend-mode: soft-light !important;
+    background-size: 220px 220px !important;
+}
+
+html body.light-mode .fluid-grain-overlay.ofl-studio-plaster-grain {
+    opacity: 0.085 !important;
+    mix-blend-mode: multiply !important;
+    background-size: 220px 220px !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. NAVBAR HARMONY AGAINST MATTE PLASTER WALL
+   -------------------------------------------------------------------------- */
+@media (min-width: 851px) {
+    html body:not(.light-mode) .ofl-nav-notch-svg {
+        filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.56)) !important;
+    }
+
+    html body:not(.light-mode) .ofl-nav-notch-path {
+        fill: #131210 !important;
+        stroke: rgba(245, 236, 220, 0.09) !important;
+        stroke-width: 1px !important;
+    }
+
+    html body:not(.light-mode) .ofl-nav-orb {
+        background: #161513 !important;
+        box-shadow:
+            0 8px 18px rgba(0, 0, 0, 0.58),
+            0 0 0 1px rgba(245, 236, 220, 0.10),
+            inset 0 1px 0 rgba(255, 248, 235, 0.12) !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO STAGE LAYOUT & CLEAN WALL BEHIND DIAL (OPTION 02)
+   -------------------------------------------------------------------------- */
+html body header#home.hero {
+    position: relative !important;
+    min-height: 100vh !important;
+    padding-top: 122px !important;
+    padding-bottom: 86px !important;
+    overflow: hidden !important;
+    isolation: isolate;
+}
+
+/* Remove cluttered wireframe gears behind the dial so dark plaster wall shines */
+#ofl-hero-drafting-backdrop {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Left Column Typography & Refined CTAs */
+html body:not(.light-mode) #home .editorial-eyebrow {
+    color: #d98458 !important;
+    font-size: 0.70rem !important;
+    letter-spacing: 0.15em !important;
+    margin-bottom: 14px !important;
+}
+
+html body:not(.light-mode) #home h1.editorial-hero-title {
+    color: #f6f3ec !important;
+    font-size: clamp(2.55rem, 4.35vw, 3.85rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.07 !important;
+    letter-spacing: -0.032em !important;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+html body:not(.light-mode) #home .subtitle {
+    margin-top: 18px !important;
+    margin-bottom: 14px !important;
+}
+
+html body:not(.light-mode) #home .subtitle .highlight {
+    color: rgba(245, 240, 230, 0.90) !important;
+    font-size: 1.04rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+}
+
+html body:not(.light-mode) #home .hero-text {
+    color: rgba(232, 225, 214, 0.74) !important;
+    font-size: 0.97rem !important;
+    line-height: 1.66 !important;
+    max-width: 520px !important;
+}
+
+html body:not(.light-mode) #home .cta-buttons {
+    margin-top: 28px !important;
+    gap: 12px !important;
+}
+
+html body:not(.light-mode) #home .cta-buttons .btn.primary {
+    background: #f5f2ea !important;
+    color: #141311 !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html body:not(.light-mode) #home .cta-buttons .btn.primary:hover {
+    background: #ffffff !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body:not(.light-mode) #home .cta-buttons .btn.secondary {
+    background: rgba(255, 255, 255, 0.055) !important;
+    color: rgba(245, 241, 232, 0.90) !important;
+    padding: 12px 22px !important;
+    border: 1px solid rgba(245, 236, 220, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(245, 236, 220, 0.28) !important;
+    color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. OPTION 02 HANGING PENDANT LAMP RIG & VOLUMETRIC GOLDEN LIGHT POOL
+   -------------------------------------------------------------------------- */
+.ofl-pendant-wall-pool {
+    position: absolute;
+    left: var(--ofl-lamp-x, 68%);
+    top: var(--ofl-lamp-bottom-y, 240px);
+    width: var(--ofl-pool-size, 820px);
+    height: var(--ofl-pool-size, 820px);
+    transform: translate(calc(-50% + var(--ofl-light-shift-x, 0px)), calc(-18% + var(--ofl-light-shift-y, 0px)));
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse 34% 24% at 50% 19%, rgba(255, 232, 168, 0.34) 0%, rgba(235, 184, 98, 0.18) 42%, transparent 75%),
+        radial-gradient(ellipse 68% 62% at 50% 34%, rgba(214, 162, 86, 0.24) 0%, rgba(168, 122, 58, 0.10) 46%, rgba(112, 80, 38, 0.03) 70%, transparent 100%);
+    filter: blur(8px);
+    opacity: 1;
+    transition: opacity 0.35s ease;
+    will-change: transform;
+}
+
+.ofl-pendant-cone {
+    position: absolute;
+    left: var(--ofl-lamp-x, 68%);
+    top: var(--ofl-lamp-bottom-y, 240px);
+    width: var(--ofl-cone-w, 540px);
+    height: var(--ofl-cone-h, 460px);
+    transform: translate(calc(-50% + var(--ofl-light-shift-x, 0px) * 0.5), -6px);
+    pointer-events: none;
+    z-index: 1;
+    background: conic-gradient(
+        from 150deg at 50% 0%,
+        transparent 0deg,
+        rgba(244, 198, 114, 0.16) 16deg,
+        rgba(255, 224, 152, 0.25) 30deg,
+        rgba(244, 198, 114, 0.16) 44deg,
+        transparent 60deg
+    );
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 48%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 48%, rgba(0, 0, 0, 0) 100%);
+    filter: blur(18px);
+    opacity: 0.92;
+    transition: opacity 0.35s ease;
+    will-change: transform;
+}
+
+/* Interactive Cursor Lantern Glow in Hero */
+.ofl-hero-cursor-lantern {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    transform: translate3d(calc(var(--ofl-cx, 68%) - 230px), calc(var(--ofl-cy, 44%) - 230px), 0);
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(246, 202, 122, 0.13) 0%,
+        rgba(216, 162, 82, 0.055) 38%,
+        transparent 72%
+    );
+    opacity: var(--ofl-lantern-op, 0);
+    transition: opacity 0.35s ease;
+    will-change: transform, opacity;
+}
+
+/* Hanging Pendant Fixture Rig (anchored from y = 0 straight to above dial) */
+.ofl-hero-pendant-rig {
+    position: absolute;
+    top: 0;
+    left: var(--ofl-lamp-x, 68%);
+    width: var(--ofl-lamp-w, 128px);
+    height: var(--ofl-lamp-bottom-y, 240px);
+    transform: translateX(-50%) rotate(var(--ofl-sway-deg, 0deg));
+    transform-origin: 50% 0%;
+    pointer-events: none;
+    z-index: 6;
+    user-select: none;
+    will-change: transform;
+    transition: opacity 0.35s ease;
+}
+
+/* Seamless matte-black ceiling cord from y = 0 down into the brass collar */
+.ofl-pendant-cord {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: calc(100% - var(--ofl-lamp-shade-h, 76px));
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #060606 0%, #2d2925 46%, #080707 100%);
+    box-shadow: 1px 0 3px rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+/* Photoreal matte-black & brushed-brass pendant shade */
+.ofl-pendant-img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    height: auto;
+    transform: translateX(-50%);
+    display: block;
+    z-index: 2;
+    filter:
+        drop-shadow(0 10px 18px rgba(0, 0, 0, 0.62))
+        contrast(1.04)
+        brightness(0.98);
+}
+
+/* Warm incandescent spill right below the shade rim */
+.ofl-pendant-bulb-glow {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 118%;
+    height: 36px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse 56% 52% at 50% 34%,
+        rgba(255, 236, 180, 0.72) 0%,
+        rgba(244, 192, 102, 0.34) 44%,
+        rgba(218, 158, 72, 0.08) 72%,
+        transparent 100%
+    );
+    filter: blur(5px);
+    z-index: 1;
+}
+
+/* Hide pendant light & fixture cleanly in Light Mode */
+html body.light-mode .ofl-hero-pendant-rig,
+html body.light-mode .ofl-pendant-wall-pool,
+html body.light-mode .ofl-pendant-cone,
+html body.light-mode .ofl-hero-cursor-lantern,
+html body.light-mode .ofl-dial-cast-shadow,
+html body.light-mode .ofl-dial-top-specular {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. CHRONOMETER DIAL DEPTH, GROUNDED CAST SHADOW & TOP BEZEL SPECULAR
+   -------------------------------------------------------------------------- */
+html body:not(.light-mode) #home .hero-content,
+html body:not(.light-mode) #home .hero-visual {
+    position: relative;
+    z-index: 4;
+}
+
+/* Grounded directional shadow cast onto the plaster wall below the dial */
+.ofl-dial-cast-shadow {
+    position: absolute;
+    inset: -4%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    transform: translate3d(
+        calc(var(--ofl-shadow-x, -8px)),
+        calc(var(--ofl-shadow-y, 34px)),
+        0
+    ) scale(1.02, 0.98);
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.56) 44%,
+        rgba(0, 0, 0, 0.24) 64%,
+        transparent 78%
+    );
+    filter: blur(20px);
+    will-change: transform;
+}
+
+/* Subtle warm champagne specular rim catching the overhead pendant on 10:30-1:30 bezel arc */
+.ofl-dial-top-specular {
+    position: absolute;
+    inset: 0.4%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 8;
+    background: conic-gradient(
+        from calc(-46deg + var(--ofl-spec-angle, 0deg)) at 50% 50%,
+        transparent 0deg,
+        rgba(255, 236, 190, 0.14) 16deg,
+        rgba(255, 246, 214, 0.52) 46deg,
+        rgba(255, 236, 190, 0.14) 76deg,
+        transparent 92deg,
+        transparent 360deg
+    );
+    -webkit-mask-image: radial-gradient(circle, transparent 67.5%, rgba(0, 0, 0, 1) 68.8%, rgba(0, 0, 0, 0.85) 70.6%, transparent 72.2%);
+    mask-image: radial-gradient(circle, transparent 67.5%, rgba(0, 0, 0, 1) 68.8%, rgba(0, 0, 0, 0.85) 70.6%, transparent 72.2%);
+    mix-blend-mode: screen;
+    opacity: 0.88;
+}
+
+/* Warm brushed champagne-gold typography & icons inside the dark chronometer dial */
+html body:not(.light-mode) #hero-profile-container.ofl-astrolabe-stage {
+    --ofl-astro-ink: #ead9b7;
+    --ofl-astro-ink-soft: rgba(234, 217, 183, 0.56);
+    --ofl-chrono-gold: #cfb382;
+    --ofl-chrono-tick: rgba(226, 206, 168, 0.72);
+    --ofl-chrono-guilloche: rgba(234, 217, 183, 0.085);
+}
+
+html body:not(.light-mode) #hero-profile-container.ofl-astrolabe-stage .ofl-hero-mark {
+    position: relative;
+    z-index: 2;
+}
+
+html body:not(.light-mode) .ofl-dial-drag-cue {
+    color: rgba(228, 215, 192, 0.56) !important;
+    top: 4% !important;
+    left: -1% !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. HERO BOTTOM TELEMETRY STRIP
+   -------------------------------------------------------------------------- */
+.ofl-hero-telemetry-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    padding: 18px 24px 20px;
+    border-top: 1px solid rgba(245, 236, 220, 0.065);
+    font-family: var(--ofl-ed-font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(224, 214, 196, 0.50);
+    user-select: none;
+}
+
+.ofl-hero-telemetry-dot {
+    color: rgba(217, 132, 88, 0.55);
+    font-weight: 700;
+}
+
+html body.light-mode .ofl-hero-telemetry-strip {
+    border-top-color: rgba(20, 20, 19, 0.08);
+    color: rgba(20, 20, 19, 0.52);
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIVE SAFEGUARDS (TABLET & MOBILE)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+    html body header#home.hero {
+        padding-top: 108px !important;
+        padding-bottom: 92px !important;
+    }
+
+    .ofl-hero-pendant-rig,
+    .ofl-pendant-wall-pool,
+    .ofl-pendant-cone {
+        display: none !important;
+    }
+
+    .ofl-hero-telemetry-strip {
+        font-size: 0.60rem;
+        letter-spacing: 0.11em;
+        gap: 8px 12px;
+        padding: 14px 16px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ofl-hero-pendant-rig,
+    .ofl-pendant-wall-pool,
+    .ofl-pendant-cone,
+    .ofl-dial-cast-shadow {
+        transition: none !important;
+    }
+}
