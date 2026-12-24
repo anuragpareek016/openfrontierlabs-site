@@ -1,7 +1,13 @@
 /* ==========================================================================
-   OPENFRONTIER LABS · STEP 1 (HD REALISM UPGRADE):
-   OPTION 02 HANGING PENDANT + DUAL-LAYER PHYSICAL SHADOWS +
-   RAYCASTED CURSOR ARROW SHADOW & REALISTIC INTERACTIVE GLOW
+   OPENFRONTIER LABS · STEP 1 (TRUE OPTICAL PHYSICS CONTROLLER)
+   - Feeds exact live viewport coordinates of the single hanging pendant bulb
+     and the circular chronometer dial into the 3D WebGL plaster shader
+     (window.OFLStudioLightState) on load, resize, scroll, and pendant sway.
+   - Raycasts the user's cursor arrow shadow strictly from the pendant bulb:
+     * ZERO fake cursor flashlight.
+     * Arrow shadow appears ONLY where the physical downward cone illuminates
+       the wall/dial (fades cleanly to 0 above the opaque metal shade!).
+     * Shadow direction, length, blur, and contrast follow true 3D optics.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!hero || !dialStage) return;
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSmallScreen = () => window.innerWidth <= 960;
 
     // 1. Upgrade #ofl-metal-emblem-dark & outer bezel to rich brushed champagne-gold
     if (heroSvg) {
@@ -21,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
             darkEmblemGrad.setAttribute('x2', '86%');
             darkEmblemGrad.setAttribute('y2', '94%');
             darkEmblemGrad.innerHTML = `
-                <stop offset="0%" stop-color="#fff3d4"></stop>
-                <stop offset="28%" stop-color="#dfc28c"></stop>
+                <stop offset="0%" stop-color="#fff4d6"></stop>
+                <stop offset="28%" stop-color="#e0c38d"></stop>
                 <stop offset="56%" stop-color="#9c7e4c"></stop>
                 <stop offset="82%" stop-color="#e8ce9a"></stop>
                 <stop offset="100%" stop-color="#b89862"></stop>
@@ -32,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const outerBezelGrad = heroSvg.querySelector('#ofl-bezel-outer-grad');
         if (outerBezelGrad) {
             outerBezelGrad.innerHTML = `
-                <stop offset="0%" stop-color="#fff2cf"></stop>
+                <stop offset="0%" stop-color="#fff3d1"></stop>
                 <stop offset="20%" stop-color="#dabe89"></stop>
                 <stop offset="48%" stop-color="#8b7146"></stop>
                 <stop offset="76%" stop-color="#e7cc96"></stop>
@@ -41,19 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 2. Mount Dual-Layer Physical Cast Shadows (Tight Contact Umbra + Soft Projected Penumbra) + Top Specular
-    if (!dialStage.querySelector('.ofl-dial-shadow-penumbra')) {
-        const penumbra = document.createElement('div');
-        penumbra.className = 'ofl-dial-shadow-penumbra';
-        penumbra.setAttribute('aria-hidden', 'true');
-        dialStage.insertBefore(penumbra, dialStage.firstChild);
-    }
-
-    if (!dialStage.querySelector('.ofl-dial-shadow-umbra')) {
-        const umbra = document.createElement('div');
-        umbra.className = 'ofl-dial-shadow-umbra';
-        umbra.setAttribute('aria-hidden', 'true');
-        dialStage.insertBefore(umbra, dialStage.firstChild.nextSibling);
+    // 2. Mount Dial Face Overhead Sheen & Top-Bezel Metallic Specular Rim
+    if (!dialStage.querySelector('.ofl-dial-face-lit')) {
+        const faceLit = document.createElement('div');
+        faceLit.className = 'ofl-dial-face-lit';
+        faceLit.setAttribute('aria-hidden', 'true');
+        dialStage.appendChild(faceLit);
     }
 
     if (!dialStage.querySelector('.ofl-dial-top-specular')) {
@@ -63,26 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dialStage.appendChild(topSpecular);
     }
 
-    // 3. Mount Photoreal Layered Wall Illumination, Volumetric Cone & Dual-Layer Cursor Glow
-    const ensureHeroLayer = (cls, insertAfter) => {
-        let el = hero.querySelector(`.${cls}`);
-        if (!el) {
-            el = document.createElement('div');
-            el.className = cls;
-            el.setAttribute('aria-hidden', 'true');
-            if (insertAfter) hero.insertBefore(el, insertAfter.nextSibling);
-            else hero.insertBefore(el, hero.firstChild);
-        }
-        return el;
-    };
-
-    const wallPool = ensureHeroLayer('ofl-pendant-wall-pool', null);
-    const wallRelief = ensureHeroLayer('ofl-pendant-wall-relief', wallPool);
-    const lightCone = ensureHeroLayer('ofl-pendant-cone', wallRelief);
-    const cursorLantern = ensureHeroLayer('ofl-hero-cursor-lantern', lightCone);
-    ensureHeroLayer('ofl-hero-cursor-relief', cursorLantern);
-
-    // 4. Mount Hanging Pendant Fixture Rig
+    // 3. Mount Hanging Pendant Fixture Rig (anchored from ceiling y = 0)
     let pendantRig = hero.querySelector('.ofl-hero-pendant-rig');
     if (!pendantRig) {
         pendantRig = document.createElement('div');
@@ -91,15 +72,15 @@ document.addEventListener('DOMContentLoaded', () => {
         pendantRig.innerHTML = `
             <span class="ofl-pendant-cord"></span>
             <span class="ofl-pendant-bulb-glow"></span>
-            <img class="ofl-pendant-img" src="assets/images/hero-pendant-lamp.webp" alt="" width="128" height="128" decoding="async" fetchpriority="high">
+            <img class="ofl-pendant-img" src="assets/images/hero-pendant-lamp.webp" alt="" width="132" height="132" decoding="async" fetchpriority="high">
         `;
         hero.appendChild(pendantRig);
     }
 
-    // 5. Mount Realistic Dual-Layer Cursor Arrow Shadow (Raycasted from Overhead Pendant Bulb)
+    // 4. Mount Realistic Dual-Layer Cursor Arrow Shadow (Raycasted strictly from Pendant Bulb)
     const ARROW_SHADOW_SVG = `
         <svg viewBox="0 0 28 34" fill="none" aria-hidden="true">
-            <path d="M 3 2.5 L 3 25.5 L 8.8 19.8 L 13.4 29.8 L 16.9 28.2 L 12.2 18.2 L 20.6 18.2 Z" fill="rgba(0, 0, 0, 0.88)"></path>
+            <path d="M 3 2.5 L 3 25.5 L 8.8 19.8 L 13.4 29.8 L 16.9 28.2 L 12.2 18.2 L 20.6 18.2 Z" fill="rgba(0, 0, 0, 0.90)"></path>
         </svg>
     `;
 
@@ -121,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hero.appendChild(arrowShadowCore);
     }
 
-    // 6. Mount Bottom Hero Telemetry Strip
+    // 5. Mount Bottom Hero Telemetry Strip
     if (!hero.querySelector('.ofl-hero-telemetry-strip')) {
         const strip = document.createElement('div');
         strip.className = 'ofl-hero-telemetry-strip';
@@ -138,10 +119,36 @@ document.addEventListener('DOMContentLoaded', () => {
         hero.appendChild(strip);
     }
 
-    // Cached live lamp bulb coordinates inside hero (updated on load/resize)
-    let lampOriginX = 0;
-    let lampOriginY = 0;
+    // Geometry cache
+    let lampLocalX = 0;      // inside hero
+    let lampLocalY = 0;      // inside hero (exact shade mouth)
+    let lampCordLen = 220;
     let dialDiameter = 520;
+    let curSwayRad = 0;
+
+    function syncWebGLScene() {
+        const state = window.OFLStudioLightState;
+        if (!state) return;
+        if (isSmallScreen()) {
+            state.active = false;
+            return;
+        }
+        const heroRect = hero.getBoundingClientRect();
+        const dialRect = dialStage.getBoundingClientRect();
+        if (!heroRect.width || !dialRect.width) return;
+
+        // Exact bulb position accounting for physical pendulum swing from ceiling anchor
+        const swingDx = -Math.sin(curSwayRad) * lampCordLen;
+        const swingDy = (Math.cos(curSwayRad) - 1) * lampCordLen;
+
+        state.active = true;
+        state.lampX = heroRect.left + lampLocalX + swingDx;
+        state.lampY = heroRect.top + lampLocalY + swingDy;
+        state.lampTilt = -curSwayRad * 1.35;
+        state.dialX = dialRect.left + dialRect.width * 0.5;
+        state.dialY = dialRect.top + dialRect.height * 0.5;
+        state.dialR = dialRect.width * 0.495;
+    }
 
     function alignPendantToDial() {
         const heroRect = hero.getBoundingClientRect();
@@ -152,23 +159,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const dialTopY = dialRect.top - heroRect.top;
         dialDiameter = dialRect.width;
 
-        const lampW = Math.round(Math.max(98, Math.min(140, dialRect.width * 0.248)));
+        const lampW = Math.round(Math.max(100, Math.min(144, dialRect.width * 0.252)));
         const clearanceY = Math.round(Math.max(30, Math.min(58, dialRect.width * 0.105)));
         const lampBottomY = Math.round(Math.max(96, dialTopY - clearanceY));
-        const poolSize = Math.round(dialRect.width * 1.72);
-        const coneW = Math.round(dialRect.width * 1.18);
-        const coneH = Math.round(dialRect.height * 0.98);
 
-        lampOriginX = dialCenterX;
-        lampOriginY = lampBottomY;
+        lampLocalX = dialCenterX;
+        lampLocalY = lampBottomY;
+        lampCordLen = lampBottomY;
 
         hero.style.setProperty('--ofl-lamp-x', `${dialCenterX.toFixed(1)}px`);
         hero.style.setProperty('--ofl-lamp-bottom-y', `${lampBottomY}px`);
         hero.style.setProperty('--ofl-lamp-w', `${lampW}px`);
         hero.style.setProperty('--ofl-lamp-shade-h', `${Math.round(lampW * 0.56)}px`);
-        hero.style.setProperty('--ofl-pool-size', `${poolSize}px`);
-        hero.style.setProperty('--ofl-cone-w', `${coneW}px`);
-        hero.style.setProperty('--ofl-cone-h', `${coneH}px`);
+
+        syncWebGLScene();
     }
 
     alignPendantToDial();
@@ -179,62 +183,78 @@ document.addEventListener('DOMContentLoaded', () => {
         document.fonts.ready.then(alignPendantToDial);
     }
     window.addEventListener('resize', alignPendantToDial, { passive: true });
+    window.addEventListener('scroll', syncWebGLScene, { passive: true });
     if ('ResizeObserver' in window) {
         const ro = new ResizeObserver(alignPendantToDial);
         ro.observe(hero);
         ro.observe(dialStage);
     }
 
-    // 7. Real-Time Raycasted Cursor Arrow Shadow + Dual Dial Shadow Parallax + Smooth Glow
     if (prefersReducedMotion) return;
 
-    let targetNx = 0;
-    let targetNy = 0;
-    let curNx = 0;
-    let curNy = 0;
-
-    let rawCursorX = 0;
-    let rawCursorY = 0;
-    let curLanternX = 0;
-    let curLanternY = 0;
-    let lanternOpacity = 0;
-    let targetLanternOpacity = 0;
+    // 6. Physically Coupled Pendant Sway + Raycasted Cursor Arrow Shadow
+    let targetSwayDeg = 0;
+    let curSwayDeg = 0;
+    let lastCursorX = 0;
+    let lastCursorY = 0;
     let pointerInside = false;
     let rafActive = false;
 
-    function updateCursorArrowShadow(cx, cy, inside) {
-        if (!inside || !lampOriginX) {
+    function updateCursorArrowShadow() {
+        if (!pointerInside || isSmallScreen() || !lampLocalX) {
             hero.style.setProperty('--ofl-as-op', '0');
             return;
         }
 
-        // Ray vector from overhead pendant bulb to the user's cursor arrow
-        const rx = cx - lampOriginX;
-        const ry = cy - lampOriginY;
-        const dist = Math.hypot(rx, ry);
-        const safeDist = Math.max(dist, 64);
+        // Exact bulb position inside hero (including live sway offset)
+        const swingDx = -Math.sin(curSwayRad) * lampCordLen;
+        const swingDy = (Math.cos(curSwayRad) - 1) * lampCordLen;
+        const bx = lampLocalX + swingDx;
+        const by = lampLocalY + swingDy;
 
-        // Unit ray direction away from the light source
-        const dirX = rx / safeDist;
-        const dirY = ry / safeDist;
+        const rx = lastCursorX - bx;
+        const ry = lastCursorY - by;
+        const unit = Math.max(dialDiameter, 320);
 
-        // Shadow throw distance grows realistically with angle/distance from bulb
-        const distFactor = Math.min(1.0, dist / (dialDiameter * 1.15));
-        const throwCore = 8.5 + distFactor * 14.5;
+        // STRICT SHADE CUTOFF: Above the opaque metal shade mouth (ry < -10), there is ZERO direct light -> ZERO arrow shadow!
+        const belowShade = Math.max(0, Math.min(1, (ry + 12) / 48));
+        if (belowShade <= 0.01) {
+            hero.style.setProperty('--ofl-as-op', '0');
+            return;
+        }
+
+        // 3D ray angle from downward cone axis to cursor
+        const zL = unit * 0.52;
+        const dist3D = Math.hypot(rx, ry, zL);
+        const cosAngle = (ry + zL * 0.18) / Math.max(dist3D, 1);
+        // Smooth physical falloff at the outer edge of the wide ~64 deg light beam
+        const inBeam = Math.max(0, Math.min(1, (cosAngle - 0.16) / 0.52));
+        const dNorm = dist3D / (unit * 0.68);
+        const lightStrength = (1.0 / (0.35 + dNorm * dNorm)) * inBeam * belowShade;
+
+        if (lightStrength < 0.04) {
+            hero.style.setProperty('--ofl-as-op', '0');
+            return;
+        }
+
+        // Project cursor arrow radially away from the 3D bulb onto the wall/dial plane
+        const dist2D = Math.max(Math.hypot(rx, ry), 40);
+        const dirX = rx / dist2D;
+        const dirY = ry / dist2D;
+
+        const angleFactor = Math.min(1.0, dist2D / (unit * 1.05));
+        const throwCore = 7.5 + angleFactor * 16.5;
         const throwPenumbra = throwCore * 1.48;
 
-        // Position shadow projected radially away from bulb (plus natural downward wall drop)
-        const coreX = cx + dirX * throwCore - 2;
-        const coreY = cy + dirY * throwCore + 5.5;
-        const penX = cx + dirX * throwPenumbra - 3.5;
-        const penY = cy + dirY * throwPenumbra + 8.0;
+        const coreX = lastCursorX + dirX * throwCore - 2;
+        const coreY = lastCursorY + dirY * throwCore + 4;
+        const penX = lastCursorX + dirX * throwPenumbra - 3.5;
+        const penY = lastCursorY + dirY * throwPenumbra + 6.5;
 
-        // Shadow is sharper & darker inside the bright lamp cone, softer & fainter in dark room corners
-        const lightProximity = Math.exp(-(dist * dist) / (dialDiameter * dialDiameter * 1.45));
-        const shadowOpacity = Math.max(0.28, Math.min(0.84, 0.26 + lightProximity * 0.62));
-        const shadowBlur = (1.7 + (1.0 - lightProximity) * 2.8 + distFactor * 1.1).toFixed(2);
-        const shadowScale = (1.02 + distFactor * 0.14).toFixed(3);
-        const shadowSkew = Math.max(-14, Math.min(14, -dirX * 11)).toFixed(2);
+        const shadowOpacity = Math.max(0.0, Math.min(0.86, lightStrength * 0.72));
+        const shadowBlur = (1.6 + angleFactor * 2.8 + (1.0 - Math.min(1, lightStrength)) * 1.6).toFixed(2);
+        const shadowScale = (1.02 + angleFactor * 0.14).toFixed(3);
+        const shadowSkew = Math.max(-16, Math.min(16, -dirX * 13)).toFixed(2);
 
         hero.style.setProperty('--ofl-as-x', `${coreX.toFixed(1)}px`);
         hero.style.setProperty('--ofl-as-y', `${coreY.toFixed(1)}px`);
@@ -246,45 +266,19 @@ document.addEventListener('DOMContentLoaded', () => {
         hero.style.setProperty('--ofl-as-skew', `${shadowSkew}deg`);
     }
 
-    function tickLighting() {
-        const k = 0.095;
-        curNx += (targetNx - curNx) * k;
-        curNy += (targetNy - curNy) * k;
-        curLanternX += (rawCursorX - curLanternX) * 0.18;
-        curLanternY += (rawCursorY - curLanternY) * 0.18;
-        lanternOpacity += (targetLanternOpacity - lanternOpacity) * 0.10;
+    function tickPhysics() {
+        curSwayDeg += (targetSwayDeg - curSwayDeg) * 0.085;
+        curSwayRad = (curSwayDeg * Math.PI) / 180;
 
-        const swayDeg = (-curNx * 0.72).toFixed(3);
-        const lightShiftX = (curNx * 14).toFixed(2);
-        const lightShiftY = (curNy * 8).toFixed(2);
+        hero.style.setProperty('--ofl-sway-deg', `${curSwayDeg.toFixed(3)}deg`);
+        dialStage.style.setProperty('--ofl-spec-angle', `${(-curSwayDeg * 14).toFixed(2)}deg`);
+        dialStage.style.setProperty('--ofl-face-lit-x', `${(-curSwayDeg * 6).toFixed(2)}%`);
 
-        // Dual-layer dial shadow parallax (umbra stays tight to bezel, penumbra throws wider on wall)
-        const umbraX = (-2 - curNx * 6).toFixed(2);
-        const umbraY = (14 - curNy * 4).toFixed(2);
-        const penumbraX = (-8 - curNx * 16).toFixed(2);
-        const penumbraY = (46 - curNy * 10).toFixed(2);
-        const specAngle = (curNx * 18).toFixed(2);
+        syncWebGLScene();
+        if (pointerInside) updateCursorArrowShadow();
 
-        hero.style.setProperty('--ofl-sway-deg', `${swayDeg}deg`);
-        hero.style.setProperty('--ofl-light-shift-x', `${lightShiftX}px`);
-        hero.style.setProperty('--ofl-light-shift-y', `${lightShiftY}px`);
-        hero.style.setProperty('--ofl-cx', `${curLanternX.toFixed(1)}px`);
-        hero.style.setProperty('--ofl-cy', `${curLanternY.toFixed(1)}px`);
-        hero.style.setProperty('--ofl-lantern-op', lanternOpacity.toFixed(3));
-
-        dialStage.style.setProperty('--ofl-umbra-x', `${umbraX}px`);
-        dialStage.style.setProperty('--ofl-umbra-y', `${umbraY}px`);
-        dialStage.style.setProperty('--ofl-penumbra-x', `${penumbraX}px`);
-        dialStage.style.setProperty('--ofl-penumbra-y', `${penumbraY}px`);
-        dialStage.style.setProperty('--ofl-spec-angle', `${specAngle}deg`);
-
-        const settled =
-            Math.abs(targetNx - curNx) < 0.002 &&
-            Math.abs(targetNy - curNy) < 0.002 &&
-            Math.abs(targetLanternOpacity - lanternOpacity) < 0.005;
-
-        if (!settled) {
-            requestAnimationFrame(tickLighting);
+        if (Math.abs(targetSwayDeg - curSwayDeg) > 0.004) {
+            requestAnimationFrame(tickPhysics);
         } else {
             rafActive = false;
         }
@@ -293,37 +287,31 @@ document.addEventListener('DOMContentLoaded', () => {
     function kickRaf() {
         if (!rafActive) {
             rafActive = true;
-            requestAnimationFrame(tickLighting);
+            requestAnimationFrame(tickPhysics);
         }
     }
 
     hero.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
         const heroRect = hero.getBoundingClientRect();
-        const dialRect = dialStage.getBoundingClientRect();
-        if (!heroRect.width || !dialRect.width) return;
+        if (!heroRect.width) return;
 
-        rawCursorX = e.clientX - heroRect.left;
-        rawCursorY = e.clientY - heroRect.top;
+        lastCursorX = e.clientX - heroRect.left;
+        lastCursorY = e.clientY - heroRect.top;
         pointerInside = true;
 
-        // Instant zero-lag physical arrow shadow locked to cursor + lamp ray
-        updateCursorArrowShadow(rawCursorX, rawCursorY, true);
+        // Gentle physical pendant micro-sway synced with horizontal cursor position
+        const nx = Math.max(-1, Math.min(1, (lastCursorX - lampLocalX) / (heroRect.width * 0.55)));
+        targetSwayDeg = -nx * 1.15;
 
-        const dialCx = dialRect.left + dialRect.width * 0.5;
-        const dialCy = dialRect.top + dialRect.height * 0.5;
-        targetNx = Math.max(-1, Math.min(1, (e.clientX - dialCx) / (heroRect.width * 0.5)));
-        targetNy = Math.max(-1, Math.min(1, (e.clientY - dialCy) / (heroRect.height * 0.5)));
-        targetLanternOpacity = 1;
+        updateCursorArrowShadow();
         kickRaf();
     }, { passive: true });
 
     hero.addEventListener('pointerleave', () => {
         pointerInside = false;
-        targetNx = 0;
-        targetNy = 0;
-        targetLanternOpacity = 0;
-        updateCursorArrowShadow(0, 0, false);
+        targetSwayDeg = 0;
+        updateCursorArrowShadow();
         kickRaf();
     }, { passive: true });
 });

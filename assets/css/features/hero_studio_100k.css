@@ -1,15 +1,19 @@
 /* ==========================================================================
-   OPENFRONTIER LABS · STEP 1 (HD REALISM UPGRADE):
-   2K FULL-HD VENETIAN PLASTER WALL + OPTION 02 HANGING PENDANT +
-   MULTI-LAYER PHYSICAL SHADOWS + REALISTIC CURSOR ARROW SHADOW & GLOW
+   OPENFRONTIER LABS · STEP 1 (TRUE OPTICAL PHYSICS & 2K PLASTER REALISM)
+   - ONE SINGLE PHYSICAL LIGHT SOURCE: the hanging matte-black & brass pendant.
+   - ZERO fake cursor flashlights, ZERO upward light bleed above the metal shade.
+   - 2K Venetian plaster wall & 3D normal-mapped lighting + raycasted dial
+     shadow are rendered in real-time WebGL (reactive_grid.js).
+   - CSS handles crisp pendant fixture, incandescent bulb mouth core, metallic
+     top-bezel specular glint, raycasted cursor arrow shadow, and telemetry.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. FULL-HD 2K VENETIAN PLASTER WALL BACKDROP (RAZOR-SHARP RETINA TEXTURE)
+   1. FULL-HD 2K VENETIAN PLASTER WALL FALLBACK & LIGHT MODE HARMONY
    -------------------------------------------------------------------------- */
 html body:not(.light-mode) {
-    background: #141311 !important;
-    background-color: #141311 !important;
+    background: #0d0c0b !important;
+    background-color: #0d0c0b !important;
     color: #f5f2eb !important;
 }
 
@@ -24,12 +28,11 @@ html body:not(.light-mode) {
 
 html body:not(.light-mode) .fluid-mesh-backdrop,
 html body:not(.light-mode) .ofl-studio-plaster-base {
-    background-color: #141311 !important;
+    background-color: #0d0c0b !important;
     background-image: url('../../images/studio-plaster-wall-hd.webp') !important;
     background-size: cover !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
-    transform: translateZ(0);
 }
 
 html body.light-mode .fluid-mesh-backdrop,
@@ -42,11 +45,10 @@ html body:not(.light-mode) #reactive-grid-canvas {
     opacity: 1 !important;
 }
 
-/* Keep synthetic grain whisper-subtle so the real 2K plaster pores stay ultra-sharp */
+/* Disable synthetic CSS grain in Dark Mode so 2K normal-mapped plaster stays 100% sharp */
 html body:not(.light-mode) .fluid-grain-overlay.ofl-studio-plaster-grain {
-    opacity: 0.045 !important;
-    mix-blend-mode: soft-light !important;
-    background-size: 192px 192px !important;
+    display: none !important;
+    opacity: 0 !important;
 }
 
 html body.light-mode .fluid-grain-overlay.ofl-studio-plaster-grain {
@@ -56,15 +58,15 @@ html body.light-mode .fluid-grain-overlay.ofl-studio-plaster-grain {
 }
 
 /* --------------------------------------------------------------------------
-   2. NAVBAR HARMONY AGAINST 2K PLASTER WALL
+   2. NAVBAR HARMONY AGAINST DARK STUDIO WALL
    -------------------------------------------------------------------------- */
 @media (min-width: 851px) {
     html body:not(.light-mode) .ofl-nav-notch-svg {
-        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.64)) !important;
+        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.72)) !important;
     }
 
     html body:not(.light-mode) .ofl-nav-notch-path {
-        fill: #131210 !important;
+        fill: #12110f !important;
         stroke: rgba(245, 236, 220, 0.10) !important;
         stroke-width: 1px !important;
     }
@@ -72,7 +74,7 @@ html body.light-mode .fluid-grain-overlay.ofl-studio-plaster-grain {
     html body:not(.light-mode) .ofl-nav-orb {
         background: #161513 !important;
         box-shadow:
-            0 8px 18px rgba(0, 0, 0, 0.62),
+            0 8px 18px rgba(0, 0, 0, 0.66),
             0 0 0 1px rgba(245, 236, 220, 0.11),
             inset 0 1px 0 rgba(255, 248, 235, 0.14) !important;
     }
@@ -96,7 +98,6 @@ html body header#home.hero {
     visibility: hidden !important;
 }
 
-/* Left Column Typography & Refined CTAs */
 html body:not(.light-mode) #home .editorial-eyebrow {
     color: #d98458 !important;
     font-size: 0.70rem !important;
@@ -110,7 +111,7 @@ html body:not(.light-mode) #home h1.editorial-hero-title {
     font-weight: 600 !important;
     line-height: 1.07 !important;
     letter-spacing: -0.032em !important;
-    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.48) !important;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.52) !important;
 }
 
 html body:not(.light-mode) #home .subtitle {
@@ -142,12 +143,12 @@ html body:not(.light-mode) #home .cta-buttons .btn.primary {
     color: #141311 !important;
     padding: 12px 24px !important;
     font-weight: 600 !important;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
 }
 
 html body:not(.light-mode) #home .cta-buttons .btn.primary:hover {
     background: #ffffff !important;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.54) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58) !important;
 }
 
 html body:not(.light-mode) #home .cta-buttons .btn.secondary {
@@ -155,7 +156,7 @@ html body:not(.light-mode) #home .cta-buttons .btn.secondary {
     color: rgba(245, 241, 232, 0.92) !important;
     padding: 12px 22px !important;
     border: 1px solid rgba(245, 236, 220, 0.16) !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
 }
 
 html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
@@ -165,126 +166,14 @@ html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
 }
 
 /* --------------------------------------------------------------------------
-   4. PHOTOREAL LAYERED PENDANT LIGHTING (REAL PLASTER RELIEF ILLUMINATION)
+   4. HANGING PENDANT FIXTURE & INCANDESCENT BULB MOUTH (ZERO UPWARD BLEED)
    -------------------------------------------------------------------------- */
-/* Layer A: Broad physical warm plaster wall bounce (illuminates 2K plaster pores) */
-.ofl-pendant-wall-pool {
-    position: absolute;
-    left: var(--ofl-lamp-x, 68%);
-    top: var(--ofl-lamp-bottom-y, 240px);
-    width: var(--ofl-pool-size, 900px);
-    height: var(--ofl-pool-size, 900px);
-    transform: translate(calc(-50% + var(--ofl-light-shift-x, 0px)), calc(-18% + var(--ofl-light-shift-y, 0px)));
-    pointer-events: none;
-    z-index: 1;
-    border-radius: 50%;
-    background:
-        radial-gradient(ellipse 30% 20% at 50% 18%, rgba(255, 236, 178, 0.52) 0%, rgba(242, 186, 94, 0.28) 38%, transparent 74%),
-        radial-gradient(ellipse 66% 58% at 50% 34%, rgba(218, 162, 78, 0.32) 0%, rgba(164, 114, 46, 0.14) 44%, rgba(102, 68, 26, 0.04) 68%, transparent 100%);
-    mix-blend-mode: screen;
-    filter: blur(10px);
-    opacity: 0.96;
-    will-change: transform;
-}
-
-/* Layer B: Plaster micro-relief enhancer (brings out crisp 2K stone texture inside the golden light) */
-.ofl-pendant-wall-relief {
-    position: absolute;
-    left: var(--ofl-lamp-x, 68%);
-    top: var(--ofl-lamp-bottom-y, 240px);
-    width: var(--ofl-pool-size, 900px);
-    height: var(--ofl-pool-size, 900px);
-    transform: translate(calc(-50% + var(--ofl-light-shift-x, 0px)), calc(-18% + var(--ofl-light-shift-y, 0px)));
-    pointer-events: none;
-    z-index: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-        ellipse 58% 52% at 50% 30%,
-        rgba(255, 218, 138, 0.44) 0%,
-        rgba(218, 160, 74, 0.22) 42%,
-        transparent 76%
-    );
-    mix-blend-mode: color-dodge;
-    filter: blur(16px);
-    opacity: 0.55;
-    will-change: transform;
-}
-
-/* Layer C: Volumetric downward incandescent cone from shade mouth onto upper dial */
-.ofl-pendant-cone {
-    position: absolute;
-    left: var(--ofl-lamp-x, 68%);
-    top: var(--ofl-lamp-bottom-y, 240px);
-    width: var(--ofl-cone-w, 580px);
-    height: var(--ofl-cone-h, 480px);
-    transform: translate(calc(-50% + var(--ofl-light-shift-x, 0px) * 0.45), -8px);
-    pointer-events: none;
-    z-index: 2;
-    background: conic-gradient(
-        from 146deg at 50% 0%,
-        transparent 0deg,
-        rgba(248, 200, 112, 0.16) 18deg,
-        rgba(255, 232, 166, 0.34) 34deg,
-        rgba(248, 200, 112, 0.16) 50deg,
-        transparent 68deg
-    );
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.68) 42%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.68) 42%, rgba(0, 0, 0, 0) 100%);
-    mix-blend-mode: screen;
-    filter: blur(18px);
-    opacity: 0.94;
-    will-change: transform;
-}
-
-/* Layer D: Interactive Cursor Warm Studio Glow (Dual-Layer: Soft-Light Texture Catch + Screen Core) */
-.ofl-hero-cursor-lantern {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 440px;
-    height: 440px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 2;
-    transform: translate3d(calc(var(--ofl-cx, 68%) - 220px), calc(var(--ofl-cy, 44%) - 220px), 0);
-    background:
-        radial-gradient(circle at 50% 50%, rgba(255, 224, 154, 0.24) 0%, rgba(232, 174, 86, 0.11) 26%, rgba(186, 132, 56, 0.035) 52%, transparent 74%);
-    mix-blend-mode: screen;
-    opacity: var(--ofl-lantern-op, 0);
-    transition: opacity 0.28s ease;
-    will-change: transform, opacity;
-}
-
-.ofl-hero-cursor-relief {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 2;
-    transform: translate3d(calc(var(--ofl-cx, 68%) - 150px), calc(var(--ofl-cy, 44%) - 150px), 0);
-    background: radial-gradient(
-        circle at 50% 50%,
-        rgba(255, 232, 174, 0.42) 0%,
-        rgba(220, 166, 80, 0.14) 45%,
-        transparent 75%
-    );
-    mix-blend-mode: color-dodge;
-    filter: blur(8px);
-    opacity: calc(var(--ofl-lantern-op, 0) * 0.46);
-    transition: opacity 0.28s ease;
-    will-change: transform, opacity;
-}
-
-/* Hanging Pendant Fixture Rig (anchored from y = 0 straight to above dial) */
 .ofl-hero-pendant-rig {
     position: absolute;
     top: 0;
     left: var(--ofl-lamp-x, 68%);
-    width: var(--ofl-lamp-w, 128px);
-    height: var(--ofl-lamp-bottom-y, 240px);
+    width: var(--ofl-lamp-w, 132px);
+    height: var(--ofl-lamp-bottom-y, 236px);
     transform: translateX(-50%) rotate(var(--ofl-sway-deg, 0deg));
     transform-origin: 50% 0%;
     pointer-events: none;
@@ -300,8 +189,8 @@ html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
     width: 2px;
     height: calc(100% - var(--ofl-lamp-shade-h, 76px));
     transform: translateX(-50%);
-    background: linear-gradient(90deg, #050505 0%, #322d28 46%, #070606 100%);
-    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.72);
+    background: linear-gradient(90deg, #050505 0%, #342f29 48%, #060505 100%);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.78);
     z-index: 1;
 }
 
@@ -315,30 +204,31 @@ html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
     display: block;
     z-index: 2;
     filter:
-        drop-shadow(0 12px 20px rgba(0, 0, 0, 0.72))
-        contrast(1.05)
-        brightness(0.99);
+        drop-shadow(0 10px 18px rgba(0, 0, 0, 0.74))
+        contrast(1.06)
+        brightness(0.98);
 }
 
-/* Crisp warm incandescent bulb mouth glow directly beneath shade rim */
+/* Incandescent hot filament mouth glow strictly clipped to the lower opening of the shade */
 .ofl-pendant-bulb-glow {
     position: absolute;
-    bottom: -12px;
+    bottom: -18px;
     left: 50%;
-    width: 124%;
+    width: 145%;
     height: 44px;
     transform: translateX(-50%);
     border-radius: 50%;
     background:
-        radial-gradient(ellipse 36% 32% at 50% 26%, rgba(255, 249, 224, 0.92) 0%, rgba(255, 220, 140, 0.56) 46%, transparent 82%),
-        radial-gradient(ellipse 64% 58% at 50% 38%, rgba(244, 188, 96, 0.42) 0%, rgba(208, 148, 60, 0.12) 64%, transparent 100%);
+        radial-gradient(ellipse 32% 28% at 50% 24%, rgba(255, 252, 234, 0.98) 0%, rgba(255, 224, 146, 0.72) 45%, transparent 82%),
+        radial-gradient(ellipse 68% 62% at 50% 42%, rgba(246, 188, 92, 0.46) 0%, rgba(208, 142, 48, 0.14) 64%, transparent 100%);
     mix-blend-mode: screen;
     filter: blur(5px);
+    clip-path: inset(28% 0 0 0);
     z-index: 3;
 }
 
 /* --------------------------------------------------------------------------
-   5. REALISTIC CURSOR ARROW CAST SHADOW (RAYCASTED FROM PENDANT LAMP)
+   5. REALISTIC CURSOR ARROW CAST SHADOW (RAYCASTED STRICTLY FROM PENDANT BULB)
    -------------------------------------------------------------------------- */
 .ofl-cursor-arrow-shadow {
     position: absolute;
@@ -354,9 +244,9 @@ html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
         0
     ) scale(var(--ofl-as-scale, 1.04)) skewX(var(--ofl-as-skew, 0deg));
     opacity: var(--ofl-as-op, 0);
-    filter: blur(var(--ofl-as-blur, 2.8px));
+    filter: blur(var(--ofl-as-blur, 2.4px));
     will-change: transform, opacity, filter;
-    transition: opacity 0.18s ease;
+    transition: opacity 0.16s ease;
 }
 
 .ofl-cursor-arrow-shadow svg {
@@ -378,11 +268,11 @@ html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
         var(--ofl-asp-x, -999px),
         var(--ofl-asp-y, -999px),
         0
-    ) scale(1.18) skewX(var(--ofl-as-skew, 0deg));
-    opacity: calc(var(--ofl-as-op, 0) * 0.48);
-    filter: blur(calc(var(--ofl-as-blur, 2.8px) * 2.1));
+    ) scale(1.22) skewX(var(--ofl-as-skew, 0deg));
+    opacity: calc(var(--ofl-as-op, 0) * 0.44);
+    filter: blur(calc(var(--ofl-as-blur, 2.4px) * 2.2));
     will-change: transform, opacity, filter;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.20s ease;
 }
 
 .ofl-cursor-arrow-shadow-penumbra svg {
@@ -392,24 +282,18 @@ html body:not(.light-mode) #home .cta-buttons .btn.secondary:hover {
     overflow: visible;
 }
 
-/* Hide dark-mode studio lamp, glow & shadows cleanly in Light Mode */
+/* Hide dark-mode studio lamp & shadows cleanly in Light Mode */
 html body.light-mode .ofl-hero-pendant-rig,
-html body.light-mode .ofl-pendant-wall-pool,
-html body.light-mode .ofl-pendant-wall-relief,
-html body.light-mode .ofl-pendant-cone,
-html body.light-mode .ofl-hero-cursor-lantern,
-html body.light-mode .ofl-hero-cursor-relief,
 html body.light-mode .ofl-cursor-arrow-shadow,
 html body.light-mode .ofl-cursor-arrow-shadow-penumbra,
-html body.light-mode .ofl-dial-shadow-umbra,
-html body.light-mode .ofl-dial-shadow-penumbra,
-html body.light-mode .ofl-dial-top-specular {
+html body.light-mode .ofl-dial-top-specular,
+html body.light-mode .ofl-dial-face-lit {
     opacity: 0 !important;
     visibility: hidden !important;
 }
 
 /* --------------------------------------------------------------------------
-   6. CHRONOMETER DIAL DUAL-LAYER PHYSICAL SHADOW & METALLIC SPECULAR
+   6. CHRONOMETER DIAL METALLIC SPECULAR & PHYSICAL FACE ILLUMINATION
    -------------------------------------------------------------------------- */
 html body:not(.light-mode) #home .hero-content,
 html body:not(.light-mode) #home .hero-visual {
@@ -417,81 +301,51 @@ html body:not(.light-mode) #home .hero-visual {
     z-index: 4;
 }
 
-/* Layer 1: Tight Deep Contact Umbra directly hugging the lower brass bezel rim */
-.ofl-dial-shadow-umbra {
+/* Subtle overhead warm sheen across the upper half of the chronometer dial face (matches pendant light) */
+.ofl-dial-face-lit {
     position: absolute;
-    inset: -1.2%;
+    inset: 0.4%;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 1;
-    transform: translate3d(
-        calc(var(--ofl-umbra-x, -2px)),
-        calc(var(--ofl-umbra-y, 14px)),
-        0
-    ) scale(1.005, 0.995);
+    z-index: 7;
     background: radial-gradient(
-        circle at 50% 48%,
-        rgba(0, 0, 0, 0.94) 0%,
-        rgba(0, 0, 0, 0.86) 54%,
-        rgba(0, 0, 0, 0.42) 69%,
+        ellipse 76% 52% at calc(50% + var(--ofl-face-lit-x, 0%)) 10%,
+        rgba(255, 232, 168, 0.20) 0%,
+        rgba(232, 178, 88, 0.08) 44%,
         transparent 78%
     );
-    filter: blur(9px);
-    will-change: transform;
+    mix-blend-mode: screen;
+    opacity: 0.92;
 }
 
-/* Layer 2: Wide Soft Overhead-Projected Penumbra Cast Shadow on the 2K plaster wall */
-.ofl-dial-shadow-penumbra {
-    position: absolute;
-    inset: -7%;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    transform: translate3d(
-        calc(var(--ofl-penumbra-x, -8px)),
-        calc(var(--ofl-penumbra-y, 46px)),
-        0
-    ) scale(1.05, 1.01);
-    background: radial-gradient(
-        circle at 50% 48%,
-        rgba(0, 0, 0, 0.82) 0%,
-        rgba(0, 0, 0, 0.62) 42%,
-        rgba(0, 0, 0, 0.28) 64%,
-        transparent 80%
-    );
-    filter: blur(30px);
-    will-change: transform;
-}
-
-/* Crisp warm champagne specular glint catching the overhead pendant on 10:00-2:00 bezel arc */
+/* Crisp brushed-brass specular glint along 10:00-2:00 outer bezel rim facing the overhead lamp */
 .ofl-dial-top-specular {
     position: absolute;
-    inset: 0.3%;
+    inset: 0.25%;
     border-radius: 50%;
     pointer-events: none;
     z-index: 8;
     background: conic-gradient(
-        from calc(-50deg + var(--ofl-spec-angle, 0deg)) at 50% 50%,
+        from calc(-54deg + var(--ofl-spec-angle, 0deg)) at 50% 50%,
         transparent 0deg,
-        rgba(255, 236, 186, 0.18) 18deg,
-        rgba(255, 250, 224, 0.72) 50deg,
-        rgba(255, 236, 186, 0.18) 82deg,
-        transparent 100deg,
+        rgba(255, 236, 182, 0.22) 20deg,
+        rgba(255, 252, 230, 0.84) 54deg,
+        rgba(255, 236, 182, 0.22) 88deg,
+        transparent 108deg,
         transparent 360deg
     );
-    -webkit-mask-image: radial-gradient(circle, transparent 67.2%, rgba(0, 0, 0, 1) 68.7%, rgba(0, 0, 0, 0.92) 70.6%, transparent 72.3%);
-    mask-image: radial-gradient(circle, transparent 67.2%, rgba(0, 0, 0, 1) 68.7%, rgba(0, 0, 0, 0.92) 70.6%, transparent 72.3%);
+    -webkit-mask-image: radial-gradient(circle, transparent 67.2%, rgba(0, 0, 0, 1) 68.7%, rgba(0, 0, 0, 0.94) 70.7%, transparent 72.3%);
+    mask-image: radial-gradient(circle, transparent 67.2%, rgba(0, 0, 0, 1) 68.7%, rgba(0, 0, 0, 0.94) 70.7%, transparent 72.3%);
     mix-blend-mode: screen;
-    opacity: 0.96;
+    opacity: 0.98;
 }
 
-/* Warm brushed champagne-gold typography & icons inside the dark chronometer dial */
 html body:not(.light-mode) #hero-profile-container.ofl-astrolabe-stage {
-    --ofl-astro-ink: #eddcb9;
-    --ofl-astro-ink-soft: rgba(237, 220, 185, 0.58);
-    --ofl-chrono-gold: #d2b684;
-    --ofl-chrono-tick: rgba(230, 210, 172, 0.74);
-    --ofl-chrono-guilloche: rgba(237, 220, 185, 0.09);
+    --ofl-astro-ink: #efdfb8;
+    --ofl-astro-ink-soft: rgba(239, 223, 184, 0.58);
+    --ofl-chrono-gold: #d4b886;
+    --ofl-chrono-tick: rgba(232, 212, 172, 0.74);
+    --ofl-chrono-guilloche: rgba(239, 223, 184, 0.09);
 }
 
 html body:not(.light-mode) #hero-profile-container.ofl-astrolabe-stage .ofl-hero-mark {
@@ -499,12 +353,12 @@ html body:not(.light-mode) #hero-profile-container.ofl-astrolabe-stage .ofl-hero
     z-index: 2;
 }
 
-/* Give DRAG TO SPIN / DIAL cue & curved arrow a crisp wall shadow too */
+/* DRAG TO SPIN / DIAL cue casts a real directional shadow away from the overhead right-side lamp */
 html body:not(.light-mode) .ofl-dial-drag-cue {
-    color: rgba(234, 220, 194, 0.68) !important;
+    color: rgba(236, 222, 194, 0.72) !important;
     top: 4% !important;
     left: -1% !important;
-    filter: drop-shadow(-2px 6px 5px rgba(0, 0, 0, 0.82)) !important;
+    filter: drop-shadow(-4px 7px 5px rgba(0, 0, 0, 0.86)) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -552,9 +406,6 @@ html body.light-mode .ofl-hero-telemetry-strip {
     }
 
     .ofl-hero-pendant-rig,
-    .ofl-pendant-wall-pool,
-    .ofl-pendant-wall-relief,
-    .ofl-pendant-cone,
     .ofl-cursor-arrow-shadow,
     .ofl-cursor-arrow-shadow-penumbra {
         display: none !important;
@@ -570,11 +421,6 @@ html body.light-mode .ofl-hero-telemetry-strip {
 
 @media (prefers-reduced-motion: reduce) {
     .ofl-hero-pendant-rig,
-    .ofl-pendant-wall-pool,
-    .ofl-pendant-wall-relief,
-    .ofl-pendant-cone,
-    .ofl-dial-shadow-umbra,
-    .ofl-dial-shadow-penumbra,
     .ofl-cursor-arrow-shadow,
     .ofl-cursor-arrow-shadow-penumbra {
         transition: none !important;
