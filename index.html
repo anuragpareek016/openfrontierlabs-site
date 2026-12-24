@@ -70,7 +70,7 @@
     <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=30">
     <link rel="stylesheet" href="assets/css/features/identity.css?v=5">
     <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=16">
-    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=78">
+    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=79">
     <link rel="stylesheet" href="assets/css/features/editorial_pages.css?v=19">
 </head>
 
@@ -128,6 +128,63 @@
 
         <div class="hero-visual fade-in-up delay-200">
             <div class="floating-wrapper ofl-hero-drafting-stage">
+                <!-- Concept 05: Gallery Ceiling Sconce & Cursor-Interactive Volumetric Light -->
+                <div class="ofl-sconce-beam-stage" aria-hidden="true">
+                    <div id="ofl-sconce-beam-halo" class="ofl-sconce-beam-halo"></div>
+                    <div id="ofl-sconce-beam-cone" class="ofl-sconce-beam-cone"></div>
+                </div>
+                <div id="ofl-gallery-sconce" class="ofl-gallery-sconce" aria-hidden="true">
+                    <svg class="ofl-sconce-svg" viewBox="0 0 180 78" fill="none" overflow="visible">
+                        <defs>
+                            <linearGradient id="ofl-sconce-brass" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#7c684a"></stop>
+                                <stop offset="24%" stop-color="#e7d3b0"></stop>
+                                <stop offset="50%" stop-color="#b49a71"></stop>
+                                <stop offset="78%" stop-color="#efe0c4"></stop>
+                                <stop offset="100%" stop-color="#6c583c"></stop>
+                            </linearGradient>
+                            <linearGradient id="ofl-sconce-obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#383530"></stop>
+                                <stop offset="45%" stop-color="#1a1917"></stop>
+                                <stop offset="100%" stop-color="#0f0e0d"></stop>
+                            </linearGradient>
+                            <linearGradient id="ofl-sconce-glow-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#e2a35c" stop-opacity="0.4"></stop>
+                                <stop offset="25%" stop-color="#ffebc4" stop-opacity="1"></stop>
+                                <stop offset="50%" stop-color="#fff8e6" stop-opacity="1"></stop>
+                                <stop offset="75%" stop-color="#ffebc4" stop-opacity="1"></stop>
+                                <stop offset="100%" stop-color="#e2a35c" stop-opacity="0.4"></stop>
+                            </linearGradient>
+                            <filter id="ofl-sconce-fixture-shadow" x="-25%" y="-25%" width="150%" height="180%">
+                                <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.48"></feDropShadow>
+                            </filter>
+                        </defs>
+                        <!-- Wall/Ceiling Mounting Canopy & Arm -->
+                        <g class="ofl-sconce-mount">
+                            <rect x="64" y="4" width="52" height="7" rx="3.5" fill="url(#ofl-sconce-brass)"></rect>
+                            <rect x="84" y="10" width="12" height="18" rx="2" fill="url(#ofl-sconce-obsidian)"></rect>
+                            <rect x="86" y="10" width="3" height="18" fill="rgba(255,244,220,0.22)"></rect>
+                            <circle cx="90" cy="28" r="6.5" fill="url(#ofl-sconce-brass)"></circle>
+                            <circle cx="90" cy="28" r="2.4" fill="#23201c"></circle>
+                        </g>
+                        <!-- Pivoting Cylindrical Brushed-Brass & Obsidian Lamp Head -->
+                        <g id="ofl-sconce-head" class="ofl-sconce-head" filter="url(#ofl-sconce-fixture-shadow)">
+                            <rect x="42" y="27" width="96" height="5" rx="2.5" fill="url(#ofl-sconce-brass)"></rect>
+                            <rect x="24" y="31" width="132" height="22" rx="11" fill="url(#ofl-sconce-obsidian)"></rect>
+                            <rect x="22" y="33" width="10" height="18" rx="4" fill="url(#ofl-sconce-brass)"></rect>
+                            <rect x="148" y="33" width="10" height="18" rx="4" fill="url(#ofl-sconce-brass)"></rect>
+                            <line x1="36" y1="34.5" x2="144" y2="34.5" stroke="rgba(255,244,220,0.34)" stroke-width="1.1" stroke-linecap="round"></line>
+                            <rect x="36" y="49" width="108" height="5.2" rx="2.6" fill="url(#ofl-sconce-glow-bar)" class="ofl-sconce-lens"></rect>
+                            <ellipse cx="90" cy="54" rx="48" ry="6.5" fill="rgba(255, 224, 166, 0.36)" class="ofl-sconce-lens-bloom"></ellipse>
+                        </g>
+                    </svg>
+                </div>
+                <!-- Physically Projected Cursor Shadow -->
+                <div id="ofl-cursor-shadow" class="ofl-cursor-shadow" aria-hidden="true">
+                    <svg viewBox="0 0 28 34" width="26" height="32" fill="none">
+                        <path d="M4 3 L23 18.5 L14.8 19.6 L19.2 29.2 L15.4 30.8 L11 21.2 L4.4 26.8 Z" fill="currentColor"></path>
+                    </svg>
+                </div>
                 <svg id="ofl-hero-drafting-backdrop" class="ofl-hero-drafting-svg" viewBox="0 0 1040 1040" overflow="visible" aria-hidden="true"></svg>
                 <div class="ofl-dial-drag-cue" id="ofl-dial-drag-cue" aria-hidden="true">
                     <span class="ofl-dial-cue-line">DRAG TO SPIN</span>
@@ -344,6 +401,9 @@
                             <circle id="ofl-pivot-hit" class="ofl-pivot-hit" cx="360" cy="278" r="44" fill="transparent"></circle>
                         </g>
                     </svg>
+
+                    <!-- Live Specular Champagne-Gold Rim Highlight Sweeping Outer Bezel -->
+                    <div id="ofl-sconce-bezel-glint" class="ofl-sconce-bezel-glint" aria-hidden="true"></div>
 
                     <!-- 9 Metallic Left-Arc Capability Icons (Option 1 Swiss Chronometer order) -->
                     <div class="idea-bubble bubble-1" data-label="AI &amp; Reasoning" aria-label="AI and Reasoning"><i class="fa-solid fa-brain"></i></div>
@@ -657,6 +717,7 @@
     <script src="assets/js/ui/notch_navbar.js?v=6" defer></script>
     <script src="assets/js/ui/reactive_grid.js?v=26" defer></script>
     <script src="assets/js/ui/logo_pivot.js?v=15" defer></script>
+    <script src="assets/js/ui/hero_sconce_light.js?v=1" defer></script>
     <script src="assets/js/ui/pillars_telemetry.js?v=2" defer></script>
     <script src="assets/js/ui/benchmarks_telemetry.js?v=1" defer></script>
     <script src="assets/js/ui/projects_blueprint.js?v=1" defer></script>

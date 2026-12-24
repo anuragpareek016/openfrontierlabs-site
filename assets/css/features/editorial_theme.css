@@ -6195,3 +6195,212 @@ html body.light-mode #skills .ofl-stack-cross::after {
         gap: 6px;
     }
 }
+
+/* ==========================================================================
+   CONCEPT 05: GALLERY CEILING SCONCE & CURSOR-INTERACTIVE LIGHTING / SHADOW
+   Architectural brushed-brass sconce mounted above the 12 o'clock dial apex,
+   warm volumetric tungsten cone, bezel specular glint & projected cursor shadow.
+   ========================================================================== */
+.ofl-gallery-sconce {
+    position: absolute;
+    top: -66px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(134px, 28%, 172px);
+    height: auto;
+    pointer-events: none;
+    z-index: 7;
+    user-select: none;
+}
+
+.ofl-sconce-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.ofl-sconce-head {
+    transform-origin: 90px 28px;
+    will-change: transform;
+}
+
+.ofl-sconce-lens-bloom {
+    filter: blur(4px);
+}
+
+/* Volumetric Light Cone & Ambient Gallery Wall Halo */
+.ofl-sconce-beam-stage {
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 138%;
+    height: 122%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+}
+
+.ofl-sconce-beam-halo {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translate3d(-50%, 0, 0);
+    width: 96%;
+    height: 78%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse 54% 58% at 50% 18%,
+        rgba(255, 224, 168, 0.24) 0%,
+        rgba(232, 162, 102, 0.12) 34%,
+        rgba(217, 119, 87, 0.045) 62%,
+        rgba(217, 119, 87, 0) 84%
+    );
+    filter: blur(18px);
+    will-change: transform, opacity;
+}
+
+.ofl-sconce-beam-cone {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: 50% 0%;
+    width: 78%;
+    height: 82%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 236, 196, 0.34) 0%,
+        rgba(244, 194, 128, 0.16) 26%,
+        rgba(217, 119, 87, 0.065) 58%,
+        rgba(217, 119, 87, 0) 94%
+    );
+    clip-path: polygon(39% 0%, 61% 0%, 100% 100%, 0% 100%);
+    filter: blur(14px);
+    mix-blend-mode: screen;
+    will-change: transform, opacity;
+}
+
+/* Warm Specular Champagne-Gold Rim Highlight Sweeping the Chronometer Bezel */
+.ofl-sconce-bezel-glint {
+    position: absolute;
+    inset: 0.7%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    background: conic-gradient(
+        from -36deg at 50% 50%,
+        rgba(255, 245, 220, 0) 0deg,
+        rgba(255, 232, 184, 0.52) 22deg,
+        rgba(255, 250, 235, 0.85) 36deg,
+        rgba(255, 232, 184, 0.52) 50deg,
+        rgba(255, 245, 220, 0) 76deg,
+        rgba(255, 245, 220, 0) 360deg
+    );
+    -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 14px),
+        #000 calc(100% - 12px),
+        #000 calc(100% - 1px),
+        transparent 100%
+    );
+    mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 14px),
+        #000 calc(100% - 12px),
+        #000 calc(100% - 1px),
+        transparent 100%
+    );
+    filter: blur(1.5px);
+    mix-blend-mode: screen;
+    opacity: 0.72;
+    will-change: transform, opacity;
+}
+
+/* Physically Projected Cursor Shadow on Wall & Dial Plane */
+.ofl-cursor-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 32px;
+    margin-left: -4px;
+    margin-top: -3px;
+    color: rgba(5, 4, 3, 0.78);
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    transform-origin: 4px 3px;
+    will-change: transform, opacity, filter;
+}
+
+/* Light Mode Calibration (Warm Alabaster Paper #f7f4ec) */
+html body.light-mode .ofl-sconce-beam-halo {
+    background: radial-gradient(
+        ellipse 54% 58% at 50% 18%,
+        rgba(244, 198, 134, 0.28) 0%,
+        rgba(217, 119, 87, 0.11) 38%,
+        rgba(217, 119, 87, 0) 78%
+    );
+}
+
+html body.light-mode .ofl-sconce-beam-cone {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 228, 174, 0.42) 0%,
+        rgba(232, 174, 112, 0.18) 32%,
+        rgba(217, 119, 87, 0.04) 64%,
+        rgba(217, 119, 87, 0) 92%
+    );
+    mix-blend-mode: normal;
+}
+
+html body.light-mode .ofl-sconce-bezel-glint {
+    background: conic-gradient(
+        from -36deg at 50% 50%,
+        rgba(255, 250, 236, 0) 0deg,
+        rgba(255, 240, 206, 0.58) 22deg,
+        rgba(255, 252, 244, 0.92) 36deg,
+        rgba(255, 240, 206, 0.58) 50deg,
+        rgba(255, 250, 236, 0) 76deg,
+        rgba(255, 250, 236, 0) 360deg
+    );
+    mix-blend-mode: soft-light;
+}
+
+html body.light-mode .ofl-cursor-shadow {
+    color: rgba(24, 20, 16, 0.42);
+}
+
+/* Responsive Positioning & Mobile Polish */
+@media (max-width: 1080px) {
+    .ofl-gallery-sconce {
+        top: -54px;
+        width: clamp(118px, 27%, 148px);
+    }
+}
+
+@media (max-width: 768px) {
+    .ofl-gallery-sconce {
+        top: -42px;
+        width: clamp(104px, 30%, 132px);
+    }
+
+    .ofl-sconce-beam-stage {
+        top: -22px;
+        width: 120%;
+        height: 112%;
+    }
+
+    .ofl-cursor-shadow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ofl-cursor-shadow {
+        display: none !important;
+    }
+}
+
