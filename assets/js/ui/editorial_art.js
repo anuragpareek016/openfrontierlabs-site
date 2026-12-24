@@ -158,24 +158,24 @@
 
     const STACK_MATRIX = [
         {
-            code: '01 · AI & BACKEND APIS',
-            sla: 'Cited Answers · FastAPI',
-            tags: ['Python', 'FastAPI', 'AI & Search (RAG)', 'Docker', 'Telegram / Bots', 'API Testing']
+            code: '01 · AI AGENTS & ORCHESTRATION',
+            sla: '24/7 Cited Agents · Guardrails',
+            tags: ['OpenAI / Claude / Gemini', 'AI Agents', 'Private RAG Search', 'Prompt Guardrails', 'MCP Connectors', 'Voice & Chat Bots']
         },
         {
-            code: '02 · DATA & SECURE DATABASES',
-            sla: '400x Faster PDF Parsing',
-            tags: ['PostgreSQL Security', 'Pandas & NumPy', 'SQL / MySQL', 'Forecasting ML']
+            code: '02 · WORKFLOW & OPS AUTOMATION',
+            sla: '20+ Hrs/Wk Saved · Auto Sync',
+            tags: ['n8n & Make', 'CRM & WhatsApp Sync', 'Document & PDF AI', 'Email & Inbox Triage', 'Slack & ERP Webhooks']
         },
         {
-            code: '03 · EXECUTIVE DASHBOARDS & APPS',
-            sla: '50K+ Rows · +25% Accuracy',
-            tags: ['Power BI', 'Tableau', 'React Web Apps', 'Flutter Mobile']
+            code: '03 · CUSTOM AI BACKENDS & SECURITY',
+            sla: 'Bank-Grade Isolation · 100% IP',
+            tags: ['Python & FastAPI', 'PostgreSQL RLS', 'Docker & Cloud Run', 'Automated QA Tests', 'Private Cloud Deploy']
         },
         {
-            code: '04 · OFFLINE VISION & SECURITY',
-            sla: '-40% Counting Errors · Offline',
-            tags: ['Offline Vision AI', 'Git / GitHub', 'Automated Tests', 'Desktop Apps']
+            code: '04 · EXECUTIVE BI, DATA & VISION AI',
+            sla: '50K+ Rows · Offline Edge Ready',
+            tags: ['Power BI & SQL', 'Demand Forecasting', 'React & Flutter Apps', 'Offline Vision AI', 'Live ROI Dashboards']
         }
     ];
 

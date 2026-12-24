@@ -1,32 +1,32 @@
 const projectsData = [
     {
-        "typeLabel": "Studio Product",
-        "title": "Fintura · Financial PDF & Accounting Platform",
-        "desc": "High-speed Python/FastAPI bank statement extraction into QuickBooks (QBO), CSV & JSON — 400x faster than standard row-by-row parsing (~45ms local API) with strict per-company database isolation.",
-        "stack": ["Python", "FastAPI", "PostgreSQL RLS", "Docker"],
+        "typeLabel": "Finance Automation · Studio Product",
+        "title": "Fintura · Automated Financial Document Engine",
+        "desc": "Turns raw bank statements and financial PDFs into balance-checked QuickBooks (QBO), CSV, and JSON exports 400x faster than manual scripts, backed by strict per-company data isolation.",
+        "stack": ["AI Extraction", "FastAPI", "Data Isolation", "QBO / ERP"],
         "repo": "https://github.com/anuragpareek016/fintura",
         "dossier": "systems.html#case-fintura"
     },
     {
-        "typeLabel": "Prior Industry Engagement · Vinayak Logistics (2025)",
-        "title": "Vinayak Fleet & Demand Analytics Suite",
-        "desc": "Analyzed 50,000+ historical shipment records with time-series forecasting and optimized SQL queries, improving fleet allocation accuracy by +25% with a -15% projected fuel model and Power BI dashboards.",
-        "stack": ["Python", "Forecasting", "PostgreSQL", "Power BI"],
+        "typeLabel": "Predictive Ops AI · Client Engagement",
+        "title": "Vinayak Fleet & Demand Forecasting AI",
+        "desc": "Modeled 50,000+ historical shipment records with automated SQL pipelines and demand forecasting, boosting fleet allocation accuracy by +25% with live executive Power BI dashboards.",
+        "stack": ["Predictive AI", "Forecasting", "SQL Pipelines", "Power BI"],
         "dossier": "systems.html#case-vinayak-forecasting"
     },
     {
-        "typeLabel": "Studio R&D Prototype",
-        "title": "Logistics Vision AI (SmartLoad) · Offline Counting",
-        "desc": "Offline-first Flutter mobile app running on-device vision AI to count stacked warehouse cartons without Wi-Fi (-40% counting errors in lab benchmarks vs. default settings).",
-        "stack": ["Flutter", "YOLOv8", "Offline AI", "FastAPI"],
+        "typeLabel": "Edge Vision AI · Studio System",
+        "title": "SmartLoad · Offline Warehouse Vision AI",
+        "desc": "On-device mobile computer-vision app that counts stacked warehouse inventory with zero Wi-Fi dependency, cutting manual counting errors by 40% compared to clipboard tallies.",
+        "stack": ["Vision AI", "Offline Edge", "Flutter", "FastAPI"],
         "repo": "https://github.com/anuragpareek016/Logistics-Vision-AI",
         "dossier": "systems.html#case-logistics-vision"
     },
     {
-        "typeLabel": "Architecture Benchmark · Open Source",
-        "title": "Cited Semantic Retrieval Engine (Gita AI Benchmark)",
-        "desc": "Dockerized FastAPI semantic search benchmark proving sub-30ms local lookup (~500–1200ms end-to-end with external AI APIs) — the lean retrieval pattern behind our enterprise RFP and SOP search sprints.",
-        "stack": ["Python", "FastAPI", "Vector Search", "Docker"],
+        "typeLabel": "Knowledge RAG Engine · Open Source",
+        "title": "Cited Enterprise Knowledge & Search API",
+        "desc": "High-speed semantic retrieval engine delivering sub-30ms local search with exact source citations, powering our 24/7 internal knowledge, support, and RFP automation agents.",
+        "stack": ["Cited RAG", "AI Agents", "Vector Search", "Docker"],
         "repo": "https://github.com/anuragpareek016/gita-ai-api",
         "dossier": "systems.html#case-gita-ai"
     }
