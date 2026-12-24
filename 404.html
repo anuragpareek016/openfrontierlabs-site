@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.clarity.ms https://*.clarity.ms; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.clarity.ms https://*.clarity.ms https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="theme-color" content="#0e0d0c">
+    <meta name="theme-color" content="#f7f4ec">
     <meta name="robots" content="noindex, follow">
     <meta name="description" content="Page not found on OpenFrontier Labs. Return to engineering services, shipped AI systems, or technical field notes.">
     <title>404 · Page Not Found | OpenFrontier Labs</title>
@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
     <script>
-        (function(){if(localStorage.getItem('studio-theme-preference')!=='light'){document.documentElement.classList.add('ofl-dark-init');}})();
+        (function(){if(localStorage.getItem('studio-theme-preference')==='dark'){document.documentElement.classList.add('ofl-dark-init');}})();
     </script>
     <style>
         html:not(.ofl-dark-init) body { background-color: #f7f4ec; color: #141413; }
@@ -33,14 +33,13 @@
     <link rel="stylesheet" href="/assets/css/features/studio_overrides.css?v=16">
     <link rel="stylesheet" href="/assets/css/features/editorial_theme.css?v=78">
     <link rel="stylesheet" href="/assets/css/features/editorial_pages.css?v=19">
-    <link rel="stylesheet" href="/assets/css/features/luxury_studio_100k.css?v=2">
 </head>
 
 <body data-ofl-abs="1">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <script>
         (function () {
-            var pref = localStorage.getItem('studio-theme-preference') || 'dark';
+            var pref = localStorage.getItem('studio-theme-preference') || 'light';
             if (pref === 'light') document.body.classList.add('light-mode');
             else document.body.classList.remove('light-mode');
         })();
@@ -109,13 +108,12 @@
         <p>&copy; 2026 OpenFrontier Labs · Engineering &amp; AI Studio · Guwahati, Assam, India.</p>
     </footer>
 
-    <script src="/assets/js/core/script.js?v=28" defer></script>
-    <script src="/assets/js/ui/studio_editorial.js?v=45" defer></script>
+    <script src="/assets/js/core/script.js?v=26" defer></script>
+    <script src="/assets/js/ui/studio_editorial.js?v=44" defer></script>
     <script src="/assets/js/ui/notch_navbar.js?v=6" defer></script>
-    <script src="/assets/js/ui/reactive_grid.js?v=27" defer></script>
+    <script src="/assets/js/ui/reactive_grid.js?v=26" defer></script>
     <script src="/assets/js/ui/logo_pivot.js?v=15" defer></script>
     <script src="/assets/js/core/analytics.js?v=1" defer></script>
-    <script src="/assets/js/ui/luxury_studio_100k.js?v=2" defer></script>
 </body>
 
 </html>
