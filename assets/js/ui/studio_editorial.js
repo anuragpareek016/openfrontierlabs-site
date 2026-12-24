@@ -326,21 +326,21 @@ document.addEventListener('DOMContentLoaded', () => {
         workflowSec.className = 'section ofl-editorial-section';
         const bentoSteps = {
             before: {
-                kicker: '01 · MANUAL & FRAGILE WORK',
-                title: 'Manual PDFs & brittle AI scripts',
-                copy: 'Teams lose hours every week fixing broken spreadsheets, waiting on slow database reports, or babysitting unreliable AI scripts.',
+                kicker: '01 · WHERE MOST COMPANIES START',
+                title: 'Manual ops & scattered tools',
+                copy: 'Teams burn 20+ hours a week chasing leads manually, copy-pasting across CRM, email, and spreadsheets, answering repeat support tickets, or fighting brittle AI scripts.',
                 svg: data.renderArtPlate ? data.renderArtPlate('workflow-before', 'Wide editorial ink illustration of cascading financial ledgers, punch cards, astrolabe, and metronome', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.before
             },
             pipeline: {
-                kicker: '02 · RELIABLE ENGINE',
-                title: 'Structured data processing & strict security',
-                copy: 'AI handles messy text, while structured Python pipelines, smart search, and database-level access rules guarantee accurate math and strict data isolation.',
+                kicker: '02 · SETUP, WORKFLOWS & AI AGENTS',
+                title: 'Guardrailed AI wired into your stack',
+                copy: 'We connect AI directly into your existing tools with deterministic guardrails, private company data boundaries, and human-in-the-loop approvals so nothing breaks or hallucinates.',
                 svg: data.renderArtPlate ? data.renderArtPlate('workflow-pipeline', 'Wide editorial ink illustration of an engineer hand slotting a gear key into a precision rail, vector polyhedron lattice, and locked database cylinder', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.pipeline
             },
             after: {
-                kicker: '03 · VERIFIED RESULTS',
-                title: 'Tested APIs & executive dashboards',
-                copy: 'Accounting-ready exports, cited AI answers, and Power BI dashboards—all verified by automated quality checks before delivery.',
+                kicker: '03 · COMPOUNDING BUSINESS ROI',
+                title: '24/7 autonomous operations at scale',
+                copy: 'Instant lead qualification, cited company search, automated document and finance ops, and live executive dashboards running inside your own infrastructure with 100% IP ownership.',
                 svg: data.renderArtPlate ? data.renderArtPlate('workflow-after', 'Wide editorial ink illustration of an exploded crystal prism engine, precision balance scale, ascending analytics chart, and verified telemetry cards', 'ofl-bento-plate ofl-bento-plate--wide') : data.SPOT_ART.bento.after
             }
         };
@@ -350,12 +350,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="ofl-bento-card">
                     <div class="ofl-bento-left">
                         <span class="ofl-bento-kicker" id="ofl-bento-kicker">${bentoSteps.before.kicker}</span>
-                        <h2 class="ofl-bento-title">Fits your workflow.<br><em>Upgrades the engine.</em></h2>
+                        <h2 class="ofl-bento-title">Start where you are.<br><em>Automate the whole stack.</em></h2>
                         <p class="ofl-bento-copy" id="ofl-bento-copy">${bentoSteps.before.copy}</p>
-                        <div class="ofl-bento-tabs" role="tablist" aria-label="Pipeline architecture stages">
-                            <button type="button" class="ofl-bento-tab is-active" data-step="before">01 Manual Work</button>
-                            <button type="button" class="ofl-bento-tab" data-step="pipeline">02 Core Engine</button>
-                            <button type="button" class="ofl-bento-tab" data-step="after">03 Verified Results</button>
+                        <div class="ofl-bento-tabs" role="tablist" aria-label="AI transformation stages">
+                            <button type="button" class="ofl-bento-tab is-active" data-step="before">01 Manual Bottlenecks</button>
+                            <button type="button" class="ofl-bento-tab" data-step="pipeline">02 AI Engine</button>
+                            <button type="button" class="ofl-bento-tab" data-step="after">03 Autonomous Scale</button>
                         </div>
                     </div>
                     <div class="ofl-bento-visual" id="ofl-bento-visual">${bentoSteps.before.svg}</div>
