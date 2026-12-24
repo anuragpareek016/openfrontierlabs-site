@@ -1,26 +1,26 @@
 /* ==========================================================================
-   OPENFRONTIER LABS · MATTE DARK PLASTER STUDIO WALL & LANTERN ENGINE
-   Renders a photographic matte warm-obsidian Venetian plaster wall with
-   organic multi-scale stucco grain, subtle overhead warm falloff, smooth
-   cursor-reactive golden lantern sheen, and delicate floating dust motes.
-   Zero diagonal stripes, zero neon blobs. Clean alabaster Light Mode preserved.
+   OPENFRONTIER LABS · FULL-HD PLASTER WALL & REAL-TIME ATMOSPHERIC LIGHTING
+   Pairs the real 2K Full-HD Venetian plaster wall photograph in CSS with a
+   transparent WebGL atmospheric layer (cinematic corner vignette, warm
+   cursor-reactive lantern bounce, and delicate drifting golden dust motes).
+   Preserves clean alabaster Light Mode seamlessly.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Matte Architectural Wall Base Layer (replaces old neon ribbon blobs)
+    // 1. Full-HD 2K Matte Venetian Plaster Wall Base Layer
     const backdrop = document.createElement('div');
     backdrop.className = 'fluid-mesh-backdrop ofl-studio-plaster-base';
     backdrop.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(backdrop, document.body.firstChild);
 
-    // 2. Fine Photographic Plaster Grain Overlay (multi-scale organic matte texture)
+    // 2. Ultra-Fine Archival Grain Layer (kept whisper-subtle so 2K plaster stays razor-sharp)
     const grainEl = document.createElement('div');
     grainEl.className = 'fluid-grain-overlay ofl-studio-plaster-grain';
     grainEl.setAttribute('aria-hidden', 'true');
     try {
-        const size = 256;
+        const size = 192;
         const gTile = document.createElement('canvas');
         gTile.width = size;
         gTile.height = size;
@@ -28,11 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const gImg = gCtx.createImageData(size, size);
         const data = gImg.data;
         for (let i = 0; i < data.length; i += 4) {
-            // Warm neutral fine stucco grain (triangular PDF around 128)
             const n = Math.floor(((Math.random() + Math.random()) * 0.5) * 255);
-            data[i] = Math.min(255, n + 3);
+            data[i] = Math.min(255, n + 2);
             data[i + 1] = n;
-            data[i + 2] = Math.max(0, n - 4);
+            data[i + 2] = Math.max(0, n - 3);
             data[i + 3] = 255;
         }
         gCtx.putImageData(gImg, 0, 0);
@@ -42,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.body.insertBefore(grainEl, backdrop.nextSibling);
 
-    // 3. Full-Viewport WebGL Matte Plaster & Warm Cursor Lantern Canvas
+    // 3. Transparent WebGL Atmospheric Vignette, Cursor Warmth & Dust Motes Layer
     const canvas = document.createElement('canvas');
     canvas.id = 'reactive-grid-canvas';
     Object.assign(canvas.style, {
@@ -68,8 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentMouseX = 0.68;
     let currentMouseY = 0.58;
     let pointerActive = 0.0;
-    let targetScrollNorm = 0.0;
-    let currentScrollNorm = 0.0;
 
     const startTime = performance.now();
 
@@ -94,11 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.touches && e.touches[0]) {
             pushPointer(e.touches[0].clientX, e.touches[0].clientY);
         }
-    }, { passive: true });
-
-    window.addEventListener('scroll', () => {
-        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        targetScrollNorm = Math.min(1, Math.max(0, window.scrollY / docH));
     }, { passive: true });
 
     const gl = canvas.getContext('webgl', {
@@ -143,112 +135,54 @@ document.addEventListener('DOMContentLoaded', () => {
         uniform float u_pointerActive;
         uniform float u_time;
         uniform float u_light;
-        uniform float u_scroll;
-
-        float hash21(vec2 p) {
-            p = fract(p * vec2(123.34, 456.21));
-            p += dot(p, p + 45.32);
-            return fract(p.x * p.y);
-        }
-
-        float valueNoise(vec2 p) {
-            vec2 i = floor(p);
-            vec2 f = fract(p);
-            vec2 u = f * f * (3.0 - 2.0 * f);
-            float a = hash21(i);
-            float b = hash21(i + vec2(1.0, 0.0));
-            float c = hash21(i + vec2(0.0, 1.0));
-            float d = hash21(i + vec2(1.0, 1.0));
-            return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-        }
-
-        float fbm(vec2 p) {
-            float v = 0.0;
-            float amp = 0.5;
-            mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
-            for (int i = 0; i < 4; i++) {
-                v += amp * valueNoise(p);
-                p = rot * p * 2.04 + vec2(11.7, 7.3);
-                amp *= 0.5;
-            }
-            return v;
-        }
 
         void main() {
             vec2 uv = gl_FragCoord.xy / u_res.xy;
             float aspect = u_res.x / max(1.0, u_res.y);
-            vec2 p = vec2(uv.x * aspect, uv.y);
 
-            // Subtle scroll-linked plaster wall travel so texture feels physical
-            vec2 wallP = p + vec2(0.0, -u_scroll * 0.45);
+            // 1) Cinematic dark studio room vignette (transparent in center so 2K plaster stays crisp)
+            vec2 vc = (uv - vec2(0.54, 0.50)) * vec2(1.08, 1.18);
+            float vigEdge = smoothstep(0.32, 0.96, length(vc));
+            float darkVigAlpha = vigEdge * 0.56 * (1.0 - u_light);
 
-            // Multi-scale Venetian plaster cloud & fine stucco tooth
-            float macroCloud = fbm(wallP * 2.25);
-            float midTrowel  = fbm(wallP * 6.4 + vec2(macroCloud * 0.55));
-            float fineTooth  = valueNoise(wallP * 38.0);
-            float microPore  = hash21(floor(gl_FragCoord.xy * 0.75));
-
-            // Organic plaster height variation (0..1)
-            float plaster = macroCloud * 0.52 + midTrowel * 0.30 + fineTooth * 0.12 + microPore * 0.06;
-
-            // Soft vignette framing the dark studio wall
-            vec2 vc = uv - vec2(0.50, 0.52);
-            float vignette = smoothstep(0.92, 0.16, length(vc * vec2(1.05, 1.15)));
-
-            // Warm dark obsidian charcoal plaster palette
-            vec3 darkDeep = vec3(0.055, 0.051, 0.047);   // #0e0d0c
-            vec3 darkMid  = vec3(0.094, 0.088, 0.080);   // #181614
-            vec3 darkWarm = vec3(0.125, 0.114, 0.100);   // #201d19
-            vec3 darkBase = mix(darkDeep, darkMid, vignette * 0.78 + 0.18);
-            darkBase = mix(darkBase, darkWarm, smoothstep(0.32, 0.76, plaster) * 0.62);
-
-            // Light mode: warm alabaster archival paper
-            vec3 lightDeep = vec3(0.925, 0.906, 0.867);
-            vec3 lightHigh = vec3(0.973, 0.961, 0.933);
-            vec3 lightBase = mix(lightDeep, lightHigh, 0.55 + (plaster - 0.5) * 0.24);
-
-            vec3 wallCol = mix(darkBase, lightBase, u_light);
-
-            // Subtle cursor-reactive warm lantern sheen gliding over the plaster texture
+            // 2) Subtle warm cursor lantern sheen across the room
             vec2 md = uv - u_mouse;
             vec2 mdA = vec2(md.x * aspect, md.y);
             float mDist = length(mdA);
-            float lanternBroad = exp(-mDist * mDist * 5.2) * (0.38 + 0.62 * u_pointerActive);
-            float lanternCore  = exp(-mDist * mDist * 22.0) * u_pointerActive;
+            float lanternBroad = exp(-mDist * mDist * 6.5) * u_pointerActive;
+            float lanternCore  = exp(-mDist * mDist * 28.0) * u_pointerActive;
+            float warmGlowA = (lanternBroad * 0.065 + lanternCore * 0.055) * (1.0 - u_light);
 
-            // Specular catch on raised plaster micro-texture under cursor light
-            float plasterCatch = smoothstep(0.38, 0.78, plaster);
-            vec3 warmGold = vec3(0.84, 0.63, 0.36);
-            vec3 lightWarm = vec3(0.85, 0.47, 0.34);
-
-            vec3 darkLightAdd = warmGold * (lanternBroad * 0.075 + lanternCore * 0.055) * (0.72 + 0.48 * plasterCatch);
-            vec3 lightTintAdd = (lightWarm - wallCol) * (lanternBroad * 0.025);
-
-            wallCol += mix(darkLightAdd, lightTintAdd, u_light);
-
-            // Ultra-delicate drifting warm dust motes (dark mode only, very restrained)
-            if (u_light < 0.95) {
-                float dust = 0.0;
-                for (int i = 0; i < 6; i++) {
+            // 3) Ultra-delicate drifting golden dust motes caught in light
+            float dust = 0.0;
+            if (u_light < 0.92) {
+                for (int i = 0; i < 8; i++) {
                     float fi = float(i);
-                    vec2 seed = vec2(0.18 + fract(fi * 0.37) * 0.72, 0.15 + fract(fi * 0.61) * 0.75);
+                    vec2 seed = vec2(0.14 + fract(fi * 0.37 + 0.11) * 0.78, 0.14 + fract(fi * 0.61 + 0.07) * 0.76);
                     vec2 drift = vec2(
-                        sin(u_time * (0.14 + fi * 0.02) + fi * 2.1) * 0.035,
-                        cos(u_time * (0.11 + fi * 0.015) + fi * 1.7) * 0.045
+                        sin(u_time * (0.12 + fi * 0.018) + fi * 2.3) * 0.032,
+                        cos(u_time * (0.09 + fi * 0.014) + fi * 1.6) * 0.040
                     );
                     vec2 dpos = seed + drift;
                     vec2 dd = uv - dpos;
                     dd.x *= aspect;
-                    float speck = exp(-dot(dd, dd) * 42000.0);
-                    // Motes catch light primarily near the cursor or right-side hero lamp zone
-                    float nearLamp = exp(-dot(dpos - vec2(0.68, 0.66), dpos - vec2(0.68, 0.66)) * 6.0);
-                    float nearCursor = exp(-dot(dpos - u_mouse, dpos - u_mouse) * 10.0) * u_pointerActive;
-                    dust += speck * (0.12 + 0.55 * max(nearLamp, nearCursor));
+                    float speck = exp(-dot(dd, dd) * 46000.0);
+                    float nearLamp = exp(-dot(dpos - vec2(0.68, 0.64), dpos - vec2(0.68, 0.64)) * 5.2);
+                    float nearCursor = exp(-dot(dpos - u_mouse, dpos - u_mouse) * 12.0) * u_pointerActive;
+                    dust += speck * (0.08 + 0.62 * max(nearLamp, nearCursor));
                 }
-                wallCol += vec3(0.96, 0.80, 0.52) * dust * (1.0 - u_light) * 0.42;
             }
+            float dustA = clamp(dust * 0.48 * (1.0 - u_light), 0.0, 0.55);
 
-            gl_FragColor = vec4(wallCol, 1.0);
+            // Premultiplied alpha compositing: vignette darkens edges, warm lantern & dust add golden light
+            vec3 vigCol = vec3(0.025, 0.022, 0.020);
+            vec3 goldCol = vec3(0.95, 0.74, 0.42);
+            vec3 dustCol = vec3(1.00, 0.87, 0.60);
+
+            vec3 outPremul = vigCol * darkVigAlpha + goldCol * warmGlowA + dustCol * dustA;
+            float outAlpha = clamp(darkVigAlpha + warmGlowA + dustA, 0.0, 0.82);
+
+            gl_FragColor = vec4(outPremul, outAlpha);
         }
     `;
 
@@ -279,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     gl.useProgram(prog);
+    gl.clearColor(0, 0, 0, 0);
 
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -296,7 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const uPointerActive = gl.getUniformLocation(prog, 'u_pointerActive');
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const uLight = gl.getUniformLocation(prog, 'u_light');
-    const uScroll = gl.getUniformLocation(prog, 'u_scroll');
 
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
@@ -310,22 +244,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
 
         const themeK = 1 - Math.exp(-dt * 12.0);
-        const mouseK = 1 - Math.exp(-dt * 7.5);
+        const mouseK = 1 - Math.exp(-dt * 9.0);
 
         currentLight += (targetLight - currentLight) * themeK;
         if (Math.abs(targetLight - currentLight) < 0.002) currentLight = targetLight;
 
         currentMouseX += (targetMouseX - currentMouseX) * mouseK;
         currentMouseY += (targetMouseY - currentMouseY) * mouseK;
-        currentScrollNorm += (targetScrollNorm - currentScrollNorm) * mouseK;
-        pointerActive *= Math.exp(-dt * 0.32);
+        pointerActive *= Math.exp(-dt * 0.45);
 
+        gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform2f(uMouse, currentMouseX, currentMouseY);
         gl.uniform1f(uPointerActive, pointerActive);
         gl.uniform1f(uTime, elapsed);
         gl.uniform1f(uLight, currentLight);
-        gl.uniform1f(uScroll, currentScrollNorm);
 
         gl.drawArrays(gl.TRIANGLES, 0, 6);
 
