@@ -6195,3 +6195,78 @@ html body.light-mode #skills .ofl-stack-cross::after {
         gap: 6px;
     }
 }
+
+/* ==========================================================================
+   CONCEPT 05: PHOTOREAL GALLERY SCONCE + WEBGL VOLUMETRIC LIGHT & SHADOW
+   Isolated brushed-brass sconce PNG/WebP above the 12 o'clock dial apex,
+   paired with dual-pass WebGL volumetric spotlight & penumbra cursor shadow.
+   ========================================================================== */
+.ofl-sconce-gl-canvas {
+    position: absolute;
+    top: -116px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 158%;
+    height: calc(100% + 170px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.ofl-sconce-gl-canvas--wall {
+    z-index: 1;
+}
+
+.ofl-sconce-gl-canvas--surface {
+    z-index: 6;
+}
+
+.ofl-gallery-sconce {
+    position: absolute;
+    top: -102px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(164px, 34%, 212px);
+    pointer-events: none;
+    z-index: 8;
+    user-select: none;
+}
+
+.ofl-sconce-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.56)) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.42));
+    transform-origin: 50% 24%;
+    will-change: transform;
+}
+
+html body.light-mode .ofl-sconce-img {
+    filter: drop-shadow(0 12px 20px rgba(20, 18, 15, 0.24)) drop-shadow(0 2px 6px rgba(20, 18, 15, 0.16));
+}
+
+@media (max-width: 1080px) {
+    .ofl-gallery-sconce {
+        top: -84px;
+        width: clamp(140px, 32%, 178px);
+    }
+
+    .ofl-sconce-gl-canvas {
+        top: -96px;
+        width: 146%;
+        height: calc(100% + 145px);
+    }
+}
+
+@media (max-width: 768px) {
+    .ofl-gallery-sconce {
+        top: -68px;
+        width: clamp(122px, 34%, 154px);
+    }
+
+    .ofl-sconce-gl-canvas {
+        top: -76px;
+        width: 132%;
+        height: calc(100% + 116px);
+    }
+}
+

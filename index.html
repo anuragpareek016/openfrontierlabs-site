@@ -70,7 +70,7 @@
     <link rel="stylesheet" href="assets/css/core/cyber_theme.css?v=30">
     <link rel="stylesheet" href="assets/css/features/identity.css?v=5">
     <link rel="stylesheet" href="assets/css/features/studio_overrides.css?v=16">
-    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=78">
+    <link rel="stylesheet" href="assets/css/features/editorial_theme.css?v=80">
     <link rel="stylesheet" href="assets/css/features/editorial_pages.css?v=19">
 </head>
 
@@ -128,6 +128,12 @@
 
         <div class="hero-visual fade-in-up delay-200">
             <div class="floating-wrapper ofl-hero-drafting-stage">
+                <!-- Concept 05: Photoreal Gallery Sconce + WebGL Volumetric Light & Penumbra Shadow -->
+                <canvas id="ofl-sconce-wall-gl" class="ofl-sconce-gl-canvas ofl-sconce-gl-canvas--wall" aria-hidden="true"></canvas>
+                <canvas id="ofl-sconce-surface-gl" class="ofl-sconce-gl-canvas ofl-sconce-gl-canvas--surface" aria-hidden="true"></canvas>
+                <div id="ofl-gallery-sconce" class="ofl-gallery-sconce" aria-hidden="true">
+                    <img id="ofl-sconce-img" class="ofl-sconce-img" src="assets/images/hero-gallery-sconce.webp" alt="" width="640" height="373" decoding="async">
+                </div>
                 <svg id="ofl-hero-drafting-backdrop" class="ofl-hero-drafting-svg" viewBox="0 0 1040 1040" overflow="visible" aria-hidden="true"></svg>
                 <div class="ofl-dial-drag-cue" id="ofl-dial-drag-cue" aria-hidden="true">
                     <span class="ofl-dial-cue-line">DRAG TO SPIN</span>
@@ -657,6 +663,7 @@
     <script src="assets/js/ui/notch_navbar.js?v=6" defer></script>
     <script src="assets/js/ui/reactive_grid.js?v=26" defer></script>
     <script src="assets/js/ui/logo_pivot.js?v=15" defer></script>
+    <script src="assets/js/ui/hero_sconce_webgl.js?v=1" defer></script>
     <script src="assets/js/ui/pillars_telemetry.js?v=2" defer></script>
     <script src="assets/js/ui/benchmarks_telemetry.js?v=1" defer></script>
     <script src="assets/js/ui/projects_blueprint.js?v=1" defer></script>
