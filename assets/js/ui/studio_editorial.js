@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const actionsEl = document.getElementById('ofl-m-actions');
         const links = [];
         if (cfg.track) {
-            links.push(`<button type="button" class="ofl-ed-btn ofl-ed-btn-primary ofl-ed-scope-btn" data-track="${cfg.track}">Book 20-Min Fit Call →</button>`);
+            links.push(`<button type="button" class="ofl-ed-btn ofl-ed-btn-primary ofl-ed-scope-btn" data-track="${cfg.track}">Book Free AI Audit →</button>`);
         }
         if (cfg.repo) {
             links.push(`<a href="${cfg.repo}" target="_blank" rel="noopener noreferrer" class="ofl-ed-btn ofl-ed-btn-secondary"><i class="fa-brands fa-github"></i> View Repository</a>`);
@@ -560,16 +560,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="ofl-footer-name">OpenFrontier Labs</span>
                     </div>
                     <p class="ofl-footer-thesis">
-                        AI automation, data systems, and software studio based in Guwahati, Assam, India. We build reliable backends, financial document tools, business dashboards, and vision systems · 4+ hrs daily US Eastern Time overlap.
+                        End-to-end AI automation studio helping companies move from first AI setup to 24/7 autonomous agents, private knowledge systems, and custom production AI · 100% IP ownership · 4+ hrs daily US Eastern Time overlap.
                     </p>
                 </div>
                 <div class="ofl-footer-col">
                     <h4>Studio Index</h4>
                     <a href="${basePrefix}index.html">Home</a>
-                    <a href="${basePrefix}services.html">Services (5 Core + 7)</a>
-                    <a href="${basePrefix}systems.html">Systems &amp; Cases (7)</a>
-                    <a href="${basePrefix}process.html">Fit Call &amp; Sprints</a>
-                    <a href="${basePrefix}research.html">Field Notes (6)</a>
+                    <a href="${basePrefix}services.html">AI Services Catalog</a>
+                    <a href="${basePrefix}systems.html">Shipped Systems</a>
+                    <a href="${basePrefix}process.html">AI Audit &amp; Sprints</a>
+                    <a href="${basePrefix}research.html">Field Notes</a>
                     <a href="${basePrefix}about.html">About Studio</a>
                 </div>
                 <div class="ofl-footer-col">
@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="${basePrefix}privacy.html">Privacy Policy</a>
                     <a href="${basePrefix}terms.html">Terms of Engagement</a>
                     <a href="${basePrefix}security.html">Security &amp; NDA Posture</a>
-                    <a href="${legalSubPrefix}#principles">Engineering Principles</a>
+                    <a href="${legalSubPrefix}#principles">AI Guardrail Principles</a>
                     <a href="${legalSubPrefix}#notes">Field Notes</a>
                 </div>
                 <div class="ofl-footer-col">
@@ -585,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <a href="mailto:anuragpareek@openfrontierlabs.tech">anuragpareek@openfrontierlabs.tech</a>
                     <a href="https://www.linkedin.com/in/anuragpareek016/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                     <a href="https://github.com/anuragpareek016" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a href="${basePrefix}index.html#contact">Book 20-Min Fit Call →</a>
+                    <a href="${basePrefix}index.html#contact">Book Free AI Audit →</a>
                 </div>
             </div>
             <div class="ofl-footer-horizon-stage">
@@ -1059,10 +1059,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectEl || !wrap || wrap.querySelector('.ofl-track-trigger')) return;
 
         const SUBTITLES = {
-            '20-Min Fit Call': 'Free 20-min call · Fixed project quote in 48h',
-            '3-7 Day Engineering Sprint': 'AI search, PDF automation, secure backend or BI · $750–$1,800',
-            'Power BI / SQL Analytics Suite': 'Custom dashboards, SQL reporting & forecasting · 4–7 Days ($750–$1,800)',
-            'Full Production Build': 'Multi-milestone SaaS platform, Vision AI or Portal · $2,500–$6,000'
+            '20-Min Fit Call': 'Free 20-min audit · Custom 90-day AI roadmap in 48h',
+            '3-7 Day Engineering Sprint': 'Private AI setup, CRM/WhatsApp/PDF automation or first AI agent',
+            'Power BI / SQL Analytics Suite': '24/7 cited sales, support, or internal knowledge AI agents',
+            'Full Production Build': 'Multi-agent systems, custom AI backends & executive BI · 100% IP'
         };
 
         selectEl.classList.add('studio-select--enhanced');
